@@ -2,45 +2,45 @@
 
 [![DOI](https://zenodo.org/badge/762611559.svg)](https://doi.org/10.5281/zenodo.20672940)
 
-Welcome to  a practical, modern statistics course built for researchers, doctoral students, and clinicians.
+A practical, self-paced statistics course for researchers, doctoral students, and clinicians — built to bridge the gap between "intro stats" and actually being able to design, run, and interpret your own analyses.
 
-> If you are visiting this repository from your PhD office or lab, start with the online book. It is the best way to explore the concepts, examples, and workflows.
+## Start here
 
-## Explore the online book
+👉 **[Open the online book](https://sufyansuleman.github.io/basic_statistics/)** — this is the main way to use the course. Everything in this repo is just the authoring source behind it.
 
-Visit the live course site:
+New here? Go through it in this order:
 
-https://sufyansuleman.github.io/basic_statistics/
+1. **Setup** — tools, packages, and a reproducible workflow
+2. **Foundations** — probability and descriptive statistics
+3. **Hypothesis Testing** — p-values, confidence intervals, error types
+4. **Group Comparisons** — t-tests and ANOVA
+5. **Regression** — linear, multiple, and logistic regression
+6. **Visualization & Interpretation** — making sense of your results
 
-## Why this course matters
+## Who this is for
 
-This book focuses on the core statistical concepts that matter most for research:
+- PhD students building statistical intuition for their thesis work
+- Researchers who want more confidence in data-driven decisions
+- Clinicians interpreting evidence and study results
+- Anyone preparing to read, design, or publish scientific research
 
-- foundational probability and descriptive summaries
-- hypothesis testing and confidence intervals
+No advanced math background required — just a willingness to work through real examples in R.
+
+## What you'll learn
+
+- Foundational probability and descriptive summaries
+- Hypothesis testing and confidence intervals
 - t-tests, ANOVA, and comparing group differences
-- linear and multiple regression for modeling relationships
-- logistic regression for binary outcomes
-- practical data visualization and interpretation
+- Linear and multiple regression for modeling relationships
+- Logistic regression for binary outcomes
+- Practical data visualization and interpretation
 
-## Designed for advanced learners
+## Contributing
 
-This course is ideal for:
+This repo (`sessions/`) is the authoring source for the online book. Spotted a typo, unclear explanation, or have a suggestion? Issues and PRs are welcome.
 
-- PhD students building statistical intuition
-- researchers who want better data-driven decisions
-- clinicians interpreting evidence and study results
-- anyone preparing to read, design, or publish scientific research
+## Citation
 
+If you use this course in your teaching or research, please cite:
 
-## Quick path to the book
-
-Start with these key sections in the online course:
-
-- `Setup` - tools, packages, and workflow for reproducible analysis
-- `Hypothesis Testing` - core logic behind p-values, error types, and inference
-- `Regression` - modeling continuous and categorical outcomes with real examples
-
-## Want to contribute?
-
-Feel free to explore the source files in `sessions/` and suggest improvements. The live site is the best entry point, but this repo is the authoring source behind it.
+Suleman, S. (2025). *Basic Statistics for Researchers*. Zenodo. https://doi.org/10.5281/zenodo.20672940
