@@ -69,10 +69,10 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<meta name="description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, survival analysis, causal inference, and Mendelian randomization.">
-<meta name="keywords" content="biostatistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="A self-paced, hands-on statistics guide for health and life sciences research in R">
-<meta name="twitter:description" content="A self-paced, hands-on statistics guide for health and life sciences research in R">
+<meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
+<meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
+<meta property="og:description" content="A self-paced, hands-on statistics guide in R">
+<meta name="twitter:description" content="A self-paced, hands-on statistics guide in R">
 
 
 </head>
@@ -299,6 +299,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a>
   <ul class="collapse">
+  <li><a href="#who-this-course-is-for" id="toc-who-this-course-is-for" class="nav-link" data-scroll-target="#who-this-course-is-for">Who This Course Is For</a></li>
   <li><a href="#what-this-course-expects-from-you" id="toc-what-this-course-expects-from-you" class="nav-link" data-scroll-target="#what-this-course-expects-from-you">What This Course Expects From You</a></li>
   <li><a href="#how-the-course-is-organised" id="toc-how-the-course-is-organised" class="nav-link" data-scroll-target="#how-the-course-is-organised">How the Course Is Organised</a>
   <ul class="collapse">
@@ -318,7 +319,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Basic Statistics for Researchers</h1>
-<p class="subtitle lead">A self-paced, hands-on statistics guide for health and life sciences research in R</p>
+<p class="subtitle lead">A self-paced, hands-on statistics guide in R</p>
 </div>
 
 
@@ -352,6 +353,24 @@ ul.task-list li input[type="checkbox"] {
 <p>Go to <a href="sessions/setup.html#sec-setup"><strong>Before You Begin: Setup</strong></a> and follow the steps there. You will install R, RStudio, and all the packages the course uses. This takes about 10–15 minutes and only needs to be done once. Nothing else in the course will work until you have done this.</p>
 </div>
 </div>
+<section id="who-this-course-is-for" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="who-this-course-is-for">Who This Course Is For</h2>
+<p>This course is written for <strong>researchers who analyse their own data</strong> – PhD students, clinicians, epidemiologists, and biomedical and life-science researchers. If you work with patient records, cohort or registry data, lab measurements, or any quantitative health data and need to analyse it yourself, this is for you.</p>
+<p>The examples are drawn from <strong>real clinical and biological datasets</strong> – patient survival, disease registries, NHANES population-health data, and genetic-epidemiology studies – so the worked analyses look like the problems you actually face. The <strong>methods themselves are general</strong>, though: a t-test, a regression model, or a survival curve works the same whether your data come from a clinic, a field study, or a lab, so researchers outside the health sciences will still find everything here directly usable.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scope and level
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This is a <strong>foundations</strong> course: it teaches the core methods you need for day-to-day research, taught hands-on in R. It is deliberately <em>not</em> an advanced-biostatistics, clinical-trial-design, or meta-analysis text. The goal is to get you confidently analysing, interpreting, and reporting your own data – and knowing which method fits which question (see the <a href="./sessions/statistical-decision-guide.html">Statistical Decision Guide</a>).</p>
+</div>
+</div>
+</section>
 <section id="what-this-course-expects-from-you" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-this-course-expects-from-you">What This Course Expects From You</h2>
 <p>Not much. You need R and RStudio installed, a basic ability to run code (copy, paste, press Run), and a willingness to read output carefully. You do not need a statistics background. You do not need to be good at maths. High-school algebra is enough.</p>

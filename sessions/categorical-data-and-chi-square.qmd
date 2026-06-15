@@ -336,6 +336,45 @@ rare (ulceration occurs in roughly a third to a half of patients here).
 
 For logistic regression-based ORs with 95% CIs, see the [Logistic Regression](logistic-regression.qmd) session.
 
+### Risk Difference and Number Needed to Treat
+
+RR and OR are *relative* measures -- they tell you how many times more likely the
+outcome is, but not how much the absolute risk changes. A doubling of risk sounds
+alarming whether the risk goes from 1% to 2% or from 30% to 60%, yet those are
+very different in practice. The **risk difference** (also called absolute risk
+reduction in trials) captures that, and its reciprocal is the **number needed to
+treat (NNT)** -- the most clinically intuitive effect measure of all.
+
+```{r risk-diff}
+risk_male   <- a / (a + b)        # ulceration risk in men
+risk_female <- c / (c + d)        # ulceration risk in women
+rd <- risk_male - risk_female     # risk difference (absolute)
+
+cat("Risk (men):        ", round(risk_male, 3), "\n")
+cat("Risk (women):      ", round(risk_female, 3), "\n")
+cat("Risk difference:   ", round(rd, 3), "\n")
+cat("1 / risk difference:", round(1 / rd, 1), "\n")
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. Ulceration affects about 54% of men and 37% of women, a
+**risk difference of 0.171** -- 17 *percentage points*. Notice how differently
+the same association reads on the two scales: the relative risk (1.46) sounds
+modest, while "17 in every 100 men" is concrete and clinically vivid. Always
+report the absolute difference alongside the relative one; a large relative risk
+on top of a tiny baseline risk can be practically meaningless.
+
+**A note on NNT.** Number needed to treat is `1 / risk difference`, but it only
+makes sense when the exposure is something you could actually *give* -- a
+treatment or intervention -- not a fixed characteristic like sex. So this 2×2
+does not have a real NNT. But the arithmetic is identical: if a treatment
+genuinely lowered an outcome's risk by this same 0.171, you would need to treat
+`1 / 0.171 ≈ 6` patients to prevent one event (NNT = 6). The smaller the NNT, the
+more effective the intervention.
+:::
+
 ::: {.callout-note}
 ## Where to Find Data Like This
 

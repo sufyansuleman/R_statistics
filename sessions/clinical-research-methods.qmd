@@ -500,6 +500,17 @@ Use the appropriate reporting checklist for your study design; reviewers and jou
 - Not specifying whether the analysis was pre-specified or exploratory
 :::
 
+::: {.callout-tip}
+### Choosing and reporting an effect measure
+
+Which effect measure you report matters as much as the p-value. For a binary
+outcome, give a **relative** measure (relative risk or odds ratio) *and* an
+**absolute** one (risk difference, or number needed to treat for trials) -- see
+@sec-categorical. If your study evaluates a diagnostic test or a risk model,
+also report its **diagnostic accuracy** (sensitivity, specificity, and
+prevalence-dependent predictive values) -- see @sec-logistic-regression.
+:::
+
 ## Further Reading
 
 - @Rothman-2012: *Epidemiology: An Introduction* - authoritative text on study design and confounding

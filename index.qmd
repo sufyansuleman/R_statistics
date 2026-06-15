@@ -20,6 +20,33 @@ uses. This takes about 10--15 minutes and only needs to be done once.
 Nothing else in the course will work until you have done this.
 :::
 
+## Who This Course Is For {.unnumbered}
+
+This course is written for **researchers who analyse their own data** -- PhD
+students, clinicians, epidemiologists, and biomedical and life-science
+researchers. If you work with patient records, cohort or registry data, lab
+measurements, or any quantitative health data and need to analyse it yourself,
+this is for you.
+
+The examples are drawn from **real clinical and biological datasets** -- patient
+survival, disease registries, NHANES population-health data, and
+genetic-epidemiology studies -- so the worked analyses look like the problems you
+actually face. The **methods themselves are general**, though: a t-test, a
+regression model, or a survival curve works the same whether your data come from
+a clinic, a field study, or a lab, so researchers outside the health sciences
+will still find everything here directly usable.
+
+::: callout-note
+### Scope and level
+
+This is a **foundations** course: it teaches the core methods you need for
+day-to-day research, taught hands-on in R. It is deliberately *not* an
+advanced-biostatistics, clinical-trial-design, or meta-analysis text. The goal is
+to get you confidently analysing, interpreting, and reporting your own data -- and
+knowing which method fits which question (see the [Statistical Decision
+Guide](sessions/statistical-decision-guide.qmd)).
+:::
+
 ## What This Course Expects From You {.unnumbered}
 
 Not much. You need R and RStudio installed, a basic ability to run code

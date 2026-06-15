@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/762611559.svg)](https://doi.org/10.5281/zenodo.20672940)
 
-A practical, self-paced statistics course for researchers, doctoral students, and clinicians — built to bridge the gap between "intro stats" and actually being able to design, run, and interpret your own analyses.
+*A self-paced, hands-on statistics guide in R.*
+
+Built for clinical, biomedical, and life-sciences researchers — bridging the gap between "intro stats" and actually being able to design, run, and interpret your own analyses on real clinical and biological data.
 
 ## Start here
 
@@ -18,12 +20,12 @@ New here? Go through it in this order:
 
 ## Who this is for
 
-- PhD students building statistical intuition for their thesis work
-- Researchers who want more confidence in data-driven decisions
-- Clinicians interpreting evidence and study results
-- Anyone preparing to read, design, or publish scientific research
+- PhD students in the health and life sciences building statistical intuition for their thesis work
+- Clinicians and epidemiologists interpreting evidence and analysing study data
+- Biomedical and life-science researchers who want more confidence analysing their own data
+- Anyone preparing to read, design, or publish quantitative health research
 
-No advanced math background required — just a willingness to work through real examples in R.
+The examples use real clinical and biological datasets, but the methods are general — researchers in any quantitative field will find them directly usable. No advanced math background required — just a willingness to work through real examples in R.
 
 ## What you'll learn
 

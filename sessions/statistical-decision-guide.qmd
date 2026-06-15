@@ -128,6 +128,8 @@ Every statistical test choice starts with three questions:
 | Time-to-event | Cox proportional hazards | @sec-survival |
 | Correlated / hierarchical | Mixed models (LMM / GLMM) | @sec-mixed-models |
 
+*After fitting a binary model, evaluate it as a diagnostic test -- sensitivity, specificity, PPV/NPV, and likelihood ratios -- in @sec-logistic-regression.*
+
 ### Question 5: Comparing Proportions (One Group vs Reference)
 
 | What you want | Method | Session |
@@ -135,6 +137,7 @@ Every statistical test choice starts with three questions:
 | One proportion vs known value | One-sample z-test / binomial test | @sec-hypothesis-testing |
 | Two proportions | Chi-square / Fisher's exact | @sec-categorical |
 | Relative risk / odds ratio | Logistic regression | @sec-logistic-regression |
+| Risk difference / NNT (effect size) | Compute from the 2×2 table | @sec-categorical |
 
 
 ## Example: Navigating to the Right Test

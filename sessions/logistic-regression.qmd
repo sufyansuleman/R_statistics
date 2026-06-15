@@ -307,6 +307,62 @@ discrimination in the Comprehension Check question below? Remember
 that this C-statistic still says nothing about *calibration*.
 :::
 
+### Diagnostic Accuracy: Sensitivity, Specificity, and Predictive Values
+
+The ROC curve summarises the model across *all* thresholds. In practice you
+often have to pick **one** threshold and turn each predicted probability into a
+yes/no call -- "flag this patient as high-risk" or not. Once you do, the model
+behaves like a **diagnostic test**, and the same 2x2 table clinicians use to
+judge any test applies. Here we classify a patient as predicted-to-die when the
+model's predicted probability is at least 0.5.
+
+```{r diagnostic-accuracy}
+# Turn predicted probabilities into a yes/no classification at a 0.5 cutoff
+pred_class <- as.integer(pred_prob >= 0.5)
+
+# 2x2 table: predicted (rows) vs what actually happened (columns)
+cm <- table(Predicted = factor(pred_class, levels = c(0, 1)),
+            Actual    = factor(pbc$died,   levels = c(0, 1)))
+cm
+
+TP <- cm["1", "1"]; FP <- cm["1", "0"]
+FN <- cm["0", "1"]; TN <- cm["0", "0"]
+
+round(c(
+  sensitivity = TP / (TP + FN),   # of those who died, fraction correctly flagged
+  specificity = TN / (TN + FP),   # of survivors, fraction correctly cleared
+  ppv         = TP / (TP + FP),   # of those flagged, fraction who actually died
+  npv         = TN / (TN + FN),   # of those cleared, fraction who survived
+  LR_pos      = (TP / (TP + FN)) / (1 - TN / (TN + FP)),
+  LR_neg      = (1 - TP / (TP + FN)) / (TN / (TN + FP))
+), 3)
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. At the 0.5 cutoff the model flags 126 patients as
+high-risk (92 of whom died) and clears 284 (220 of whom survived). That gives:
+
+- **Sensitivity 0.59** -- of the 156 patients who died, the model flagged 59%.
+  Four in ten deaths are *missed* at this cutoff.
+- **Specificity 0.87** -- of the 254 survivors, 87% were correctly cleared.
+- **PPV 0.73** -- of those flagged high-risk, 73% actually died.
+- **NPV 0.78** -- of those cleared, 78% actually survived.
+- **LR+ 4.4** -- a positive call makes death about 4.4 times more likely;
+  **LR- 0.47** -- a negative call roughly halves the odds of death.
+
+Two lessons clinicians never forget. First, **sensitivity and specificity trade
+off against the threshold**: lower the 0.5 cutoff and you catch more deaths
+(higher sensitivity) at the cost of more false alarms (lower specificity) -- the
+ROC curve above is simply every such trade-off plotted at once. Second,
+**PPV and NPV depend on prevalence**. Here 38% of patients died, which is part
+of why the PPV is so high; apply the same model where only 5% die and the PPV
+falls sharply even though sensitivity and specificity are unchanged. That is why
+a test that looks excellent in a sick cohort can flood a healthy population with
+false positives.
+:::
+
 ### Goodness of Fit
 
 ```{r hosmer}

@@ -4,7 +4,7 @@ project:
 
 book:
   title: "Basic Statistics for Researchers"
-  subtitle: "A self-paced, hands-on statistics guide for health and life sciences research in R"
+  subtitle: "A self-paced, hands-on statistics guide in R"
   chapters:
   - index.qmd
   - sessions/setup.qmd
@@ -52,10 +52,10 @@ format:
     number-sections: true
     include-in-header:
       - text: |
-          <meta name="description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, survival analysis, causal inference, and Mendelian randomization.">
-          <meta name="keywords" content="biostatistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, survival analysis, regression, causal inference, Mendelian randomization">
-          <meta property="og:description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets.">
-          <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets.">
+          <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
+          <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
+          <meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+          <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 
 
 execute:
