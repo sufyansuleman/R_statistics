@@ -3,13 +3,8 @@ project:
   output-dir: docs
 
 book:
-  title: "Simple basic statistics concepts"
-  subtitle: "Foundations of statistical reasoning, data interpretation, and evidence-based decision making"
-  author:
-    - name: "Sufyan Suleman"
-      affiliation: "Novo Nordisk Foundation Center for Basic Metabolic Research, University of Copenhagen Denmark"
-    - name: "Asmat Ullah"
-      affiliation: "Department of Biomedicine, Faculty of Health, Aarhus University Denmark"
+  title: "Basic Statistics for Researchers"
+  subtitle: "A self-paced, hands-on statistics guide with R"
   chapters:
   - index.qmd
   - sessions/setup.qmd

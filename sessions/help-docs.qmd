@@ -352,3 +352,26 @@ These questions revisit the error and warning patterns from earlier in the sessi
 - @Wickham-2019: *Advanced R*  -  chapter on debugging and performance: [adv-r.hadley.nz](https://adv-r.hadley.nz/)
 - [Happy Git and GitHub for the useR](https://happygitwithr.com/)  -  version control with R
 - [R for Data Science (2nd ed.)](https://r4ds.hadley.nz/)  -  canonical reference for the tidyverse workflow
+
+
+## How to Cite This Course
+
+If you use this course in your teaching or research, please cite it:
+
+> Suleman, S. (2026). *Basic Statistics for Researchers*. Zenodo.
+> <https://doi.org/10.5281/zenodo.20672940>
+
+[![DOI](https://zenodo.org/badge/762611559.svg)](https://doi.org/10.5281/zenodo.20672940)
+
+BibTeX:
+
+```bibtex
+@misc{suleman2026basicstats,
+  author    = {Suleman, Sufyan},
+  title     = {Basic Statistics for Researchers},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.20672940},
+  url       = {https://doi.org/10.5281/zenodo.20672940}
+}
+```

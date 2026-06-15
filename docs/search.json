@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Simple basic statistics concepts",
+    "title": "Basic Statistics for Researchers",
     "section": "",
     "text": "Welcome\nMost statistics courses start with theory. This one starts with your data.\nEvery method here is introduced through a concrete research scenario: the kind of situation you will actually face in your PhD or your lab. You will see the R code, the output, and a plain-English explanation of what each number means and how to report it. The goal is not to make you a statistician. It is to make you a researcher who can analyse their own data, understand what the output is telling them, and write it up correctly.",
     "crumbs": [
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#what-this-course-expects-from-you",
     "href": "index.html#what-this-course-expects-from-you",
-    "title": "Simple basic statistics concepts",
+    "title": "Basic Statistics for Researchers",
     "section": "What This Course Expects From You",
     "text": "What This Course Expects From You\nNot much. You need R and RStudio installed, a basic ability to run code (copy, paste, press Run), and a willingness to read output carefully. You do not need a statistics background. You do not need to be good at maths. High-school algebra is enough.\nWhat will slow you down is skipping the output. Every session shows real R output with a table that explains each number line by line. Read those tables. That is where the understanding happens.",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#how-the-course-is-organised",
     "href": "index.html#how-the-course-is-organised",
-    "title": "Simple basic statistics concepts",
+    "title": "Basic Statistics for Researchers",
     "section": "How the Course Is Organised",
     "text": "How the Course Is Organised\nThe course has four parts. Each part builds on the one before it.\n\n\n\n\n\n\nTipNot Sure Where to Start?\n\n\n\n\n\n\n\n\n\n\nYour situation\nWhere to begin\n\n\n\n\nNew to statistics entirely\nPart 1, work through in order\n\n\nFamiliar with R, new to modelling\nPart 1, then Part 2\n\n\nComfortable with inference, need regression\nPart 2\n\n\nNeed advanced methods (survival, causal)\nPart 3 after Parts 1–2\n\n\nJust need to know which test to use\nPart 4: Statistical Decision Guide\n\n\n\nWhen in doubt, start at Part 1 and go in order. The sessions are short enough that skimming a familiar topic costs ten minutes at most.\n\n\n\nPart 1: Inference, Testing, and Estimation\nThis is the foundation. You will learn how to reason from a sample to a population, what a p-value actually means (and what it does not mean), and how to compare groups. If you have ever reported a p-value without being entirely sure what it means, this part is for you.\n\nSampling, confidence intervals, and the central limit theorem\nHypothesis testing: the logic of evidence\nt-tests and group comparisons\nNon-parametric tests for when assumptions fail\nANOVA for more than two groups\nCategorical data and chi-square tests\nPower and sample size planning\n\n\n\nPart 2: Regression and Modelling\nRegression is the workhorse of biomedical research. This part covers the models you will encounter most often: linear regression for continuous outcomes, logistic regression for binary ones, and models that handle repeated measures and missing data. By the end you will be able to fit a model, check its assumptions, interpret the coefficients, and write a Methods section that describes what you did.\n\nCorrelation and association\nSimple and multiple linear regression\nLogistic regression for binary outcomes\nModel building, diagnostics, and validation\nMissing data and multiple imputation\nMixed models for clustered and repeated-measures data\n\n\n\nPart 3: Advanced Methods\nThese sessions cover methods that come up once you move beyond standard comparisons and models. They assume you are comfortable with the material in Parts 1 and 2.\n\nSurvival analysis and time-to-event data\nCausal inference using directed acyclic graphs\nMendelian randomisation for genetic instrumental variables\n\n\n\nPart 4: Reference and Resources\nA set of reference materials you can return to at any point.\n\nStatistical Decision Guide: which method to use for which question\nClinical research methods and study design\nHelp and documentation\n\n\n\n\n\n\n\nTipQuick Method Lookup\n\n\n\nThe Statistical Decision Guide in Part 4 is a one-page reference card. If you are in the middle of an analysis and cannot remember which test to use, start there.",
     "crumbs": [
@@ -32,7 +32,7 @@
   {
     "objectID": "index.html#how-each-session-is-structured",
     "href": "index.html#how-each-session-is-structured",
-    "title": "Simple basic statistics concepts",
+    "title": "Basic Statistics for Researchers",
     "section": "How Each Session Is Structured",
     "text": "How Each Session Is Structured\nEvery session follows the same seven-part structure. Once you have been through one session you will know exactly where to look in every other.\n\nWhen do you use this? A one-paragraph scenario that puts you in the situation where this method is the right tool.\nBackground The core idea in plain language, with just enough mathematics to understand what the method is doing.\nWorked examples Step-by-step R code on real datasets, with output explained line by line.\nWhat can go wrong The most common mistakes, misinterpretations, and ways to misuse the method, and how to avoid them.\nExercises Three problems: one guided with hints, one semi-guided, one open-ended using your own data.\nComprehension check Five questions with detailed answers. Use these to test yourself before moving on.\nHow to report Exact language for your Methods and Results sections, with examples of correct and incorrect phrasing.\n\nYou can work through the course week by week, or jump directly to a specific method when you need it. If you are mid-analysis and unsure which method applies, the Statistical Decision Guide is the fastest route to an answer.",
     "crumbs": [
@@ -2676,7 +2676,18 @@
     "href": "sessions/help-docs.html#further-reading",
     "title": "21  Help and Documentation",
     "section": "21.11 Further Reading",
-    "text": "21.11 Further Reading\n\nGrolemund (2015): Hands-On Programming with R - getting started, debugging, and help\nWickham (2019): Advanced R - chapter on debugging and performance: adv-r.hadley.nz\nHappy Git and GitHub for the useR - version control with R\nR for Data Science (2nd ed.) - canonical reference for the tidyverse workflow\n\n\n\n\n\nGrolemund, Garrett. 2015. Hands-on Programming with r. O’Reilly Media. https://rstudio-education.github.io/hopr/.\n\n\nWickham, Hadley. 2019. Advanced r. 2nd ed. Chapman & Hall/CRC. https://adv-r.hadley.nz/.",
+    "text": "21.11 Further Reading\n\nGrolemund (2015): Hands-On Programming with R - getting started, debugging, and help\nWickham (2019): Advanced R - chapter on debugging and performance: adv-r.hadley.nz\nHappy Git and GitHub for the useR - version control with R\nR for Data Science (2nd ed.) - canonical reference for the tidyverse workflow",
+    "crumbs": [
+      "Part 4: Reference and Resources",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Help and Documentation</span>"
+    ]
+  },
+  {
+    "objectID": "sessions/help-docs.html#how-to-cite-this-course",
+    "href": "sessions/help-docs.html#how-to-cite-this-course",
+    "title": "21  Help and Documentation",
+    "section": "21.12 How to Cite This Course",
+    "text": "21.12 How to Cite This Course\nIf you use this course in your teaching or research, please cite it:\n\nSuleman, S. (2026). Basic Statistics for Researchers. Zenodo. https://doi.org/10.5281/zenodo.20672940\n\n\n\n\nDOI\n\n\nBibTeX:\n@misc{suleman2026basicstats,\n  author    = {Suleman, Sufyan},\n  title     = {Basic Statistics for Researchers},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.20672940},\n  url       = {https://doi.org/10.5281/zenodo.20672940}\n}\n\n\n\n\nGrolemund, Garrett. 2015. Hands-on Programming with r. O’Reilly Media. https://rstudio-education.github.io/hopr/.\n\n\nWickham, Hadley. 2019. Advanced r. 2nd ed. Chapman & Hall/CRC. https://adv-r.hadley.nz/.",
     "crumbs": [
       "Part 4: Reference and Resources",
       "<span class='chapter-number'>21</span>  <span class='chapter-title'>Help and Documentation</span>"
