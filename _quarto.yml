@@ -4,7 +4,7 @@ project:
 
 book:
   title: "Basic Statistics for Researchers"
-  subtitle: "A self-paced, hands-on statistics guide with R for health and life sciences research"
+  subtitle: "A self-paced, hands-on statistics guide for health and life sciences research in R"
   chapters:
   - index.qmd
   - sessions/setup.qmd
