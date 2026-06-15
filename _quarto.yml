@@ -4,7 +4,7 @@ project:
 
 book:
   title: "Basic Statistics for Researchers"
-  subtitle: "A self-paced, hands-on statistics guide with R"
+  subtitle: "A self-paced, hands-on statistics guide with R for health and life sciences research"
   chapters:
   - index.qmd
   - sessions/setup.qmd
@@ -50,6 +50,13 @@ format:
   html:
     theme: "cosmo"
     number-sections: true
+    include-in-header:
+      - text: |
+          <meta name="description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, survival analysis, causal inference, and Mendelian randomization.">
+          <meta name="keywords" content="biostatistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, survival analysis, regression, causal inference, Mendelian randomization">
+          <meta property="og:description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets.">
+          <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for health and life sciences researchers, taught with R on real clinical and biological datasets.">
+
 
 execute:
   freeze: auto
