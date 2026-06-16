@@ -284,6 +284,7 @@ The table below maps every statistical method covered in this course to its sess
 | Method | Session |
 |--------|---------|
 | Setting up R and packages | @sec-setup |
+| Describing data, distributions, normality | @sec-describing-data |
 | Sampling and estimation | @sec-sampling |
 | Hypothesis testing framework | @sec-hypothesis-testing |
 | t-tests | @sec-t-tests |

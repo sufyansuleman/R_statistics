@@ -10,6 +10,7 @@ book:
   - sessions/setup.qmd
   - part: "Part 1: Inference, Testing, and Estimation"
     chapters:
+    - sessions/describing-data.qmd
     - sessions/sampling-and-estimation.qmd
     - sessions/hypothesis-testing.qmd
     - sessions/t-tests.qmd
@@ -56,6 +57,7 @@ format:
           <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
           <meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
           <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+          <script data-goatcounter="https://basicstats.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 
 execute:

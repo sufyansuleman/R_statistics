@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; ANOVA: Comparing Means Across Groups – Basic Statistics for Researchers</title>
+<title>7&nbsp; ANOVA: Comparing Means Across Groups – Basic Statistics for Researchers</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -129,6 +129,7 @@ div.csl-indent {
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -171,7 +172,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/sampling-and-estimation.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/anova.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/anova.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -219,44 +220,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
   </div>
 </li>
       </ul>
@@ -273,43 +280,43 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,19 +362,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,42 +389,42 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-anova" id="toc-sec-anova" class="nav-link active" data-scroll-target="#sec-anova"><span class="header-section-number">6.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">6.2</span> Learning Objectives</a></li>
-  <li><a href="#background-how-anova-works" id="toc-background-how-anova-works" class="nav-link" data-scroll-target="#background-how-anova-works"><span class="header-section-number">6.3</span> Background: How ANOVA Works</a>
+  <li><a href="#sec-anova" id="toc-sec-anova" class="nav-link active" data-scroll-target="#sec-anova"><span class="header-section-number">7.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">7.2</span> Learning Objectives</a></li>
+  <li><a href="#background-how-anova-works" id="toc-background-how-anova-works" class="nav-link" data-scroll-target="#background-how-anova-works"><span class="header-section-number">7.3</span> Background: How ANOVA Works</a>
   <ul class="collapse">
-  <li><a href="#the-f-statistic-is-signal-noise" id="toc-the-f-statistic-is-signal-noise" class="nav-link" data-scroll-target="#the-f-statistic-is-signal-noise"><span class="header-section-number">6.3.1</span> The F-statistic is signal ÷ noise</a></li>
-  <li><a href="#the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" id="toc-the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" class="nav-link" data-scroll-target="#the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt"><span class="header-section-number">6.3.2</span> The one thing ANOVA tells you, and the one thing it doesn’t</a></li>
-  <li><a href="#anova-assumptions" id="toc-anova-assumptions" class="nav-link" data-scroll-target="#anova-assumptions"><span class="header-section-number">6.3.3</span> ANOVA assumptions</a></li>
+  <li><a href="#the-f-statistic-is-signal-noise" id="toc-the-f-statistic-is-signal-noise" class="nav-link" data-scroll-target="#the-f-statistic-is-signal-noise"><span class="header-section-number">7.3.1</span> The F-statistic is signal ÷ noise</a></li>
+  <li><a href="#the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" id="toc-the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" class="nav-link" data-scroll-target="#the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt"><span class="header-section-number">7.3.2</span> The one thing ANOVA tells you, and the one thing it doesn’t</a></li>
+  <li><a href="#anova-assumptions" id="toc-anova-assumptions" class="nav-link" data-scroll-target="#anova-assumptions"><span class="header-section-number">7.3.3</span> ANOVA assumptions</a></li>
   </ul></li>
-  <li><a href="#example-1-one-way-anova-plantgrowth" id="toc-example-1-one-way-anova-plantgrowth" class="nav-link" data-scroll-target="#example-1-one-way-anova-plantgrowth"><span class="header-section-number">6.4</span> Example 1: One-Way ANOVA (PlantGrowth)</a>
+  <li><a href="#example-1-one-way-anova-plantgrowth" id="toc-example-1-one-way-anova-plantgrowth" class="nav-link" data-scroll-target="#example-1-one-way-anova-plantgrowth"><span class="header-section-number">7.4</span> Example 1: One-Way ANOVA (PlantGrowth)</a>
   <ul class="collapse">
-  <li><a href="#post-hoc-comparisons-tukeys-hsd" id="toc-post-hoc-comparisons-tukeys-hsd" class="nav-link" data-scroll-target="#post-hoc-comparisons-tukeys-hsd"><span class="header-section-number">6.4.1</span> Post-hoc comparisons: Tukey’s HSD</a></li>
-  <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions"><span class="header-section-number">6.4.2</span> Checking assumptions</a></li>
+  <li><a href="#post-hoc-comparisons-tukeys-hsd" id="toc-post-hoc-comparisons-tukeys-hsd" class="nav-link" data-scroll-target="#post-hoc-comparisons-tukeys-hsd"><span class="header-section-number">7.4.1</span> Post-hoc comparisons: Tukey’s HSD</a></li>
+  <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions"><span class="header-section-number">7.4.2</span> Checking assumptions</a></li>
   </ul></li>
-  <li><a href="#example-2-two-way-anova-toothgrowth" id="toc-example-2-two-way-anova-toothgrowth" class="nav-link" data-scroll-target="#example-2-two-way-anova-toothgrowth"><span class="header-section-number">6.5</span> Example 2: Two-Way ANOVA (ToothGrowth)</a>
+  <li><a href="#example-2-two-way-anova-toothgrowth" id="toc-example-2-two-way-anova-toothgrowth" class="nav-link" data-scroll-target="#example-2-two-way-anova-toothgrowth"><span class="header-section-number">7.5</span> Example 2: Two-Way ANOVA (ToothGrowth)</a>
   <ul class="collapse">
-  <li><a href="#visualise-before-testing-the-interaction-plot" id="toc-visualise-before-testing-the-interaction-plot" class="nav-link" data-scroll-target="#visualise-before-testing-the-interaction-plot"><span class="header-section-number">6.5.1</span> Visualise before testing: the interaction plot</a></li>
+  <li><a href="#visualise-before-testing-the-interaction-plot" id="toc-visualise-before-testing-the-interaction-plot" class="nav-link" data-scroll-target="#visualise-before-testing-the-interaction-plot"><span class="header-section-number">7.5.1</span> Visualise before testing: the interaction plot</a></li>
   </ul></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">6.6</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.7</span> Exercises</a>
+  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">7.6</span> What Can Go Wrong</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">7.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-one-way-anova-for-bilirubin-by-stage" id="toc-exercise-1-guided-one-way-anova-for-bilirubin-by-stage" class="nav-link" data-scroll-target="#exercise-1-guided-one-way-anova-for-bilirubin-by-stage"><span class="header-section-number">6.7.1</span> Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage</a></li>
-  <li><a href="#exercise-2-semi-guided-anova-for-albumin-by-stage" id="toc-exercise-2-semi-guided-anova-for-albumin-by-stage" class="nav-link" data-scroll-target="#exercise-2-semi-guided-anova-for-albumin-by-stage"><span class="header-section-number">6.7.2</span> Exercise 2 (Semi-guided): ANOVA for Albumin by Stage</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">6.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-guided-one-way-anova-for-bilirubin-by-stage" id="toc-exercise-1-guided-one-way-anova-for-bilirubin-by-stage" class="nav-link" data-scroll-target="#exercise-1-guided-one-way-anova-for-bilirubin-by-stage"><span class="header-section-number">7.7.1</span> Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage</a></li>
+  <li><a href="#exercise-2-semi-guided-anova-for-albumin-by-stage" id="toc-exercise-2-semi-guided-anova-for-albumin-by-stage" class="nav-link" data-scroll-target="#exercise-2-semi-guided-anova-for-albumin-by-stage"><span class="header-section-number">7.7.2</span> Exercise 2 (Semi-guided): ANOVA for Albumin by Stage</a></li>
+  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">7.7.3</span> Exercise 3 (Open-ended)</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">6.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">6.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">6.10</span> Further Reading</a></li>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">7.8</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">7.9</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">7.10</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/sampling-and-estimation.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/anova.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/anova.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></h1>
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></h1>
 </div>
 
 
@@ -520,8 +527,8 @@ window.Quarto = {
 <p>ANOVA extends the t-test to three or more groups. Make sure you have completed <a href="../sessions/t-tests.html">T-tests and Group Comparisons</a> first: the logic here builds directly on the signal ÷ noise framework introduced there.</p>
 </div>
 </div>
-<section id="sec-anova" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">6.1</span> When Do You Use This?</h2>
+<section id="sec-anova" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">7.1</span> When Do You Use This?</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -552,8 +559,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">6.2</span> Learning Objectives</h2>
+<section id="learning-objectives" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">7.2</span> Learning Objectives</h2>
 <p>After completing this session you will be able to:</p>
 <ul>
 <li>Explain what the F-statistic is and how it relates to the t-statistic</li>
@@ -563,8 +570,8 @@ Tip
 <li>Check ANOVA assumptions using residual plots</li>
 </ul>
 </section>
-<section id="background-how-anova-works" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="background-how-anova-works"><span class="header-section-number">6.3</span> Background: How ANOVA Works</h2>
+<section id="background-how-anova-works" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="background-how-anova-works"><span class="header-section-number">7.3</span> Background: How ANOVA Works</h2>
 <p><em>Estimated time: ~20 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
@@ -582,8 +589,8 @@ Tip
 </div>
 </div>
 </div>
-<section id="the-f-statistic-is-signal-noise" class="level3" data-number="6.3.1">
-<h3 data-number="6.3.1" class="anchored" data-anchor-id="the-f-statistic-is-signal-noise"><span class="header-section-number">6.3.1</span> The F-statistic is signal ÷ noise</h3>
+<section id="the-f-statistic-is-signal-noise" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="the-f-statistic-is-signal-noise"><span class="header-section-number">7.3.1</span> The F-statistic is signal ÷ noise</h3>
 <p>In the t-tests session, the t-statistic was signal ÷ noise: the difference between group means divided by the standard error of that difference. The F-statistic follows the same logic but for multiple groups simultaneously:</p>
 <p><span class="math display">\[F = \frac{\text{variance between group means (signal)}}{\text{variance within groups (noise)}}\]</span></p>
 <p>A large F means the group means spread out more than would be expected from the natural variation within groups. Under the null hypothesis that all group means are equal, F follows a known F-distribution. A small p-value means “an F this large would be rare if the groups truly had the same mean.”</p>
@@ -594,12 +601,12 @@ Tip
 </ul>
 <p>The ratio of these, after accounting for degrees of freedom, is the F-statistic.</p>
 </section>
-<section id="the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" class="level3" data-number="6.3.2">
-<h3 data-number="6.3.2" class="anchored" data-anchor-id="the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt"><span class="header-section-number">6.3.2</span> The one thing ANOVA tells you, and the one thing it doesn’t</h3>
+<section id="the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt"><span class="header-section-number">7.3.2</span> The one thing ANOVA tells you, and the one thing it doesn’t</h3>
 <p>A significant ANOVA tells you <strong>at least one group mean differs from at least one other</strong>. It does not tell you which groups differ. That requires a post-hoc test (Tukey’s HSD is standard for ANOVA).</p>
 </section>
-<section id="anova-assumptions" class="level3" data-number="6.3.3">
-<h3 data-number="6.3.3" class="anchored" data-anchor-id="anova-assumptions"><span class="header-section-number">6.3.3</span> ANOVA assumptions</h3>
+<section id="anova-assumptions" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="anova-assumptions"><span class="header-section-number">7.3.3</span> ANOVA assumptions</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -629,8 +636,8 @@ Tip
 <p>ANOVA is reasonably robust to mild variance inequality, especially with balanced group sizes. With small, clearly non-normal groups, use Kruskal-Wallis instead (see <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>).</p>
 </section>
 </section>
-<section id="example-1-one-way-anova-plantgrowth" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="example-1-one-way-anova-plantgrowth"><span class="header-section-number">6.4</span> Example 1: One-Way ANOVA (PlantGrowth)</h2>
+<section id="example-1-one-way-anova-plantgrowth" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="example-1-one-way-anova-plantgrowth"><span class="header-section-number">7.4</span> Example 1: One-Way ANOVA (PlantGrowth)</h2>
 <p><em>Estimated time: ~25 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -751,8 +758,8 @@ Residuals 27  10.49    0.39</code></pre>
 <p>Conclusion: at least one group mean differs (p = 0.016). We do not yet know which pairs. That requires a post-hoc test.</p>
 </div>
 </div>
-<section id="post-hoc-comparisons-tukeys-hsd" class="level3" data-number="6.4.1">
-<h3 data-number="6.4.1" class="anchored" data-anchor-id="post-hoc-comparisons-tukeys-hsd"><span class="header-section-number">6.4.1</span> Post-hoc comparisons: Tukey’s HSD</h3>
+<section id="post-hoc-comparisons-tukeys-hsd" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="post-hoc-comparisons-tukeys-hsd"><span class="header-section-number">7.4.1</span> Post-hoc comparisons: Tukey’s HSD</h3>
 <p>Tukey’s Honestly Significant Difference test performs all pairwise comparisons while controlling the family-wise error rate.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(fit_pg) <span class="sc">%&gt;%</span></span>
@@ -783,8 +790,8 @@ Residuals 27  10.49    0.39</code></pre>
 </div>
 <p>Read each row as a pairwise comparison: <code>estimate</code> is the mean difference, <code>conf.low</code>/<code>conf.high</code> is the 95% CI for that difference, and <code>adj.p.value</code> is the p-value adjusted for multiple comparisons. The trt1 vs trt2 contrast drives the overall significance.</p>
 </section>
-<section id="checking-assumptions" class="level3" data-number="6.4.2">
-<h3 data-number="6.4.2" class="anchored" data-anchor-id="checking-assumptions"><span class="header-section-number">6.4.2</span> Checking assumptions</h3>
+<section id="checking-assumptions" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="checking-assumptions"><span class="header-section-number">7.4.2</span> Checking assumptions</h3>
 <p>Check two things: (1) are residuals approximately normal? (2) are group variances similar?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>aug_pg <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_pg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -870,8 +877,8 @@ This warning is displayed once per session.</code></pre>
 </div>
 </section>
 </section>
-<section id="example-2-two-way-anova-toothgrowth" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="example-2-two-way-anova-toothgrowth"><span class="header-section-number">6.5</span> Example 2: Two-Way ANOVA (ToothGrowth)</h2>
+<section id="example-2-two-way-anova-toothgrowth" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="example-2-two-way-anova-toothgrowth"><span class="header-section-number">7.5</span> Example 2: Two-Way ANOVA (ToothGrowth)</h2>
 <p><em>Estimated time: ~20 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
@@ -905,8 +912,8 @@ This warning is displayed once per session.</code></pre>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">dose =</span> <span class="fu">factor</span>(dose)</span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="visualise-before-testing-the-interaction-plot" class="level3" data-number="6.5.1">
-<h3 data-number="6.5.1" class="anchored" data-anchor-id="visualise-before-testing-the-interaction-plot"><span class="header-section-number">6.5.1</span> Visualise before testing: the interaction plot</h3>
+<section id="visualise-before-testing-the-interaction-plot" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="visualise-before-testing-the-interaction-plot"><span class="header-section-number">7.5.1</span> Visualise before testing: the interaction plot</h3>
 <p>An <strong>interaction plot</strong> shows the mean response at each dose level for each supplement. If the two lines are roughly parallel, the dose effect is similar for both supplements (no interaction). If the lines cross or converge, the dose effect differs by supplement, an interaction.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>tg <span class="sc">%&gt;%</span></span>
@@ -1043,8 +1050,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </section>
 </section>
-<section id="what-can-go-wrong" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">6.6</span> What Can Go Wrong</h2>
+<section id="what-can-go-wrong" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">7.6</span> What Can Go Wrong</h2>
 <p><em>Estimated time: ~10 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
@@ -1086,8 +1093,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.7</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.7</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1104,8 +1111,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </div>
-<section id="exercise-1-guided-one-way-anova-for-bilirubin-by-stage" class="level3" data-number="6.7.1">
-<h3 data-number="6.7.1" class="anchored" data-anchor-id="exercise-1-guided-one-way-anova-for-bilirubin-by-stage"><span class="header-section-number">6.7.1</span> Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage</h3>
+<section id="exercise-1-guided-one-way-anova-for-bilirubin-by-stage" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="exercise-1-guided-one-way-anova-for-bilirubin-by-stage"><span class="header-section-number">7.7.1</span> Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage</h3>
 <p><em>Estimated time: ~20 minutes</em></p>
 <p>Using <code>survival::pbc</code>, test whether log(bilirubin) differs across the four disease stages.</p>
 <ol type="1">
@@ -1188,8 +1195,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-anova-for-albumin-by-stage" class="level3" data-number="6.7.2">
-<h3 data-number="6.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-anova-for-albumin-by-stage"><span class="header-section-number">6.7.2</span> Exercise 2 (Semi-guided): ANOVA for Albumin by Stage</h3>
+<section id="exercise-2-semi-guided-anova-for-albumin-by-stage" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-anova-for-albumin-by-stage"><span class="header-section-number">7.7.2</span> Exercise 2 (Semi-guided): ANOVA for Albumin by Stage</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <p>Using <code>survival::pbc</code>, test whether serum albumin differs across the four disease stages.</p>
 <ol type="1">
@@ -1270,14 +1277,14 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="6.7.3">
-<h3 data-number="6.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">6.7.3</span> Exercise 3 (Open-ended)</h3>
+<section id="exercise-3-open-ended" class="level3" data-number="7.7.3">
+<h3 data-number="7.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">7.7.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes</em></p>
 <p>From your own data, identify a continuous outcome and a categorical grouping variable with three or more groups. Run a one-way ANOVA, check assumptions with residual plots, and run Tukey’s HSD. Write a complete Methods and Results paragraph as you would for a journal paper, including the F-statistic, degrees of freedom, p-value, and the specific group pairs that differ.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">6.8</span> Comprehension Check</h2>
+<section id="comprehension-check" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">7.8</span> Comprehension Check</h2>
 <p><em>Estimated time: ~10 minutes (self-test)</em></p>
 <ol type="1">
 <li>What is the null hypothesis in a one-way ANOVA? What does a significant result tell you, and what does it not tell you?</li>
@@ -1309,8 +1316,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="6.9">
-<h2 data-number="6.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">6.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">7.9</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1344,8 +1351,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="6.10">
-<h2 data-number="6.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">6.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">7.10</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: <em>An Introduction to Medical Statistics</em>: clear treatment of one-way and two-way ANOVA for clinical researchers</li>
 <li><span class="citation" data-cites="Dalgaard-2008">Dalgaard (<a href="#ref-Dalgaard-2008" role="doc-biblioref">2008</a>)</span>: <em>Introductory Statistics with R</em>: practical ANOVA chapter with worked examples</li>
@@ -1767,12 +1774,12 @@ Dalgaard, Peter. 2008. <em>Introductory Statistics with r</em>. 2nd ed. Springer
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/nonparametric-tests.html" class="pagination-link" aria-label="Nonparametric Tests">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/categorical-data-and-chi-square.html" class="pagination-link" aria-label="Categorical Data and Chi-Square Tests">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -13,7 +13,7 @@ Built for clinical, biomedical, and life-sciences researchers — bridging the g
 New here? Go through it in this order:
 
 1. **Setup** — tools, packages, and a reproducible workflow
-2. **Part 1 — Inference, Testing, and Estimation** — sampling, hypothesis testing, t-tests, nonparametric tests, ANOVA, chi-square, and power
+2. **Part 1 — Inference, Testing, and Estimation** — describing data (distributions, variance, normality), sampling, hypothesis testing, t-tests, nonparametric tests, ANOVA, chi-square, and power
 3. **Part 2 — Regression and Modeling** — correlation, linear, multiple, and logistic regression, model diagnostics, imputation, and mixed models
 4. **Part 3 — Advanced Methods** — survival analysis, causal inference, and Mendelian randomization
 5. **Part 4 — Reference and Resources** — statistical decision guide, clinical research methods, and getting help

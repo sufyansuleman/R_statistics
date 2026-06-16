@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Describing Data: Distributions, Variance, and Normality – Basic Statistics for Researchers</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../sessions/sampling-and-estimation.html" rel="next">
+<link href="../sessions/setup.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
+<meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
+<meta property="og:description" content="">
+<meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/describing-data.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Basic Statistics for Researchers</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Before You Begin: Setup</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 2: Regression and Modeling</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 3: Advanced Methods</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part 4: Reference and Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-describing-data" id="toc-sec-describing-data" class="nav-link active" data-scroll-target="#sec-describing-data"><span class="header-section-number">2.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">2.2</span> Learning Objectives</a></li>
+  <li><a href="#central-tendency-mean-median-mode" id="toc-central-tendency-mean-median-mode" class="nav-link" data-scroll-target="#central-tendency-mean-median-mode"><span class="header-section-number">2.3</span> Central Tendency: Mean, Median, Mode</a></li>
+  <li><a href="#spread-range-iqr-variance-and-sd" id="toc-spread-range-iqr-variance-and-sd" class="nav-link" data-scroll-target="#spread-range-iqr-variance-and-sd"><span class="header-section-number">2.4</span> Spread: Range, IQR, Variance, and SD</a></li>
+  <li><a href="#the-normal-distribution-and-the-shape-of-data" id="toc-the-normal-distribution-and-the-shape-of-data" class="nav-link" data-scroll-target="#the-normal-distribution-and-the-shape-of-data"><span class="header-section-number">2.5</span> The Normal Distribution and the Shape of Data</a></li>
+  <li><a href="#assessing-normality" id="toc-assessing-normality" class="nav-link" data-scroll-target="#assessing-normality"><span class="header-section-number">2.6</span> Assessing Normality</a></li>
+  <li><a href="#normalize-demystified-transform-standardize-or-scale" id="toc-normalize-demystified-transform-standardize-or-scale" class="nav-link" data-scroll-target="#normalize-demystified-transform-standardize-or-scale"><span class="header-section-number">2.7</span> “Normalize” Demystified: Transform, Standardize, or Scale?</a>
+  <ul class="collapse">
+  <li><a href="#transform-to-normality-e.g.-log" id="toc-transform-to-normality-e.g.-log" class="nav-link" data-scroll-target="#transform-to-normality-e.g.-log"><span class="header-section-number">2.7.1</span> 1. Transform to normality (e.g.&nbsp;log)</a></li>
+  <li><a href="#standardize-z-score" id="toc-standardize-z-score" class="nav-link" data-scroll-target="#standardize-z-score"><span class="header-section-number">2.7.2</span> 2. Standardize (z-score)</a></li>
+  <li><a href="#minmax-scaling-01" id="toc-minmax-scaling-01" class="nav-link" data-scroll-target="#minmax-scaling-01"><span class="header-section-number">2.7.3</span> 3. Min–max scaling (0–1)</a></li>
+  </ul></li>
+  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">2.8</span> What Can Go Wrong</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">2.9</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-guided-describe-a-variable" id="toc-exercise-1-guided-describe-a-variable" class="nav-link" data-scroll-target="#exercise-1-guided-describe-a-variable"><span class="header-section-number">2.9.1</span> Exercise 1 (Guided): Describe a Variable</a></li>
+  <li><a href="#exercise-2-semi-guided-assess-normality-and-decide" id="toc-exercise-2-semi-guided-assess-normality-and-decide" class="nav-link" data-scroll-target="#exercise-2-semi-guided-assess-normality-and-decide"><span class="header-section-number">2.9.2</span> Exercise 2 (Semi-guided): Assess Normality and Decide</a></li>
+  <li><a href="#exercise-3-open-ended-your-own-data" id="toc-exercise-3-open-ended-your-own-data" class="nav-link" data-scroll-target="#exercise-3-open-ended-your-own-data"><span class="header-section-number">2.9.3</span> Exercise 3 (Open-ended): Your Own Data</a></li>
+  </ul></li>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">2.10</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">2.11</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">2.12</span> Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/describing-data.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session at a Glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Total core time: about 125 minutes (~2 hours).</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Time</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>When Do You Use This? + Learning Objectives</td>
+<td>5 min</td>
+<td>Reading</td>
+</tr>
+<tr class="even">
+<td>Central Tendency: Mean, Median, Mode</td>
+<td>10 min</td>
+<td>Worked example</td>
+</tr>
+<tr class="odd">
+<td>Spread: Range, IQR, Variance, and SD</td>
+<td>15 min</td>
+<td>Worked example</td>
+</tr>
+<tr class="even">
+<td>The Normal Distribution and the Shape of Data</td>
+<td>15 min</td>
+<td>Reading</td>
+</tr>
+<tr class="odd">
+<td>Assessing Normality</td>
+<td>15 min</td>
+<td>Worked example</td>
+</tr>
+<tr class="even">
+<td>“Normalize” Demystified: Transform, Standardize, or Scale?</td>
+<td>20 min</td>
+<td>Worked example</td>
+</tr>
+<tr class="odd">
+<td>What Can Go Wrong</td>
+<td>10 min</td>
+<td>Reading</td>
+</tr>
+<tr class="even">
+<td>Exercises 1 &amp; 2</td>
+<td>25 min</td>
+<td>Practice</td>
+</tr>
+<tr class="odd">
+<td>Comprehension Check</td>
+<td>10 min</td>
+<td>Self-test</td>
+</tr>
+</tbody>
+</table>
+<p>This is the <strong>foundation chapter</strong> for everything that follows. If you are short on time, the two sections that pay off most across the rest of the course are <strong>Spread: Variance and SD</strong> and <strong>“Normalize” Demystified</strong> – those concepts reappear in every inference and regression session. Exercise 3 is open-ended and works best later, using your own data.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
+</div>
+</div>
+<section id="sec-describing-data" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-describing-data"><span class="header-section-number">2.1</span> When Do You Use This?</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Before you run a single test, you have to <em>describe</em> your data: where is the centre, how spread out is it, what shape is it, and does that shape matter for the method you are about to use? Every later session – t-tests, ANOVA, regression – quietly assumes you can already do this. A reviewer asks “why did you report the median instead of the mean?” or “did you check normality?” or “why did you log-transform?” This session is where those answers come from.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Teacher Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ask the room what the “average” income of a country is, then what the “typical” person earns. The gap between those two questions – mean pulled up by a few billionaires, median describing the typical person – is the entire intuition behind skew, and it motivates everything in this session before any formula appears. Keep a right-skewed variable (here, bilirubin) and a roughly symmetric one (albumin) side by side throughout.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">2.2</span> Learning Objectives</h2>
+<p>After completing this session you will be able to:</p>
+<ul>
+<li>Choose between the mean and the median based on the shape of the data</li>
+<li>Explain what variance and standard deviation actually measure, and read them in the units of your data</li>
+<li>Recognise the normal distribution and use the 68–95–99.7 rule</li>
+<li>Assess normality with histograms, Q-Q plots, and the Shapiro–Wilk test – and know why the test alone can mislead you</li>
+<li>Tell apart the three things people call “normalising” – transforming, standardising, and min–max scaling – and decide when to do each (and when not to)</li>
+</ul>
+</section>
+<section id="central-tendency-mean-median-mode" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="central-tendency-mean-median-mode"><span class="header-section-number">2.3</span> Central Tendency: Mean, Median, Mode</h2>
+<p><em>Estimated time: ~10 minutes (worked example)</em></p>
+<p>Three numbers claim to describe “the centre”:</p>
+<ul>
+<li><strong>Mean</strong> – the arithmetic average. Uses every value, but a few extreme values drag it around.</li>
+<li><strong>Median</strong> – the middle value when sorted. Half the data sit below it. Unmoved by extreme values (it is <em>resistant</em>).</li>
+<li><strong>Mode</strong> – the most common value. Mostly useful for categories, rarely for continuous measurements.</li>
+</ul>
+<p>We will use two variables from the PBC liver-disease dataset throughout: <strong>serum bilirubin</strong> (a waste product that rises in liver disease) and <strong>serum albumin</strong> (a protein that falls in liver disease).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_mean   =</span> <span class="fu">mean</span>(bili),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_median =</span> <span class="fu">median</span>(bili),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_mean    =</span> <span class="fu">mean</span>(albumin),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_median  =</span> <span class="fu">median</span>(albumin)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  bili_mean bili_median alb_mean alb_median
+      &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;
+1      3.22         1.4     3.50       3.53</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Run It Yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. For <strong>bilirubin</strong>, the mean is about <strong>3.22 mg/dL</strong> but the median is only <strong>1.40</strong> – the mean is more than double the median. That gap is the signature of <strong>right skew</strong>: a long tail of high-bilirubin patients pulls the mean up, while the median stays put at the typical patient. For <strong>albumin</strong>, the mean (<strong>3.50 g/dL</strong>) and median (<strong>3.53</strong>) are almost identical – the hallmark of a roughly symmetric variable.</p>
+<p><strong>The rule:</strong> when mean and median disagree, the data are skewed and the <strong>median</strong> is the more honest summary of “typical”. When they agree, either is fine.</p>
+</div>
+</div>
+</section>
+<section id="spread-range-iqr-variance-and-sd" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="spread-range-iqr-variance-and-sd"><span class="header-section-number">2.4</span> Spread: Range, IQR, Variance, and SD</h2>
+<p><em>Estimated time: ~15 minutes (worked example)</em></p>
+<p>The centre is only half the story. Two groups can share a mean and look nothing alike if one is tightly clustered and the other widely scattered. Four measures of spread, from crudest to most useful:</p>
+<ul>
+<li><strong>Range</strong> = max − min. One outlier and it is meaningless.</li>
+<li><strong>IQR</strong> (interquartile range) = the spread of the middle 50% (75th − 25th percentile). Resistant, like the median.</li>
+<li><strong>Variance</strong> = the <em>average squared distance from the mean</em>.</li>
+<li><strong>Standard deviation (SD)</strong> = the square root of the variance.</li>
+</ul>
+<p><strong>What variance actually is.</strong> Take each value, subtract the mean to get its deviation, <strong>square</strong> that deviation (so positives and negatives do not cancel, and big deviations count for much more), then average those squared deviations. Squaring is what makes variance work – and also what makes it hard to read, because the units are <em>squared</em> (mg/dL² for bilirubin, which means nothing physical). The <strong>standard deviation</strong> fixes that by taking the square root, landing back in the original units. That is why you report SD, not variance: SD is “the typical distance of a value from the mean”, in the data’s own units.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_var =</span> <span class="fu">var</span>(bili),  <span class="at">bili_sd =</span> <span class="fu">sd</span>(bili),  <span class="at">bili_iqr =</span> <span class="fu">IQR</span>(bili),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_var  =</span> <span class="fu">var</span>(albumin), <span class="at">alb_sd =</span> <span class="fu">sd</span>(albumin), <span class="at">alb_iqr =</span> <span class="fu">IQR</span>(albumin)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 6
+  bili_var bili_sd bili_iqr alb_var alb_sd alb_iqr
+     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1     19.4    4.41      2.6   0.181  0.425   0.527</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Run It Yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. Bilirubin’s <strong>variance is about 19.4</strong> – but 19.4 <em>what</em>? Squared mg/dL, a unit with no physical meaning. Its <strong>SD is 4.41 mg/dL</strong>, which <em>does</em> mean something: bilirubin values typically sit about 4.4 mg/dL away from their mean. Albumin’s SD is just <strong>0.43 g/dL</strong> – a much tighter variable.</p>
+<p>Notice the SD (4.41) for bilirubin is actually <em>larger</em> than the mean (3.22). That is only possible for a strongly skewed, all-positive variable, and it is another red flag that the mean and SD are a poor summary here – the IQR (<strong>2.60</strong>) and median describe it far better.</p>
+</div>
+</div>
+</section>
+<section id="the-normal-distribution-and-the-shape-of-data" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="the-normal-distribution-and-the-shape-of-data"><span class="header-section-number">2.5</span> The Normal Distribution and the Shape of Data</h2>
+<p><em>Estimated time: ~15 minutes (reading)</em></p>
+<p>A histogram shows the <em>shape</em> of a variable – where values pile up and how the tails behave. The most important shape in statistics is the <strong>normal distribution</strong>: the symmetric “bell curve”. It matters not because real data are always normal (they often are not), but because the mathematics of many methods (t-tests, regression, confidence intervals) is built on it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(bili)) <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"tomato"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bilirubin: strongly right-skewed"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Serum bilirubin (mg/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/hist-bili-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(albumin)) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin: roughly symmetric / bell-shaped"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Serum albumin (g/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/hist-albumin-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>The 68–95–99.7 rule.</strong> For a normal distribution, about <strong>68%</strong> of values lie within 1 SD of the mean, <strong>95%</strong> within 2 SD, and <strong>99.7%</strong> within 3 SD. This is what makes the SD so useful: it is a ruler for “how unusual is this value?”</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alb <span class="ot">&lt;-</span> pbc<span class="sc">$</span>albumin</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>within_1sd <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(alb <span class="sc">-</span> <span class="fu">mean</span>(alb)) <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">*</span> <span class="fu">sd</span>(alb)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>within_2sd <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(alb <span class="sc">-</span> <span class="fu">mean</span>(alb)) <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sd</span>(alb)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">within_1_SD =</span> within_1sd, <span class="at">within_2_SD =</span> within_2sd), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>within_1_SD within_2_SD 
+       68.4        94.7 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Run It Yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. For albumin, <strong>68.4%</strong> of patients fall within 1 SD of the mean and <strong>94.7%</strong> within 2 SD – almost exactly the 68% and 95% the rule predicts. That is strong evidence albumin is close to normal. Try the same two lines on <code>pbc$bili</code>: the percentages will <em>not</em> match, because the rule only holds for roughly normal data, and bilirubin is far from it.</p>
+<p><strong>Skewness</strong> is the one-number summary of asymmetry: 0 is symmetric, positive means a long right tail (bilirubin, skew ≈ 2.7), negative means a long left tail (albumin, skew ≈ −0.5, only mildly asymmetric).</p>
+</div>
+</div>
+</section>
+<section id="assessing-normality" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="assessing-normality"><span class="header-section-number">2.6</span> Assessing Normality</h2>
+<p><em>Estimated time: ~15 minutes (worked example)</em></p>
+<p>You have three tools, in order of usefulness:</p>
+<ol type="1">
+<li><strong>Histogram</strong> – is it roughly bell-shaped and symmetric?</li>
+<li><strong>Q-Q plot</strong> – the single best check. It plots your sorted data against the values a perfect normal distribution would produce. If the data are normal, the points fall on the straight diagonal line. Systematic curves away from the line – especially at the ends – reveal skew or heavy tails.</li>
+<li><strong>Shapiro–Wilk test</strong> – a formal hypothesis test where the null is “the data are normal”. A small p-value rejects normality.</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">sample =</span> bili)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: bilirubin (curved = skewed)"</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Theoretical normal quantiles"</span>, <span class="at">y =</span> <span class="st">"Sample quantiles"</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/qq-bili-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">sample =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: albumin (nearly straight)"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Theoretical normal quantiles"</span>, <span class="at">y =</span> <span class="st">"Sample quantiles"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/qq-albumin-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pbc<span class="sc">$</span>bili)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  pbc$bili
+W = 0.63197, p-value &lt; 2.2e-16</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pbc<span class="sc">$</span>albumin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  pbc$albumin
+W = 0.98652, p-value = 0.0006387</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Run It Yourself – the most important caveat in this session
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. Bilirubin’s Q-Q plot curves dramatically away from the line and Shapiro–Wilk gives a vanishingly small p-value – both agree it is not normal. No surprise.</p>
+<p>But look at <strong>albumin</strong>: the histogram is bell-shaped, the Q-Q plot is nearly straight, and 68/95 held almost perfectly – yet Shapiro–Wilk returns <strong>p ≈ 0.0006 and “rejects” normality</strong>. Is albumin not normal after all? <em>It is normal enough for any practical purpose.</em> The catch is sample size: with <strong>418 patients</strong>, Shapiro–Wilk has so much statistical power that it detects the tiniest, harmless deviation (albumin’s mild −0.5 skew) and flags it as “significant”.</p>
+<p><strong>The lesson:</strong> at large n, Shapiro–Wilk almost always says “not normal”, and at small n it almost never does – so it is least useful exactly when you most want an answer. <strong>Judge normality by the Q-Q plot and whether the deviation is big enough to matter, not by the p-value.</strong> And remember <em>what</em> needs to be normal: for regression it is the <strong>residuals</strong>, not the raw outcome (see <a href="linear-regression.html#sec-linear-regression" class="quarto-xref"><span>Section 11.1</span></a>).</p>
+</div>
+</div>
+</section>
+<section id="normalize-demystified-transform-standardize-or-scale" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="normalize-demystified-transform-standardize-or-scale"><span class="header-section-number">2.7</span> “Normalize” Demystified: Transform, Standardize, or Scale?</h2>
+<p><em>Estimated time: ~20 minutes (worked example)</em></p>
+<p>“You should normalise your data” is one of the most confusing pieces of advice in statistics, because <strong>the word means three completely different things</strong>. Sort out which one is meant before you touch your data.</p>
+<section id="transform-to-normality-e.g.-log" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="transform-to-normality-e.g.-log"><span class="header-section-number">2.7.1</span> 1. Transform to normality (e.g.&nbsp;log)</h3>
+<p>Replace each value with its logarithm (or square root). This <strong>changes the shape</strong> – it pulls in a long right tail and can turn skewed, positive data into something roughly normal. Use it on right-skewed positive variables (concentrations, counts, biomarkers, costs).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>skewness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sd</span>(x))<span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">skew_raw =</span> <span class="fu">skewness</span>(pbc<span class="sc">$</span>bili),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">skew_logged =</span> <span class="fu">skewness</span>(pbc<span class="sc">$</span>log_bili)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   skew_raw skew_logged 
+       2.70        0.66 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">mean</span>(pbc<span class="sc">$</span>log_bili))   <span class="co"># geometric mean, back on the original scale</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.77091</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Run It Yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. Logging bilirubin drops its skew from <strong>2.70 to 0.66</strong> – from severely skewed to nearly symmetric. But the transform <strong>changes the interpretation</strong>: the mean of the logs, back-transformed, is the <strong>geometric mean (≈ 1.77 mg/dL)</strong>, a multiplicative “typical value” close to the median, not the ordinary arithmetic mean. When you log-transform, you analyse and report on the multiplicative scale, and that is a feature, not a bug, for this kind of data.</p>
+</div>
+</div>
+</section>
+<section id="standardize-z-score" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="standardize-z-score"><span class="header-section-number">2.7.2</span> 2. Standardize (z-score)</h3>
+<p>Subtract the mean and divide by the SD. Every value becomes “how many SDs from the mean am I?” The result has <strong>mean 0 and SD 1</strong>. This does <strong>not</strong> change the shape at all – a skewed variable stays exactly as skewed – it only changes the <em>scale</em>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">albumin_z =</span> (albumin <span class="sc">-</span> <span class="fu">mean</span>(albumin)) <span class="sc">/</span> <span class="fu">sd</span>(albumin))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(pbc<span class="sc">$</span>albumin_z), <span class="at">sd =</span> <span class="fu">sd</span>(pbc<span class="sc">$</span>albumin_z)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>mean   sd 
+   0    1 </code></pre>
+</div>
+</div>
+<p>Use standardising when you need variables on a <strong>common scale</strong>: to compare regression coefficients of predictors measured in different units, for methods that are scale-sensitive (PCA, penalised regression such as <code>glmnet</code>, k-nearest neighbours), or to express a value as a z-score.</p>
+</section>
+<section id="minmax-scaling-01" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="minmax-scaling-01"><span class="header-section-number">2.7.3</span> 3. Min–max scaling (0–1)</h3>
+<p>Rescale so the smallest value becomes 0 and the largest becomes 1. Common as a pre-processing step for some machine-learning inputs. Like standardising, it changes scale, not shape.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>minmax <span class="ot">&lt;-</span> <span class="cf">function</span>(x) (x <span class="sc">-</span> <span class="fu">min</span>(x)) <span class="sc">/</span> (<span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x))</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">minmax</span>(pbc<span class="sc">$</span>albumin))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 0.0000  0.4785  0.5858  0.5737  0.6754  1.0000 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>When NOT to “normalize”
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Do not transform just because Shapiro–Wilk is significant.</strong> As we saw, at large n it flags harmless deviations. Transform only when the skew is real and large enough to distort your analysis.</li>
+<li><strong>The Central Limit Theorem often makes it unnecessary.</strong> Tests about <em>means</em> (t-tests, regression) rely on the sampling distribution of the mean being normal, which the CLT delivers in large samples <em>even when the raw data are skewed</em> (see <a href="sampling-and-estimation.html#sec-sampling" class="quarto-xref"><span>Section 3.1</span></a>). The raw variable does not have to be normal.</li>
+<li><strong>Standardising does not fix skew.</strong> If your problem is shape, a z-score will not help – only a transform changes shape.</li>
+<li><strong>Transforming costs interpretability.</strong> A coefficient “per mg/dL” becomes “per log-unit”. Only pay that price when you gain something real.</li>
+<li><strong>In regression, it is the residuals that must be normal</strong>, not the predictors or the raw outcome (<a href="linear-regression.html#sec-linear-regression" class="quarto-xref"><span>Section 11.1</span></a>). Don’t transform a predictor just because its own histogram is skewed.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="what-can-go-wrong" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">2.8</span> What Can Go Wrong</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Reporting the mean for skewed data.</strong> A mean income, mean bilirubin, or mean length-of-stay can be wildly unrepresentative when the data are right-skewed. Report <strong>median [IQR]</strong> for skewed variables and <strong>mean (SD)</strong> for symmetric ones.</p>
+<p><strong>Confusing variance and SD.</strong> Variance is in squared units and is for calculation; SD is in the original units and is for interpretation and reporting.</p>
+<p><strong>Trusting a normality test over your eyes.</strong> A “significant” Shapiro–Wilk at large n does not mean your data are unusable, and a non-significant one at small n does not prove normality. The Q-Q plot is the better guide.</p>
+<p><strong>Calling everything “normalisation”.</strong> Transforming, standardising, and min–max scaling do different jobs. Saying “I normalised the data” tells a reader nothing – state exactly which one you did and why.</p>
+<p><strong>Standardising to fix skew.</strong> A z-score recentres and rescales but leaves the shape untouched. It is not a substitute for a transform.</p>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.9</span> Exercises</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Teacher Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Exercise 1 builds the mean-vs-median intuition on a fresh variable; Exercise 2 forces the Q-Q-plot-vs-Shapiro judgement that trips up most learners. Encourage people to <em>predict</em> the shape from the mean/median gap before they plot, then check themselves.</p>
+</div>
+</div>
+</div>
+<section id="exercise-1-guided-describe-a-variable" class="level3" data-number="2.9.1">
+<h3 data-number="2.9.1" class="anchored" data-anchor-id="exercise-1-guided-describe-a-variable"><span class="header-section-number">2.9.1</span> Exercise 1 (Guided): Describe a Variable</h3>
+<p><em>Estimated time: ~10 minutes (Practice)</em></p>
+<p>Using <code>pbc</code>, describe <strong>serum cholesterol</strong> (<code>chol</code>, which has some missing values).</p>
+<ol type="1">
+<li>Compute its mean and median (use <code>na.rm = TRUE</code>). Which is larger? What does that tell you about the shape?</li>
+<li>Compute its SD and IQR.</li>
+<li>Based only on the mean-vs-median gap, predict: skewed or symmetric?</li>
+</ol>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean   =</span> <span class="fu">mean</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">median =</span> <span class="fu">median</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd     =</span> <span class="fu">sd</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">iqr    =</span> <span class="fu">IQR</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+   mean median    sd   iqr
+  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1  370.   310.  232.  150.</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exercise 1: Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The mean (≈ 370) is far above the median (≈ 310), so cholesterol is <strong>right-skewed</strong> – a long tail of high-cholesterol patients. The SD (≈ 230) is large relative to the IQR, confirming a few extreme values inflate the spread. For reporting, <strong>median [IQR]</strong> is the honest summary, and if you needed to model <code>chol</code> you would consider a log transform.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-semi-guided-assess-normality-and-decide" class="level3" data-number="2.9.2">
+<h3 data-number="2.9.2" class="anchored" data-anchor-id="exercise-2-semi-guided-assess-normality-and-decide"><span class="header-section-number">2.9.2</span> Exercise 2 (Semi-guided): Assess Normality and Decide</h3>
+<p><em>Estimated time: ~15 minutes (Practice)</em></p>
+<p>The variable <code>protime</code> (prothrombin time) is mildly right-skewed.</p>
+<ol type="1">
+<li>Draw a histogram and a Q-Q plot of <code>protime</code>.</li>
+<li>Run <code>shapiro.test(pbc$protime)</code>.</li>
+<li>Create <code>log(protime)</code> and repeat the Q-Q plot.</li>
+<li><strong>Decide:</strong> does <code>protime</code> need transforming for a method that assumes normality? Justify your answer from the <em>plots</em>, not just the p-value.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exercise 2: Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Shapiro–Wilk will reject normality for <code>protime</code> (n is large, and there is a real right skew plus a few high values). The Q-Q plot shows points lifting away from the line in the upper tail. Logging helps but does not fully straighten it, because a handful of very high values dominate. <strong>Judgement:</strong> the skew is modest; for a t-test or regression on a sample this size the CLT protects the inference, so transforming is optional and mostly cosmetic. This is the opposite of bilirubin, where the skew is severe enough that a transform genuinely matters. The point of the exercise is that “Shapiro said no” is not, by itself, a reason to transform.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-open-ended-your-own-data" class="level3" data-number="2.9.3">
+<h3 data-number="2.9.3" class="anchored" data-anchor-id="exercise-3-open-ended-your-own-data"><span class="header-section-number">2.9.3</span> Exercise 3 (Open-ended): Your Own Data</h3>
+<p><em>Estimated time: 15–30 minutes (Practice)</em></p>
+<p>Take a continuous variable from your own research. Report its mean, median, SD, and IQR; draw a histogram and Q-Q plot; decide whether it is close enough to normal for your planned analysis; and if not, decide whether to transform, standardise, both, or neither – and write one sentence justifying the choice.</p>
+</section>
+</section>
+<section id="comprehension-check" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">2.10</span> Comprehension Check</h2>
+<p><em>Estimated time: ~10 minutes (Self-test)</em></p>
+<ol type="1">
+<li>A variable has mean 50 and median 30. Is it skewed, and if so, which way? Which would you report?</li>
+<li>Bilirubin’s variance is about 19.4 and its SD about 4.41. Which of these would you put in a results table, and why?</li>
+<li>You have 2,000 observations and Shapiro–Wilk gives p &lt; 0.001, but the Q-Q plot is almost perfectly straight. Are the data usable as “normal”? Explain.</li>
+<li>What is the difference between <em>standardising</em> (z-score) and <em>transforming</em> (log) a variable? Which one changes the shape of the distribution?</li>
+<li>A colleague log-transformed a right-skewed biomarker, then reports “the mean of the logged values was 0.57”. What is the more interpretable way to report the centre on the original scale?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Right-skewed</strong> (mean above median means a long right tail). Report the <strong>median</strong> – the mean is inflated by the tail.</li>
+<li>The <strong>SD (4.41 mg/dL)</strong>. Variance is in squared units (mg/dL²) with no physical meaning; SD is in the data’s own units and reads as “typical distance from the mean”.</li>
+<li><strong>Yes, treat them as normal.</strong> At n = 2,000 Shapiro–Wilk detects trivial deviations and will almost always be “significant”. A straight Q-Q plot is the stronger evidence; the p-value here reflects sample size, not a meaningful departure.</li>
+<li><strong>Standardising</strong> subtracts the mean and divides by the SD – it changes the <em>scale</em> (to mean 0, SD 1) but leaves the shape identical. <strong>Transforming</strong> (log) changes the <em>shape</em>, pulling in a skewed tail. Only the transform changes shape.</li>
+<li>Back-transform: <code>exp(0.57)</code> ≈ <strong>1.77</strong>, the <strong>geometric mean</strong>, on the original scale. It sits near the median and is a far more interpretable “typical value” than the mean of the logs.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="how-to-report" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">2.11</span> How to Report</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Reporting Descriptive Statistics
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Symmetric variable:</strong> report <strong>mean (SD)</strong> – e.g.&nbsp;“albumin 3.50 (0.43) g/dL”.</li>
+<li><strong>Skewed variable:</strong> report <strong>median [IQR]</strong> – e.g.&nbsp;“bilirubin 1.40 [0.80–3.40] mg/dL”. Reporting a mean (SD) here would mislead.</li>
+<li><strong>State any transformation and why</strong>, and report results on an interpretable scale: “Bilirubin was log-transformed for analysis because of strong right skew; results are presented as geometric means.”</li>
+<li><strong>Do not report a Shapiro–Wilk p-value as your sole justification</strong> for a transform. “We assessed normality with Q-Q plots” is the defensible phrasing.</li>
+</ul>
+<p><strong>In a Methods section:</strong></p>
+<blockquote class="blockquote">
+<p>“Continuous variables are summarised as mean (SD) when approximately symmetric and median [IQR] when skewed. Normality was assessed visually with Q-Q plots. Serum bilirubin was log-transformed prior to analyses assuming normality.”</p>
+</blockquote>
+</div>
+</div>
+</section>
+<section id="further-reading" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">2.12</span> Further Reading</h2>
+<ul>
+<li><span class="citation" data-cites="Spiegelhalter-2019">Spiegelhalter (<a href="#ref-Spiegelhalter-2019" role="doc-biblioref">2019</a>)</span>: <em>The Art of Statistics</em> – distributions, summaries, and what they hide, with no formulae</li>
+<li><span class="citation" data-cites="Wickham-2023">Wickham, Çetinkaya-Rundel, and Grolemund (<a href="#ref-Wickham-2023" role="doc-biblioref">2023</a>)</span>: <em>R for Data Science (2nd ed.)</em> – the <a href="https://r4ds.hadley.nz/eda">exploratory data analysis</a> chapter on describing distributions in R</li>
+<li>Next: <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a> (<a href="sampling-and-estimation.html#sec-sampling" class="quarto-xref"><span>Section 3.1</span></a>), where the Central Limit Theorem explains why the normal distribution matters even when your data are not normal</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-Spiegelhalter-2019" class="csl-entry" role="listitem">
+Spiegelhalter, David. 2019. <em>The Art of Statistics: How to Learn from Data</em>. Basic Books. <a href="https://dspiegel29.github.io/ArtofStatistics/">https://dspiegel29.github.io/ArtofStatistics/</a>.
+</div>
+<div id="ref-Wickham-2023" class="csl-entry" role="listitem">
+Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for Data Science: Import, Tidy, Transform, Visualize, and Model Data</em>. 2nd ed. O’Reilly Media, Inc. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../sessions/setup.html" class="pagination-link" aria-label="Before You Begin: Setup">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Before You Begin: Setup</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../sessions/sampling-and-estimation.html" class="pagination-link" aria-label="Sampling, Estimation, and Confidence Intervals">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

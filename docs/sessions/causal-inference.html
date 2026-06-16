@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>17&nbsp; Causal Inference – Basic Statistics for Researchers</title>
+<title>18&nbsp; Causal Inference – Basic Statistics for Researchers</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -129,6 +129,7 @@ div.csl-indent {
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -171,7 +172,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -219,44 +220,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
   </div>
 </li>
       </ul>
@@ -273,43 +280,43 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,19 +362,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,40 +389,40 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-causal-inference" id="toc-sec-causal-inference" class="nav-link active" data-scroll-target="#sec-causal-inference"><span class="header-section-number">17.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">17.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" id="toc-the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" class="nav-link" data-scroll-target="#the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral"><span class="header-section-number">17.3</span> The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral</a></li>
-  <li><a href="#background-why-associations-are-not-causes" id="toc-background-why-associations-are-not-causes" class="nav-link" data-scroll-target="#background-why-associations-are-not-causes"><span class="header-section-number">17.4</span> Background: Why Associations Are Not Causes</a>
+  <li><a href="#sec-causal-inference" id="toc-sec-causal-inference" class="nav-link active" data-scroll-target="#sec-causal-inference"><span class="header-section-number">18.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">18.2</span> Learning Objectives</a></li>
+  <li><a href="#the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" id="toc-the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" class="nav-link" data-scroll-target="#the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral"><span class="header-section-number">18.3</span> The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral</a></li>
+  <li><a href="#background-why-associations-are-not-causes" id="toc-background-why-associations-are-not-causes" class="nav-link" data-scroll-target="#background-why-associations-are-not-causes"><span class="header-section-number">18.4</span> Background: Why Associations Are Not Causes</a>
   <ul class="collapse">
-  <li><a href="#potential-outcomes-framework" id="toc-potential-outcomes-framework" class="nav-link" data-scroll-target="#potential-outcomes-framework"><span class="header-section-number">17.4.1</span> Potential Outcomes Framework</a></li>
-  <li><a href="#directed-acyclic-graphs-dags" id="toc-directed-acyclic-graphs-dags" class="nav-link" data-scroll-target="#directed-acyclic-graphs-dags"><span class="header-section-number">17.4.2</span> Directed Acyclic Graphs (DAGs)</a></li>
+  <li><a href="#potential-outcomes-framework" id="toc-potential-outcomes-framework" class="nav-link" data-scroll-target="#potential-outcomes-framework"><span class="header-section-number">18.4.1</span> Potential Outcomes Framework</a></li>
+  <li><a href="#directed-acyclic-graphs-dags" id="toc-directed-acyclic-graphs-dags" class="nav-link" data-scroll-target="#directed-acyclic-graphs-dags"><span class="header-section-number">18.4.2</span> Directed Acyclic Graphs (DAGs)</a></li>
   </ul></li>
-  <li><a href="#example-1-drawing-a-dag-for-pbc" id="toc-example-1-drawing-a-dag-for-pbc" class="nav-link" data-scroll-target="#example-1-drawing-a-dag-for-pbc"><span class="header-section-number">17.5</span> Example 1: Drawing a DAG for PBC</a>
+  <li><a href="#example-1-drawing-a-dag-for-pbc" id="toc-example-1-drawing-a-dag-for-pbc" class="nav-link" data-scroll-target="#example-1-drawing-a-dag-for-pbc"><span class="header-section-number">18.5</span> Example 1: Drawing a DAG for PBC</a>
   <ul class="collapse">
-  <li><a href="#the-research-question" id="toc-the-research-question" class="nav-link" data-scroll-target="#the-research-question"><span class="header-section-number">17.5.1</span> The Research Question</a></li>
-  <li><a href="#identifying-the-adjustment-set" id="toc-identifying-the-adjustment-set" class="nav-link" data-scroll-target="#identifying-the-adjustment-set"><span class="header-section-number">17.5.2</span> Identifying the Adjustment Set</a></li>
-  <li><a href="#what-if-we-adjust-for-a-mediator" id="toc-what-if-we-adjust-for-a-mediator" class="nav-link" data-scroll-target="#what-if-we-adjust-for-a-mediator"><span class="header-section-number">17.5.3</span> What If We Adjust for a Mediator?</a></li>
-  <li><a href="#collider-bias-a-demonstration" id="toc-collider-bias-a-demonstration" class="nav-link" data-scroll-target="#collider-bias-a-demonstration"><span class="header-section-number">17.5.4</span> Collider Bias: A Demonstration</a></li>
+  <li><a href="#the-research-question" id="toc-the-research-question" class="nav-link" data-scroll-target="#the-research-question"><span class="header-section-number">18.5.1</span> The Research Question</a></li>
+  <li><a href="#identifying-the-adjustment-set" id="toc-identifying-the-adjustment-set" class="nav-link" data-scroll-target="#identifying-the-adjustment-set"><span class="header-section-number">18.5.2</span> Identifying the Adjustment Set</a></li>
+  <li><a href="#what-if-we-adjust-for-a-mediator" id="toc-what-if-we-adjust-for-a-mediator" class="nav-link" data-scroll-target="#what-if-we-adjust-for-a-mediator"><span class="header-section-number">18.5.3</span> What If We Adjust for a Mediator?</a></li>
+  <li><a href="#collider-bias-a-demonstration" id="toc-collider-bias-a-demonstration" class="nav-link" data-scroll-target="#collider-bias-a-demonstration"><span class="header-section-number">18.5.4</span> Collider Bias: A Demonstration</a></li>
   </ul></li>
-  <li><a href="#example-2-propensity-score-analysis" id="toc-example-2-propensity-score-analysis" class="nav-link" data-scroll-target="#example-2-propensity-score-analysis"><span class="header-section-number">17.6</span> Example 2: Propensity Score Analysis</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.7</span> Exercises</a>
+  <li><a href="#example-2-propensity-score-analysis" id="toc-example-2-propensity-score-analysis" class="nav-link" data-scroll-target="#example-2-propensity-score-analysis"><span class="header-section-number">18.6</span> Example 2: Propensity Score Analysis</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-draw-and-query-a-dag" id="toc-exercise-1-guided-draw-and-query-a-dag" class="nav-link" data-scroll-target="#exercise-1-guided-draw-and-query-a-dag"><span class="header-section-number">17.7.1</span> Exercise 1 (Guided): Draw and Query a DAG</a></li>
-  <li><a href="#exercise-2-semi-guided-propensity-score-balance-check" id="toc-exercise-2-semi-guided-propensity-score-balance-check" class="nav-link" data-scroll-target="#exercise-2-semi-guided-propensity-score-balance-check"><span class="header-section-number">17.7.2</span> Exercise 2 (Semi-guided): Propensity Score Balance Check</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">17.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-guided-draw-and-query-a-dag" id="toc-exercise-1-guided-draw-and-query-a-dag" class="nav-link" data-scroll-target="#exercise-1-guided-draw-and-query-a-dag"><span class="header-section-number">18.7.1</span> Exercise 1 (Guided): Draw and Query a DAG</a></li>
+  <li><a href="#exercise-2-semi-guided-propensity-score-balance-check" id="toc-exercise-2-semi-guided-propensity-score-balance-check" class="nav-link" data-scroll-target="#exercise-2-semi-guided-propensity-score-balance-check"><span class="header-section-number">18.7.2</span> Exercise 2 (Semi-guided): Propensity Score Balance Check</a></li>
+  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">18.7.3</span> Exercise 3 (Open-ended)</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">17.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">17.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">17.10</span> Further Reading</a></li>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">18.8</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">18.9</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">18.10</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></h1>
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></h1>
 </div>
 
 
@@ -515,8 +522,8 @@ window.Quarto = {
 <p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
 </div>
 </div>
-<section id="sec-causal-inference" class="level2" data-number="17.1">
-<h2 data-number="17.1" class="anchored" data-anchor-id="sec-causal-inference"><span class="header-section-number">17.1</span> When Do You Use This?</h2>
+<section id="sec-causal-inference" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="sec-causal-inference"><span class="header-section-number">18.1</span> When Do You Use This?</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -547,8 +554,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">17.2</span> Learning Objectives</h2>
+<section id="learning-objectives" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">18.2</span> Learning Objectives</h2>
 <p>After completing this session you will be able to:</p>
 <ul>
 <li>Distinguish association from causation and explain why regression alone cannot establish causation</li>
@@ -558,24 +565,24 @@ Tip
 <li>Recognise and avoid collider bias and mediation bias</li>
 </ul>
 </section>
-<section id="the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral"><span class="header-section-number">17.3</span> The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral</h2>
+<section id="the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral"><span class="header-section-number">18.3</span> The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral</h2>
 <p><em>Estimated time: ~10 minutes (Concept)</em></p>
 <p>You have heard “correlation is not causation” a thousand times. But causal inference makes this concrete: it gives you a framework for knowing <em>when</em> a correlation reflects causation, and <em>when</em> adjusting for a variable helps versus hurts.</p>
 <p>The central insight: whether to adjust for a variable depends entirely on its causal role. A confounder must be adjusted for. A mediator must NOT be adjusted for (if you want the total effect). A collider must NEVER be adjusted for. Without a causal diagram, you cannot tell these apart, and getting it wrong can introduce more bias than it removes.</p>
 </section>
-<section id="background-why-associations-are-not-causes" class="level2" data-number="17.4">
-<h2 data-number="17.4" class="anchored" data-anchor-id="background-why-associations-are-not-causes"><span class="header-section-number">17.4</span> Background: Why Associations Are Not Causes</h2>
+<section id="background-why-associations-are-not-causes" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="background-why-associations-are-not-causes"><span class="header-section-number">18.4</span> Background: Why Associations Are Not Causes</h2>
 <p><em>Estimated time: ~15 minutes (Concept)</em></p>
-<section id="potential-outcomes-framework" class="level3" data-number="17.4.1">
-<h3 data-number="17.4.1" class="anchored" data-anchor-id="potential-outcomes-framework"><span class="header-section-number">17.4.1</span> Potential Outcomes Framework</h3>
+<section id="potential-outcomes-framework" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="potential-outcomes-framework"><span class="header-section-number">18.4.1</span> Potential Outcomes Framework</h3>
 <p>For each individual <span class="math inline">\(i\)</span>, define: - <span class="math inline">\(Y_i(1)\)</span>: the outcome if they receive treatment - <span class="math inline">\(Y_i(0)\)</span>: the outcome if they do not</p>
 <p>The <strong>individual causal effect</strong> is <span class="math inline">\(Y_i(1) - Y_i(0)\)</span>, but we can only ever observe one of these (the <strong>fundamental problem of causal inference</strong>). We estimate the <strong>average treatment effect (ATE)</strong>:</p>
 <p><span class="math display">\[ATE = E[Y(1) - Y(0)]\]</span></p>
 <p>In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders, so the observed difference in means estimates the ATE. In observational data, we must adjust for confounders, but we need to know <em>which</em> variables to adjust for.</p>
 </section>
-<section id="directed-acyclic-graphs-dags" class="level3" data-number="17.4.2">
-<h3 data-number="17.4.2" class="anchored" data-anchor-id="directed-acyclic-graphs-dags"><span class="header-section-number">17.4.2</span> Directed Acyclic Graphs (DAGs)</h3>
+<section id="directed-acyclic-graphs-dags" class="level3" data-number="18.4.2">
+<h3 data-number="18.4.2" class="anchored" data-anchor-id="directed-acyclic-graphs-dags"><span class="header-section-number">18.4.2</span> Directed Acyclic Graphs (DAGs)</h3>
 <p>A DAG encodes the investigator’s causal assumptions as a graph where arrows represent direct causal effects and the absence of an arrow represents the assumption of no direct effect.</p>
 <p><strong>Three key structures:</strong></p>
 <table class="caption-top table">
@@ -611,8 +618,8 @@ Tip
 </table>
 </section>
 </section>
-<section id="example-1-drawing-a-dag-for-pbc" class="level2" data-number="17.5">
-<h2 data-number="17.5" class="anchored" data-anchor-id="example-1-drawing-a-dag-for-pbc"><span class="header-section-number">17.5</span> Example 1: Drawing a DAG for PBC</h2>
+<section id="example-1-drawing-a-dag-for-pbc" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="example-1-drawing-a-dag-for-pbc"><span class="header-section-number">18.5</span> Example 1: Drawing a DAG for PBC</h2>
 <p><em>Estimated time: ~35 minutes (Walkthrough)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -635,8 +642,8 @@ Tip
 </div>
 </div>
 </div>
-<section id="the-research-question" class="level3" data-number="17.5.1">
-<h3 data-number="17.5.1" class="anchored" data-anchor-id="the-research-question"><span class="header-section-number">17.5.1</span> The Research Question</h3>
+<section id="the-research-question" class="level3" data-number="18.5.1">
+<h3 data-number="18.5.1" class="anchored" data-anchor-id="the-research-question"><span class="header-section-number">18.5.1</span> The Research Question</h3>
 <p>Does bilirubin causally affect albumin in PBC patients, or is the association confounded by disease severity (stage)?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
@@ -678,8 +685,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="identifying-the-adjustment-set" class="level3" data-number="17.5.2">
-<h3 data-number="17.5.2" class="anchored" data-anchor-id="identifying-the-adjustment-set"><span class="header-section-number">17.5.2</span> Identifying the Adjustment Set</h3>
+<section id="identifying-the-adjustment-set" class="level3" data-number="18.5.2">
+<h3 data-number="18.5.2" class="anchored" data-anchor-id="identifying-the-adjustment-set"><span class="header-section-number">18.5.2</span> Identifying the Adjustment Set</h3>
 <p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What must we adjust for to estimate the causal effect of bili on albumin?</span></span>
@@ -705,8 +712,8 @@ Tip
 </div>
 <p>The backdoor criterion says: block all non-causal paths from <code>bili</code> to <code>albumin</code>. In this DAG, <code>stage</code> is a common cause (confounder) - it opens a backdoor path. Adjusting for <code>stage</code> closes this path.</p>
 </section>
-<section id="what-if-we-adjust-for-a-mediator" class="level3" data-number="17.5.3">
-<h3 data-number="17.5.3" class="anchored" data-anchor-id="what-if-we-adjust-for-a-mediator"><span class="header-section-number">17.5.3</span> What If We Adjust for a Mediator?</h3>
+<section id="what-if-we-adjust-for-a-mediator" class="level3" data-number="18.5.3">
+<h3 data-number="18.5.3" class="anchored" data-anchor-id="what-if-we-adjust-for-a-mediator"><span class="header-section-number">18.5.3</span> What If We Adjust for a Mediator?</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>dag2 <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; protime</span></span>
@@ -737,8 +744,8 @@ Tip
 </div>
 <p>If <code>protime</code> is on the causal pathway from bilirubin to albumin (a mediator), adjusting for it blocks part of the effect of bilirubin. We would then estimate only the <em>direct</em> effect, not the total effect. Be explicit about whether you want total or direct effects.</p>
 </section>
-<section id="collider-bias-a-demonstration" class="level3" data-number="17.5.4">
-<h3 data-number="17.5.4" class="anchored" data-anchor-id="collider-bias-a-demonstration"><span class="header-section-number">17.5.4</span> Collider Bias: A Demonstration</h3>
+<section id="collider-bias-a-demonstration" class="level3" data-number="18.5.4">
+<h3 data-number="18.5.4" class="anchored" data-anchor-id="collider-bias-a-demonstration"><span class="header-section-number">18.5.4</span> Collider Bias: A Demonstration</h3>
 <p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
@@ -786,8 +793,8 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 <p><strong>Practical example:</strong> In a study of ICU patients, restricting the sample to those admitted to ICU (a collider of severe illness and random events) can make risk factors appear protective; this is Berkson’s paradox.</p>
 </section>
 </section>
-<section id="example-2-propensity-score-analysis" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="example-2-propensity-score-analysis"><span class="header-section-number">17.6</span> Example 2: Propensity Score Analysis</h2>
+<section id="example-2-propensity-score-analysis" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="example-2-propensity-score-analysis"><span class="header-section-number">18.6</span> Example 2: Propensity Score Analysis</h2>
 <p><em>Estimated time: ~25 minutes (Walkthrough)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
@@ -963,8 +970,8 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="17.7">
-<h2 data-number="17.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.7</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.7</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -981,8 +988,8 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 </div>
 </div>
 </div>
-<section id="exercise-1-guided-draw-and-query-a-dag" class="level3" data-number="17.7.1">
-<h3 data-number="17.7.1" class="anchored" data-anchor-id="exercise-1-guided-draw-and-query-a-dag"><span class="header-section-number">17.7.1</span> Exercise 1 (Guided): Draw and Query a DAG</h3>
+<section id="exercise-1-guided-draw-and-query-a-dag" class="level3" data-number="18.7.1">
+<h3 data-number="18.7.1" class="anchored" data-anchor-id="exercise-1-guided-draw-and-query-a-dag"><span class="header-section-number">18.7.1</span> Exercise 1 (Guided): Draw and Query a DAG</h3>
 <p><em>Estimated time: ~15 minutes (Practice)</em></p>
 <p>Consider this question: “Does albumin mediate the effect of disease stage on mortality in PBC?”</p>
 <ol type="1">
@@ -1025,8 +1032,8 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-propensity-score-balance-check" class="level3" data-number="17.7.2">
-<h3 data-number="17.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-propensity-score-balance-check"><span class="header-section-number">17.7.2</span> Exercise 2 (Semi-guided): Propensity Score Balance Check</h3>
+<section id="exercise-2-semi-guided-propensity-score-balance-check" class="level3" data-number="18.7.2">
+<h3 data-number="18.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-propensity-score-balance-check"><span class="header-section-number">18.7.2</span> Exercise 2 (Semi-guided): Propensity Score Balance Check</h3>
 <p><em>Estimated time: ~15 minutes (Practice)</em></p>
 <p>Using the <code>pbc</code> dataset and the propensity score model fitted above:</p>
 <ol type="1">
@@ -1075,14 +1082,14 @@ Weighted SMD log_bili: -0.011</code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="17.7.3">
-<h3 data-number="17.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">17.7.3</span> Exercise 3 (Open-ended)</h3>
+<section id="exercise-3-open-ended" class="level3" data-number="18.7.3">
+<h3 data-number="18.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">18.7.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes (Practice)</em></p>
 <p>For your own observational research question: 1. Draw a DAG encoding your assumptions about the data-generating process. 2. Use <code>dagitty::adjustmentSets()</code> to identify the minimal sufficient adjustment set. 3. Check whether any of your standard covariates might be colliders or mediators. 4. Write a Causal Assumptions section for your Methods, describing the DAG and justifying each arrow.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="17.8">
-<h2 data-number="17.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">17.8</span> Comprehension Check</h2>
+<section id="comprehension-check" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">18.8</span> Comprehension Check</h2>
 <p><em>Estimated time: ~10 minutes (Self-test)</em></p>
 <ol type="1">
 <li>You adjust for 15 variables in a regression “to be safe.” Why might this make your causal estimate <em>worse</em>?</li>
@@ -1114,8 +1121,8 @@ Weighted SMD log_bili: -0.011</code></pre>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="17.9">
-<h2 data-number="17.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">17.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">18.9</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1139,8 +1146,8 @@ Weighted SMD log_bili: -0.011</code></pre>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="17.10">
-<h2 data-number="17.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">17.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="18.10">
+<h2 data-number="18.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">18.10</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Hernan-2023">Hernan and Robins (<a href="#ref-Hernan-2023" role="doc-biblioref">2023</a>)</span>: <em>Causal Inference: What If</em> (free PDF: causalinferencebook.net)</li>
 <li><span class="citation" data-cites="Pearl-2009">Pearl (<a href="#ref-Pearl-2009" role="doc-biblioref">2009</a>)</span>: <em>Causality: Models, Reasoning, and Inference</em></li>
@@ -1566,12 +1573,12 @@ VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Med
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/survival-and-time-to-event.html" class="pagination-link" aria-label="Survival Analysis and Time-to-Event Data">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/mendelian-randomization.html" class="pagination-link" aria-label="Mendelian Randomisation">
-        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

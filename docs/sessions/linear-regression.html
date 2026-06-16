@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10&nbsp; Simple Linear Regression – Basic Statistics for Researchers</title>
+<title>11&nbsp; Simple Linear Regression – Basic Statistics for Researchers</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -129,6 +129,7 @@ div.csl-indent {
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -171,7 +172,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/linear-regression.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/linear-regression.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -219,44 +220,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
   </div>
 </li>
       </ul>
@@ -273,43 +280,43 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,19 +362,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,37 +389,37 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-linear-regression" id="toc-sec-linear-regression" class="nav-link active" data-scroll-target="#sec-linear-regression"><span class="header-section-number">10.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">10.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-from-correlation-to-prediction" id="toc-the-key-idea-from-correlation-to-prediction" class="nav-link" data-scroll-target="#the-key-idea-from-correlation-to-prediction"><span class="header-section-number">10.3</span> The Key Idea: From Correlation to Prediction</a></li>
-  <li><a href="#background-the-linear-model" id="toc-background-the-linear-model" class="nav-link" data-scroll-target="#background-the-linear-model"><span class="header-section-number">10.4</span> Background: The Linear Model</a></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">10.5</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#sec-linear-regression" id="toc-sec-linear-regression" class="nav-link active" data-scroll-target="#sec-linear-regression"><span class="header-section-number">11.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">11.2</span> Learning Objectives</a></li>
+  <li><a href="#the-key-idea-from-correlation-to-prediction" id="toc-the-key-idea-from-correlation-to-prediction" class="nav-link" data-scroll-target="#the-key-idea-from-correlation-to-prediction"><span class="header-section-number">11.3</span> The Key Idea: From Correlation to Prediction</a></li>
+  <li><a href="#background-the-linear-model" id="toc-background-the-linear-model" class="nav-link" data-scroll-target="#background-the-linear-model"><span class="header-section-number">11.4</span> Background: The Linear Model</a></li>
+  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">11.5</span> Example 1: Clinical Data (PBC)</a>
   <ul class="collapse">
-  <li><a href="#predict-albumin-from-logbilirubin" id="toc-predict-albumin-from-logbilirubin" class="nav-link" data-scroll-target="#predict-albumin-from-logbilirubin"><span class="header-section-number">10.5.1</span> Predict Albumin from Log(Bilirubin)</a></li>
-  <li><a href="#interpreting-the-output" id="toc-interpreting-the-output" class="nav-link" data-scroll-target="#interpreting-the-output"><span class="header-section-number">10.5.2</span> Interpreting the Output</a></li>
-  <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions"><span class="header-section-number">10.5.3</span> Checking Assumptions</a></li>
-  <li><a href="#predictions" id="toc-predictions" class="nav-link" data-scroll-target="#predictions"><span class="header-section-number">10.5.4</span> Predictions</a></li>
+  <li><a href="#predict-albumin-from-logbilirubin" id="toc-predict-albumin-from-logbilirubin" class="nav-link" data-scroll-target="#predict-albumin-from-logbilirubin"><span class="header-section-number">11.5.1</span> Predict Albumin from Log(Bilirubin)</a></li>
+  <li><a href="#interpreting-the-output" id="toc-interpreting-the-output" class="nav-link" data-scroll-target="#interpreting-the-output"><span class="header-section-number">11.5.2</span> Interpreting the Output</a></li>
+  <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions"><span class="header-section-number">11.5.3</span> Checking Assumptions</a></li>
+  <li><a href="#predictions" id="toc-predictions" class="nav-link" data-scroll-target="#predictions"><span class="header-section-number">11.5.4</span> Predictions</a></li>
   </ul></li>
-  <li><a href="#example-2-animal-data-palmerpenguins" id="toc-example-2-animal-data-palmerpenguins" class="nav-link" data-scroll-target="#example-2-animal-data-palmerpenguins"><span class="header-section-number">10.6</span> Example 2: Animal Data (palmerpenguins)</a></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">10.7</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">10.8</span> Exercises</a>
+  <li><a href="#example-2-animal-data-palmerpenguins" id="toc-example-2-animal-data-palmerpenguins" class="nav-link" data-scroll-target="#example-2-animal-data-palmerpenguins"><span class="header-section-number">11.6</span> Example 2: Animal Data (palmerpenguins)</a></li>
+  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">11.7</span> What Can Go Wrong</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.8</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-prothrombin-time-predicts-albumin" id="toc-exercise-1-guided-prothrombin-time-predicts-albumin" class="nav-link" data-scroll-target="#exercise-1-guided-prothrombin-time-predicts-albumin"><span class="header-section-number">10.8.1</span> Exercise 1 (Guided): Prothrombin Time Predicts Albumin</a></li>
-  <li><a href="#exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" id="toc-exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" class="nav-link" data-scroll-target="#exercise-2-semi-guided-bill-length-predicts-body-mass-penguins"><span class="header-section-number">10.8.2</span> Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">10.8.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-guided-prothrombin-time-predicts-albumin" id="toc-exercise-1-guided-prothrombin-time-predicts-albumin" class="nav-link" data-scroll-target="#exercise-1-guided-prothrombin-time-predicts-albumin"><span class="header-section-number">11.8.1</span> Exercise 1 (Guided): Prothrombin Time Predicts Albumin</a></li>
+  <li><a href="#exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" id="toc-exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" class="nav-link" data-scroll-target="#exercise-2-semi-guided-bill-length-predicts-body-mass-penguins"><span class="header-section-number">11.8.2</span> Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)</a></li>
+  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">11.8.3</span> Exercise 3 (Open-ended)</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">10.9</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">10.10</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">10.11</span> Further Reading</a></li>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">11.9</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">11.10</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">11.11</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/linear-regression.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/linear-regression.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></h1>
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></h1>
 </div>
 
 
@@ -512,8 +519,8 @@ window.Quarto = {
 <p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
 </div>
 </div>
-<section id="sec-linear-regression" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="sec-linear-regression"><span class="header-section-number">10.1</span> When Do You Use This?</h2>
+<section id="sec-linear-regression" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sec-linear-regression"><span class="header-section-number">11.1</span> When Do You Use This?</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -544,8 +551,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">10.2</span> Learning Objectives</h2>
+<section id="learning-objectives" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">11.2</span> Learning Objectives</h2>
 <p>After completing this session you will be able to:</p>
 <ul>
 <li>Fit a simple linear regression model with <code>lm()</code> in R</li>
@@ -555,14 +562,14 @@ Tip
 <li>Predict new values with <code>predict()</code> and plot the regression line with uncertainty</li>
 </ul>
 </section>
-<section id="the-key-idea-from-correlation-to-prediction" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="the-key-idea-from-correlation-to-prediction"><span class="header-section-number">10.3</span> The Key Idea: From Correlation to Prediction</h2>
+<section id="the-key-idea-from-correlation-to-prediction" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="the-key-idea-from-correlation-to-prediction"><span class="header-section-number">11.3</span> The Key Idea: From Correlation to Prediction</h2>
 <p><em>Estimated time: ~10 minutes (reading/discussion)</em></p>
 <p>In the <a href="../sessions/correlation-and-association.html">correlation session</a> we measured <em>whether</em> two variables are related. Linear regression goes further: it tells you <em>how much</em> one variable changes when the other increases by one unit, and it gives you a confidence interval for that change.</p>
 <p>The key quantity is the <strong>slope</strong> (<span class="math inline">\(\beta_1\)</span>): “for every one-unit increase in X, Y changes by <span class="math inline">\(\beta_1\)</span> units, on average.” That is the number you will quote in a paper, a grant, or a presentation, not r, not R², but the slope with its uncertainty.</p>
 </section>
-<section id="background-the-linear-model" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="background-the-linear-model"><span class="header-section-number">10.4</span> Background: The Linear Model</h2>
+<section id="background-the-linear-model" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="background-the-linear-model"><span class="header-section-number">11.4</span> Background: The Linear Model</h2>
 <p><em>Estimated time: ~15 minutes (reading)</em></p>
 <p>A simple linear regression models the relationship between a continuous outcome <span class="math inline">\(Y\)</span> and a single predictor <span class="math inline">\(X\)</span>:</p>
 <p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i \quad \varepsilon_i \sim N(0, \sigma^2)\]</span></p>
@@ -604,8 +611,8 @@ Tip
 </tbody>
 </table>
 </section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">10.5</span> Example 1: Clinical Data (PBC)</h2>
+<section id="example-1-clinical-data-pbc" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">11.5</span> Example 1: Clinical Data (PBC)</h2>
 <p><em>Estimated time: ~30 minutes (code-along)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -623,8 +630,8 @@ Tip
 </div>
 </div>
 </div>
-<section id="predict-albumin-from-logbilirubin" class="level3" data-number="10.5.1">
-<h3 data-number="10.5.1" class="anchored" data-anchor-id="predict-albumin-from-logbilirubin"><span class="header-section-number">10.5.1</span> Predict Albumin from Log(Bilirubin)</h3>
+<section id="predict-albumin-from-logbilirubin" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="predict-albumin-from-logbilirubin"><span class="header-section-number">11.5.1</span> Predict Albumin from Log(Bilirubin)</h3>
 <p>Bilirubin is right-skewed; we log-transform it to achieve a more linear relationship with albumin.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
@@ -751,8 +758,8 @@ log_bili     -0.14      0.02      -7.57   2.39e-13 ***</code></pre>
 </div>
 </div>
 </section>
-<section id="interpreting-the-output" class="level3" data-number="10.5.2">
-<h3 data-number="10.5.2" class="anchored" data-anchor-id="interpreting-the-output"><span class="header-section-number">10.5.2</span> Interpreting the Output</h3>
+<section id="interpreting-the-output" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="interpreting-the-output"><span class="header-section-number">11.5.2</span> Interpreting the Output</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -803,8 +810,8 @@ log_bili     -0.14      0.02      -7.57   2.39e-13 ***</code></pre>
 </div>
 </div>
 </section>
-<section id="checking-assumptions" class="level3" data-number="10.5.3">
-<h3 data-number="10.5.3" class="anchored" data-anchor-id="checking-assumptions"><span class="header-section-number">10.5.3</span> Checking Assumptions</h3>
+<section id="checking-assumptions" class="level3" data-number="11.5.3">
+<h3 data-number="11.5.3" class="anchored" data-anchor-id="checking-assumptions"><span class="header-section-number">11.5.3</span> Checking Assumptions</h3>
 <p>We use <code>broom::augment()</code> to extract residuals and fitted values, then plot with ggplot, consistent with the rest of the course.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit)</span>
@@ -863,8 +870,8 @@ log_bili     -0.14      0.02      -7.57   2.39e-13 ***</code></pre>
 </div>
 </div>
 </section>
-<section id="predictions" class="level3" data-number="10.5.4">
-<h3 data-number="10.5.4" class="anchored" data-anchor-id="predictions"><span class="header-section-number">10.5.4</span> Predictions</h3>
+<section id="predictions" class="level3" data-number="11.5.4">
+<h3 data-number="11.5.4" class="anchored" data-anchor-id="predictions"><span class="header-section-number">11.5.4</span> Predictions</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>new_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)))</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">newdata =</span> new_data, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -914,8 +921,8 @@ log_bili     -0.14      0.02      -7.57   2.39e-13 ***</code></pre>
 </div>
 </section>
 </section>
-<section id="example-2-animal-data-palmerpenguins" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="example-2-animal-data-palmerpenguins"><span class="header-section-number">10.6</span> Example 2: Animal Data (palmerpenguins)</h2>
+<section id="example-2-animal-data-palmerpenguins" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="example-2-animal-data-palmerpenguins"><span class="header-section-number">11.6</span> Example 2: Animal Data (palmerpenguins)</h2>
 <p><em>Estimated time: ~20 minutes (code-along)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
@@ -1037,8 +1044,8 @@ log_bili     -0.14      0.02      -7.57   2.39e-13 ***</code></pre>
 </div>
 </div>
 </section>
-<section id="what-can-go-wrong" class="level2" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">10.7</span> What Can Go Wrong</h2>
+<section id="what-can-go-wrong" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">11.7</span> What Can Go Wrong</h2>
 <p><em>Estimated time: ~10 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1096,8 +1103,8 @@ Warning
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="10.8">
-<h2 data-number="10.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">10.8</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.8</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1114,8 +1121,8 @@ Warning
 </div>
 </div>
 </div>
-<section id="exercise-1-guided-prothrombin-time-predicts-albumin" class="level3" data-number="10.8.1">
-<h3 data-number="10.8.1" class="anchored" data-anchor-id="exercise-1-guided-prothrombin-time-predicts-albumin"><span class="header-section-number">10.8.1</span> Exercise 1 (Guided): Prothrombin Time Predicts Albumin</h3>
+<section id="exercise-1-guided-prothrombin-time-predicts-albumin" class="level3" data-number="11.8.1">
+<h3 data-number="11.8.1" class="anchored" data-anchor-id="exercise-1-guided-prothrombin-time-predicts-albumin"><span class="header-section-number">11.8.1</span> Exercise 1 (Guided): Prothrombin Time Predicts Albumin</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <ol type="1">
 <li>Plot albumin (y) vs prothrombin time (x) in <code>pbc</code>. Log-transform prothrombin time.</li>
@@ -1204,8 +1211,8 @@ Warning
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" class="level3" data-number="10.8.2">
-<h3 data-number="10.8.2" class="anchored" data-anchor-id="exercise-2-semi-guided-bill-length-predicts-body-mass-penguins"><span class="header-section-number">10.8.2</span> Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)</h3>
+<section id="exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" class="level3" data-number="11.8.2">
+<h3 data-number="11.8.2" class="anchored" data-anchor-id="exercise-2-semi-guided-bill-length-predicts-body-mass-penguins"><span class="header-section-number">11.8.2</span> Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <ol type="1">
 <li>Fit <code>lm(body_mass_g ~ bill_length_mm, data = penguins)</code>.</li>
@@ -1283,14 +1290,14 @@ Warning
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="10.8.3">
-<h3 data-number="10.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">10.8.3</span> Exercise 3 (Open-ended)</h3>
+<section id="exercise-3-open-ended" class="level3" data-number="11.8.3">
+<h3 data-number="11.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">11.8.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes</em></p>
 <p>In your own research, identify a continuous outcome and a single continuous predictor you expect to be linearly related. Fit a simple linear regression, check all assumptions, and write a Results paragraph including: the slope (95% CI), the R², and a sentence on whether the assumptions are satisfied.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="10.9">
-<h2 data-number="10.9" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">10.9</span> Comprehension Check</h2>
+<section id="comprehension-check" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">11.9</span> Comprehension Check</h2>
 <p><em>Estimated time: ~10 minutes (self-test)</em></p>
 <ol type="1">
 <li>You fit <code>lm(albumin ~ log_bili)</code> and get slope = −0.14, SE = 0.02. Interpret the slope in plain language.</li>
@@ -1322,8 +1329,8 @@ Warning
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="10.10">
-<h2 data-number="10.10" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">10.10</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">11.10</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1348,8 +1355,8 @@ Note
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="10.11">
-<h2 data-number="10.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">10.11</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="11.11">
+<h2 data-number="11.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">11.11</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Dalgaard-2008">Dalgaard (<a href="#ref-Dalgaard-2008" role="doc-biblioref">2008</a>)</span>: Chapter on linear models in <em>Introductory Statistics with R</em></li>
 <li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: Regression chapters in <em>An Introduction to Medical Statistics</em></li>
@@ -1772,12 +1779,12 @@ Dalgaard, Peter. 2008. <em>Introductory Statistics with r</em>. 2nd ed. Springer
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/correlation-and-association.html" class="pagination-link" aria-label="Correlation and Association">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/multiple-regression.html" class="pagination-link" aria-label="Multiple Linear Regression">
-        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

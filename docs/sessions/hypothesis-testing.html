@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Hypothesis Testing: Concepts and Framework – Basic Statistics for Researchers</title>
+<title>4&nbsp; Hypothesis Testing: Concepts and Framework – Basic Statistics for Researchers</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -129,6 +129,7 @@ div.csl-indent {
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -171,7 +172,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/sampling-and-estimation.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -219,44 +220,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
   </div>
 </li>
       </ul>
@@ -273,43 +280,43 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,19 +362,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,44 +389,44 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-hypothesis-testing" id="toc-sec-hypothesis-testing" class="nav-link active" data-scroll-target="#sec-hypothesis-testing"><span class="header-section-number">3.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">3.2</span> Learning Objectives</a></li>
-  <li><a href="#background-the-logic-of-hypothesis-testing" id="toc-background-the-logic-of-hypothesis-testing" class="nav-link" data-scroll-target="#background-the-logic-of-hypothesis-testing"><span class="header-section-number">3.3</span> Background: The Logic of Hypothesis Testing</a>
+  <li><a href="#sec-hypothesis-testing" id="toc-sec-hypothesis-testing" class="nav-link active" data-scroll-target="#sec-hypothesis-testing"><span class="header-section-number">4.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">4.2</span> Learning Objectives</a></li>
+  <li><a href="#background-the-logic-of-hypothesis-testing" id="toc-background-the-logic-of-hypothesis-testing" class="nav-link" data-scroll-target="#background-the-logic-of-hypothesis-testing"><span class="header-section-number">4.3</span> Background: The Logic of Hypothesis Testing</a>
   <ul class="collapse">
-  <li><a href="#the-criminal-trial-analogy" id="toc-the-criminal-trial-analogy" class="nav-link" data-scroll-target="#the-criminal-trial-analogy"><span class="header-section-number">3.3.1</span> The criminal trial analogy</a></li>
-  <li><a href="#the-five-steps" id="toc-the-five-steps" class="nav-link" data-scroll-target="#the-five-steps"><span class="header-section-number">3.3.2</span> The five steps</a></li>
-  <li><a href="#what-a-p-value-is-and-is-not" id="toc-what-a-p-value-is-and-is-not" class="nav-link" data-scroll-target="#what-a-p-value-is-and-is-not"><span class="header-section-number">3.3.3</span> What a p-value is, and is not</a></li>
-  <li><a href="#type-i-and-type-ii-errors" id="toc-type-i-and-type-ii-errors" class="nav-link" data-scroll-target="#type-i-and-type-ii-errors"><span class="header-section-number">3.3.4</span> Type I and Type II errors</a></li>
-  <li><a href="#the-connection-to-confidence-intervals" id="toc-the-connection-to-confidence-intervals" class="nav-link" data-scroll-target="#the-connection-to-confidence-intervals"><span class="header-section-number">3.3.5</span> The connection to confidence intervals</a></li>
+  <li><a href="#the-criminal-trial-analogy" id="toc-the-criminal-trial-analogy" class="nav-link" data-scroll-target="#the-criminal-trial-analogy"><span class="header-section-number">4.3.1</span> The criminal trial analogy</a></li>
+  <li><a href="#the-five-steps" id="toc-the-five-steps" class="nav-link" data-scroll-target="#the-five-steps"><span class="header-section-number">4.3.2</span> The five steps</a></li>
+  <li><a href="#what-a-p-value-is-and-is-not" id="toc-what-a-p-value-is-and-is-not" class="nav-link" data-scroll-target="#what-a-p-value-is-and-is-not"><span class="header-section-number">4.3.3</span> What a p-value is, and is not</a></li>
+  <li><a href="#type-i-and-type-ii-errors" id="toc-type-i-and-type-ii-errors" class="nav-link" data-scroll-target="#type-i-and-type-ii-errors"><span class="header-section-number">4.3.4</span> Type I and Type II errors</a></li>
+  <li><a href="#the-connection-to-confidence-intervals" id="toc-the-connection-to-confidence-intervals" class="nav-link" data-scroll-target="#the-connection-to-confidence-intervals"><span class="header-section-number">4.3.5</span> The connection to confidence intervals</a></li>
   </ul></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">3.4</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">4.4</span> Example 1: Clinical Data (PBC)</a>
   <ul class="collapse">
-  <li><a href="#step-1-state-the-hypotheses" id="toc-step-1-state-the-hypotheses" class="nav-link" data-scroll-target="#step-1-state-the-hypotheses"><span class="header-section-number">3.4.1</span> Step 1: State the hypotheses</a></li>
-  <li><a href="#step-2-explore-the-data" id="toc-step-2-explore-the-data" class="nav-link" data-scroll-target="#step-2-explore-the-data"><span class="header-section-number">3.4.2</span> Step 2: Explore the data</a></li>
-  <li><a href="#step-3-check-assumptions-and-choose-the-test" id="toc-step-3-check-assumptions-and-choose-the-test" class="nav-link" data-scroll-target="#step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">3.4.3</span> Step 3: Check assumptions and choose the test</a></li>
-  <li><a href="#step-4-perform-the-test" id="toc-step-4-perform-the-test" class="nav-link" data-scroll-target="#step-4-perform-the-test"><span class="header-section-number">3.4.4</span> Step 4: Perform the test</a></li>
-  <li><a href="#step-5-interpret" id="toc-step-5-interpret" class="nav-link" data-scroll-target="#step-5-interpret"><span class="header-section-number">3.4.5</span> Step 5: Interpret</a></li>
+  <li><a href="#step-1-state-the-hypotheses" id="toc-step-1-state-the-hypotheses" class="nav-link" data-scroll-target="#step-1-state-the-hypotheses"><span class="header-section-number">4.4.1</span> Step 1: State the hypotheses</a></li>
+  <li><a href="#step-2-explore-the-data" id="toc-step-2-explore-the-data" class="nav-link" data-scroll-target="#step-2-explore-the-data"><span class="header-section-number">4.4.2</span> Step 2: Explore the data</a></li>
+  <li><a href="#step-3-check-assumptions-and-choose-the-test" id="toc-step-3-check-assumptions-and-choose-the-test" class="nav-link" data-scroll-target="#step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">4.4.3</span> Step 3: Check assumptions and choose the test</a></li>
+  <li><a href="#step-4-perform-the-test" id="toc-step-4-perform-the-test" class="nav-link" data-scroll-target="#step-4-perform-the-test"><span class="header-section-number">4.4.4</span> Step 4: Perform the test</a></li>
+  <li><a href="#step-5-interpret" id="toc-step-5-interpret" class="nav-link" data-scroll-target="#step-5-interpret"><span class="header-section-number">4.4.5</span> Step 5: Interpret</a></li>
   </ul></li>
-  <li><a href="#example-2-multiple-testing" id="toc-example-2-multiple-testing" class="nav-link" data-scroll-target="#example-2-multiple-testing"><span class="header-section-number">3.5</span> Example 2: Multiple Testing</a></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">3.6</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3.7</span> Exercises</a>
+  <li><a href="#example-2-multiple-testing" id="toc-example-2-multiple-testing" class="nav-link" data-scroll-target="#example-2-multiple-testing"><span class="header-section-number">4.5</span> Example 2: Multiple Testing</a></li>
+  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">4.6</span> What Can Go Wrong</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-hypothesis-test-for-bilirubin" id="toc-exercise-1-guided-hypothesis-test-for-bilirubin" class="nav-link" data-scroll-target="#exercise-1-guided-hypothesis-test-for-bilirubin"><span class="header-section-number">3.7.1</span> Exercise 1 (Guided): Hypothesis Test for Bilirubin</a></li>
-  <li><a href="#exercise-2-semi-guided-the-multiple-testing-problem-in-practice" id="toc-exercise-2-semi-guided-the-multiple-testing-problem-in-practice" class="nav-link" data-scroll-target="#exercise-2-semi-guided-the-multiple-testing-problem-in-practice"><span class="header-section-number">3.7.2</span> Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">3.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-guided-hypothesis-test-for-bilirubin" id="toc-exercise-1-guided-hypothesis-test-for-bilirubin" class="nav-link" data-scroll-target="#exercise-1-guided-hypothesis-test-for-bilirubin"><span class="header-section-number">4.7.1</span> Exercise 1 (Guided): Hypothesis Test for Bilirubin</a></li>
+  <li><a href="#exercise-2-semi-guided-the-multiple-testing-problem-in-practice" id="toc-exercise-2-semi-guided-the-multiple-testing-problem-in-practice" class="nav-link" data-scroll-target="#exercise-2-semi-guided-the-multiple-testing-problem-in-practice"><span class="header-section-number">4.7.2</span> Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice</a></li>
+  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">4.7.3</span> Exercise 3 (Open-ended)</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">3.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">3.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">3.10</span> Further Reading</a></li>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">4.8</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">4.9</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">4.10</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/sampling-and-estimation.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></h1>
 </div>
 
 
@@ -509,8 +516,8 @@ window.Quarto = {
 <p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
 </div>
 </div>
-<section id="sec-hypothesis-testing" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="sec-hypothesis-testing"><span class="header-section-number">3.1</span> When Do You Use This?</h2>
+<section id="sec-hypothesis-testing" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-hypothesis-testing"><span class="header-section-number">4.1</span> When Do You Use This?</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -542,8 +549,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">3.2</span> Learning Objectives</h2>
+<section id="learning-objectives" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">4.2</span> Learning Objectives</h2>
 <p>After completing this session you will be able to:</p>
 <ul>
 <li>State null and alternative hypotheses for a comparison</li>
@@ -554,8 +561,8 @@ Tip
 <li>Relate hypothesis tests to confidence intervals</li>
 </ul>
 </section>
-<section id="background-the-logic-of-hypothesis-testing" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="background-the-logic-of-hypothesis-testing"><span class="header-section-number">3.3</span> Background: The Logic of Hypothesis Testing</h2>
+<section id="background-the-logic-of-hypothesis-testing" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="background-the-logic-of-hypothesis-testing"><span class="header-section-number">4.3</span> Background: The Logic of Hypothesis Testing</h2>
 <p><em>Estimated time: ~25 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -573,8 +580,8 @@ Tip
 </div>
 </div>
 </div>
-<section id="the-criminal-trial-analogy" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="the-criminal-trial-analogy"><span class="header-section-number">3.3.1</span> The criminal trial analogy</h3>
+<section id="the-criminal-trial-analogy" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="the-criminal-trial-analogy"><span class="header-section-number">4.3.1</span> The criminal trial analogy</h3>
 <p>Before any formulas, here is the underlying logic in a context you already understand.</p>
 <p>In a criminal trial, the defendant is presumed innocent until proven guilty. The court does not ask “is this person guilty?”; it asks “is the evidence against an innocent person this damning, or more so?” If the answer is yes (the evidence would be very unlikely if the person were truly innocent), you reject the presumption of innocence and convict.</p>
 <p>Hypothesis testing follows the exact same logic:</p>
@@ -585,8 +592,8 @@ Tip
 </ul>
 <p>That probability is the <strong>p-value</strong>. And just as a conviction does not prove guilt beyond all doubt (only beyond a reasonable doubt), a small p-value does not prove your hypothesis is true. It only says the data are sufficiently inconsistent with the null.</p>
 </section>
-<section id="the-five-steps" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="the-five-steps"><span class="header-section-number">3.3.2</span> The five steps</h3>
+<section id="the-five-steps" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="the-five-steps"><span class="header-section-number">4.3.2</span> The five steps</h3>
 <p>Every hypothesis test follows the same sequence:</p>
 <ol type="1">
 <li><strong>State hypotheses</strong>: define <span class="math inline">\(H_0\)</span> (null) and <span class="math inline">\(H_1\)</span> (alternative) before looking at the data.</li>
@@ -596,8 +603,8 @@ Tip
 <li><strong>Interpret</strong>: report the test statistic, p-value, effect size, and confidence interval. State your conclusion in plain language.</li>
 </ol>
 </section>
-<section id="what-a-p-value-is-and-is-not" class="level3" data-number="3.3.3">
-<h3 data-number="3.3.3" class="anchored" data-anchor-id="what-a-p-value-is-and-is-not"><span class="header-section-number">3.3.3</span> What a p-value is, and is not</h3>
+<section id="what-a-p-value-is-and-is-not" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="what-a-p-value-is-and-is-not"><span class="header-section-number">4.3.3</span> What a p-value is, and is not</h3>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -622,8 +629,8 @@ Tip
 </div>
 <p>A large p-value (say, p = 0.6) does not mean there is no effect. It means your data are consistent with the null hypothesis. There may be a real effect that your study was too small to detect. This is why “p &gt; 0.05” and “no effect” are not the same thing.</p>
 </section>
-<section id="type-i-and-type-ii-errors" class="level3" data-number="3.3.4">
-<h3 data-number="3.3.4" class="anchored" data-anchor-id="type-i-and-type-ii-errors"><span class="header-section-number">3.3.4</span> Type I and Type II errors</h3>
+<section id="type-i-and-type-ii-errors" class="level3" data-number="4.3.4">
+<h3 data-number="4.3.4" class="anchored" data-anchor-id="type-i-and-type-ii-errors"><span class="header-section-number">4.3.4</span> Type I and Type II errors</h3>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -677,8 +684,8 @@ Tip
 <li><span class="math inline">\(\alpha\)</span> is larger, but this increases the Type I error rate</li>
 </ul>
 </section>
-<section id="the-connection-to-confidence-intervals" class="level3" data-number="3.3.5">
-<h3 data-number="3.3.5" class="anchored" data-anchor-id="the-connection-to-confidence-intervals"><span class="header-section-number">3.3.5</span> The connection to confidence intervals</h3>
+<section id="the-connection-to-confidence-intervals" class="level3" data-number="4.3.5">
+<h3 data-number="4.3.5" class="anchored" data-anchor-id="the-connection-to-confidence-intervals"><span class="header-section-number">4.3.5</span> The connection to confidence intervals</h3>
 <p>A 95% confidence interval and a two-sided hypothesis test at <span class="math inline">\(\alpha =
 0.05\)</span> are two ways of saying the same thing:</p>
 <ul>
@@ -688,8 +695,8 @@ Tip
 <p>The CI is usually more informative than the p-value because it tells you both whether the effect is significant and <em>how large it plausibly is</em>. Report both.</p>
 </section>
 </section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">3.4</span> Example 1: Clinical Data (PBC)</h2>
+<section id="example-1-clinical-data-pbc" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">4.4</span> Example 1: Clinical Data (PBC)</h2>
 <p><em>Estimated time: ~20 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
@@ -718,13 +725,13 @@ Tip
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="step-1-state-the-hypotheses" class="level3" data-number="3.4.1">
-<h3 data-number="3.4.1" class="anchored" data-anchor-id="step-1-state-the-hypotheses"><span class="header-section-number">3.4.1</span> Step 1: State the hypotheses</h3>
+<section id="step-1-state-the-hypotheses" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="step-1-state-the-hypotheses"><span class="header-section-number">4.4.1</span> Step 1: State the hypotheses</h3>
 <p><span class="math display">\[H_0: \mu_{\text{D-pen}} = \mu_{\text{placebo}}\]</span> <span class="math display">\[H_1: \mu_{\text{D-pen}} \neq \mu_{\text{placebo}}\]</span></p>
 <p>Two-sided, because we have no reason to expect a specific direction. The groups were randomly assigned.</p>
 </section>
-<section id="step-2-explore-the-data" class="level3" data-number="3.4.2">
-<h3 data-number="3.4.2" class="anchored" data-anchor-id="step-2-explore-the-data"><span class="header-section-number">3.4.2</span> Step 2: Explore the data</h3>
+<section id="step-2-explore-the-data" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="step-2-explore-the-data"><span class="header-section-number">4.4.2</span> Step 2: Explore the data</h3>
 <p>Always plot before testing. Look at the distribution and ask: are there obvious outliers? Does the spread look similar between groups?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
@@ -779,8 +786,8 @@ Tip
 </div>
 <p>The two groups look nearly identical. The means differ by less than 0.05 g/dL. Before even running the test, the plot strongly suggests a null result, and that is exactly what we want to see for a baseline variable.</p>
 </section>
-<section id="step-3-check-assumptions-and-choose-the-test" class="level3" data-number="3.4.3">
-<h3 data-number="3.4.3" class="anchored" data-anchor-id="step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">3.4.3</span> Step 3: Check assumptions and choose the test</h3>
+<section id="step-3-check-assumptions-and-choose-the-test" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">4.4.3</span> Step 3: Check assumptions and choose the test</h3>
 <p>The two-sample t-test assumes:</p>
 <ol type="1">
 <li>Observations are independent (patients are not paired or related)</li>
@@ -788,8 +795,8 @@ Tip
 <li>Welch’s t-test (the R default) relaxes the equal-variance assumption, so we do not need to test for that</li>
 </ol>
 </section>
-<section id="step-4-perform-the-test" class="level3" data-number="3.4.4">
-<h3 data-number="3.4.4" class="anchored" data-anchor-id="step-4-perform-the-test"><span class="header-section-number">3.4.4</span> Step 4: Perform the test</h3>
+<section id="step-4-perform-the-test" class="level3" data-number="4.4.4">
+<h3 data-number="4.4.4" class="anchored" data-anchor-id="step-4-perform-the-test"><span class="header-section-number">4.4.4</span> Step 4: Perform the test</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(albumin <span class="sc">~</span> trt,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">data      =</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)),</span>
@@ -868,8 +875,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="step-5-interpret" class="level3" data-number="3.4.5">
-<h3 data-number="3.4.5" class="anchored" data-anchor-id="step-5-interpret"><span class="header-section-number">3.4.5</span> Step 5: Interpret</h3>
+<section id="step-5-interpret" class="level3" data-number="4.4.5">
+<h3 data-number="4.4.5" class="anchored" data-anchor-id="step-5-interpret"><span class="header-section-number">4.4.5</span> Step 5: Interpret</h3>
 <p>The result is exactly what we hoped for: no statistically significant difference in baseline albumin between groups (p = 0.87, 95% CI for difference: −0.10 to 0.09 g/dL). This confirms that randomisation produced two comparable groups, which is reassuring for the validity of the trial.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -889,8 +896,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </section>
 </section>
-<section id="example-2-multiple-testing" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="example-2-multiple-testing"><span class="header-section-number">3.5</span> Example 2: Multiple Testing</h2>
+<section id="example-2-multiple-testing" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="example-2-multiple-testing"><span class="header-section-number">4.5</span> Example 2: Multiple Testing</h2>
 <p><em>Estimated time: ~15 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
@@ -992,8 +999,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="what-can-go-wrong" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">3.6</span> What Can Go Wrong</h2>
+<section id="what-can-go-wrong" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">4.6</span> What Can Go Wrong</h2>
 <p><em>Estimated time: ~10 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
@@ -1034,8 +1041,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.7</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.7</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1052,8 +1059,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </div>
-<section id="exercise-1-guided-hypothesis-test-for-bilirubin" class="level3" data-number="3.7.1">
-<h3 data-number="3.7.1" class="anchored" data-anchor-id="exercise-1-guided-hypothesis-test-for-bilirubin"><span class="header-section-number">3.7.1</span> Exercise 1 (Guided): Hypothesis Test for Bilirubin</h3>
+<section id="exercise-1-guided-hypothesis-test-for-bilirubin" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="exercise-1-guided-hypothesis-test-for-bilirubin"><span class="header-section-number">4.7.1</span> Exercise 1 (Guided): Hypothesis Test for Bilirubin</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <p>Using <code>survival::pbc</code>, test whether bilirubin (<code>bili</code>) differs between the D-penicillamine and placebo groups at baseline.</p>
 <ol type="1">
@@ -1110,8 +1117,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-the-multiple-testing-problem-in-practice" class="level3" data-number="3.7.2">
-<h3 data-number="3.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-the-multiple-testing-problem-in-practice"><span class="header-section-number">3.7.2</span> Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice</h3>
+<section id="exercise-2-semi-guided-the-multiple-testing-problem-in-practice" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-the-multiple-testing-problem-in-practice"><span class="header-section-number">4.7.2</span> Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <p>Simulate 100 hypothesis tests: 90 where the null is true and 10 where there is a real effect.</p>
 <div class="cell">
@@ -1166,14 +1173,14 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="3.7.3">
-<h3 data-number="3.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">3.7.3</span> Exercise 3 (Open-ended)</h3>
+<section id="exercise-3-open-ended" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">4.7.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes, depending on your data</em></p>
 <p>Find a published paper in your field that reports multiple hypothesis tests. Does it apply any multiple testing correction? Is that correction appropriate for the study design? Write a short paragraph critique, noting what the authors did and what you would have done differently.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">3.8</span> Comprehension Check</h2>
+<section id="comprehension-check" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">4.8</span> Comprehension Check</h2>
 <p><em>Estimated time: ~10 minutes</em></p>
 <ol type="1">
 <li>A study reports p = 0.04. State the correct interpretation of this value in one sentence.</li>
@@ -1205,8 +1212,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="3.9">
-<h2 data-number="3.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">3.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">4.9</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1242,8 +1249,8 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="3.10">
-<h2 data-number="3.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">3.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">4.10</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Bland-Altman-1994">Bland and Altman (<a href="#ref-Bland-Altman-1994" role="doc-biblioref">1994</a>)</span>: BMJ “Statistics notes” series: short, accessible articles on hypothesis testing and p-values</li>
 <li><a href="https://www.nature.com/collections/qghhqm">Nature Methods Points of Significance</a>: authoritative short articles on p-values, power, and replication in biology</li>
@@ -1665,12 +1672,12 @@ Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sid
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/sampling-and-estimation.html" class="pagination-link" aria-label="Sampling, Estimation, and Confidence Intervals">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/t-tests.html" class="pagination-link" aria-label="T-tests and Group Comparisons">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

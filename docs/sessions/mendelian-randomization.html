@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>18&nbsp; Mendelian Randomisation – Basic Statistics for Researchers</title>
+<title>19&nbsp; Mendelian Randomisation – Basic Statistics for Researchers</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -129,6 +129,7 @@ div.csl-indent {
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -171,7 +172,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -219,44 +220,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
   </div>
 </li>
       </ul>
@@ -273,43 +280,43 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,19 +362,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,45 +389,45 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-mr" id="toc-sec-mr" class="nav-link active" data-scroll-target="#sec-mr"><span class="header-section-number">18.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">18.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-natures-randomised-trial" id="toc-the-key-idea-natures-randomised-trial" class="nav-link" data-scroll-target="#the-key-idea-natures-randomised-trial"><span class="header-section-number">18.3</span> The Key Idea: Nature’s Randomised Trial</a></li>
-  <li><a href="#background-mendelian-randomisation-as-an-instrument" id="toc-background-mendelian-randomisation-as-an-instrument" class="nav-link" data-scroll-target="#background-mendelian-randomisation-as-an-instrument"><span class="header-section-number">18.4</span> Background: Mendelian Randomisation as an Instrument</a>
+  <li><a href="#sec-mr" id="toc-sec-mr" class="nav-link active" data-scroll-target="#sec-mr"><span class="header-section-number">19.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">19.2</span> Learning Objectives</a></li>
+  <li><a href="#the-key-idea-natures-randomised-trial" id="toc-the-key-idea-natures-randomised-trial" class="nav-link" data-scroll-target="#the-key-idea-natures-randomised-trial"><span class="header-section-number">19.3</span> The Key Idea: Nature’s Randomised Trial</a></li>
+  <li><a href="#background-mendelian-randomisation-as-an-instrument" id="toc-background-mendelian-randomisation-as-an-instrument" class="nav-link" data-scroll-target="#background-mendelian-randomisation-as-an-instrument"><span class="header-section-number">19.4</span> Background: Mendelian Randomisation as an Instrument</a>
   <ul class="collapse">
-  <li><a href="#the-instrumental-variable-framework" id="toc-the-instrumental-variable-framework" class="nav-link" data-scroll-target="#the-instrumental-variable-framework"><span class="header-section-number">18.4.1</span> The Instrumental Variable Framework</a></li>
-  <li><a href="#the-wald-ratio-estimator" id="toc-the-wald-ratio-estimator" class="nav-link" data-scroll-target="#the-wald-ratio-estimator"><span class="header-section-number">18.4.2</span> The Wald Ratio Estimator</a></li>
+  <li><a href="#the-instrumental-variable-framework" id="toc-the-instrumental-variable-framework" class="nav-link" data-scroll-target="#the-instrumental-variable-framework"><span class="header-section-number">19.4.1</span> The Instrumental Variable Framework</a></li>
+  <li><a href="#the-wald-ratio-estimator" id="toc-the-wald-ratio-estimator" class="nav-link" data-scroll-target="#the-wald-ratio-estimator"><span class="header-section-number">19.4.2</span> The Wald Ratio Estimator</a></li>
   </ul></li>
-  <li><a href="#example-1-simulated-one-sample-mr" id="toc-example-1-simulated-one-sample-mr" class="nav-link" data-scroll-target="#example-1-simulated-one-sample-mr"><span class="header-section-number">18.5</span> Example 1: Simulated One-Sample MR</a>
+  <li><a href="#example-1-simulated-one-sample-mr" id="toc-example-1-simulated-one-sample-mr" class="nav-link" data-scroll-target="#example-1-simulated-one-sample-mr"><span class="header-section-number">19.5</span> Example 1: Simulated One-Sample MR</a>
   <ul class="collapse">
-  <li><a href="#naive-ols-confounded" id="toc-naive-ols-confounded" class="nav-link" data-scroll-target="#naive-ols-confounded"><span class="header-section-number">18.5.1</span> Naive OLS (confounded)</a></li>
-  <li><a href="#wald-ratio-mr" id="toc-wald-ratio-mr" class="nav-link" data-scroll-target="#wald-ratio-mr"><span class="header-section-number">18.5.2</span> Wald Ratio MR</a></li>
-  <li><a href="#two-stage-least-squares-2sls" id="toc-two-stage-least-squares-2sls" class="nav-link" data-scroll-target="#two-stage-least-squares-2sls"><span class="header-section-number">18.5.3</span> Two-Stage Least Squares (2SLS)</a></li>
+  <li><a href="#naive-ols-confounded" id="toc-naive-ols-confounded" class="nav-link" data-scroll-target="#naive-ols-confounded"><span class="header-section-number">19.5.1</span> Naive OLS (confounded)</a></li>
+  <li><a href="#wald-ratio-mr" id="toc-wald-ratio-mr" class="nav-link" data-scroll-target="#wald-ratio-mr"><span class="header-section-number">19.5.2</span> Wald Ratio MR</a></li>
+  <li><a href="#two-stage-least-squares-2sls" id="toc-two-stage-least-squares-2sls" class="nav-link" data-scroll-target="#two-stage-least-squares-2sls"><span class="header-section-number">19.5.3</span> Two-Stage Least Squares (2SLS)</a></li>
   </ul></li>
-  <li><a href="#example-2-summary-level-two-sample-mr" id="toc-example-2-summary-level-two-sample-mr" class="nav-link" data-scroll-target="#example-2-summary-level-two-sample-mr"><span class="header-section-number">18.6</span> Example 2: Summary-Level Two-Sample MR</a>
+  <li><a href="#example-2-summary-level-two-sample-mr" id="toc-example-2-summary-level-two-sample-mr" class="nav-link" data-scroll-target="#example-2-summary-level-two-sample-mr"><span class="header-section-number">19.6</span> Example 2: Summary-Level Two-Sample MR</a>
   <ul class="collapse">
-  <li><a href="#sensitivity-analysis-pleiotropy" id="toc-sensitivity-analysis-pleiotropy" class="nav-link" data-scroll-target="#sensitivity-analysis-pleiotropy"><span class="header-section-number">18.6.1</span> Sensitivity Analysis: Pleiotropy</a></li>
+  <li><a href="#sensitivity-analysis-pleiotropy" id="toc-sensitivity-analysis-pleiotropy" class="nav-link" data-scroll-target="#sensitivity-analysis-pleiotropy"><span class="header-section-number">19.6.1</span> Sensitivity Analysis: Pleiotropy</a></li>
   </ul></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.7</span> Exercises</a>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">19.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-first-stage-f-statistic" id="toc-exercise-1-guided-first-stage-f-statistic" class="nav-link" data-scroll-target="#exercise-1-guided-first-stage-f-statistic"><span class="header-section-number">18.7.1</span> Exercise 1 (Guided): First-Stage F-Statistic</a></li>
-  <li><a href="#exercise-2-semi-guided-horizontal-pleiotropy-check" id="toc-exercise-2-semi-guided-horizontal-pleiotropy-check" class="nav-link" data-scroll-target="#exercise-2-semi-guided-horizontal-pleiotropy-check"><span class="header-section-number">18.7.2</span> Exercise 2 (Semi-guided): Horizontal Pleiotropy Check</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">18.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-guided-first-stage-f-statistic" id="toc-exercise-1-guided-first-stage-f-statistic" class="nav-link" data-scroll-target="#exercise-1-guided-first-stage-f-statistic"><span class="header-section-number">19.7.1</span> Exercise 1 (Guided): First-Stage F-Statistic</a></li>
+  <li><a href="#exercise-2-semi-guided-horizontal-pleiotropy-check" id="toc-exercise-2-semi-guided-horizontal-pleiotropy-check" class="nav-link" data-scroll-target="#exercise-2-semi-guided-horizontal-pleiotropy-check"><span class="header-section-number">19.7.2</span> Exercise 2 (Semi-guided): Horizontal Pleiotropy Check</a></li>
+  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">19.7.3</span> Exercise 3 (Open-ended)</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">18.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">18.9</span> How to Report</a>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">19.8</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">19.9</span> How to Report</a>
   <ul class="collapse">
-  <li><a href="#reporting-mendelian-randomisation-results" id="toc-reporting-mendelian-randomisation-results" class="nav-link" data-scroll-target="#reporting-mendelian-randomisation-results"><span class="header-section-number">18.9.1</span> Reporting Mendelian Randomisation Results</a></li>
+  <li><a href="#reporting-mendelian-randomisation-results" id="toc-reporting-mendelian-randomisation-results" class="nav-link" data-scroll-target="#reporting-mendelian-randomisation-results"><span class="header-section-number">19.9.1</span> Reporting Mendelian Randomisation Results</a></li>
   </ul></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">18.10</span> Further Reading</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">19.10</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></h1>
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></h1>
 </div>
 
 
@@ -520,8 +527,8 @@ window.Quarto = {
 <p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
 </div>
 </div>
-<section id="sec-mr" class="level2" data-number="18.1">
-<h2 data-number="18.1" class="anchored" data-anchor-id="sec-mr"><span class="header-section-number">18.1</span> When Do You Use This?</h2>
+<section id="sec-mr" class="level2" data-number="19.1">
+<h2 data-number="19.1" class="anchored" data-anchor-id="sec-mr"><span class="header-section-number">19.1</span> When Do You Use This?</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -552,8 +559,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">18.2</span> Learning Objectives</h2>
+<section id="learning-objectives" class="level2" data-number="19.2">
+<h2 data-number="19.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">19.2</span> Learning Objectives</h2>
 <p>After completing this session you will be able to:</p>
 <ul>
 <li>Explain the IV/MR framework and the three core instrument assumptions</li>
@@ -563,18 +570,18 @@ Tip
 <li>Recognise horizontal pleiotropy and apply sensitivity analyses (MR-Egger, weighted median, MR-PRESSO)</li>
 </ul>
 </section>
-<section id="the-key-idea-natures-randomised-trial" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="the-key-idea-natures-randomised-trial"><span class="header-section-number">18.3</span> The Key Idea: Nature’s Randomised Trial</h2>
+<section id="the-key-idea-natures-randomised-trial" class="level2" data-number="19.3">
+<h2 data-number="19.3" class="anchored" data-anchor-id="the-key-idea-natures-randomised-trial"><span class="header-section-number">19.3</span> The Key Idea: Nature’s Randomised Trial</h2>
 <p><em>Estimated time: ~10 minutes (Concept)</em></p>
 <p>Randomisation is the gold standard for establishing causation because it breaks the link between who receives treatment and everything else about those people. In an RCT, you randomly assign some people to high LDL (or a drug that raises LDL) and compare their outcomes to a control group.</p>
 <p>Mendelian randomisation says: nature has already done this. Genetic variants that raise LDL are distributed essentially at random in the population (by Mendel’s laws of segregation). People who inherited more LDL-raising alleles are, on average, no different from those who inherited fewer, except for their LDL level. So we can use the genetic “dose” as a proxy for random assignment to high or low LDL.</p>
 <p>The key difference from an RCT: you cannot verify the assumptions as directly. This is why sensitivity analyses for pleiotropy are essential; see the <a href="../sessions/causal-inference.html">Causal Inference</a> session for the broader framework.</p>
 </section>
-<section id="background-mendelian-randomisation-as-an-instrument" class="level2" data-number="18.4">
-<h2 data-number="18.4" class="anchored" data-anchor-id="background-mendelian-randomisation-as-an-instrument"><span class="header-section-number">18.4</span> Background: Mendelian Randomisation as an Instrument</h2>
+<section id="background-mendelian-randomisation-as-an-instrument" class="level2" data-number="19.4">
+<h2 data-number="19.4" class="anchored" data-anchor-id="background-mendelian-randomisation-as-an-instrument"><span class="header-section-number">19.4</span> Background: Mendelian Randomisation as an Instrument</h2>
 <p><em>Estimated time: ~15 minutes (Concept)</em></p>
-<section id="the-instrumental-variable-framework" class="level3" data-number="18.4.1">
-<h3 data-number="18.4.1" class="anchored" data-anchor-id="the-instrumental-variable-framework"><span class="header-section-number">18.4.1</span> The Instrumental Variable Framework</h3>
+<section id="the-instrumental-variable-framework" class="level3" data-number="19.4.1">
+<h3 data-number="19.4.1" class="anchored" data-anchor-id="the-instrumental-variable-framework"><span class="header-section-number">19.4.1</span> The Instrumental Variable Framework</h3>
 <p>An <strong>instrumental variable (IV)</strong> <span class="math inline">\(Z\)</span> satisfies three assumptions:</p>
 <table class="caption-top table">
 <colgroup>
@@ -609,15 +616,15 @@ Tip
 </table>
 <p>In MR, the IV is a <strong>genetic variant (SNP)</strong> associated with the exposure. Because genotype is determined before disease and is largely orthogonal to environmental confounders, it approximates a natural randomisation.</p>
 </section>
-<section id="the-wald-ratio-estimator" class="level3" data-number="18.4.2">
-<h3 data-number="18.4.2" class="anchored" data-anchor-id="the-wald-ratio-estimator"><span class="header-section-number">18.4.2</span> The Wald Ratio Estimator</h3>
+<section id="the-wald-ratio-estimator" class="level3" data-number="19.4.2">
+<h3 data-number="19.4.2" class="anchored" data-anchor-id="the-wald-ratio-estimator"><span class="header-section-number">19.4.2</span> The Wald Ratio Estimator</h3>
 <p>With a single SNP instrument:</p>
 <p><span class="math display">\[\hat{\beta}_{MR} = \frac{\hat{\beta}_{ZY}}{\hat{\beta}_{ZX}}\]</span></p>
 <p>where <span class="math inline">\(\hat{\beta}_{ZY}\)</span> is the SNP-outcome association and <span class="math inline">\(\hat{\beta}_{ZX}\)</span> is the SNP-exposure association. Both are obtained from GWAS summary statistics (or individual-level regression in one-sample MR).</p>
 </section>
 </section>
-<section id="example-1-simulated-one-sample-mr" class="level2" data-number="18.5">
-<h2 data-number="18.5" class="anchored" data-anchor-id="example-1-simulated-one-sample-mr"><span class="header-section-number">18.5</span> Example 1: Simulated One-Sample MR</h2>
+<section id="example-1-simulated-one-sample-mr" class="level2" data-number="19.5">
+<h2 data-number="19.5" class="anchored" data-anchor-id="example-1-simulated-one-sample-mr"><span class="header-section-number">19.5</span> Example 1: Simulated One-Sample MR</h2>
 <p><em>Estimated time: ~30 minutes (Walkthrough)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -658,8 +665,8 @@ Tip
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(G, BMI, LDL, ALT)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="naive-ols-confounded" class="level3" data-number="18.5.1">
-<h3 data-number="18.5.1" class="anchored" data-anchor-id="naive-ols-confounded"><span class="header-section-number">18.5.1</span> Naive OLS (confounded)</h3>
+<section id="naive-ols-confounded" class="level3" data-number="19.5.1">
+<h3 data-number="19.5.1" class="anchored" data-anchor-id="naive-ols-confounded"><span class="header-section-number">19.5.1</span> Naive OLS (confounded)</h3>
 <p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS is biased because BMI confounds LDL-ALT association</span></span>
@@ -721,8 +728,8 @@ Tip
 </div>
 <p>The OLS estimate is inflated because BMI raises both LDL and ALT.</p>
 </section>
-<section id="wald-ratio-mr" class="level3" data-number="18.5.2">
-<h3 data-number="18.5.2" class="anchored" data-anchor-id="wald-ratio-mr"><span class="header-section-number">18.5.2</span> Wald Ratio MR</h3>
+<section id="wald-ratio-mr" class="level3" data-number="19.5.2">
+<h3 data-number="19.5.2" class="anchored" data-anchor-id="wald-ratio-mr"><span class="header-section-number">19.5.2</span> Wald Ratio MR</h3>
 <p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First stage: SNP - LDL (relevance check)</span></span>
@@ -777,8 +784,8 @@ True causal effect: 0.3</code></pre>
 </div>
 </div>
 </section>
-<section id="two-stage-least-squares-2sls" class="level3" data-number="18.5.3">
-<h3 data-number="18.5.3" class="anchored" data-anchor-id="two-stage-least-squares-2sls"><span class="header-section-number">18.5.3</span> Two-Stage Least Squares (2SLS)</h3>
+<section id="two-stage-least-squares-2sls" class="level3" data-number="19.5.3">
+<h3 data-number="19.5.3" class="anchored" data-anchor-id="two-stage-least-squares-2sls"><span class="header-section-number">19.5.3</span> Two-Stage Least Squares (2SLS)</h3>
 <p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fit_iv <span class="ot">&lt;-</span> <span class="fu">ivreg</span>(ALT <span class="sc">~</span> LDL <span class="sc">|</span> G, <span class="at">data =</span> sim)</span>
@@ -800,8 +807,8 @@ True causal effect: 0.3</code></pre>
 <p>2SLS is the multi-instrument generalisation of the Wald ratio. The result should match the Wald ratio when only one instrument is used.</p>
 </section>
 </section>
-<section id="example-2-summary-level-two-sample-mr" class="level2" data-number="18.6">
-<h2 data-number="18.6" class="anchored" data-anchor-id="example-2-summary-level-two-sample-mr"><span class="header-section-number">18.6</span> Example 2: Summary-Level Two-Sample MR</h2>
+<section id="example-2-summary-level-two-sample-mr" class="level2" data-number="19.6">
+<h2 data-number="19.6" class="anchored" data-anchor-id="example-2-summary-level-two-sample-mr"><span class="header-section-number">19.6</span> Example 2: Summary-Level Two-Sample MR</h2>
 <p><em>Estimated time: ~20 minutes (Walkthrough)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
@@ -837,8 +844,8 @@ True causal effect: 0.3</code></pre>
 <span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>res <span class="sc">%&gt;%</span> <span class="fu">select</span>(method, b, se, pval, lo_ci, up_ci)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The output reports: - <strong>IVW (inverse-variance weighted):</strong> Main estimate (assumes no directional pleiotropy) - <strong>MR-Egger:</strong> Allows for pleiotropy; the intercept tests for it - <strong>Weighted median:</strong> Consistent estimate if &gt;50% of instruments are valid - <strong>MR-PRESSO:</strong> Detects and corrects for outlier pleiotropy</p>
-<section id="sensitivity-analysis-pleiotropy" class="level3" data-number="18.6.1">
-<h3 data-number="18.6.1" class="anchored" data-anchor-id="sensitivity-analysis-pleiotropy"><span class="header-section-number">18.6.1</span> Sensitivity Analysis: Pleiotropy</h3>
+<section id="sensitivity-analysis-pleiotropy" class="level3" data-number="19.6.1">
+<h3 data-number="19.6.1" class="anchored" data-anchor-id="sensitivity-analysis-pleiotropy"><span class="header-section-number">19.6.1</span> Sensitivity Analysis: Pleiotropy</h3>
 <p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated scatter plot: SNP effects on exposure vs outcome</span></span>
@@ -916,8 +923,8 @@ True causal effect: 0.3</code></pre>
 </div>
 </section>
 </section>
-<section id="exercises" class="level2" data-number="18.7">
-<h2 data-number="18.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.7</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">19.7</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -934,8 +941,8 @@ True causal effect: 0.3</code></pre>
 </div>
 </div>
 </div>
-<section id="exercise-1-guided-first-stage-f-statistic" class="level3" data-number="18.7.1">
-<h3 data-number="18.7.1" class="anchored" data-anchor-id="exercise-1-guided-first-stage-f-statistic"><span class="header-section-number">18.7.1</span> Exercise 1 (Guided): First-Stage F-Statistic</h3>
+<section id="exercise-1-guided-first-stage-f-statistic" class="level3" data-number="19.7.1">
+<h3 data-number="19.7.1" class="anchored" data-anchor-id="exercise-1-guided-first-stage-f-statistic"><span class="header-section-number">19.7.1</span> Exercise 1 (Guided): First-Stage F-Statistic</h3>
 <p><em>Estimated time: ~15 minutes (Practice)</em></p>
 <p>Using the simulated <code>sim</code> dataset:</p>
 <ol type="1">
@@ -979,8 +986,8 @@ Weak instrument F: 0.2</code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-horizontal-pleiotropy-check" class="level3" data-number="18.7.2">
-<h3 data-number="18.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-horizontal-pleiotropy-check"><span class="header-section-number">18.7.2</span> Exercise 2 (Semi-guided): Horizontal Pleiotropy Check</h3>
+<section id="exercise-2-semi-guided-horizontal-pleiotropy-check" class="level3" data-number="19.7.2">
+<h3 data-number="19.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-horizontal-pleiotropy-check"><span class="header-section-number">19.7.2</span> Exercise 2 (Semi-guided): Horizontal Pleiotropy Check</h3>
 <p><em>Estimated time: ~15 minutes (Practice)</em></p>
 <p>Extend the simulation to add horizontal pleiotropy: the SNP also directly affects ALT (independent of LDL).</p>
 <ol type="1">
@@ -1026,8 +1033,8 @@ Wald ratio with pleiotropy: 0.773</code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="18.7.3">
-<h3 data-number="18.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">18.7.3</span> Exercise 3 (Open-ended)</h3>
+<section id="exercise-3-open-ended" class="level3" data-number="19.7.3">
+<h3 data-number="19.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">19.7.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes (Practice)</em></p>
 <p>Identify a trait relevant to your research that has publicly available GWAS summary data (check MR-Base or GWAS Catalog). Design an MR study:</p>
 <ol type="1">
@@ -1037,8 +1044,8 @@ Wald ratio with pleiotropy: 0.773</code></pre>
 </ol>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="18.8">
-<h2 data-number="18.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">18.8</span> Comprehension Check</h2>
+<section id="comprehension-check" class="level2" data-number="19.8">
+<h2 data-number="19.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">19.8</span> Comprehension Check</h2>
 <p><em>Estimated time: ~10 minutes (Self-test)</em></p>
 <ol type="1">
 <li>Why does Mendelian randomisation approximate an RCT?</li>
@@ -1070,10 +1077,10 @@ Wald ratio with pleiotropy: 0.773</code></pre>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="18.9">
-<h2 data-number="18.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">18.9</span> How to Report</h2>
-<section id="reporting-mendelian-randomisation-results" class="level3" data-number="18.9.1">
-<h3 data-number="18.9.1" class="anchored" data-anchor-id="reporting-mendelian-randomisation-results"><span class="header-section-number">18.9.1</span> Reporting Mendelian Randomisation Results</h3>
+<section id="how-to-report" class="level2" data-number="19.9">
+<h2 data-number="19.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">19.9</span> How to Report</h2>
+<section id="reporting-mendelian-randomisation-results" class="level3" data-number="19.9.1">
+<h3 data-number="19.9.1" class="anchored" data-anchor-id="reporting-mendelian-randomisation-results"><span class="header-section-number">19.9.1</span> Reporting Mendelian Randomisation Results</h3>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1099,8 +1106,8 @@ Note
 </div>
 </section>
 </section>
-<section id="further-reading" class="level2" data-number="18.10">
-<h2 data-number="18.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">18.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="19.10">
+<h2 data-number="19.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">19.10</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Davey-Smith-2003">Smith and Ebrahim (<a href="#ref-Davey-Smith-2003" role="doc-biblioref">2003</a>)</span>: <em>Mendelian randomization: can genetic epidemiology contribute to understanding environmental determinants of disease?</em> (IJE - the original MR paper)</li>
 <li><span class="citation" data-cites="Bowden-2015">Bowden, Smith, and Burgess (<a href="#ref-Bowden-2015" role="doc-biblioref">2015</a>)</span>: <em>Mendelian Randomization with invalid instruments</em> - MR-Egger paper</li>
@@ -1526,12 +1533,12 @@ Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/causal-inference.html" class="pagination-link" aria-label="Causal Inference">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/statistical-decision-guide.html" class="pagination-link" aria-label="Statistical Decision Guide">
-        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

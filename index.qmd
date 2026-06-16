@@ -22,15 +22,15 @@ Nothing else in the course will work until you have done this.
 
 ## Who This Course Is For {.unnumbered}
 
-This course is written for **researchers who analyse their own data** -- PhD
+This course is written for **researchers who analyse their own data**: PhD
 students, clinicians, epidemiologists, and biomedical and life-science
 researchers. If you work with patient records, cohort or registry data, lab
 measurements, or any quantitative health data and need to analyse it yourself,
 this is for you.
 
-The examples are drawn from **real clinical and biological datasets** -- patient
+The examples are drawn from **real clinical and biological datasets**: patient
 survival, disease registries, NHANES population-health data, and
-genetic-epidemiology studies -- so the worked analyses look like the problems you
+genetic-epidemiology studies, so the worked analyses look like the problems you
 actually face. The **methods themselves are general**, though: a t-test, a
 regression model, or a survival curve works the same whether your data come from
 a clinic, a field study, or a lab, so researchers outside the health sciences
@@ -42,7 +42,7 @@ will still find everything here directly usable.
 This is a **foundations** course: it teaches the core methods you need for
 day-to-day research, taught hands-on in R. It is deliberately *not* an
 advanced-biostatistics, clinical-trial-design, or meta-analysis text. The goal is
-to get you confidently analysing, interpreting, and reporting your own data -- and
+to get you confidently analysing, interpreting, and reporting your own data, and
 knowing which method fits which question (see the [Statistical Decision
 Guide](sessions/statistical-decision-guide.qmd)).
 :::
@@ -84,6 +84,7 @@ population, what a p-value actually means (and what it does not mean),
 and how to compare groups. If you have ever reported a p-value without
 being entirely sure what it means, this part is for you.
 
+-   Describing data: distributions, variance, and normality
 -   Sampling, confidence intervals, and the central limit theorem
 -   Hypothesis testing: the logic of evidence
 -   t-tests and group comparisons
@@ -159,3 +160,11 @@ specific method when you need it. If you are mid-analysis and unsure
 which method applies, the [Statistical Decision
 Guide](sessions/statistical-decision-guide.qmd) is the fastest route to
 an answer.
+
+------------------------------------------------------------------------
+
+::: {.text-center}
+**Course visits**
+
+![Total visits to this course](https://basicstats.goatcounter.com/counter/TOTAL.png){fig-alt="Total visit count"}
+:::

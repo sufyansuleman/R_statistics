@@ -156,7 +156,9 @@ the Central Limit Theorem, this holds automatically for $n \geq 30$
 even with moderately skewed data. For small samples ($n < 30$) with
 obviously non-normal distributions, check a QQ-plot. If the data are
 heavily skewed or have extreme outliers, use a nonparametric test
-(see [Nonparametric Tests](nonparametric-tests.qmd)).
+(see [Nonparametric Tests](nonparametric-tests.qmd)). For how to *assess*
+normality with Q-Q plots and the Shapiro--Wilk test -- and why the test alone can
+mislead you at large sample sizes -- see @sec-describing-data.
 
 ::: {.callout-important}
 ### The one thing to remember

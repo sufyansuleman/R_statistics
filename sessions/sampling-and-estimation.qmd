@@ -190,7 +190,9 @@ about averages.)
 Here is the remarkable fact at the heart of statistics: even if
 individual measurements are skewed, heavy-tailed, or oddly distributed,
 the *sampling distribution of the mean* becomes approximately normal as
-sample size increases. This is the **Central Limit Theorem (CLT)**.
+sample size increases. This is the **Central Limit Theorem (CLT)**. (If the
+normal distribution, variance, and skew are new to you, start with
+@sec-describing-data.)
 
 It is worth seeing rather than just reading about. Run this simulation
 and look at what happens:

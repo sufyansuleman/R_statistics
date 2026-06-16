@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Nonparametric Tests – Basic Statistics for Researchers</title>
+<title>6&nbsp; Nonparametric Tests – Basic Statistics for Researchers</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -129,6 +129,7 @@ div.csl-indent {
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
 <meta property="og:description" content="">
 <meta name="twitter:description" content="">
+<script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -171,7 +172,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/sampling-and-estimation.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/nonparametric-tests.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/nonparametric-tests.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -219,44 +220,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Describing Data: Distributions, Variance, and Normality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../sessions/sampling-and-estimation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/hypothesis-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/t-tests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/nonparametric-tests.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/anova.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/categorical-data-and-chi-square.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Categorical Data and Chi-Square Tests</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/power-and-sample-size.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Power Analysis and Sample Size</span></span></a>
   </div>
 </li>
       </ul>
@@ -273,43 +280,43 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Correlation and Association</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/linear-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/multiple-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/logistic-regression.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Logistic Regression</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/model-building-and-diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/data-imputation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mixed-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mixed Models: Random Effects and Repeated Measures</span></span></a>
   </div>
 </li>
       </ul>
@@ -326,19 +333,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/causal-inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/mendelian-randomization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span></a>
   </div>
 </li>
       </ul>
@@ -355,19 +362,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/clinical-research-methods.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/help-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Help and Documentation</span></span></a>
   </div>
 </li>
       </ul>
@@ -382,43 +389,43 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#sec-nonparametric" id="toc-sec-nonparametric" class="nav-link active" data-scroll-target="#sec-nonparametric"><span class="header-section-number">5.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">5.2</span> Learning Objectives</a></li>
-  <li><a href="#background-the-idea-of-ranks" id="toc-background-the-idea-of-ranks" class="nav-link" data-scroll-target="#background-the-idea-of-ranks"><span class="header-section-number">5.3</span> Background: The Idea of Ranks</a>
+  <li><a href="#sec-nonparametric" id="toc-sec-nonparametric" class="nav-link active" data-scroll-target="#sec-nonparametric"><span class="header-section-number">6.1</span> When Do You Use This?</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">6.2</span> Learning Objectives</a></li>
+  <li><a href="#background-the-idea-of-ranks" id="toc-background-the-idea-of-ranks" class="nav-link" data-scroll-target="#background-the-idea-of-ranks"><span class="header-section-number">6.3</span> Background: The Idea of Ranks</a>
   <ul class="collapse">
-  <li><a href="#what-ranks-are-and-why-they-help" id="toc-what-ranks-are-and-why-they-help" class="nav-link" data-scroll-target="#what-ranks-are-and-why-they-help"><span class="header-section-number">5.3.1</span> What ranks are and why they help</a></li>
-  <li><a href="#when-to-use-nonparametric-tests" id="toc-when-to-use-nonparametric-tests" class="nav-link" data-scroll-target="#when-to-use-nonparametric-tests"><span class="header-section-number">5.3.2</span> When to use nonparametric tests</a></li>
+  <li><a href="#what-ranks-are-and-why-they-help" id="toc-what-ranks-are-and-why-they-help" class="nav-link" data-scroll-target="#what-ranks-are-and-why-they-help"><span class="header-section-number">6.3.1</span> What ranks are and why they help</a></li>
+  <li><a href="#when-to-use-nonparametric-tests" id="toc-when-to-use-nonparametric-tests" class="nav-link" data-scroll-target="#when-to-use-nonparametric-tests"><span class="header-section-number">6.3.2</span> When to use nonparametric tests</a></li>
   </ul></li>
-  <li><a href="#example-1-small-samples-lab-data" id="toc-example-1-small-samples-lab-data" class="nav-link" data-scroll-target="#example-1-small-samples-lab-data"><span class="header-section-number">5.4</span> Example 1: Small Samples (Lab Data)</a>
+  <li><a href="#example-1-small-samples-lab-data" id="toc-example-1-small-samples-lab-data" class="nav-link" data-scroll-target="#example-1-small-samples-lab-data"><span class="header-section-number">6.4</span> Example 1: Small Samples (Lab Data)</a>
   <ul class="collapse">
-  <li><a href="#step-1-check-normality-then-decide" id="toc-step-1-check-normality-then-decide" class="nav-link" data-scroll-target="#step-1-check-normality-then-decide"><span class="header-section-number">5.4.1</span> Step 1: Check normality, then decide</a></li>
-  <li><a href="#two-sample-wilcoxon-rank-sum-test" id="toc-two-sample-wilcoxon-rank-sum-test" class="nav-link" data-scroll-target="#two-sample-wilcoxon-rank-sum-test"><span class="header-section-number">5.4.2</span> Two-sample Wilcoxon rank-sum test</a></li>
-  <li><a href="#paired-wilcoxon-signed-rank-test" id="toc-paired-wilcoxon-signed-rank-test" class="nav-link" data-scroll-target="#paired-wilcoxon-signed-rank-test"><span class="header-section-number">5.4.3</span> Paired Wilcoxon signed-rank test</a></li>
+  <li><a href="#step-1-check-normality-then-decide" id="toc-step-1-check-normality-then-decide" class="nav-link" data-scroll-target="#step-1-check-normality-then-decide"><span class="header-section-number">6.4.1</span> Step 1: Check normality, then decide</a></li>
+  <li><a href="#two-sample-wilcoxon-rank-sum-test" id="toc-two-sample-wilcoxon-rank-sum-test" class="nav-link" data-scroll-target="#two-sample-wilcoxon-rank-sum-test"><span class="header-section-number">6.4.2</span> Two-sample Wilcoxon rank-sum test</a></li>
+  <li><a href="#paired-wilcoxon-signed-rank-test" id="toc-paired-wilcoxon-signed-rank-test" class="nav-link" data-scroll-target="#paired-wilcoxon-signed-rank-test"><span class="header-section-number">6.4.3</span> Paired Wilcoxon signed-rank test</a></li>
   </ul></li>
-  <li><a href="#example-2-clinical-data-pbc" id="toc-example-2-clinical-data-pbc" class="nav-link" data-scroll-target="#example-2-clinical-data-pbc"><span class="header-section-number">5.5</span> Example 2: Clinical Data (PBC)</a>
+  <li><a href="#example-2-clinical-data-pbc" id="toc-example-2-clinical-data-pbc" class="nav-link" data-scroll-target="#example-2-clinical-data-pbc"><span class="header-section-number">6.5</span> Example 2: Clinical Data (PBC)</a>
   <ul class="collapse">
-  <li><a href="#wilcoxon-rank-sum-bilirubin-by-treatment-group" id="toc-wilcoxon-rank-sum-bilirubin-by-treatment-group" class="nav-link" data-scroll-target="#wilcoxon-rank-sum-bilirubin-by-treatment-group"><span class="header-section-number">5.5.1</span> Wilcoxon rank-sum: bilirubin by treatment group</a></li>
-  <li><a href="#kruskal-wallis-three-or-more-groups" id="toc-kruskal-wallis-three-or-more-groups" class="nav-link" data-scroll-target="#kruskal-wallis-three-or-more-groups"><span class="header-section-number">5.5.2</span> Kruskal-Wallis: three or more groups</a></li>
+  <li><a href="#wilcoxon-rank-sum-bilirubin-by-treatment-group" id="toc-wilcoxon-rank-sum-bilirubin-by-treatment-group" class="nav-link" data-scroll-target="#wilcoxon-rank-sum-bilirubin-by-treatment-group"><span class="header-section-number">6.5.1</span> Wilcoxon rank-sum: bilirubin by treatment group</a></li>
+  <li><a href="#kruskal-wallis-three-or-more-groups" id="toc-kruskal-wallis-three-or-more-groups" class="nav-link" data-scroll-target="#kruskal-wallis-three-or-more-groups"><span class="header-section-number">6.5.2</span> Kruskal-Wallis: three or more groups</a></li>
   </ul></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">5.6</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.7</span> Exercises</a>
+  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">6.6</span> What Can Go Wrong</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex" id="toc-exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex" class="nav-link" data-scroll-target="#exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex"><span class="header-section-number">5.7.1</span> Exercise 1 (Guided): Wilcoxon Test for Bilirubin by Sex</a></li>
-  <li><a href="#exercise-2-semi-guided-kruskal-wallis-across-disease-stages" id="toc-exercise-2-semi-guided-kruskal-wallis-across-disease-stages" class="nav-link" data-scroll-target="#exercise-2-semi-guided-kruskal-wallis-across-disease-stages"><span class="header-section-number">5.7.2</span> Exercise 2 (Semi-guided): Kruskal-Wallis Across Disease Stages</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">5.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex" id="toc-exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex" class="nav-link" data-scroll-target="#exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex"><span class="header-section-number">6.7.1</span> Exercise 1 (Guided): Wilcoxon Test for Bilirubin by Sex</a></li>
+  <li><a href="#exercise-2-semi-guided-kruskal-wallis-across-disease-stages" id="toc-exercise-2-semi-guided-kruskal-wallis-across-disease-stages" class="nav-link" data-scroll-target="#exercise-2-semi-guided-kruskal-wallis-across-disease-stages"><span class="header-section-number">6.7.2</span> Exercise 2 (Semi-guided): Kruskal-Wallis Across Disease Stages</a></li>
+  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">6.7.3</span> Exercise 3 (Open-ended)</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">5.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">5.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">5.10</span> Further Reading</a></li>
+  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">6.8</span> Comprehension Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">6.9</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">6.10</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/sampling-and-estimation.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/nonparametric-tests.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/nonparametric-tests.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></h1>
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Nonparametric Tests</span></h1>
 </div>
 
 
@@ -508,8 +515,8 @@ window.Quarto = {
 <p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
 </div>
 </div>
-<section id="sec-nonparametric" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="sec-nonparametric"><span class="header-section-number">5.1</span> When Do You Use This?</h2>
+<section id="sec-nonparametric" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-nonparametric"><span class="header-section-number">6.1</span> When Do You Use This?</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -541,8 +548,8 @@ Tip
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">5.2</span> Learning Objectives</h2>
+<section id="learning-objectives" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">6.2</span> Learning Objectives</h2>
 <p>After completing this session you will be able to:</p>
 <ul>
 <li>Decide when a nonparametric test is more appropriate than a t-test</li>
@@ -552,8 +559,8 @@ Tip
 <li>Report nonparametric results correctly, including the right summary statistics</li>
 </ul>
 </section>
-<section id="background-the-idea-of-ranks" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="background-the-idea-of-ranks"><span class="header-section-number">5.3</span> Background: The Idea of Ranks</h2>
+<section id="background-the-idea-of-ranks" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="background-the-idea-of-ranks"><span class="header-section-number">6.3</span> Background: The Idea of Ranks</h2>
 <p><em>Estimated time: ~20 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -571,8 +578,8 @@ Tip
 </div>
 </div>
 </div>
-<section id="what-ranks-are-and-why-they-help" class="level3" data-number="5.3.1">
-<h3 data-number="5.3.1" class="anchored" data-anchor-id="what-ranks-are-and-why-they-help"><span class="header-section-number">5.3.1</span> What ranks are and why they help</h3>
+<section id="what-ranks-are-and-why-they-help" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="what-ranks-are-and-why-they-help"><span class="header-section-number">6.3.1</span> What ranks are and why they help</h3>
 <p>Suppose five mice have tumour volumes of 5, 1, 42, 3, and 7 mm³. Their ranks are:</p>
 <table class="caption-top table">
 <thead>
@@ -607,8 +614,8 @@ Tip
 <p>Now suppose the outlier was a measurement error and the true value was 420 instead of 42. The ranks do not change at all: 420 is still rank 5. A t-test would give a very different answer; a Wilcoxon test would not. This is the core property: nonparametric tests are insensitive to the exact magnitude of extreme values.</p>
 <p>The Wilcoxon rank-sum test takes all observations from both groups, ranks them together from smallest to largest, and then checks whether one group’s ranks are systematically higher than the other’s. The null hypothesis is that the two groups are drawn from the same distribution: no tendency for one group to produce larger values.</p>
 </section>
-<section id="when-to-use-nonparametric-tests" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="when-to-use-nonparametric-tests"><span class="header-section-number">5.3.2</span> When to use nonparametric tests</h3>
+<section id="when-to-use-nonparametric-tests" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="when-to-use-nonparametric-tests"><span class="header-section-number">6.3.2</span> When to use nonparametric tests</h3>
 <p>Use a nonparametric test when:</p>
 <ol type="1">
 <li><strong>Sample size is small</strong> (<span class="math inline">\(n &lt; 30\)</span> per group) <strong>and the data are clearly non-normal</strong>: check a QQ-plot; if points deviate substantially from the line, switch to nonparametric</li>
@@ -654,8 +661,8 @@ Tip
 </table>
 </section>
 </section>
-<section id="example-1-small-samples-lab-data" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="example-1-small-samples-lab-data"><span class="header-section-number">5.4</span> Example 1: Small Samples (Lab Data)</h2>
+<section id="example-1-small-samples-lab-data" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="example-1-small-samples-lab-data"><span class="header-section-number">6.4</span> Example 1: Small Samples (Lab Data)</h2>
 <p><em>Estimated time: ~25 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
@@ -673,8 +680,8 @@ Tip
 </div>
 </div>
 </div>
-<section id="step-1-check-normality-then-decide" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="step-1-check-normality-then-decide"><span class="header-section-number">5.4.1</span> Step 1: Check normality, then decide</h3>
+<section id="step-1-check-normality-then-decide" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="step-1-check-normality-then-decide"><span class="header-section-number">6.4.1</span> Step 1: Check normality, then decide</h3>
 <p>The decision between a t-test and a Wilcoxon test should be made <em>before</em> running the test, based on a QQ-plot and the sample size. Here we demonstrate this decision with <code>ToothGrowth</code> at the 0.5 mg/day dose where each group has only 10 guinea pigs.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tg_05 <span class="ot">&lt;-</span> ToothGrowth <span class="sc">%&gt;%</span></span>
@@ -705,8 +712,8 @@ Tip
 </div>
 <p>With n = 10 and some departure from the line, the Wilcoxon test is the safer choice here. The t-test would also be defensible (the deviations are not severe), but when in doubt with small samples, use the nonparametric option.</p>
 </section>
-<section id="two-sample-wilcoxon-rank-sum-test" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="two-sample-wilcoxon-rank-sum-test"><span class="header-section-number">5.4.2</span> Two-sample Wilcoxon rank-sum test</h3>
+<section id="two-sample-wilcoxon-rank-sum-test" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="two-sample-wilcoxon-rank-sum-test"><span class="header-section-number">6.4.2</span> Two-sample Wilcoxon rank-sum test</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>res_wilcox <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_05, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res_wilcox)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -812,8 +819,8 @@ Tip
 </div>
 <p>Both reach the same conclusion here. They often agree. When they disagree, trust the Wilcoxon for small non-normal samples, and investigate why they differ (usually an outlier is driving the t-test result).</p>
 </section>
-<section id="paired-wilcoxon-signed-rank-test" class="level3" data-number="5.4.3">
-<h3 data-number="5.4.3" class="anchored" data-anchor-id="paired-wilcoxon-signed-rank-test"><span class="header-section-number">5.4.3</span> Paired Wilcoxon signed-rank test</h3>
+<section id="paired-wilcoxon-signed-rank-test" class="level3" data-number="6.4.3">
+<h3 data-number="6.4.3" class="anchored" data-anchor-id="paired-wilcoxon-signed-rank-test"><span class="header-section-number">6.4.3</span> Paired Wilcoxon signed-rank test</h3>
 <p>The <code>sleep</code> dataset has 10 patients measured under two drugs: a paired design. For the paired Wilcoxon, what matters is the normality of the <em>within-patient differences</em>, not the raw values.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sleepdat <span class="ot">&lt;-</span> sleep <span class="sc">%&gt;%</span></span>
@@ -884,8 +891,8 @@ Tip
 <p>With n = 10 differences, the QQ-plot shows reasonable normality: a paired t-test would also be valid. The Wilcoxon and t-test conclusions agree here, which is reassuring.</p>
 </section>
 </section>
-<section id="example-2-clinical-data-pbc" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="example-2-clinical-data-pbc"><span class="header-section-number">5.5</span> Example 2: Clinical Data (PBC)</h2>
+<section id="example-2-clinical-data-pbc" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="example-2-clinical-data-pbc"><span class="header-section-number">6.5</span> Example 2: Clinical Data (PBC)</h2>
 <p><em>Estimated time: ~25 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
@@ -914,8 +921,8 @@ Tip
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>))</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="wilcoxon-rank-sum-bilirubin-by-treatment-group" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="wilcoxon-rank-sum-bilirubin-by-treatment-group"><span class="header-section-number">5.5.1</span> Wilcoxon rank-sum: bilirubin by treatment group</h3>
+<section id="wilcoxon-rank-sum-bilirubin-by-treatment-group" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="wilcoxon-rank-sum-bilirubin-by-treatment-group"><span class="header-section-number">6.5.1</span> Wilcoxon rank-sum: bilirubin by treatment group</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pbc_rand <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(bili))</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -977,8 +984,8 @@ Tip
 </div>
 <p>No significant difference at baseline (median bilirubin 1.4 mg/dL, IQR: 0.8–3.2, in the D-penicillamine group vs 1.3 mg/dL, IQR: 0.725–3.6, in the placebo group; Wilcoxon rank-sum: W = 12007, p = 0.84), consistent with successful randomisation.</p>
 </section>
-<section id="kruskal-wallis-three-or-more-groups" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="kruskal-wallis-three-or-more-groups"><span class="header-section-number">5.5.2</span> Kruskal-Wallis: three or more groups</h3>
+<section id="kruskal-wallis-three-or-more-groups" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="kruskal-wallis-three-or-more-groups"><span class="header-section-number">6.5.2</span> Kruskal-Wallis: three or more groups</h3>
 <p>The Kruskal-Wallis test is the nonparametric analogue of one-way ANOVA. It tests whether at least one group differs from the others, but does not tell you which pairs differ. A significant result requires post-hoc pairwise comparisons with multiple testing correction.</p>
 <p>Does bilirubin differ across the four disease stages?</p>
 <div class="cell">
@@ -1078,8 +1085,8 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </section>
 </section>
-<section id="what-can-go-wrong" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">5.6</span> What Can Go Wrong</h2>
+<section id="what-can-go-wrong" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">6.6</span> What Can Go Wrong</h2>
 <p><em>Estimated time: ~10 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
@@ -1121,8 +1128,8 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.7</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.7</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1139,8 +1146,8 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </div>
 </div>
-<section id="exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex" class="level3" data-number="5.7.1">
-<h3 data-number="5.7.1" class="anchored" data-anchor-id="exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex"><span class="header-section-number">5.7.1</span> Exercise 1 (Guided): Wilcoxon Test for Bilirubin by Sex</h3>
+<section id="exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="exercise-1-guided-wilcoxon-test-for-bilirubin-by-sex"><span class="header-section-number">6.7.1</span> Exercise 1 (Guided): Wilcoxon Test for Bilirubin by Sex</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <p>Using <code>survival::pbc</code>, test whether bilirubin differs between male and female patients.</p>
 <ol type="1">
@@ -1217,8 +1224,8 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-kruskal-wallis-across-disease-stages" class="level3" data-number="5.7.2">
-<h3 data-number="5.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-kruskal-wallis-across-disease-stages"><span class="header-section-number">5.7.2</span> Exercise 2 (Semi-guided): Kruskal-Wallis Across Disease Stages</h3>
+<section id="exercise-2-semi-guided-kruskal-wallis-across-disease-stages" class="level3" data-number="6.7.2">
+<h3 data-number="6.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-kruskal-wallis-across-disease-stages"><span class="header-section-number">6.7.2</span> Exercise 2 (Semi-guided): Kruskal-Wallis Across Disease Stages</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
 <p>Test whether bilirubin differs across disease stages 1–4 in <code>pbc</code>.</p>
 <ol type="1">
@@ -1289,14 +1296,14 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="5.7.3">
-<h3 data-number="5.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">5.7.3</span> Exercise 3 (Open-ended)</h3>
+<section id="exercise-3-open-ended" class="level3" data-number="6.7.3">
+<h3 data-number="6.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">6.7.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes</em></p>
 <p>From your own data, find a continuous variable that is clearly non-normal (cytokine levels, viral load, cell counts, enzyme concentrations). Run both a t-test and a Wilcoxon test on the same comparison. Do they agree? If they disagree, investigate why: look at the data and identify what is driving the difference.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">5.8</span> Comprehension Check</h2>
+<section id="comprehension-check" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">6.8</span> Comprehension Check</h2>
 <p><em>Estimated time: ~10 minutes (self-test)</em></p>
 <ol type="1">
 <li>In what two situations is a nonparametric test preferred over a t-test?</li>
@@ -1328,8 +1335,8 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">5.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">6.9</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1359,8 +1366,8 @@ P value adjustment method: bonferroni </code></pre>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">5.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">6.10</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: <em>An Introduction to Medical Statistics</em>: clear chapters on nonparametric methods written for clinicians</li>
 <li><span class="citation" data-cites="Hollander-1999">Hollander and Wolfe (<a href="#ref-Hollander-1999" role="doc-biblioref">1999</a>)</span>: <em>Nonparametric Statistical Methods</em>: comprehensive reference</li>
@@ -1782,12 +1789,12 @@ Hollander, Myles, and Douglas A. Wolfe. 1999. <em>Nonparametric Statistical Meth
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/t-tests.html" class="pagination-link" aria-label="T-tests and Group Comparisons">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T-tests and Group Comparisons</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../sessions/anova.html" class="pagination-link" aria-label="ANOVA: Comparing Means Across Groups">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">ANOVA: Comparing Means Across Groups</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
