@@ -164,7 +164,14 @@ an answer.
 ------------------------------------------------------------------------
 
 ::: {.text-center}
-**Course visits**
-
-![Total visits to this course](https://basicstats.goatcounter.com/counter/TOTAL.png){fig-alt="Total visit count"}
+**Course visits:** <span id="gc-total">…</span>
 :::
+
+```{=html}
+<script>
+fetch("https://basicstats.goatcounter.com/counter/TOTAL.json")
+  .then(r => r.json())
+  .then(d => { document.getElementById("gc-total").textContent = d.count; })
+  .catch(() => { document.getElementById("gc-total").textContent = "–"; });
+</script>
+```

@@ -506,14 +506,14 @@ ul.task-list li input[type="checkbox"] {
 <p>You can work through the course week by week, or jump directly to a specific method when you need it. If you are mid-analysis and unsure which method applies, the <a href="./sessions/statistical-decision-guide.html">Statistical Decision Guide</a> is the fastest route to an answer.</p>
 <hr>
 <div class="text-center">
-<p><strong>Course visits</strong></p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://basicstats.goatcounter.com/counter/TOTAL.png" class="img-fluid figure-img" alt="Total visit count"></p>
-<figcaption>Total visits to this course</figcaption>
-</figure>
+<p><strong>Course visits:</strong> <span id="gc-total">…</span></p>
 </div>
-</div>
+<script>
+fetch("https://basicstats.goatcounter.com/counter/TOTAL.json")
+  .then(r => r.json())
+  .then(d => { document.getElementById("gc-total").textContent = d.count; })
+  .catch(() => { document.getElementById("gc-total").textContent = "–"; });
+</script>
 
 
 </section>
