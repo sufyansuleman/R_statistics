@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>21&nbsp; Clinical Research Methods – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/statistical-decision-guide.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,24 +132,24 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/clinical-research-methods.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/clinical-research-methods.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -155,7 +160,7 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -182,13 +187,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -241,13 +243,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -294,13 +293,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +319,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
@@ -356,7 +349,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -395,9 +388,9 @@ div.csl-indent {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/clinical-research-methods.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/clinical-research-methods.html"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Clinical Research Methods</span></h1>
 </div>
@@ -493,7 +486,7 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<p>If you are short on time, focus on the <code>pbc-table1</code> chunk in Example 1: even in this genuinely randomised trial, one of six baseline comparisons (age) comes out “significant” at p = 0.020 by chance. This is the session’s central lesson in one table - randomisation does not guarantee every p-value will be reassuring, and a single low p-value among several baseline comparisons is not evidence that randomisation failed.</p>
+<p>If you are short on time, focus on the <code>pbc-table1</code> chunk in Example 1: even in this genuinely randomised trial, one of five baseline comparisons (age) comes out “significant” at p = 0.020 by chance. This is the session’s central lesson in one table - randomisation does not guarantee every p-value will be reassuring, and a single low p-value among several baseline comparisons is not evidence that randomisation failed.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -655,7 +648,7 @@ Tip
 </section>
 <section id="hierarchy-of-evidence" class="level3" data-number="21.4.3">
 <h3 data-number="21.4.3" class="anchored" data-anchor-id="hierarchy-of-evidence"><span class="header-section-number">21.4.3</span> Hierarchy of Evidence</h3>
-<p>Randomised evidence sits above observational evidence because randomisation distributes confounders equally across groups. However, observational designs are essential for: - Rare diseases (small RCT is underpowered) - Long-term outcomes - Questions where randomisation is unethical (e.g., smoking causes cancer)</p>
+<p>Randomised evidence sits above observational evidence because randomisation balances confounders, measured and unmeasured, across groups in expectation. However, observational designs are essential for: - Rare diseases (small RCT is underpowered) - Long-term outcomes - Questions where randomisation is unethical (e.g., smoking causes cancer)</p>
 </section>
 </section>
 <section id="background-bias-in-clinical-research" class="level2" data-number="21.5">
@@ -664,7 +657,7 @@ Tip
 <section id="three-core-biases" class="level3" data-number="21.5.1">
 <h3 data-number="21.5.1" class="anchored" data-anchor-id="three-core-biases"><span class="header-section-number">21.5.1</span> Three Core Biases</h3>
 <p><strong>Selection bias</strong> occurs when study participants are not representative of the target population, or when selection into the study depends on both exposure and outcome.</p>
-<p><em>Example:</em> A hospital-based case-control study of smoking and MI; hospital controls may include more smokers (Berkson’s bias), inflating the apparent association.</p>
+<p><em>Example:</em> A hospital-based case-control study of smoking and MI. Hospital controls are often admitted with other smoking-related diseases, so they include more smokers than the general population. That makes cases and controls look more alike on smoking and <em>attenuates</em> the apparent association (biases the OR toward 1).</p>
 <p><strong>Information bias</strong> arises from systematic errors in measuring exposure or outcome.</p>
 <p><em>Types:</em> - <strong>Recall bias:</strong> Cases remember exposures more vividly than controls (common in case-control studies) - <strong>Misclassification:</strong> Non-differential (random, attenuates association) vs differential (one group mismeasured, can bias any direction)</p>
 <p><strong>Confounding</strong> occurs when a variable is associated with both the exposure and outcome, and is not on the causal pathway.</p>
@@ -701,7 +694,7 @@ Tip
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before running <code>pbc-table1</code>, remind learners that <code>survival::pbc</code> is from a genuinely <em>randomised</em> trial - so on average, baseline characteristics should be balanced across treatment arms by design. Ask: if you compute six p-values comparing baseline characteristics between two randomly assigned groups, each truly equal in the population, what is the chance that at least one of those six p-values is below 0.05, just by chance? (Answer: roughly 1 - 0.95^6 ≈ 26%.) Keep this in mind when the table appears.</p>
+<p>Before running <code>pbc-table1</code>, remind learners that <code>survival::pbc</code> is from a genuinely <em>randomised</em> trial - so on average, baseline characteristics should be balanced across treatment arms by design. Ask: if you compute five p-values comparing baseline characteristics between two randomly assigned groups, each truly equal in the population, what is the chance that at least one of those five p-values is below 0.05, just by chance? (Answer: if the five tests were independent, 1 - 0.95^5 ≈ 23%, roughly 1 in 4 or 5.) Point out that this is an illustrative approximation: the tests here are not independent (bilirubin, albumin and histologic stage all reflect disease severity), so the true figure differs, and with positively correlated tests it is usually somewhat lower. The teaching point does not depend on the exact number: test enough baseline variables and some will look “significant” by chance. Keep this in mind when the table appears.</p>
 </div>
 </div>
 </div>
@@ -720,42 +713,43 @@ Tip
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Table 1: baseline characteristics by treatment group</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>pbc_clean <span class="sc">%&gt;%</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(trt_label, age, sex, bili, albumin, stage, status_bin) <span class="sc">%&gt;%</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>(</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">by       =</span> trt_label,</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">label    =</span> <span class="fu">list</span>(</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      age        <span class="sc">~</span> <span class="st">"Age (years)"</span>,</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      sex        <span class="sc">~</span> <span class="st">"Sex"</span>,</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>      bili       <span class="sc">~</span> <span class="st">"Serum bilirubin (mg/dL)"</span>,</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      albumin    <span class="sc">~</span> <span class="st">"Albumin (g/dL)"</span>,</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      stage      <span class="sc">~</span> <span class="st">"Histologic stage"</span>,</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      status_bin <span class="sc">~</span> <span class="st">"Died during follow-up"</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="fu">list</span>(</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">all_continuous</span>()  <span class="sc">~</span> <span class="st">"{mean} ({sd})"</span>,</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="fu">all_categorical</span>() <span class="sc">~</span> <span class="st">"{n} ({p}%)"</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_p</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Baseline variables only. Death is an outcome measured after</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># randomisation, so it does not belong in a baseline table.</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(trt_label, age, sex, bili, albumin, stage) <span class="sc">%&gt;%</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>(</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">by       =</span> trt_label,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">label    =</span> <span class="fu">list</span>(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>      age        <span class="sc">~</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      sex        <span class="sc">~</span> <span class="st">"Sex"</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      bili       <span class="sc">~</span> <span class="st">"Serum bilirubin (mg/dL)"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      albumin    <span class="sc">~</span> <span class="st">"Albumin (g/dL)"</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>      stage      <span class="sc">~</span> <span class="st">"Histologic stage"</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">statistic =</span> <span class="fu">list</span>(</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="fu">all_continuous</span>()  <span class="sc">~</span> <span class="st">"{mean} ({sd})"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>      <span class="fu">all_categorical</span>() <span class="sc">~</span> <span class="st">"{n} ({p}%)"</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_p</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="dlmsacmbwy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dlmsacmbwy table {
+<div id="dnyrjcrkmg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dnyrjcrkmg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dlmsacmbwy thead, #dlmsacmbwy tbody, #dlmsacmbwy tfoot, #dlmsacmbwy tr, #dlmsacmbwy td, #dlmsacmbwy th {
+#dnyrjcrkmg thead, #dnyrjcrkmg tbody, #dnyrjcrkmg tfoot, #dnyrjcrkmg tr, #dnyrjcrkmg td, #dnyrjcrkmg th {
   border-style: none;
 }
 
-#dlmsacmbwy p {
+#dnyrjcrkmg p {
   margin: 0;
   padding: 0;
 }
 
-#dlmsacmbwy .gt_table {
+#dnyrjcrkmg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -781,12 +775,12 @@ Tip
   border-left-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_caption {
+#dnyrjcrkmg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dlmsacmbwy .gt_title {
+#dnyrjcrkmg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -798,7 +792,7 @@ Tip
   border-bottom-width: 0;
 }
 
-#dlmsacmbwy .gt_subtitle {
+#dnyrjcrkmg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -810,7 +804,7 @@ Tip
   border-top-width: 0;
 }
 
-#dlmsacmbwy .gt_heading {
+#dnyrjcrkmg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -822,13 +816,13 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_bottom_border {
+#dnyrjcrkmg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_col_headings {
+#dnyrjcrkmg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -843,7 +837,7 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_col_heading {
+#dnyrjcrkmg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -863,7 +857,7 @@ Tip
   overflow-x: hidden;
 }
 
-#dlmsacmbwy .gt_column_spanner_outer {
+#dnyrjcrkmg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -875,15 +869,15 @@ Tip
   padding-right: 4px;
 }
 
-#dlmsacmbwy .gt_column_spanner_outer:first-child {
+#dnyrjcrkmg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dlmsacmbwy .gt_column_spanner_outer:last-child {
+#dnyrjcrkmg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dlmsacmbwy .gt_column_spanner {
+#dnyrjcrkmg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -895,11 +889,11 @@ Tip
   width: 100%;
 }
 
-#dlmsacmbwy .gt_spanner_row {
+#dnyrjcrkmg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dlmsacmbwy .gt_group_heading {
+#dnyrjcrkmg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -925,7 +919,7 @@ Tip
   text-align: left;
 }
 
-#dlmsacmbwy .gt_empty_group_heading {
+#dnyrjcrkmg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -940,15 +934,15 @@ Tip
   vertical-align: middle;
 }
 
-#dlmsacmbwy .gt_from_md > :first-child {
+#dnyrjcrkmg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dlmsacmbwy .gt_from_md > :last-child {
+#dnyrjcrkmg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dlmsacmbwy .gt_row {
+#dnyrjcrkmg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -967,7 +961,7 @@ Tip
   overflow-x: hidden;
 }
 
-#dlmsacmbwy .gt_stub {
+#dnyrjcrkmg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -980,7 +974,7 @@ Tip
   padding-right: 5px;
 }
 
-#dlmsacmbwy .gt_stub_row_group {
+#dnyrjcrkmg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -994,15 +988,15 @@ Tip
   vertical-align: top;
 }
 
-#dlmsacmbwy .gt_row_group_first td {
+#dnyrjcrkmg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dlmsacmbwy .gt_row_group_first th {
+#dnyrjcrkmg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dlmsacmbwy .gt_summary_row {
+#dnyrjcrkmg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1012,16 +1006,16 @@ Tip
   padding-right: 5px;
 }
 
-#dlmsacmbwy .gt_first_summary_row {
+#dnyrjcrkmg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_first_summary_row.thick {
+#dnyrjcrkmg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dlmsacmbwy .gt_last_summary_row {
+#dnyrjcrkmg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1031,7 +1025,7 @@ Tip
   border-bottom-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_grand_summary_row {
+#dnyrjcrkmg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1041,7 +1035,7 @@ Tip
   padding-right: 5px;
 }
 
-#dlmsacmbwy .gt_first_grand_summary_row {
+#dnyrjcrkmg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1051,7 +1045,7 @@ Tip
   border-top-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_last_grand_summary_row_top {
+#dnyrjcrkmg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1061,11 +1055,11 @@ Tip
   border-bottom-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_striped {
+#dnyrjcrkmg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dlmsacmbwy .gt_table_body {
+#dnyrjcrkmg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1074,7 +1068,7 @@ Tip
   border-bottom-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_footnotes {
+#dnyrjcrkmg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1088,7 +1082,7 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_footnote {
+#dnyrjcrkmg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1097,7 +1091,7 @@ Tip
   padding-right: 5px;
 }
 
-#dlmsacmbwy .gt_sourcenotes {
+#dnyrjcrkmg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1111,7 +1105,7 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dlmsacmbwy .gt_sourcenote {
+#dnyrjcrkmg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1119,72 +1113,72 @@ Tip
   padding-right: 5px;
 }
 
-#dlmsacmbwy .gt_left {
+#dnyrjcrkmg .gt_left {
   text-align: left;
 }
 
-#dlmsacmbwy .gt_center {
+#dnyrjcrkmg .gt_center {
   text-align: center;
 }
 
-#dlmsacmbwy .gt_right {
+#dnyrjcrkmg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dlmsacmbwy .gt_font_normal {
+#dnyrjcrkmg .gt_font_normal {
   font-weight: normal;
 }
 
-#dlmsacmbwy .gt_font_bold {
+#dnyrjcrkmg .gt_font_bold {
   font-weight: bold;
 }
 
-#dlmsacmbwy .gt_font_italic {
+#dnyrjcrkmg .gt_font_italic {
   font-style: italic;
 }
 
-#dlmsacmbwy .gt_super {
+#dnyrjcrkmg .gt_super {
   font-size: 65%;
 }
 
-#dlmsacmbwy .gt_footnote_marks {
+#dnyrjcrkmg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dlmsacmbwy .gt_asterisk {
+#dnyrjcrkmg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dlmsacmbwy .gt_indent_1 {
+#dnyrjcrkmg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dlmsacmbwy .gt_indent_2 {
+#dnyrjcrkmg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dlmsacmbwy .gt_indent_3 {
+#dnyrjcrkmg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dlmsacmbwy .gt_indent_4 {
+#dnyrjcrkmg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dlmsacmbwy .gt_indent_5 {
+#dnyrjcrkmg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dlmsacmbwy .katex-display {
+#dnyrjcrkmg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dlmsacmbwy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dnyrjcrkmg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1283,12 +1277,6 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 <td class="gt_row gt_center" headers="p.value"><br>
 </td>
 </tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="label" style="font-weight: bold">Died during follow-up</td>
-<td class="gt_row gt_center" headers="stat_1">65 (41%)</td>
-<td class="gt_row gt_center" headers="stat_2">60 (39%)</td>
-<td class="gt_row gt_center" headers="p.value">0.7</td>
-</tr>
 </tbody><tfoot>
 <tr class="gt_footnotes odd">
 <td colspan="4" class="gt_footnote"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> Mean (SD); n (%)</td>
@@ -1313,7 +1301,7 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You should see a table with six rows comparing D-penicillamine (n = 158) and Placebo (n = 154):</p>
+<p>You should see a table with five rows comparing D-penicillamine (n = 158) and Placebo (n = 154):</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1354,21 +1342,17 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 <td>(distribution)</td>
 <td>0.2</td>
 </tr>
-<tr class="even">
-<td>Died during follow-up</td>
-<td>65 (41%)</td>
-<td>60 (39%)</td>
-<td>0.7</td>
-</tr>
 </tbody>
 </table>
-<p>Five of the six comparisons are comfortably non-significant (p ≥ 0.2), as expected from randomisation. The exception is <strong>age</strong> (p = 0.020): the D-penicillamine group is on average about 2 years older. As discussed in the Teacher Note, with six comparisons there is roughly a 1-in-4 chance that at least one would fall below p = 0.05 purely by chance, even with perfect randomisation. A 2-year age difference is also small in absolute terms and unlikely to be clinically meaningful on its own.</p>
-<p>This is <strong>not</strong> evidence that randomisation failed - it is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance, and exactly why the adjusted analysis below includes <code>age</code> as a covariate: adjustment can account for it regardless.</p>
+<p>Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is <strong>age</strong> (p = 0.020): the D-penicillamine group is on average about 2 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A 2-year age difference is also small in absolute terms.</p>
+<p>This is <strong>not</strong> evidence that randomisation failed. It is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance. Equally, the other non-significant p-values do not <em>prove</em> that the arms are balanced. Because every baseline difference in a randomised trial is due to chance by design, the CONSORT guideline advises against significance tests in a trial’s Table 1. We show p-values here only to make this point. In a trial report you would present the descriptive columns alone.</p>
+<p>The right question is whether an imbalance is large and on a variable that strongly predicts the outcome, not whether its p-value is below 0.05. Age is strongly prognostic in PBC, so it belongs in the adjusted model below. It would belong there even if the arms had been perfectly balanced on age. Covariates for adjustment should be chosen in advance for their prognostic value, not because a baseline test happened to flag them.</p>
 </div>
 </div>
 <section id="unadjusted-analysis" class="level3" data-number="21.6.1">
 <h3 data-number="21.6.1" class="anchored" data-anchor-id="unadjusted-analysis"><span class="header-section-number">21.6.1</span> Unadjusted Analysis</h3>
 <p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
+<p>To keep the focus on <em>adjustment</em>, we use logistic regression on “died during follow-up”. As explained in <a href="../sessions/logistic-regression.html">Logistic Regression</a>, this is a simplification. Follow-up time varies widely in PBC and transplanted patients count as survivors, so the proper analysis of these data is a Cox model (see <a href="../sessions/survival-and-time-to-event.html">Survival Analysis</a>, where the adjusted treatment HR is 0.99). The lessons about adjustment below apply equally to both.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fit_unadj <span class="ot">&lt;-</span> <span class="fu">glm</span>(status_bin <span class="sc">~</span> trt_label, <span class="at">data =</span> pbc_clean, <span class="at">family =</span> binomial)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_unadj, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
@@ -1523,10 +1507,10 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </tr>
 </tbody>
 </table>
-<p>The treatment odds ratio barely moves (0.913 → 0.819) and remains non-significant (p = 0.482) - exactly what “adjustment should not materially change the estimate” predicts for a randomised trial, <em>despite</em> the baseline age imbalance flagged above. Meanwhile, <code>age</code> itself is a highly significant predictor of death (OR = 1.05 per year, p &lt; 0.001), as is <code>bili</code> (OR = 1.40 per unit, p &lt; 0.001). Notice the familiar near-miss pattern for <code>factor(stage)4</code> (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session’s Cox model, and for the same reason: relatively few patients reach Stage 4 with an event recorded, so the estimate is imprecise (wide CI from 1.28 to 148) even though the point estimate suggests a large effect.</p>
+<p>The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, <code>age</code> itself is a highly significant predictor of death (OR = 1.05 per year, p &lt; 0.001), as is <code>bili</code> (OR = 1.40 per unit, p &lt; 0.001). Notice the familiar near-miss pattern for <code>factor(stage)4</code> (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session’s Cox model, and for the same reason: relatively few patients reach Stage 4 with an event recorded, so the estimate is imprecise (wide CI from 1.28 to 148) even though the point estimate suggests a large effect.</p>
 </div>
 </div>
-<p>Compare the treatment odds ratio before and after adjustment. In a well-randomised trial, adjustment should not materially change the estimate, but it can improve precision.</p>
+<p>Compare the treatment odds ratio before and after adjustment. In a randomised trial, adjustment is not needed to remove confounding, because randomisation already handles that. Its value is statistical efficiency: adjusting for strongly prognostic covariates increases power. How that shows up depends on the effect measure. For a mean difference in a linear model, adjustment shrinks the standard error. For an <strong>odds ratio</strong> it works differently. The odds ratio is <em>non-collapsible</em>, so adding prognostic covariates moves the estimate away from 1 even when there is no confounding at all. The adjusted (conditional) OR is a different quantity from the unadjusted (marginal) OR, and its confidence interval is often a little <em>wider</em>, even though the test of treatment gains power. Part of the shift from 0.913 to 0.819 is this non-collapsibility, not a correction for imbalance.</p>
 </section>
 </section>
 <section id="example-2-observational-study-confounding" class="level2" data-number="21.7">
@@ -1619,7 +1603,7 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </tr>
 </tbody>
 </table>
-<p>This looks like a clear, highly significant result: people who exercise have HbA1c about 0.2 mg/dL lower (p &lt; 0.001), and the confidence interval doesn’t come close to including zero. If you stopped here, you would conclude that exercise reduces HbA1c.</p>
+<p>This looks like a clear, highly significant result: people who exercise have HbA1c about 0.2 percentage points lower (p &lt; 0.001), and the confidence interval doesn’t come close to including zero. If you stopped here, you would conclude that exercise reduces HbA1c.</p>
 </div>
 </div>
 <div class="cell">
@@ -1715,7 +1699,7 @@ Warning
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Immortal time bias</strong> In retrospective cohort studies, if patients must survive long enough to receive a treatment, the treatment group has immortal follow-up time before exposure begins. Ignoring this biases results in favour of the treated group.</p>
-<p><strong>Collider bias</strong> Adjusting for a variable on the causal pathway (a collider) can open a spurious association between exposure and outcome. See <a href="../sessions/causal-inference.html">Causal Inference</a> for a worked example.</p>
+<p><strong>Collider bias</strong> Adjusting for (or selecting on) a variable that is a common <em>effect</em> of the exposure and the outcome, or of their causes (a collider), can open a spurious association between exposure and outcome. (A variable <em>on</em> the causal pathway is a mediator, a different problem; see below.) See <a href="../sessions/causal-inference.html">Causal Inference</a> for a worked example.</p>
 <p><strong>Ecological fallacy</strong> Associations observed at the group level (e.g., country-level sodium intake and stroke mortality) do not necessarily hold at the individual level.</p>
 <p><strong>Over-adjusting for intermediates</strong> Adjusting for a mediator (a variable on the causal pathway from exposure to outcome) removes the effect you are trying to estimate. For example, adjusting for BMI when studying the effect of a dietary intervention on diabetes.</p>
 </div>
@@ -2378,7 +2362,7 @@ N = 59<span class="gt_footnote_marks" style="white-space:nowrap;font-style:itali
 5 lwt            0.988    0.974     0.999 0.0498 </code></pre>
 </div>
 </div>
-<p><strong>Real output.</strong> The Table 1 for <code>birthwt</code> shows genuine baseline imbalance between birth-weight groups - unlike the chance Age imbalance in Example 1, these differences reflect real associations in observational data: <code>smoke</code> (p = 0.026), <code>race</code> (p = 0.082), <code>lwt</code> (p = 0.013), and <code>age</code> (p = 0.2, not significant).</p>
+<p><strong>Real output.</strong> The Table 1 for <code>birthwt</code> shows genuine differences between birth-weight groups - unlike the chance Age imbalance in Example 1, these reflect real associations in observational data: <code>smoke</code> (p = 0.026), <code>race</code> (p = 0.082), <code>lwt</code> (p = 0.013), and <code>age</code> (p = 0.2, not significant). Note what this table can and cannot show. Because it is split by the <em>outcome</em>, it shows which variables are associated with low birth weight. A confounder of the smoking effect must also be associated with the <em>exposure</em>, smoking. To see that, tabulate the covariates by smoking status (<code>tbl_summary(by = smoke)</code>).</p>
 <p>The unadjusted model gives <code>smokeSmoker</code> OR = 2.02 (95% CI 1.08-3.80, p = 0.0276) - smokers appear roughly twice as likely to have a low-birth-weight baby. After adjusting for age, race, and maternal weight, the picture is:</p>
 <table class="caption-top table">
 <thead>
@@ -2428,7 +2412,7 @@ N = 59<span class="gt_footnote_marks" style="white-space:nowrap;font-style:itali
 </tr>
 </tbody>
 </table>
-<p>The smoking odds ratio <em>increases</em> after adjustment (2.02 -&gt; 2.87), the opposite of the typical “confounding toward the null” pattern in Example 2’s <code>confounding-sim</code>/<code>confounding-adjusted</code> pair. This is <strong>negative confounding</strong> (or “confounding masking”): smokers in this sample tend to have characteristics (e.g.&nbsp;lower <code>lwt</code>, race distribution) that are themselves protective against low birth weight, so those factors were partly cancelling out smoking’s true effect in the unadjusted model. Once <code>age</code>, <code>race</code>, and <code>lwt</code> are held constant, smoking’s full effect on birth weight becomes visible - and the adjusted association is <em>more</em> significant (p = 0.00552) than the unadjusted one (p = 0.0276). The lesson generalises: adjustment can move an estimate in either direction, and “the odds ratio changed after adjustment” does not by itself tell you whether confounding was inflating or masking the true effect - you have to think about the direction of each confounder’s association with both exposure and outcome.</p>
+<p>The smoking odds ratio <em>increases</em> after adjustment (2.02 -&gt; 2.87), the opposite of the typical “confounding toward the null” pattern in Example 2’s <code>confounding-sim</code>/<code>confounding-adjusted</code> pair. This is <strong>negative confounding</strong> (or “confounding masking”). In this sample, smokers are much more often White (70% vs 38% of non-smokers), and White mothers have a lower risk of low birth weight (see the race ORs). Race was therefore partly hiding smoking’s association in the unadjusted model. Maternal weight (<code>lwt</code>) and age differ very little between smokers and non-smokers, so they contribute little. Once race (and the others) are held constant, the smoking association is stronger, and <em>more</em> significant (p = 0.00552) than unadjusted (p = 0.0276). Part of the change from 2.02 to 2.87 also reflects the non-collapsibility of odds ratios (see Example 1), not only confounding. The lesson generalises: adjustment can move an estimate in either direction, and “the odds ratio changed after adjustment” does not by itself tell you whether confounding was inflating or masking the true effect - you have to think about the direction of each confounder’s association with both exposure and outcome.</p>
 </div>
 </div>
 </div>
@@ -2554,7 +2538,7 @@ N = 59<span class="gt_footnote_marks" style="white-space:nowrap;font-style:itali
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-Grimes-Schulz-2002" class="csl-entry" role="listitem">
 Grimes, David A., and Kenneth F. Schulz. 2002. <span>“Cohort Studies: Marching Towards Outcomes.”</span> <em>Lancet</em> 359 (9303): 341–45.
 </div>
@@ -2649,7 +2633,8 @@ Szklo, Moyses, and F. Javier Nieto. 2014. <em>Epidemiology: Beyond the Basics</e
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2658,8 +2643,69 @@ Szklo, Moyses, and F. Javier Nieto. 2014. <em>Epidemiology: Beyond the Basics</e
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2673,6 +2719,7 @@ Szklo, Moyses, and F. Javier Nieto. 2014. <em>Epidemiology: Beyond the Basics</e
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2835,44 +2882,54 @@ Szklo, Moyses, and F. Javier Nieto. 2014. <em>Epidemiology: Beyond the Basics</e
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2971,7 +3028,10 @@ Szklo, Moyses, and F. Javier Nieto. 2014. <em>Epidemiology: Beyond the Basics</e
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/statistical-decision-guide.html" class="pagination-link" aria-label="Statistical Decision Guide">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></span>

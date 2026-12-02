@@ -179,10 +179,10 @@ log_bili     -0.14      0.02      -7.57   2.39e-13 ***
 | **Stars (\*\*\*)** | Shorthand: `***` = p < 0.001, `**` = p < 0.01, `*` = p < 0.05, `.` = p < 0.1 |
 
 **`Residual standard error: 0.40 on 416 degrees of freedom`**
-The typical size of a prediction error. On average, the model's albumin prediction is off by about 0.40 g/dL. Degrees of freedom = observations minus parameters estimated (418 − 2 = 416).
+The estimated SD of the residuals: the typical size of a prediction error. Individual patients' albumin values typically sit about 0.40 g/dL from the model's prediction. Degrees of freedom = observations minus parameters estimated (418 − 2 = 416).
 
 **`Multiple R-squared: 0.12`**
-Log(bilirubin) explains **about 12% of the variability** in albumin. The remaining 88% is explained by other factors not in this model.
+Log(bilirubin) explains **about 12% of the variability** in albumin. The remaining 88% is unexplained by this model: other factors, measurement error, and natural biological variation.
 
 **`Adjusted R-squared: 0.12`**
 Almost the same here because we have one predictor. It drops relative to R² if many predictors are uninformative. Prefer adjusted R² when comparing models.
@@ -535,13 +535,25 @@ peng2 %>%
 ```
 
 Run the chunk above. The pooled model gives a slope of about 86.8 g per mm
-of bill length (95% CI: 73.9 to 99.7). But the species-specific slopes are
-all noticeably *larger*: Adelie ≈ 93.7, Chinstrap ≈ 59.1, Gentoo ≈ 108 g
-per mm (all p < 0.001). Chinstrap's slope of about 59 is actually *smaller*
-than the pooled estimate. This spread of species-specific slopes around
-the pooled value -- with one species clearly out of line -- is a sign that
-species is confounding the bill-length-body-mass relationship, the same
-theme you saw with flipper length and body mass earlier in this session.
+of bill length (95% CI: 73.9 to 99.7). The species-specific slopes are
+Adelie ≈ 93.7, Chinstrap ≈ 59.1, and Gentoo ≈ 108 g per mm (all
+p < 0.001): two are larger than the pooled slope and one is smaller.
+
+Two different things are going on here, and it is worth keeping them
+apart:
+
+- **Confounding by species.** Species differ in both bill length and
+  body mass. The pooled slope therefore mixes the within-species
+  relationship with between-species differences, and need not equal the
+  within-species slope. Adjusting for species (`+ species` in a multiple
+  regression) addresses this.
+- **Effect modification (interaction).** The slopes themselves seem to
+  differ between species (59 vs 94 vs 108). That is not confounding. It
+  means the bill-length effect *depends on* species, which you would
+  model with a `bill_length_mm * species` interaction and test formally
+  before claiming the slopes differ.
+
+The [multiple regression](multiple-regression.qmd) session covers both.
 :::
 
 ### Exercise 3 (Open-ended)
@@ -565,7 +577,7 @@ In your own research, identify a continuous outcome and a single continuous pred
 ### Answers
 
 1. For every one-unit increase in log(bilirubin) (roughly a 2.7-fold increase in bilirubin on the original scale), albumin is expected to be 0.14 g/dL lower, on average.
-2. A heavy right tail means large positive residuals occur more often than expected under normality. For inference (CIs, p-values), mild non-normality is acceptable with large samples (Central Limit Theorem). For severe non-normality, try a log-transformation of the outcome or use robust standard errors.
+2. A heavy right tail means large positive residuals occur more often than expected under normality. For inference (CIs, p-values), mild non-normality is acceptable with large samples (Central Limit Theorem). For severe non-normality, especially in small samples, try a log-transformation of the outcome or bootstrap the CIs. (Robust "sandwich" standard errors fix unequal variance, not non-normality.) Also check whether a few outliers are causing the tail.
 3. R² = 0.05 means the predictor explains 5% of the outcome's variability. Whether this is "useful" depends on context. In complex biological systems, a single biomarker explaining even 5% of variance may be scientifically meaningful. The slope and CI are more informative than R² alone.
 4. No. Bilirubin = 80 mg/dL is well outside the range of the data used to fit the model (max = 28). Extrapolation is unreliable; the linear relationship may not hold at extreme values.
 5. The intercept is the predicted albumin when log(bilirubin) = 0, i.e., when bilirubin = 1 mg/dL. If few patients have bilirubin near 1 mg/dL, the intercept is an extrapolation with high uncertainty and limited clinical meaning.

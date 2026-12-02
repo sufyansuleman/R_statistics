@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>18&nbsp; Causal Inference – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/survival-and-time-to-event.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,12 +132,12 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -163,17 +168,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,7 +189,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -211,13 +216,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -270,13 +272,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +322,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -352,13 +348,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
@@ -385,7 +378,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -418,9 +411,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/causal-inference.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></h1>
 </div>
@@ -579,7 +572,7 @@ Tip
 <p>For each individual <span class="math inline">\(i\)</span>, define: - <span class="math inline">\(Y_i(1)\)</span>: the outcome if they receive treatment - <span class="math inline">\(Y_i(0)\)</span>: the outcome if they do not</p>
 <p>The <strong>individual causal effect</strong> is <span class="math inline">\(Y_i(1) - Y_i(0)\)</span>, but we can only ever observe one of these (the <strong>fundamental problem of causal inference</strong>). We estimate the <strong>average treatment effect (ATE)</strong>:</p>
 <p><span class="math display">\[ATE = E[Y(1) - Y(0)]\]</span></p>
-<p>In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders, so the observed difference in means estimates the ATE. In observational data, we must adjust for confounders, but we need to know <em>which</em> variables to adjust for.</p>
+<p>In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders <em>in expectation</em> (any single trial has chance imbalances), so the observed difference in means is an unbiased estimate of the ATE. In observational data, we must adjust for confounders, but we need to know <em>which</em> variables to adjust for.</p>
 </section>
 <section id="directed-acyclic-graphs-dags" class="level3" data-number="18.4.2">
 <h3 data-number="18.4.2" class="anchored" data-anchor-id="directed-acyclic-graphs-dags"><span class="header-section-number">18.4.2</span> Directed Acyclic Graphs (DAGs)</h3>
@@ -707,7 +700,8 @@ Tip
 <div class="callout-body-container callout-body">
 <p>You should see:</p>
 <pre><code>{ stage }</code></pre>
-<p><code>dagitty</code> agrees with the visual reasoning: <code>stage</code> is the only variable you need to adjust for. <code>protime</code> does not need to be in the adjustment set - it lies on a path from <code>stage</code> to <code>albumin</code> that does not create a backdoor path from <code>bili</code>, so adjusting for it would not be necessary (and, depending on the question, could even be harmful - see the next section).</p>
+<p><code>dagitty</code> agrees with the visual reasoning: <code>stage</code> is the only variable you need to adjust for. <code>protime</code> does not need to be in the adjustment set. It is not on any path from <code>bili</code> to <code>albumin</code>, so in <em>this</em> DAG adjusting for it is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if <code>protime</code> were a <em>mediator</em> of the bilirubin effect, as in the next section.</p>
+<p>A caveat on the example itself: this DAG is a teaching device. Biologically, bilirubin and albumin are both <em>markers</em> of liver damage, and bilirubin does not plausibly cause albumin to fall. A more realistic DAG would have an unmeasured “liver dysfunction” node causing both. Drawing that DAG would show immediately that no adjustment set can identify a causal effect of <code>bili</code> on <code>albumin</code>, because there probably is none to identify. Drawing the DAG honestly is often the most valuable step.</p>
 </div>
 </div>
 <p>The backdoor criterion says: block all non-causal paths from <code>bili</code> to <code>albumin</code>. In this DAG, <code>stage</code> is a common cause (confounder) - it opens a backdoor path. Adjusting for <code>stage</code> closes this path.</p>
@@ -790,7 +784,7 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 </div>
 </div>
 <p>Restricting to low BMI (conditioning on the collider) creates a spurious negative correlation between exercise and diet. This is <strong>collider bias</strong> - conditioning on a common <em>effect</em> of two variables induces an association between them.</p>
-<p><strong>Practical example:</strong> In a study of ICU patients, restricting the sample to those admitted to ICU (a collider of severe illness and random events) can make risk factors appear protective; this is Berkson’s paradox.</p>
+<p><strong>Practical example:</strong> Admission to hospital can be caused by the exposure you are studying <em>and</em> by other diseases. Restricting a study to hospitalised patients conditions on that common effect. It can create spurious associations, for example making the exposure appear to protect against other diseases. This is Berkson’s paradox.</p>
 </section>
 </section>
 <section id="example-2-propensity-score-analysis" class="level2" data-number="18.6">
@@ -808,7 +802,7 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The <code>survival::pbc</code> data come from a randomised trial, so treatment assignment should already be close to balanced on measured covariates. Ask learners to predict, before running <code>iptw</code>: do they expect the IPTW-adjusted estimate of the effect of <code>trt_d</code> on <code>albumin</code> to differ much from a simple unadjusted comparison? And how might this connect to the log-rank test result from the <a href="../sessions/survival-and-time-to-event.html">Survival and Time-to-Event</a> session, which found no significant difference in survival between treatment arms (p = 0.7)?</p>
+<p>The <code>survival::pbc</code> data come from a randomised trial, so treatment assignment should already be close to balanced on measured covariates. (In a real RCT the propensity score is <em>known</em>, 0.5, so estimating it is purely a teaching exercise here.) Ask learners to predict, before running <code>iptw</code>: do they expect the IPTW-weighted hazard ratio for <code>trt_d</code> to differ much from the unweighted one? And how might this connect to the log-rank test result from the <a href="../sessions/survival-and-time-to-event.html">Survival and Time-to-Event</a> session, which found no significant difference in survival between treatment arms (p = 0.7)?</p>
 </div>
 </div>
 </div>
@@ -870,14 +864,31 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(albumin <span class="sc">~</span> trt_d, <span class="at">data =</span> pbc, <span class="at">weights =</span> ipw) <span class="sc">%&gt;%</span></span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pbc<span class="sc">$</span>ipw)   <span class="co"># check for extreme weights</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 7
-  term        estimate std.error statistic   p.value conf.low conf.high
-  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)  3.52       0.0340  104.     1.80e-242   3.45      3.58  
-2 trt_d        0.00322    0.0479    0.0673 9.46e-  1  -0.0910    0.0975</code></pre>
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.193   1.685   1.931   1.995   2.219   3.636 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Outcome: death during follow-up (status == 2), analysed as time-to-event.</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: the outcome must be measured AFTER treatment. Albumin, bilirubin</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># etc. in pbc are baseline values, so they are covariates, not outcomes.</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">died =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>))</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>cox_unw  <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(survival<span class="sc">::</span><span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt_d, <span class="at">data =</span> pbc)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>cox_iptw <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(survival<span class="sc">::</span><span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt_d, <span class="at">data =</span> pbc,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>                            <span class="at">weights =</span> ipw, <span class="at">robust =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(cox_unw,  <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Unweighted"</span>),</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(cox_iptw, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"IPTW (robust SE)"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 5
+  model            estimate conf.low conf.high p.value
+  &lt;chr&gt;               &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1 Unweighted           1.06    0.745      1.50   0.749
+2 IPTW (robust SE)     1.10    0.766      1.57   0.616</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -890,53 +901,35 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You should see (rounded):</p>
+<p>You should see weights ranging from about 1.2 to 3.6 (no extreme values), and (rounded):</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 8%">
-<col style="width: 14%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 13%">
-<col style="width: 14%">
-<col style="width: 16%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>term</th>
-<th>estimate</th>
-<th>std.error</th>
-<th>statistic</th>
-<th>p.value</th>
-<th>conf.low</th>
-<th>conf.high</th>
+<th>model</th>
+<th>HR (D-pen vs placebo)</th>
+<th>95% CI</th>
+<th>p-value</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>(Intercept)</td>
-<td>3.52</td>
-<td>0.0340</td>
-<td>104</td>
-<td>&lt;0.001</td>
-<td>3.45</td>
-<td>3.58</td>
+<td>Unweighted</td>
+<td>1.06</td>
+<td>0.75–1.50</td>
+<td>0.75</td>
 </tr>
 <tr class="even">
-<td>trt_d</td>
-<td>0.00322</td>
-<td>0.0479</td>
-<td>0.0673</td>
-<td>0.946</td>
-<td>-0.0910</td>
-<td>0.0975</td>
+<td>IPTW (robust SE)</td>
+<td>1.10</td>
+<td>0.77–1.57</td>
+<td>0.62</td>
 </tr>
 </tbody>
 </table>
-<p>After IPTW adjustment, the estimated effect of D-penicillamine versus placebo on albumin is essentially zero (0.003 g/dL, 95% CI -0.09 to 0.10, p = 0.946). This matches the prediction from the Teacher Note: since <code>pbc</code> comes from a randomised trial, treatment groups were already well-balanced before weighting, and the log-rank test in the <a href="../sessions/survival-and-time-to-event.html">Survival and Time-to-Event</a> session likewise found no significant survival difference between arms (p = 0.7). Two different outcomes (albumin and survival), two different methods (IPTW-weighted regression and the log-rank test), and the same conclusion: this trial found no detectable benefit of D-penicillamine.</p>
+<p>Weighting barely moves the estimate. This matches the prediction from the Teacher Note: <code>pbc</code> comes from a randomised trial, so the arms were already balanced in expectation, and there was little confounding for the weights to remove. Both analyses agree with the log-rank test in <a href="../sessions/survival-and-time-to-event.html">Survival and Time-to-Event</a> (p = 0.7): no evidence that D-penicillamine affects survival, with a CI compatible with anything from a modest benefit to a moderate harm.</p>
 </div>
 </div>
-<p>IPTW creates a pseudo-population in which treatment assignment is independent of confounders. The weighted outcome difference estimates the ATE.</p>
+<p>IPTW creates a pseudo-population in which treatment assignment is independent of the <em>measured</em> confounders. The weighted comparison then estimates the ATE, provided there is no unmeasured confounding and positivity holds. Two technical points. First, use <strong>robust (sandwich) standard errors</strong> with IPTW (<code>robust = TRUE</code> here, or the <code>survey</code> / <code>WeightIt</code> packages). Ordinary model SEs treat the weights as fixed and are wrong. Second, the outcome must occur <em>after</em> treatment. A baseline variable can never be an outcome of a treatment given later, and a variable used to build the propensity score cannot also be the outcome.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -965,7 +958,7 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 <p><em>Estimated time: ~10 minutes (Reading)</em></p>
 <p><strong>Adjusting for everything.</strong> Adding all available variables to a regression model is not “conservative”: it can introduce collider bias if any of those variables is a collider. Always draw a DAG before deciding what to adjust for.</p>
 <p><strong>Over-adjusting for mediators.</strong> If you adjust for a mediator, you estimate the direct effect of exposure on outcome. This is only correct if your research question specifically asks about the direct effect. For most aetiological questions, you want the total effect, which means <em>not</em> adjusting for mediators.</p>
-<p><strong>Confusing statistical control with causal identification.</strong> A regression coefficient “adjusted for X” does not automatically equal the causal effect. The causal interpretation requires the DAG-based assumptions to hold: no unmeasured confounders, correct functional form, no measurement error in confounders.</p>
+<p><strong>Confusing statistical control with causal identification.</strong> A regression coefficient “adjusted for X” does not automatically equal the causal effect. The causal interpretation requires the DAG-based assumptions to hold: no unmeasured confounders, positivity (every type of patient could have received either level of exposure), correct functional form, and no important measurement error in confounders.</p>
 <p><strong>Positivity violations in propensity score methods.</strong> If some patient subgroups always or never receive treatment, inverse probability weights become extreme or undefined. Trim weights or restrict the analysis to the region of common support.</p>
 </div>
 </div>
@@ -1010,22 +1003,22 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>dag_ex <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; albumin</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; bili</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; died</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="st">  albumin -&gt; died</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; albumin</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; died</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>dagitty<span class="sc">::</span><span class="fu">adjustmentSets</span>(dag_ex, <span class="at">exposure =</span> <span class="st">"stage"</span>, <span class="at">outcome =</span> <span class="st">"died"</span>,</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>                         <span class="at">effect =</span> <span class="st">"total"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dag_ex <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; albumin</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; bili</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; died</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="st">  albumin -&gt; died</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; albumin</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; died</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>dagitty<span class="sc">::</span><span class="fu">adjustmentSets</span>(dag_ex, <span class="at">exposure =</span> <span class="st">"stage"</span>, <span class="at">outcome =</span> <span class="st">"died"</span>,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                         <span class="at">effect =</span> <span class="st">"total"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> {}</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># albumin is a mediator (stage -&gt; albumin -&gt; died)</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># adjusting for albumin would block part of the total effect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># albumin is a mediator (stage -&gt; albumin -&gt; died)</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># adjusting for albumin would block part of the total effect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>adjustmentSets()</code> returns <code>{}</code> - an empty set, meaning you should adjust for nothing to estimate the total effect of <code>stage</code> on <code>died</code>. <code>albumin</code> is a <strong>mediator</strong>: it lies on the causal pathway <code>stage -&gt; albumin -&gt; died</code>. Adjusting for it would block part of the very effect we want to measure, biasing the total-effect estimate toward zero. <code>bili</code> is also a mediator here (<code>stage -&gt; bili -&gt; albumin -&gt; died</code> and <code>stage -&gt; bili -&gt; died</code>), so it too should be left out of the adjustment set for a total-effect analysis.</p>
 </div>
@@ -1053,23 +1046,23 @@ r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw SMD</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>smd <span class="ot">&lt;-</span> <span class="cf">function</span>(x, treat) {</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">mean</span>(x[treat <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(x[treat <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="fu">var</span>(x[treat <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">+</span> <span class="fu">var</span>(x[treat <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  d <span class="sc">/</span> s</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Raw SMD log_bili:"</span>, <span class="fu">round</span>(<span class="fu">smd</span>(pbc<span class="sc">$</span>log_bili, pbc<span class="sc">$</span>trt_d), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw SMD</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>smd <span class="ot">&lt;-</span> <span class="cf">function</span>(x, treat) {</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">mean</span>(x[treat <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(x[treat <span class="sc">==</span> <span class="dv">0</span>])</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="fu">var</span>(x[treat <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">+</span> <span class="fu">var</span>(x[treat <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  d <span class="sc">/</span> s</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Raw SMD log_bili:"</span>, <span class="fu">round</span>(<span class="fu">smd</span>(pbc<span class="sc">$</span>log_bili, pbc<span class="sc">$</span>trt_d), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Raw SMD log_bili: -0.074 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Weighted SMD (using IPTW)</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>wt_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, w) <span class="fu">sum</span>(x <span class="sc">*</span> w) <span class="sc">/</span> <span class="fu">sum</span>(w)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>w1 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>ipw[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">1</span>]; x1 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>log_bili[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">1</span>]</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>w0 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>ipw[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">0</span>]; x0 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>log_bili[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">0</span>]</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Weighted SMD log_bili:"</span>, <span class="fu">round</span>((<span class="fu">wt_mean</span>(x1, w1) <span class="sc">-</span> <span class="fu">wt_mean</span>(x0, w0)) <span class="sc">/</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>((<span class="fu">var</span>(x1) <span class="sc">+</span> <span class="fu">var</span>(x0)) <span class="sc">/</span> <span class="dv">2</span>), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Weighted SMD (using IPTW)</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>wt_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, w) <span class="fu">sum</span>(x <span class="sc">*</span> w) <span class="sc">/</span> <span class="fu">sum</span>(w)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>w1 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>ipw[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">1</span>]; x1 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>log_bili[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">1</span>]</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>w0 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>ipw[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">0</span>]; x0 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>log_bili[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">0</span>]</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Weighted SMD log_bili:"</span>, <span class="fu">round</span>((<span class="fu">wt_mean</span>(x1, w1) <span class="sc">-</span> <span class="fu">wt_mean</span>(x0, w0)) <span class="sc">/</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>((<span class="fu">var</span>(x1) <span class="sc">+</span> <span class="fu">var</span>(x0)) <span class="sc">/</span> <span class="dv">2</span>), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Weighted SMD log_bili: -0.011 </code></pre>
 </div>
@@ -1142,7 +1135,7 @@ Weighted SMD log_bili: -0.011</code></pre>
 <p>“After adjustment for [list covariates from DAG], the association between [exposure] and [outcome] was [direction and magnitude]: adjusted OR = X.XX (95% CI: L.LL-U.UU, p = .YYY). The unadjusted association was OR = X.XX, suggesting [direction] confounding by [confounder(s)].”</p>
 </blockquote>
 <p><strong>Always report:</strong> - What confounders were adjusted for, and how they were identified (ideally via a DAG) - Both unadjusted and adjusted estimates (so readers can see the direction of confounding) - That mediators and colliders were <em>not</em> adjusted for (if relevant)</p>
-<p><strong>Common reporting errors:</strong> - Adjusting for all available covariates regardless of causal structure: this can introduce collider bias - Adjusting for mediators on the causal path: this blocks the effect you are trying to estimate - Describing a result as “causal” when it is observational without instrumental variable or experimental design</p>
+<p><strong>Common reporting errors:</strong> - Adjusting for all available covariates regardless of causal structure: this can introduce collider bias - Adjusting for mediators on the causal path: this blocks the effect you are trying to estimate - Describing an observational result as “causal” without stating the assumptions this requires (no unmeasured confounding, positivity, correct model) and discussing how plausible they are</p>
 </div>
 </div>
 </section>
@@ -1156,7 +1149,7 @@ Weighted SMD log_bili: -0.011</code></pre>
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-Hernan-2023" class="csl-entry" role="listitem">
 Hernan, Miguel A., and James M. Robins. 2023. <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC. <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/</a>.
 </div>
@@ -1248,7 +1241,8 @@ VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Med
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1257,8 +1251,69 @@ VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Med
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1272,6 +1327,7 @@ VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Med
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1434,44 +1490,54 @@ VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Med
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1570,7 +1636,10 @@ VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Med
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/survival-and-time-to-event.html" class="pagination-link" aria-label="Survival Analysis and Time-to-Event Data">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Data</span></span>

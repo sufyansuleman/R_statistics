@@ -151,6 +151,8 @@ pbc <- survival::pbc %>%
 ### Run It Yourself
 
 This chunk produces no printed output, but it does important work. Run `nrow(pbc)` afterwards: you should get **312**, not 418. The `filter(!is.na(trt))` step removes 106 patients who were enrolled in an observational follow-up registry without a randomised treatment assignment. Every analysis below (KM curves, log-rank test, Cox models) uses this 312-patient trial subset.
+
+Note also how the event is defined: `died = 1` for death (`status == 2`). Patients who received a **liver transplant** (`status == 1`) are treated as *censored* at the time of transplant. For the Cox model this is a reasonable choice. It estimates the *cause-specific* hazard of death without transplant. But transplant is really a competing event, so "1 − KM survival" slightly overstates the probability of death (see "Competing risks" in What Can Go Wrong below).
 :::
 
 ### Kaplan-Meier Survival Curves
@@ -221,7 +223,7 @@ km_trt
 ::: {.callout-tip}
 ### Run It Yourself
 
-You should see median survival of **3282 days** (95% CI: 2583--NA) for D-penicillamine and **3428 days** (95% CI: 3090--NA) for Placebo -- about 9 years in both groups, with overlapping confidence intervals (consistent with the log-rank result above). The upper CI is `NA` for both groups because the survival curve never drops back down to the lower bound needed to compute it within the follow-up period: not every quantity you might want is always estimable from the available data.
+You should see median survival of **3282 days** (95% CI: 2583--NA) for D-penicillamine and **3428 days** (95% CI: 3090--NA) for Placebo -- about 9 years in both groups, with overlapping confidence intervals (consistent with the log-rank result above). The upper CI limit is `NA` for both groups. It is the time at which the *upper* confidence band of the survival curve drops below 0.5, and within the follow-up period that never happens. Not every quantity you might want is estimable from the available data.
 :::
 
 The median survival is the time at which $S(t) = 0.5$. If the curve does not drop below 0.5, the median is not reached within the study period.
@@ -257,7 +259,7 @@ You should get a 3-row tibble:
 | log_bili | 2.96 | 2.47--3.55 | 2.99e-31 |
 | albumin | 0.166 | 0.110--0.250 | 9.85e-18 |
 
-`trtPlacebo`'s HR is close to 1 with a wide, non-significant CI -- the Cox model agrees with the log-rank test that treatment has essentially no effect. `log_bili` and `albumin`, by contrast, have astronomically small p-values: each is, on its own, a very strong predictor of mortality. This is expected -- bilirubin and albumin are direct markers of liver function.
+`trtPlacebo`'s HR is close to 1 with a non-significant CI -- the Cox model agrees with the log-rank test that there is no evidence of a treatment effect. Note that the CI (0.67 to 1.34) is still compatible with a moderate benefit or harm in either direction, so "no evidence of an effect" is the accurate phrase, not "no effect". `log_bili` and `albumin`, by contrast, have astronomically small p-values: each is, on its own, a very strong predictor of mortality. This is expected -- bilirubin and albumin are direct markers of liver function.
 :::
 
 #### Multivariable Cox Model
@@ -301,7 +303,7 @@ The `cox_full` table should have 7 rows:
 - **trt:** `trtPlacebo` has HR = 0.994 (95% CI 0.696--1.42, p = 0.975) -- still indistinguishable from 1 once bilirubin, albumin, prothrombin time, and stage are accounted for. Treatment assignment adds nothing once disease severity is in the model, consistent with the log-rank test and univariable models above.
 - **log_bili:** HR = 2.30 (95% CI 1.88--2.82, p < 0.001). Each one-unit increase in log(bilirubin) -- a roughly 2.7-fold increase in bilirubin on the original scale -- multiplies the hazard of death by about 2.3, i.e. a 130% higher hazard, after adjusting for the other predictors.
 - **albumin:** HR = 0.365 (95% CI 0.23--0.581, p < 0.001). Each 1 g/dL increase in albumin is associated with a 63.5% *lower* hazard (HR < 1, protective), after adjustment.
-- **log_proto:** HR = 48.6 (95% CI 5.27--448, p = 0.001). This HR looks enormous, but `protime` (prothrombin time) varies over a very narrow range in this data, so a full one-unit change in `log_proto` represents a large relative change in clotting time. Large HRs for log-transformed lab values with a narrow range are common -- always check the range of the original variable before reacting to the size of the HR.
+- **log_proto:** HR = 48.6 (95% CI 5.27--448, p = 0.001). This HR looks enormous, but `protime` (prothrombin time) varies over a very narrow range in this data, so a full one-unit change in `log_proto` represents a large relative change in clotting time. Large HRs for log-transformed lab values with a narrow range are common -- always check the range of the original variable before reacting to the size of the HR. Rescaled to a realistic change, a 10% longer prothrombin time, the HR is $1.1^{\ln 48.6} \approx 1.45$ (95% CI about 1.17 to 1.79): a strong, sensible effect (see the same issue in [Logistic Regression](logistic-regression.qmd)).
 - **stageStage 4:** HR = 7.03 (95% CI 0.947--52.1, p = 0.057). The point estimate suggests roughly 7 times the hazard of Stage 1 patients after adjustment, but the confidence interval includes 1 and the p-value sits just above the conventional 0.05 threshold. With only 16 Stage 1 patients (and just 1 death among them), this comparison is imprecise -- "not quite significant" here reflects limited data for Stage 1 as much as a weak effect.
 
 Note that the HR is **not** the same as an odds ratio or a relative risk. See the [Logistic Regression](logistic-regression.qmd) session for the OR comparison.
@@ -404,7 +406,7 @@ You should get a 3-row tibble:
 | ulcerationYes | 2.56 | 1.35--4.83 | 0.00379 |
 | sexMale | 1.46 | 0.862--2.49 | 0.159 |
 
-Both `log_thick` (each unit increase in log(tumour thickness) more than doubles the hazard... well, multiplies it by 1.78) and `ulcerationYes` (an ulcerated tumour roughly 2.6 times the hazard of a non-ulcerated one of the same thickness and sex) are significant after mutual adjustment. `sexMale` has HR > 1 (men have higher point-estimate risk) but the CI crosses 1 -- not significant here, though sex differences in melanoma outcomes are reported elsewhere in the literature with larger samples.
+Both `log_thick` (each unit increase in log(tumour thickness), i.e. a 2.7-fold thicker tumour, multiplies the hazard by 1.78) and `ulcerationYes` (an ulcerated tumour roughly 2.6 times the hazard of a non-ulcerated one of the same thickness and sex) are significant after mutual adjustment. `sexMale` has HR > 1 (men have higher point-estimate risk) but the CI crosses 1 -- not significant here, though sex differences in melanoma outcomes are reported elsewhere in the literature with larger samples.
 :::
 
 ::: {.callout-note}
@@ -434,7 +436,7 @@ Cox models assume constant hazard ratios over time. If treatment benefit wanes o
 If covariates are recorded after study entry (e.g., "did the patient receive surgery?"), misclassifying the period before surgery as exposed creates an artificial survival advantage. Use landmark analysis or time-varying covariates to address this.
 
 **Competing risks.**
-If patients can die from liver disease *or* be transplanted, transplant is a competing risk for death. Treating transplant as censoring overestimates the probability of disease death. Use the `cmprsk` or `tidycmprsk` package for competing risks analysis.
+If patients can die from liver disease *or* be transplanted, transplant is a competing risk for death. If you treat transplant as censoring, the Kaplan-Meier "1 − survival" curve overestimates the probability of death, because it implicitly assumes transplanted patients could still die later as if never transplanted. For the *probability* of an event in the presence of competing events, estimate cumulative incidence functions (`tidycmprsk::cuminc()`). For *aetiological* questions about risk factors, a cause-specific Cox model (treating the competing event as censoring) remains valid. For prediction of absolute risk, use the Fine-Gray model.
 :::
 
 ## Exercises
@@ -502,7 +504,7 @@ AIC(m1, m2, m3)
 cox.zph(m3)
 ```
 
-The `log_thick` HR drops from **2.28** (model 1, p ≈ 1.07e-7) to **1.84** (model 2, p = 0.00052) once `ulceration` is added -- thickness and ulceration are correlated (thicker tumours are more likely to be ulcerated), so part of what looked like a thickness effect was really an ulceration effect. Adding `sex` barely moves it further, to **1.78** (model 3, p = 0.00133).
+The `log_thick` HR drops from **2.28** (model 1, p ≈ 1.07e-7) to **1.84** (model 2, p = 0.00052) once `ulceration` is added -- thickness and ulceration are correlated (thicker tumours are more likely to be ulcerated), so part of the crude thickness association is shared with ulceration. (Whether that is "confounding" or ulceration lying on the pathway from a growing tumour to death is a causal question that the model cannot answer.) Note that `died_mel` counts only melanoma deaths; deaths from other causes are censored, which gives cause-specific hazard ratios. Adding `sex` barely moves it further, to **1.78** (model 3, p = 0.00133).
 
 `AIC(m1, m2, m3)` gives **537.84, 529.72, 529.74** for models 1--3: adding `ulceration` improves the model by about 8 AIC points, but adding `sex` on top makes essentially no difference (529.72 vs 529.74) -- model 2 is the most parsimonious adequate model.
 

@@ -108,7 +108,7 @@ Good regression modelling is a structured process, not a p-value fishing expedit
 2. **Explore the data**: distributions, missingness, correlations
 3. **Pre-specify the model**: driven by domain knowledge, not by initial results
 4. **Fit and assess assumptions**: residuals, influential points
-5. **Compare models**: use AIC/BIC or likelihood ratio tests, not stepwise selection
+5. **Compare a small number of pre-specified candidate models**: use AIC/BIC or likelihood ratio tests, not stepwise selection. (Searching through many models by AIC is itself a form of data-driven selection, with the same over-optimism as stepwise.)
 6. **Validate**: internal (bootstrap) or external (hold-out data)
 7. **Report**: all results, including assumption checks
 
@@ -259,9 +259,12 @@ Breusch-Pagan test detects heteroscedasticity in this model, even
 though the Residuals vs Fitted plot above did not show an obvious
 funnel shape by eye. **Check:** does this change your answer to the
 question in the "Run It Yourself" box above the residual plots? This
-is a good example of why formal tests complement (not replace) visual
-checks -- subtle heteroscedasticity can be hard to see but still
-statistically detectable in a sample of 410.
+is the same tension you met with Shapiro--Wilk in [Describing
+Data](describing-data.qmd). With n = 410, a formal test can detect
+heteroscedasticity too mild to matter. The test tells you some
+non-constant variance is present. The plot tells you it is small. The
+practical response is cheap: report robust (HC) standard errors
+alongside the usual ones and check that the conclusions do not change.
 :::
 
 A significant p-value from the Breusch-Pagan test (from the `car` package) indicates heteroscedasticity. Consider transforming Y or using heteroscedasticity-consistent (HC) standard errors.
@@ -545,11 +548,19 @@ as expected. The single largest jump in AIC is between `a2` and `a3`
 (adding `log_proto` drops AIC by about 26), much bigger than the gap
 between `a3` and `a4` (about 2).
 
-For `a4`, the highest Cook's distance (≈ 0.12) belongs to a patient who
-**survived** (`died = 0`) but whose predictors gave a predicted
-probability of death ≈ 0.96 -- the model was confidently wrong about
-this patient, which is exactly the kind of case Cook's distance is
-designed to flag. This matches the Cook's distance plot from Example 2.
+For `a4`, the highest Cook's distance (≈ 0.12) belongs to a patient coded
+**`died = 0`** whose predictors gave a predicted probability of death ≈
+0.96. The model was confidently wrong about this patient, which is
+exactly the kind of case Cook's distance is designed to flag. This
+matches the Cook's distance plot from Example 2.
+
+Before calling this patient an "outlier", check `status` and `time`.
+In PBC, `died = 0` lumps together patients who survived to the end of
+follow-up, patients censored early, and patients who received a liver
+transplant (`status == 1`). A very sick patient who was transplanted,
+or who left the study after a few months, would look exactly like
+this. Investigating an influential point often reveals a problem with
+how the outcome was defined, as here, rather than a strange patient.
 :::
 
 ### Exercise 3 (Open-ended)
@@ -574,9 +585,9 @@ Take a model from your own research and apply the full diagnostic workflow: resi
 
 1. A U-shape indicates non-linearity; the linear model misses a curved relationship. Check whether X needs to be log-transformed, squared, or modelled with a spline. You can also use a LOESS smoother on the scatter plot to visualise the true shape.
 2. No; influential observations should be investigated, not automatically removed. Check whether the observation is a data entry error (correct it) or a genuinely extreme but valid case (keep it and report sensitivity analyses with and without that observation).
-3. VIF = 9.2 indicates severe collinearity with other predictors. Its coefficient estimate is unreliable (large SE, may flip sign). Options: (1) remove the collinear predictor if it is not the predictor of primary interest; (2) combine correlated predictors into a composite score; (3) use ridge regression.
+3. VIF = 9.2 indicates high collinearity with other predictors: that predictor's SE is inflated about 3-fold (√9.2). First ask whether it matters. If the collinear variable is an adjustment covariate and not the exposure of interest, collinearity among covariates does not harm the exposure estimate, and removing a needed confounder would reintroduce bias. If it is the predictor you care about: (1) consider whether it and its correlated partner measure the same thing, and keep one; (2) combine correlated predictors into a composite score; (3) use ridge regression (for prediction rather than inference).
 4. The third model (AIC = 307) is preferred; it has the lowest AIC. However, the difference from model 2 (AIC = 308) is only 1, which is not a meaningful improvement. Models within 2 AIC units of the minimum are considered roughly equivalent.
-5. No. Lasso coefficients are biased toward zero by the penalty. After lasso selects variables, you should refit the model using ordinary regression on those selected variables to obtain unbiased estimates and valid CIs. Even then, some caution is needed because variable selection inflates Type I error: ideally, treat lasso as exploratory and pre-specify variables for the confirmatory model.
+5. No. Lasso coefficients are deliberately shrunk toward zero by the penalty. Refitting ordinary regression on the selected variables removes the shrinkage, but it does **not** give valid CIs or p-values. The same data chose the variables, so the refitted estimates are biased away from zero and the CIs are too narrow. Valid inference after selection needs specialised methods (e.g., the `selectiveInference` package) or a separate dataset. In practice, treat lasso as a tool for prediction or exploration, and pre-specify the variables for any confirmatory model.
 :::
 
 
@@ -585,7 +596,7 @@ Take a model from your own research and apply the full diagnostic workflow: resi
 ::: {.callout-note}
 **In a methods section:** "Model assumptions were assessed using residual vs. fitted plots (linearity, homoscedasticity), normal QQ-plots (residual normality), and Cook's distance (influential observations; threshold: 4/n). Model selection was guided by AIC, with lower values indicating better relative fit."
 
-**In results:** "Diagnostic plots confirmed adequate model fit. [N] observations with Cook's distance > 4/n were identified; excluding them did not materially change conclusions (β changed from X to Y). The final model had AIC = X vs. AIC = Y for the null model."
+**In results:** "Diagnostic plots showed no important departures from model assumptions [or: showed mild heteroscedasticity; robust standard errors gave the same conclusions]. [N] observations with Cook's distance > 4/n were identified; excluding them did not materially change conclusions (β changed from X to Y). The final model had AIC = X vs. AIC = Y for the null model."
 
 **Always include:**
 

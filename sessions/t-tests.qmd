@@ -152,8 +152,9 @@ There is no good reason to use `var.equal = TRUE`.
 
 The t-test does not require your raw data to be normally distributed.
 It requires the *sampling distribution of the mean* to be normal. By
-the Central Limit Theorem, this holds automatically for $n \geq 30$
-even with moderately skewed data. For small samples ($n < 30$) with
+the Central Limit Theorem, this usually holds well enough for
+$n \geq 30$ per group with moderately skewed data. Heavier skew or
+outliers need larger samples. For small samples ($n < 30$) with
 obviously non-normal distributions, check a QQ-plot. If the data are
 heavily skewed or have extreme outliers, use a nonparametric test
 (see [Nonparametric Tests](nonparametric-tests.qmd)). For how to *assess*
@@ -314,9 +315,9 @@ tidy(res_sleep)
 ### Run It Yourself
 
 Run the chunk above. You should get `estimate ≈ 1.58`, `statistic ≈
-4.06`, `p.value ≈ 0.0028`. Compare this p-value to the two-sample result
-from the previous example (p ≈ 0.18). Same kind of test, a much smaller
-p-value: the next chunk shows why.
+4.06`, `p.value ≈ 0.0028`. Before reading on, predict: if you analysed
+these *same* sleep data with a two-sample test, ignoring the pairing,
+would the p-value be larger or smaller? The next chunk checks.
 :::
 
 To see exactly why using the paired test matters, run both on the same
@@ -349,8 +350,9 @@ design choice makes the difference detectable.
 
 This example connects back to the Hypothesis Testing session's
 discussion of baseline comparability in randomised trials. If the group
-has covered that session, ask them to recall why checking baseline
-balance matters before running the two-sample test below.
+has covered that session, ask them before the two-sample test below:
+in a randomised trial, what does a baseline p-value tell us, and why
+is the confidence interval more informative?
 :::
 
 ### One-sample: is mean albumin different from the clinical threshold?
@@ -404,9 +406,10 @@ to work with in reports and pipelines.)
 
 ### Two-sample: does albumin differ between treatment groups?
 
-We already know from [Hypothesis Testing](hypothesis-testing.qmd)
-that baseline albumin should not differ between randomised groups. Here
-we confirm it formally:
+As discussed in [Hypothesis Testing](hypothesis-testing.qmd), treatment
+in this trial was randomised, so any baseline difference in albumin
+between arms is a chance difference. Here we use the two-sample test to
+estimate the size of that difference and how precisely we can measure it:
 
 ```{r pbc-two}
 #| eval: true
@@ -438,8 +441,9 @@ tidy(t.test(albumin ~ trt, data = pbc_rand, var.equal = FALSE))
 
 Run the chunk above. You should get `p.value ≈ 0.87` and a confidence
 interval for the difference that comfortably contains zero (about −0.10
-to 0.09 g/dL). This is the result you want to see when checking baseline
-balance: no evidence of a difference.
+to 0.09 g/dL). The p-value only tells you there is no evidence of a
+difference. The confidence interval tells you more: any true difference
+is at most about 0.1 g/dL, which is clinically negligible.
 :::
 
 ::: {.callout-tip}
@@ -448,17 +452,21 @@ balance: no evidence of a difference.
 > "Mean serum albumin across the cohort was 3.50 g/dL (95% CI:
 > 3.46--3.54), not significantly different from the lower limit of
 > normal (3.5 g/dL; one-sample t-test: *t*(417) = −0.12, p = 0.90).
-> There was no significant difference in baseline albumin between the
-> D-penicillamine and placebo groups (two-sample t-test: p = 0.87),
-> confirming comparable randomisation."
+> Mean baseline albumin was 3.52 g/dL in both the D-penicillamine and
+> placebo groups (difference −0.01 g/dL, 95% CI −0.10 to 0.09)."
 
 Two tests, two null results, but they answer different questions. The
 first tells you the cohort average sits right at the clinical threshold,
 which, given the spread of disease severity in PBC, is unsurprising and
-not very informative on its own. The second tells you something
-genuinely useful for trial design: randomisation balanced albumin
-between arms at baseline, so a later difference between groups is
-unlikely to be explained by a baseline imbalance in this variable.
+not very informative on its own. The second tells you that the arms
+happen to be closely matched on albumin: the CI rules out any
+difference larger than about 0.1 g/dL. Notice that the reporting
+sentence gives the means and the CI but no p-value. In a randomised
+trial, baseline differences are due to chance by design, so a
+significance test cannot "confirm" that randomisation worked (see the
+box at the end of the PBC example in [Hypothesis
+Testing](hypothesis-testing.qmd)). What matters is whether a difference
+is large enough to matter, and the CI answers that.
 :::
 
 
@@ -569,7 +577,8 @@ collecting data. Using it because the data happened to go the right way
 is p-hacking.
 
 **"The paired t-test always gives a smaller p-value"**
-Only when the within-subject measurements are correlated. If your data
+Only when the within-subject measurements are positively correlated
+(which they usually are). If your data
 are genuinely independent, the paired test is simply wrong.
 :::
 
@@ -618,10 +627,16 @@ tidy(t.test(len ~ supp, data = tg_0.5mg, var.equal = FALSE))
 ```
 
 At 0.5 mg/day the difference is statistically significant and the CI
-excludes zero. The supplement delivery method matters more at lower
-doses. This illustrates a dose-interaction that would need to be
-explored with ANOVA if you want to formally test whether the supplement
-effect changes across doses.
+excludes zero.
+
+Be careful with the next step. It is tempting to conclude "delivery
+method matters at 0.5 mg/day but not at 1 mg/day". But *the difference
+between "significant" and "not significant" is not itself statistically
+significant*. Compare the two CIs: they overlap heavily, so these two
+tests alone do not show that the supplement effect differs between
+doses. To answer that question you need a formal test of the
+supplement × dose **interaction** (two-way ANOVA; see
+[ANOVA](anova.qmd)).
 :::
 
 ### Exercise 2 (Semi-guided): One-Sample Test for Bilirubin
@@ -701,8 +716,11 @@ would for a journal submission.
    Type I error rate. Welch's is the R default and should stay that way.
 
 3. With n = 12 and visible non-normality, the sample is too small for
-   the CLT to rescue you. Use a nonparametric Wilcoxon rank-sum test
-   instead.
+   the CLT to rescue you reliably. Options: if the outcome is positive
+   and right-skewed, analyse it on the log scale (you then compare
+   geometric means), or use a Wilcoxon rank-sum test. Note that the
+   Wilcoxon test answers a different question. It does not compare
+   means (see [Nonparametric Tests](nonparametric-tests.qmd)).
 
 4. The result is statistically significant (p = 0.04) and the CI
    excludes zero, but the CI is very wide: the true difference could

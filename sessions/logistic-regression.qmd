@@ -133,7 +133,25 @@ pbc <- survival::pbc %>%
   filter(!is.na(bili), !is.na(protime), !is.na(albumin), !is.na(stage))
 ```
 
-> **Think before you run:** Among the 410 PBC patients in this dataset, about 38% (156 patients) died from liver disease during follow-up. Do you expect higher bilirubin to be associated with higher mortality? What direction would you predict for the OR?
+> **Think before you run:** Among the 410 PBC patients in this dataset, about 38% (156 patients) died during follow-up (`status == 2`, death from any cause). Do you expect higher bilirubin to be associated with higher mortality? What direction would you predict for the OR?
+
+::: {.callout-warning}
+### A simplification to be aware of
+
+PBC patients were followed for very different lengths of time, from
+months to over 12 years. Some received a liver transplant (`status == 1`),
+which we count here as "did not die". Treating "died during follow-up"
+as a simple yes/no outcome ignores both facts. A patient who survived 1
+year and one who survived 12 years both count as "0". We use it here
+because it is a convenient binary outcome for learning logistic
+regression mechanics. For a real analysis of mortality in these data,
+**survival analysis** (Cox regression, [Survival
+Analysis](survival-and-time-to-event.qmd)) is the appropriate method,
+because it uses the time to each event and handles censoring.
+Logistic regression is the right tool when every patient is observed
+for the same fixed period (e.g., 30-day mortality) or when time is
+irrelevant to the outcome.
+:::
 
 Always visualise first:
 
@@ -268,14 +286,22 @@ OR ≈ 0.755 (95% CI: 0.399--1.42, p = 0.383, not significant), and only
 1.42--50.2, p = 0.033).
 
 Look closely at `log_proto`: OR ≈ 1523 with a 95% CI of roughly
-67.6--43432. **This is a red flag, not a strong effect.** A 95% CI that
-spans several orders of magnitude usually signals near-separation or
-an unstable estimate -- here, prothrombin time has a narrow range in
-this dataset, so a moderate coefficient on the *log* scale translates
-into a huge OR per one-unit change in log(protime) (which corresponds
-to a 2.7-fold change in protime -- far outside the range actually
-observed). Always check the *range* of a predictor before reporting an
-OR for "a one-unit increase."
+67.6--43432. **This is a units problem, not an unstable estimate.**
+The OR is "per one-unit increase in log(protime)", i.e. per 2.7-fold
+increase in prothrombin time. But protime in this dataset ranges only
+from about 9 to 18 seconds, so a 2.7-fold change never happens. The
+underlying coefficient (log OR ≈ 7.3) is reasonably precise. The
+exponential function simply turns it into an absurd-looking number.
+
+Rescale to a clinically meaningful change instead. For a 10% longer
+prothrombin time, the OR is $1.1^{7.33} \approx 2.0$ (95% CI about 1.5
+to 2.8). That is a strong, well-estimated association. Prothrombin time
+is in fact a key component of the Mayo PBC risk score. You can get this
+directly with `log_proto10 = log(protime) / log(1.1)`, so that one unit
+= a 10% increase. (Genuine instability, as from separation, shows up as
+a huge standard error on the *log-odds* scale, not merely as a big
+OR.) Always check the *range* of a predictor before reporting an OR for
+"a one-unit increase."
 :::
 
 ### Model Discrimination: ROC Curve and C-statistic
@@ -304,7 +330,11 @@ the patient who died, versus the patient who survived, in about 83% of
 all possible (died, survived) pairs. **Check:** is 0.825 closer to the
 0.75 considered "moderate" or the 0.90+ considered "excellent"
 discrimination in the Comprehension Check question below? Remember
-that this C-statistic still says nothing about *calibration*.
+that this C-statistic still says nothing about *calibration*. It is
+also *optimistic*: it was computed on the same patients used to fit the
+model. A real prediction model needs internal validation (bootstrap or
+cross-validation; see [Model Building](model-building-and-diagnostics.qmd))
+or, better, testing on new patients.
 :::
 
 ### Diagnostic Accuracy: Sensitivity, Specificity, and Predictive Values
@@ -349,8 +379,10 @@ high-risk (92 of whom died) and clears 284 (220 of whom survived). That gives:
 - **Specificity 0.87** -- of the 254 survivors, 87% were correctly cleared.
 - **PPV 0.73** -- of those flagged high-risk, 73% actually died.
 - **NPV 0.78** -- of those cleared, 78% actually survived.
-- **LR+ 4.4** -- a positive call makes death about 4.4 times more likely;
-  **LR- 0.47** -- a negative call roughly halves the odds of death.
+- **LR+ 4.4** -- a positive call multiplies the *odds* of death by about
+  4.4 (from pre-test odds 0.61, i.e. 38%, to post-test odds 2.7, i.e. 73%,
+  which is the PPV); **LR- 0.47** -- a negative call roughly halves the
+  odds of death.
 
 Two lessons clinicians never forget. First, **sensitivity and specificity trade
 off against the threshold**: lower the 0.5 cutoff and you catch more deaths
@@ -381,7 +413,7 @@ consistent with the higher C-statistic (0.825 vs the discrimination
 you would get from `log_bili` alone).
 :::
 
-A large drop from null to residual deviance indicates good model fit. Compare AIC between models to choose the best specification.
+A large drop from null to residual deviance means the predictors explain a substantial part of the variation in the outcome. That is *not* the same as good fit. A model can explain a lot and still be badly calibrated, or miss a non-linear effect. To check fit, look at a calibration plot (observed vs predicted proportions across risk groups) and check that continuous predictors enter the model with the right functional form. Use AIC to compare candidate models fitted to the same data.
 
 
 ## Example 2: Melanoma Data
@@ -423,8 +455,11 @@ tidy(fit_mel, conf.int = TRUE, exponentiate = TRUE) %>%
 
 Run the chunk above. You should get `log_thick` with OR ≈ 1.84 (95% CI:
 1.21--2.89, p ≈ 0.006) and `ulcerationYes` with OR ≈ 2.85 (95% CI:
-1.34--6.21, p ≈ 0.007) -- both significant, with ulceration roughly
-doubling the odds of death on top of tumour thickness. `sexMale` has
+1.34--6.21, p ≈ 0.007) -- both significant, with ulceration nearly
+tripling the odds of death on top of tumour thickness. (As with PBC,
+this ignores the varying follow-up time, and here `died` counts only
+melanoma deaths, with deaths from other causes coded as 0. A survival
+analysis would handle both properly.) `sexMale` has
 OR ≈ 1.43 (95% CI: 0.713--2.84, p ≈ 0.31), not statistically
 significant once thickness and ulceration are accounted for.
 **Check:** does the direction of the `log_thick` and `ulceration`
@@ -466,7 +501,7 @@ If a predictor perfectly separates the outcome, the algorithm fails to converge 
 When the outcome prevalence is > 15--20%, OR > RR substantially. If you report ORs, state them clearly and note that they do not equal relative risks.
 
 **Events per variable (EPV) rule of thumb.**
-Logistic models require approximately 10--20 events per predictor variable for stable estimates. Our `fit_multi` model above has 156 deaths and 6 predictors (`log_bili`, `log_proto`, `albumin`, and three stage dummies), giving EPV ≈ 26 -- comfortably above the rule of thumb. If you had a dataset with, say, 50 events and 6 predictors, EPV ≈ 8 would be borderline, and you would want to reduce predictors or use penalised methods. (Note that the unstable `log_proto` estimate we saw earlier was not an EPV problem -- it was a scale problem, caused by the narrow real-world range of prothrombin time.)
+Logistic models require approximately 10--20 events per predictor variable for stable estimates. Our `fit_multi` model above has 156 deaths and 6 predictors (`log_bili`, `log_proto`, `albumin`, and three stage dummies), giving EPV ≈ 26 -- comfortably above the rule of thumb. If you had a dataset with, say, 50 events and 6 predictors, EPV ≈ 8 would be borderline, and you would want to reduce predictors or use penalised methods. (Note that the huge `log_proto` OR we saw earlier was not an EPV problem either -- it was a units problem: a "one-unit" change in log(protime) is far outside the observed range.)
 
 **Not checking calibration.**
 A high C-statistic does not guarantee good calibration (that predicted probabilities match observed proportions). Use a calibration plot (`val.prob()` from the `rms` package) for clinical prediction models.
@@ -498,7 +533,7 @@ Pose these statements to learners (true/false, with justification):
 
 1. "An OR of 3.13 means patients with higher bilirubin are 3.13 times more likely to die." (**False** -- this confuses odds with probability/risk.)
 2. "A C-statistic of 0.825 means the model's predicted probabilities are well calibrated." (**False** -- C-statistic measures discrimination, not calibration.)
-3. "Because `log_proto` had OR ≈ 1523 in `fit_multi`, prothrombin time is the most important predictor of death." (**False** -- the huge OR and CI spanning orders of magnitude signal an unstable, scale-dependent estimate, not a strong real effect.)
+3. "Because `log_proto` had OR ≈ 1523 in `fit_multi`, prothrombin time is the most important predictor of death." (**False** -- the size of an OR depends on the units of the predictor. Per 10% increase in protime the OR is about 2.0. That is a strong effect, but you cannot rank predictors measured in different units by their raw ORs.)
 4. "Adding `stage` to the model means we have fully adjusted for disease severity." (**False** -- we have adjusted for *measured* severity as captured by histologic stage; unmeasured aspects of severity could still confound.)
 :::
 
@@ -511,8 +546,9 @@ Before learners run Exercise 1, ask them to predict: of `log_bili`,
 `albumin`, `log_proto`, and `stage`, which single predictor do they
 expect to have the strongest association with death (largest OR away
 from 1, smallest p-value)? After they run it, discuss why `log_proto`'s
-huge OR is misleading (same issue as in `fit_multi` above) even though
-it has the smallest p-value.
+huge OR is misleading (the same units issue as in `fit_multi` above),
+and why neither the raw OR nor the p-value is a good way to rank
+predictors measured on different scales.
 :::
 
 ### Exercise 1 (Guided): Univariable Predictors of Mortality
@@ -547,15 +583,17 @@ fit_s <- glm(died ~ stage, data = pbc, family = binomial)
 tidy(fit_s, conf.int = TRUE, exponentiate = TRUE)
 ```
 
-Sorted by p-value, the univariable results are: `log_proto`
-(OR ≈ 43331, 95% CI: 2392--986265, p ≈ 3.4e-12), `log_bili`
-(OR ≈ 3.13, 95% CI: 2.45--4.09, p ≈ 2.4e-18), and `albumin`
-(OR ≈ 0.258, 95% CI: 0.151--0.430, p ≈ 3.6e-7 -- albumin is
-*protective*, so higher albumin is associated with lower odds of
-death). By p-value alone, `log_bili` looks "strongest," but
-`log_proto`'s astronomically large OR and CI are the same
-scale-instability problem flagged earlier, not evidence of a uniquely
-powerful predictor.
+Sorted by p-value, the univariable results are: `log_bili`
+(OR ≈ 3.13, 95% CI: 2.45--4.09, p ≈ 2.4e-18), `log_proto`
+(OR ≈ 43331, 95% CI: 2392--986265, p ≈ 3.4e-12), and `albumin`
+(OR ≈ 0.258 per g/dL, 95% CI: 0.151--0.430, p ≈ 3.6e-7 -- higher
+albumin is associated with lower odds of death). `log_proto`'s
+astronomically large OR is the same units issue flagged earlier: per
+10% increase in prothrombin time it corresponds to an OR of about 2.8.
+That is a strong association, but not a "uniquely powerful" one. ORs
+for predictors in different units cannot be compared directly.
+Rescale them to comparable, clinically meaningful changes (e.g., per
+SD, or per realistic clinical increment) before comparing.
 
 For `fit_s` (`died ~ stage`), only `stageStage 4` is significant versus
 Stage 1 (OR ≈ 12.4, 95% CI: 3.42--80.2, p ≈ 0.001); `stageStage 2`

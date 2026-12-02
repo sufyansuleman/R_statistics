@@ -87,7 +87,7 @@ The **individual causal effect** is $Y_i(1) - Y_i(0)$, but we can only ever obse
 
 $$ATE = E[Y(1) - Y(0)]$$
 
-In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders, so the observed difference in means estimates the ATE. In observational data, we must adjust for confounders, but we need to know *which* variables to adjust for.
+In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders *in expectation* (any single trial has chance imbalances), so the observed difference in means is an unbiased estimate of the ATE. In observational data, we must adjust for confounders, but we need to know *which* variables to adjust for.
 
 ### Directed Acyclic Graphs (DAGs)
 
@@ -165,7 +165,9 @@ You should see:
 { stage }
 ```
 
-`dagitty` agrees with the visual reasoning: `stage` is the only variable you need to adjust for. `protime` does not need to be in the adjustment set - it lies on a path from `stage` to `albumin` that does not create a backdoor path from `bili`, so adjusting for it would not be necessary (and, depending on the question, could even be harmful - see the next section).
+`dagitty` agrees with the visual reasoning: `stage` is the only variable you need to adjust for. `protime` does not need to be in the adjustment set. It is not on any path from `bili` to `albumin`, so in *this* DAG adjusting for it is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if `protime` were a *mediator* of the bilirubin effect, as in the next section.
+
+A caveat on the example itself: this DAG is a teaching device. Biologically, bilirubin and albumin are both *markers* of liver damage, and bilirubin does not plausibly cause albumin to fall. A more realistic DAG would have an unmeasured "liver dysfunction" node causing both. Drawing that DAG would show immediately that no adjustment set can identify a causal effect of `bili` on `albumin`, because there probably is none to identify. Drawing the DAG honestly is often the most valuable step.
 :::
 
 The backdoor criterion says: block all non-causal paths from `bili` to `albumin`. In this DAG, `stage` is a common cause (confounder) - it opens a backdoor path. Adjusting for `stage` closes this path.
@@ -239,7 +241,7 @@ Why? Among people with very low BMI, low exercise must be "compensated for" by a
 
 Restricting to low BMI (conditioning on the collider) creates a spurious negative correlation between exercise and diet. This is **collider bias** - conditioning on a common *effect* of two variables induces an association between them.
 
-**Practical example:** In a study of ICU patients, restricting the sample to those admitted to ICU (a collider of severe illness and random events) can make risk factors appear protective; this is Berkson's paradox.
+**Practical example:** Admission to hospital can be caused by the exposure you are studying *and* by other diseases. Restricting a study to hospitalised patients conditions on that common effect. It can create spurious associations, for example making the exposure appear to protect against other diseases. This is Berkson's paradox.
 
 
 ## Example 2: Propensity Score Analysis
@@ -249,7 +251,7 @@ Restricting to low BMI (conditioning on the collider) creates a spurious negativ
 ::: {.callout-note collapse="true"}
 ### Teacher Note
 
-The `survival::pbc` data come from a randomised trial, so treatment assignment should already be close to balanced on measured covariates. Ask learners to predict, before running `iptw`: do they expect the IPTW-adjusted estimate of the effect of `trt_d` on `albumin` to differ much from a simple unadjusted comparison? And how might this connect to the log-rank test result from the [Survival and Time-to-Event](survival-and-time-to-event.qmd) session, which found no significant difference in survival between treatment arms (p = 0.7)?
+The `survival::pbc` data come from a randomised trial, so treatment assignment should already be close to balanced on measured covariates. (In a real RCT the propensity score is *known*, 0.5, so estimating it is purely a teaching exercise here.) Ask learners to predict, before running `iptw`: do they expect the IPTW-weighted hazard ratio for `trt_d` to differ much from the unweighted one? And how might this connect to the log-rank test result from the [Survival and Time-to-Event](survival-and-time-to-event.qmd) session, which found no significant difference in survival between treatment arms (p = 0.7)?
 :::
 
 When randomisation is not possible, propensity score methods attempt to balance confounders between treatment groups.
@@ -299,24 +301,38 @@ pbc <- pbc %>%
     )
   )
 
-lm(albumin ~ trt_d, data = pbc, weights = ipw) %>%
-  broom::tidy(conf.int = TRUE)
+summary(pbc$ipw)   # check for extreme weights
+
+# Outcome: death during follow-up (status == 2), analysed as time-to-event.
+# Note: the outcome must be measured AFTER treatment. Albumin, bilirubin
+# etc. in pbc are baseline values, so they are covariates, not outcomes.
+pbc <- pbc %>% mutate(died = as.integer(status == 2))
+
+cox_unw  <- survival::coxph(survival::Surv(time, died) ~ trt_d, data = pbc)
+cox_iptw <- survival::coxph(survival::Surv(time, died) ~ trt_d, data = pbc,
+                            weights = ipw, robust = TRUE)
+
+bind_rows(
+  broom::tidy(cox_unw,  exponentiate = TRUE, conf.int = TRUE) %>% mutate(model = "Unweighted"),
+  broom::tidy(cox_iptw, exponentiate = TRUE, conf.int = TRUE) %>% mutate(model = "IPTW (robust SE)")
+) %>%
+  select(model, estimate, conf.low, conf.high, p.value)
 ```
 
 ::: {.callout-tip}
 ### Run It Yourself
 
-You should see (rounded):
+You should see weights ranging from about 1.2 to 3.6 (no extreme values), and (rounded):
 
-| term | estimate | std.error | statistic | p.value | conf.low | conf.high |
-|------|----------|-----------|-----------|---------|----------|-----------|
-| (Intercept) | 3.52 | 0.0340 | 104 | <0.001 | 3.45 | 3.58 |
-| trt_d | 0.00322 | 0.0479 | 0.0673 | 0.946 | -0.0910 | 0.0975 |
+| model | HR (D-pen vs placebo) | 95% CI | p-value |
+|------|----------|-----------|---------|
+| Unweighted | 1.06 | 0.75--1.50 | 0.75 |
+| IPTW (robust SE) | 1.10 | 0.77--1.57 | 0.62 |
 
-After IPTW adjustment, the estimated effect of D-penicillamine versus placebo on albumin is essentially zero (0.003 g/dL, 95% CI -0.09 to 0.10, p = 0.946). This matches the prediction from the Teacher Note: since `pbc` comes from a randomised trial, treatment groups were already well-balanced before weighting, and the log-rank test in the [Survival and Time-to-Event](survival-and-time-to-event.qmd) session likewise found no significant survival difference between arms (p = 0.7). Two different outcomes (albumin and survival), two different methods (IPTW-weighted regression and the log-rank test), and the same conclusion: this trial found no detectable benefit of D-penicillamine.
+Weighting barely moves the estimate. This matches the prediction from the Teacher Note: `pbc` comes from a randomised trial, so the arms were already balanced in expectation, and there was little confounding for the weights to remove. Both analyses agree with the log-rank test in [Survival and Time-to-Event](survival-and-time-to-event.qmd) (p = 0.7): no evidence that D-penicillamine affects survival, with a CI compatible with anything from a modest benefit to a moderate harm.
 :::
 
-IPTW creates a pseudo-population in which treatment assignment is independent of confounders. The weighted outcome difference estimates the ATE.
+IPTW creates a pseudo-population in which treatment assignment is independent of the *measured* confounders. The weighted comparison then estimates the ATE, provided there is no unmeasured confounding and positivity holds. Two technical points. First, use **robust (sandwich) standard errors** with IPTW (`robust = TRUE` here, or the `survey` / `WeightIt` packages). Ordinary model SEs treat the weights as fixed and are wrong. Second, the outcome must occur *after* treatment. A baseline variable can never be an outcome of a treatment given later, and a variable used to build the propensity score cannot also be the outcome.
 
 
 ::: {.callout-note}
@@ -342,7 +358,7 @@ Adding all available variables to a regression model is not "conservative": it c
 If you adjust for a mediator, you estimate the direct effect of exposure on outcome. This is only correct if your research question specifically asks about the direct effect. For most aetiological questions, you want the total effect, which means *not* adjusting for mediators.
 
 **Confusing statistical control with causal identification.**
-A regression coefficient "adjusted for X" does not automatically equal the causal effect. The causal interpretation requires the DAG-based assumptions to hold: no unmeasured confounders, correct functional form, no measurement error in confounders.
+A regression coefficient "adjusted for X" does not automatically equal the causal effect. The causal interpretation requires the DAG-based assumptions to hold: no unmeasured confounders, positivity (every type of patient could have received either level of exposure), correct functional form, and no important measurement error in confounders.
 
 **Positivity violations in propensity score methods.**
 If some patient subgroups always or never receive treatment, inverse probability weights become extreme or undefined. Trim weights or restrict the analysis to the region of common support.
@@ -481,7 +497,7 @@ For your own observational research question:
 **Common reporting errors:**
 - Adjusting for all available covariates regardless of causal structure: this can introduce collider bias
 - Adjusting for mediators on the causal path: this blocks the effect you are trying to estimate
-- Describing a result as "causal" when it is observational without instrumental variable or experimental design
+- Describing an observational result as "causal" without stating the assumptions this requires (no unmeasured confounding, positivity, correct model) and discussing how plausible they are
 :::
 
 ## Further Reading

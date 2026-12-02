@@ -77,7 +77,7 @@ The two most common mistakes are: picking a test based on which gives the smalle
 Every statistical test choice starts with three questions:
 
 1. **What is your outcome variable?** (continuous, binary, ordered, count, time-to-event)
-2. **What are you comparing?** (one group vs reference, two groups, =3 groups, association/correlation, prediction)
+2. **What are you comparing?** (one group vs reference, two groups, ≥3 groups, association/correlation, prediction)
 3. **Are assumptions met?** (normality, equal variance, independence, sample size)
 
 
@@ -89,23 +89,24 @@ Every statistical test choice starts with three questions:
 
 | Outcome | Assumptions met? | Method | Session |
 |---------|-----------------|--------|---------|
-| Continuous | Normal, equal variance | Independent t-test | @sec-t-tests |
-| Continuous | Normal, unequal variance | Welch t-test | @sec-t-tests |
-| Continuous | Non-normal or n < 30 | Mann-Whitney U | @sec-nonparametric |
-| Continuous, paired | Normal differences | Paired t-test | @sec-t-tests |
-| Continuous, paired | Non-normal differences | Wilcoxon signed-rank | @sec-nonparametric |
-| Binary | Counts = 5 per cell | Chi-square / Fisher's | @sec-categorical |
+| Continuous | Roughly normal, or n large enough for the CLT | Welch t-test (the default; no need to check equal variances) | @sec-t-tests |
+| Continuous, positive and right-skewed | - | t-test on the log scale (ratio of geometric means) | @sec-describing-data |
+| Continuous | Small n *and* clearly non-normal, or outliers | Mann-Whitney U (Wilcoxon rank-sum) | @sec-nonparametric |
+| Continuous, paired | Differences roughly normal (or n large) | Paired t-test | @sec-t-tests |
+| Continuous, paired | Small n, differences non-normal but symmetric | Wilcoxon signed-rank | @sec-nonparametric |
+| Binary | Expected counts ≥ 5 | Chi-square (Fisher's exact if expected counts are small) | @sec-categorical |
 | Ordinal | - | Mann-Whitney U | @sec-nonparametric |
 
 ### Question 2: Comparing Three or More Groups
 
 | Outcome | Assumptions met? | Method | Session |
 |---------|-----------------|--------|---------|
-| Continuous | Normal, equal variance | One-way ANOVA | @sec-anova |
-| Continuous | Non-normal or unequal variance | Kruskal-Wallis | @sec-nonparametric |
+| Continuous | Roughly normal residuals, similar variances | One-way ANOVA | @sec-anova |
+| Continuous | Unequal variances | Welch's ANOVA (`oneway.test()`) | @sec-anova |
+| Continuous | Small groups, clearly non-normal | Kruskal-Wallis (consider a log transform first) | @sec-nonparametric |
 | Continuous, two factors | Normal | Two-way ANOVA | @sec-anova |
-| Continuous, repeated | Normal | Repeated-measures ANOVA / LMM | @sec-mixed-models |
-| Binary | Counts = 5 | Chi-square (k × 2 table) | @sec-categorical |
+| Continuous, repeated | Normal | Linear mixed model (or repeated-measures ANOVA) | @sec-mixed-models |
+| Binary | Expected counts ≥ 5 | Chi-square (k × 2 table) | @sec-categorical |
 
 ### Question 3: Association / Correlation
 
@@ -114,7 +115,7 @@ Every statistical test choice starts with three questions:
 | Continuous–Continuous, linear | Pearson r | @sec-correlation |
 | Continuous–Continuous, non-linear / ordinal | Spearman ρ | @sec-correlation |
 | Binary–Binary | Phi coefficient / chi-square | @sec-categorical |
-| Time series / autocorrelated | Check session on multiple regression | @sec-multiple-regression |
+| Repeated / autocorrelated measurements | Mixed models (correlation from repeated measures); dedicated time-series methods are beyond this course | @sec-mixed-models |
 
 ### Question 4: Prediction
 
@@ -123,8 +124,8 @@ Every statistical test choice starts with three questions:
 | Continuous | Linear regression | @sec-linear-regression |
 | Continuous, multiple predictors | Multiple regression | @sec-multiple-regression |
 | Binary | Logistic regression | @sec-logistic-regression |
-| Ordered categorical | Ordinal logistic regression | @sec-logistic-regression |
-| Count | Poisson / negative binomial regression | @sec-multiple-regression |
+| Ordered categorical | Ordinal (proportional-odds) logistic regression, `MASS::polr()` -- not covered in this course; builds on @sec-logistic-regression | -- |
+| Count | Poisson / negative binomial regression -- not covered in this course; see @Agresti-2019 | -- |
 | Time-to-event | Cox proportional hazards | @sec-survival |
 | Correlated / hierarchical | Mixed models (LMM / GLMM) | @sec-mixed-models |
 
@@ -134,9 +135,10 @@ Every statistical test choice starts with three questions:
 
 | What you want | Method | Session |
 |---------------|--------|---------|
-| One proportion vs known value | One-sample z-test / binomial test | @sec-hypothesis-testing |
+| One proportion vs known value | `prop.test()` / exact `binom.test()` | @sec-sampling |
 | Two proportions | Chi-square / Fisher's exact | @sec-categorical |
-| Relative risk / odds ratio | Logistic regression | @sec-logistic-regression |
+| Odds ratio (adjusted) | Logistic regression | @sec-logistic-regression |
+| Relative risk | From the 2×2 table (unadjusted); log-binomial or Poisson regression with robust SEs (adjusted) | @sec-categorical |
 | Risk difference / NNT (effect size) | Compute from the 2×2 table | @sec-categorical |
 
 
@@ -150,7 +152,9 @@ Every statistical test choice starts with three questions:
 Before running `decision-example`, ask learners to walk through the three decision-framework questions out loud for this scenario: What is the outcome (continuous, binary, etc.)? What is being compared (paired, unpaired, three groups, etc.)? What assumption needs checking before picking the final test? Then run the code and confirm the answer matches.
 :::
 
-**Scenario:** A clinical trial randomises 40 patients to drug vs placebo. You measure systolic blood pressure (continuous) before and after treatment. Which test?
+**Scenario:** In a single-arm pilot study, 20 patients receive a new drug. You measure systolic blood pressure (continuous) before and after treatment. Which test?
+
+(Why single-arm? If this were a randomised trial of drug vs placebo, a before/after test *within* the drug arm would be the wrong analysis. It cannot separate the drug effect from placebo effects or regression to the mean. The correct analysis compares the arms: follow-up BP between groups, adjusted for baseline BP (ANCOVA, `lm(after ~ group + before)`). Even in this single-arm study, the paired test shows only that BP changed, not that the drug caused the change.)
 
 ```{r decision-example}
 # Step 1: Outcome = continuous (systolic BP)
@@ -162,20 +166,23 @@ before <- rnorm(20, 140, 15)
 after  <- before + rnorm(20, -8, 10)   # drug lowers BP ~8 mmHg
 diff   <- after - before
 
-# Shapiro-Wilk test of normality
+# QQ-plot of the differences (the main check)
+qqnorm(diff); qqline(diff)
+
+# Shapiro-Wilk, for reference only
 shapiro.test(diff)
 ```
 
 ::: {.callout-tip}
 ### Run It Yourself
 
-You should see:
+The QQ-plot points should lie close to the line, and Shapiro-Wilk gives:
 
 ```
 W = 0.97966, p-value = 0.9297
 ```
 
-p = 0.93 is nowhere near significant, so there is no evidence that the before/after differences depart from normality. Step 3 of the framework is satisfied: with a continuous outcome, paired groups, and normal differences, the decision tables (Question 1) point to the **paired t-test**.
+The QQ-plot shows no clear departure from normality. Do not lean on the Shapiro-Wilk p-value here. With n = 20 it has little power, so p = 0.93 is weak reassurance (see @sec-describing-data). Step 3 of the framework is satisfied: with a continuous outcome, paired measurements, and roughly normal differences, the decision tables (Question 1) point to the **paired t-test**.
 :::
 
 ```{r decision-test}
@@ -196,7 +203,7 @@ mean difference
       -10.70992
 ```
 
-The mean within-patient drop in systolic BP is about 10.7 mmHg (95% CI 5.5 to 15.9), and this is highly significant (p < 0.001) - consistent with the -8 mmHg effect built into the simulation. Notice that the *test statistic* (t = -4.3163) is large relative to its standard error precisely because the paired design removes the large between-patient variability in baseline BP; an unpaired t-test on the same data would have a much wider confidence interval.
+The mean within-patient drop in systolic BP is about 10.7 mmHg (95% CI 5.5 to 15.9), and this is highly significant (p < 0.001) - consistent with the -8 mmHg effect built into the simulation. Notice that the *test statistic* (t = -4.3163) is large because the paired design removes the large between-patient variability in baseline BP from the standard error; an unpaired t-test on the same data would have a much wider confidence interval.
 :::
 
 **Decision path:** Continuous outcome → Paired groups → Normal differences → **Paired t-test** → @sec-t-tests
@@ -273,8 +280,8 @@ The adjusted odds ratio for `sexMale` (1.60, 95% CI 0.885 to 2.92, p = 0.122) te
 
 | Assumption | Test / Plot | What to do if violated |
 |------------|-------------|------------------------|
-| Normality | Shapiro-Wilk, QQ plot | Non-parametric alternative |
-| Equal variance | Levene's / Bartlett's | Welch t-test / Welch ANOVA |
+| Normality | QQ plot (not Shapiro-Wilk alone) | Rely on the CLT if n is large; otherwise transform, or use a non-parametric alternative |
+| Equal variance | Group SDs, residual plot | Use Welch t-test / Welch ANOVA by default, without pre-testing |
 | Independence | Study design | Mixed model for clustering |
 | Proportional hazards (Cox) | `cox.zph()` | Stratified Cox or time-varying HR |
 | Linearity (regression) | Residual vs fitted | Polynomial or log transform |
@@ -286,12 +293,12 @@ The adjusted odds ratio for `sexMale` (1.60, 95% CI 0.885 to 2.92, p = 0.122) te
 ```{r method-table}
 tribble(
   ~Method, ~Outcome, ~Key_Assumption, ~Non_parametric_Alternative,
-  "Independent t-test",  "Continuous", "Normal, equal variance", "Mann-Whitney U",
+  "Welch t-test",        "Continuous", "Normal (or large n)", "Mann-Whitney U",
   "Paired t-test",       "Continuous", "Normal differences", "Wilcoxon signed-rank",
   "One-way ANOVA",       "Continuous", "Normal, equal variance", "Kruskal-Wallis",
   "Pearson r",           "Continuous", "Bivariate normal, linear", "Spearman rho",
   "Chi-square",          "Categorical", "Expected count >= 5", "Fisher's exact",
-  "Linear regression",   "Continuous", "Normal residuals", "Robust regression",
+  "Linear regression",   "Continuous", "Linearity, constant variance (normal residuals matter mainly in small n)", "Robust regression",
   "Logistic regression", "Binary",  "Sufficient events/predictor", "None standard",
   "Cox regression",      "Time-to-event", "Proportional hazards", "Stratified Cox"
 ) %>%
@@ -340,8 +347,8 @@ For each scenario below, name the appropriate statistical test and state why:
 
 ::: {.callout-tip collapse="true"}
 ### Exercise 1: Answers
-1. One-way ANOVA (continuous outcome, =3 groups, normality met, equal variance).
-2. Mann-Whitney U (continuous outcome, 2 groups, non-normal / small n → non-parametric).
+1. One-way ANOVA (continuous outcome, ≥3 groups, normality met, equal variance).
+2. Mann-Whitney U (continuous outcome, 2 groups, skewed with small n → rank-based). Note that it does not strictly compare medians: it tests whether one group tends to have higher values. A t-test on log(CRP), comparing geometric means, is an equally good choice for a positive, right-skewed biomarker.
 3. Chi-square test (binary × binary, large n; use Fisher's exact if any expected count < 5).
 4. Logistic regression (binary outcome, multiple predictors, prediction goal).
 5. Log-rank test + Cox proportional hazards (time-to-event outcome, two groups; Cox for adjusted estimate).
@@ -354,9 +361,9 @@ For each scenario below, name the appropriate statistical test and state why:
 You have expression levels of a biomarker in healthy (n = 15) vs disease (n = 18) patients. The data look right-skewed with a few large values.
 
 1. Plot the distribution (histogram and QQ plot).
-2. Run a Shapiro-Wilk test.
-3. Based on your test, choose between Welch t-test and Mann-Whitney U.
-4. Report the result including the effect size (Cohen's d or rank-biserial r).
+2. Run a Shapiro-Wilk test, and note why its result should not decide the question on its own at this sample size.
+3. Based mainly on the plots and what you know about biomarker data, choose between a Welch t-test on log-transformed values and a Mann-Whitney U test. Justify the choice.
+4. Report the result with an effect size and CI: the ratio of geometric means (log t-test), or the Hodges-Lehmann shift / rank-biserial r (Mann-Whitney).
 
 ### Exercise 3 (Open-ended)
 
@@ -392,7 +399,7 @@ Take a published paper from your field. For each analysis reported:
 ### Justifying Your Choice of Statistical Test
 
 ::: {.callout-note}
-**In a methods section:** "The choice of statistical test was based on the outcome data type (continuous / binary / time-to-event), the number of groups compared, and whether the data met parametric assumptions (normality assessed by Shapiro-Wilk test and QQ-plot; homogeneity of variance assessed by Levene's test)."
+**In a methods section:** "The choice of statistical test was pre-specified based on the outcome data type (continuous / binary / time-to-event), the study design, and the expected distribution of the outcome. Distributional assumptions were assessed visually with QQ-plots. Welch's t-test was used throughout, so equal variances were not assumed."
 
 **What to always state:**
 
@@ -403,8 +410,8 @@ Take a published paper from your field. For each analysis reported:
 
 **Template sentences:**
 
-- "A two-sample t-test was used because [outcome] was approximately normally distributed in both groups (Shapiro-Wilk p > 0.05) and sample sizes exceeded 30."
-- "The Wilcoxon rank-sum test was used because [outcome] showed marked right skew (Shapiro-Wilk p = 0.003; QQ-plot confirmed departure from normality)."
+- "Groups were compared using Welch's t-test; [outcome] was approximately normally distributed on inspection of QQ-plots, and each group contained more than 30 participants."
+- "[Outcome] was markedly right-skewed (QQ-plot), so it was log-transformed and results are presented as ratios of geometric means [or: compared with the Wilcoxon rank-sum test and summarised as median (IQR)]."
 - "Logistic regression was used because the outcome was binary (event vs. no event). Continuous predictors were not categorised."
 
 **Avoid:** Choosing a test after seeing the results (outcome-dependent test selection inflates the false-positive rate). Pre-specify the primary test and document any post-hoc changes.

@@ -58,8 +58,11 @@ biomarker across four disease stages, or a drug response across a
 control and three dose levels. The temptation is to run all possible
 pairs of t-tests. The problem: with four groups there are six pairs,
 and at α = 0.05 the probability of at least one false positive from
-six tests is 1 − 0.95⁶ = 26%. ANOVA tests all groups simultaneously
-in a single model and keeps the false positive rate at 5%.
+six tests is about 1 − 0.95⁶ = 26%. (This assumes the six tests are
+independent. They are not, because they share groups, so the true
+figure is a bit lower, but still far above 5%.) ANOVA tests all groups
+simultaneously in a single F-test at 5%, and a post-hoc method such as
+Tukey's HSD keeps the pairwise comparisons at 5% overall.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -298,9 +301,11 @@ less than twice the smallest (0.44), so the equal-variance assumption
 is reasonable.
 :::
 
-The residual plot shows no pattern (equal variance holds). The QQ-plot
-shows approximate normality. The group SDs are within a factor of 2 of
-each other. The ANOVA assumptions are met.
+The residual plot shows no clear pattern, the QQ-plot shows approximate
+normality, and the group SDs are within a factor of 2 of each other.
+There is no evidence of a serious violation. With 10 plants per group,
+these checks can only detect gross problems, which is all we need from
+them.
 
 ::: {.callout-tip}
 ### What if variances are unequal?
@@ -410,6 +415,12 @@ Run the chunk above. All three rows are significant: `supp` (F ≈ 15.6,
 p ≈ 0.0002), `dose` (F ≈ 92.0, p < 2e-16), and `supp:dose` (F ≈ 4.11,
 p ≈ 0.022). Because the interaction term is significant, the two main
 effects cannot be interpreted on their own — see below.
+
+(This design is *balanced*, with 10 animals in every cell. `summary(aov())`
+uses sequential (Type I) sums of squares, so with *unbalanced* data the
+main-effect rows depend on the order of terms in the formula. For
+unbalanced designs, use `car::Anova(fit, type = 2)` or `type = 3`
+instead.)
 :::
 
 ::: {.callout-note}
@@ -443,11 +454,20 @@ TukeyHSD(fit2) %>%
 ::: {.callout-tip}
 ### Run It Yourself
 
-Run the chunk above. With 2 supplements × 3 doses there are 15 possible
-pairwise contrasts; the ten shown here are the most significant. The
-largest effect is `dose 2-0.5` (estimate ≈ 15.5 mm, adj.p ≈ 4e-13): the
-dose effect dwarfs the supplement effect, consistent with `dose` having
-by far the largest F-statistic above.
+Run the chunk above. `TukeyHSD()` on a two-way model returns 19 rows
+of three kinds: 1 contrast for `supp`, 3 for `dose`, and 15 for the six
+`supp:dose` cells. The ten shown are the most significant. The largest
+effect is `dose 2-0.5` (estimate ≈ 15.5 mm, adj.p ≈ 4e-13): the dose
+effect dwarfs the supplement effect, consistent with `dose` having by
+far the largest F-statistic above.
+
+Be careful, though. The `supp` and `dose` rows are *main-effect*
+contrasts, averaged over the other factor. We have just said those
+cannot be interpreted on their own when the interaction is significant.
+For the question this design is really asking, use the `supp:dose` rows
+instead, or compute *simple effects* (e.g., the supplement difference
+within each dose) with the `emmeans` package:
+`emmeans::emmeans(fit2, pairwise ~ supp | dose)`.
 :::
 
 
@@ -468,9 +488,11 @@ so it's worth flagging that effect size is still to come.
 **Running multiple t-tests instead of ANOVA**
 
 With four groups and six pairwise t-tests at α = 0.05, the chance of
-at least one false positive is 26%. This is not a minor concern: it
-means roughly one in four such analyses produces a spurious finding by
-chance. ANOVA + Tukey's HSD keeps the family-wise error rate at 5%.
+at least one false positive, when no group truly differs, is roughly
+20--26%. (26% is the figure if the tests were independent. Pairwise
+tests that share groups are correlated, so the exact value is somewhat
+lower.) This is not a minor concern. Tukey's HSD keeps the family-wise
+error rate for all pairwise comparisons at 5%.
 
 **Ignoring a significant interaction in two-way ANOVA**
 
@@ -575,13 +597,18 @@ augment(fit_bili) %>%
 ```
 
 Run the chunk above. The ANOVA is highly significant (`F(3, 408) ≈
-15.1, p ≈ 2.6e-09`). Tukey's HSD shows the same pattern seen with the
-Kruskal-Wallis post-hoc test in
-[Nonparametric Tests](nonparametric-tests.qmd): Stage 4 differs
-significantly from every other stage (all adj.p < 0.0001), while
-Stages 1, 2, and 3 do not differ significantly from each other
-(adj.p between 0.32 and 0.84). The residuals are approximately normal
-on the log scale, confirming the transformation was appropriate.
+15.1, p ≈ 2.6e-09`). Tukey's HSD shows a pattern broadly similar to the
+Kruskal-Wallis post-hoc tests in
+[Nonparametric Tests](nonparametric-tests.qmd). Stage 4 differs
+significantly from every other stage (all adj.p < 0.0001). Stages 1, 2
+and 3 are not significantly different from each other here (adj.p from
+0.08 for Stage 3 vs 1 to 0.53 for Stage 2 vs 1). Note one difference:
+the Bonferroni-corrected Wilcoxon found Stage 1 vs Stage 3 significant
+(p ≈ 0.03), while Tukey on the log scale does not (adj.p ≈ 0.08). Two
+reasonable methods land on opposite sides of 0.05 for a borderline
+comparison. Stage 1 has only 21 patients, so this contrast is
+imprecise either way. The residuals look approximately normal on the
+log scale, so the log transformation has done its job.
 :::
 
 ### Exercise 2 (Semi-guided): ANOVA for Albumin by Stage
@@ -666,20 +693,23 @@ specific group pairs that differ.
    *at least one* group mean differs from at least one other. It does
    not identify which pairs differ: that requires a post-hoc test.
 
-2. Running $\binom{k}{2}$ independent t-tests inflates the family-wise
-   error rate. With k = 4 groups there are 6 comparisons; at α = 0.05,
-   the probability of at least one false positive is 1 − 0.95⁶ = 26%.
-   ANOVA tests all groups simultaneously, keeping the overall Type I
-   error at 5%.
+2. Running all $\binom{k}{2}$ pairwise t-tests inflates the family-wise
+   error rate. With k = 4 groups there are 6 comparisons. At α = 0.05,
+   the probability of at least one false positive is up to about
+   1 − 0.95⁶ = 26% (the independence approximation; the correlated tests
+   give somewhat less). ANOVA tests all groups simultaneously at 5%, and
+   Tukey's HSD controls the pairwise comparisons at 5% overall.
 
 3. A significant interaction means the effect of one factor depends on
    the level of the other. Reporting only main effects is misleading:
    you must show the interaction plot and describe how the effect of
    dose changes across supplement types (or vice versa).
 
-4. With small, non-normal groups, switch to Kruskal-Wallis: a
-   nonparametric ANOVA alternative that works on ranks and does not
-   require normality.
+4. First ask whether a transformation fixes it. For positive,
+   right-skewed outcomes, ANOVA on the log scale often works well (as in
+   Exercise 1). Otherwise use Kruskal-Wallis, a rank-based alternative
+   that does not require normality. Remember that it tests whether some
+   groups tend to have larger values, not whether the means differ.
 
 5. False. ANOVA tests whether group *means* are equal, using a technique
    that partitions total variance into between-group and within-group

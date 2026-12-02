@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>20&nbsp; Statistical Decision Guide – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/mendelian-randomization.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,24 +132,24 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -155,7 +160,7 @@ div.csl-indent {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -182,13 +187,10 @@ div.csl-indent {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -241,13 +243,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -294,13 +293,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +319,10 @@ div.csl-indent {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link active">
@@ -356,7 +349,7 @@ div.csl-indent {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -393,9 +386,9 @@ div.csl-indent {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html">Part 4: Reference and Resources</a></li><li class="breadcrumb-item"><a href="../sessions/statistical-decision-guide.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Statistical Decision Guide</span></h1>
 </div>
@@ -561,7 +554,7 @@ Tip
 <p>Every statistical test choice starts with three questions:</p>
 <ol type="1">
 <li><strong>What is your outcome variable?</strong> (continuous, binary, ordered, count, time-to-event)</li>
-<li><strong>What are you comparing?</strong> (one group vs reference, two groups, =3 groups, association/correlation, prediction)</li>
+<li><strong>What are you comparing?</strong> (one group vs reference, two groups, ≥3 groups, association/correlation, prediction)</li>
 <li><strong>Are assumptions met?</strong> (normality, equal variance, independence, sample size)</li>
 </ol>
 </section>
@@ -588,38 +581,38 @@ Tip
 <tbody>
 <tr class="odd">
 <td>Continuous</td>
-<td>Normal, equal variance</td>
-<td>Independent t-test</td>
+<td>Roughly normal, or n large enough for the CLT</td>
+<td>Welch t-test (the default; no need to check equal variances)</td>
 <td><a href="t-tests.html#sec-t-tests" class="quarto-xref"><span>Section 5.1</span></a></td>
 </tr>
 <tr class="even">
-<td>Continuous</td>
-<td>Normal, unequal variance</td>
-<td>Welch t-test</td>
-<td><a href="t-tests.html#sec-t-tests" class="quarto-xref"><span>Section 5.1</span></a></td>
+<td>Continuous, positive and right-skewed</td>
+<td>-</td>
+<td>t-test on the log scale (ratio of geometric means)</td>
+<td><a href="describing-data.html#sec-describing-data" class="quarto-xref"><span>Section 2.1</span></a></td>
 </tr>
 <tr class="odd">
 <td>Continuous</td>
-<td>Non-normal or n &lt; 30</td>
-<td>Mann-Whitney U</td>
+<td>Small n <em>and</em> clearly non-normal, or outliers</td>
+<td>Mann-Whitney U (Wilcoxon rank-sum)</td>
 <td><a href="nonparametric-tests.html#sec-nonparametric" class="quarto-xref"><span>Section 6.1</span></a></td>
 </tr>
 <tr class="even">
 <td>Continuous, paired</td>
-<td>Normal differences</td>
+<td>Differences roughly normal (or n large)</td>
 <td>Paired t-test</td>
 <td><a href="t-tests.html#sec-t-tests" class="quarto-xref"><span>Section 5.1</span></a></td>
 </tr>
 <tr class="odd">
 <td>Continuous, paired</td>
-<td>Non-normal differences</td>
+<td>Small n, differences non-normal but symmetric</td>
 <td>Wilcoxon signed-rank</td>
 <td><a href="nonparametric-tests.html#sec-nonparametric" class="quarto-xref"><span>Section 6.1</span></a></td>
 </tr>
 <tr class="even">
 <td>Binary</td>
-<td>Counts = 5 per cell</td>
-<td>Chi-square / Fisher’s</td>
+<td>Expected counts ≥ 5</td>
+<td>Chi-square (Fisher’s exact if expected counts are small)</td>
 <td><a href="categorical-data-and-chi-square.html#sec-categorical" class="quarto-xref"><span>Section 8.1</span></a></td>
 </tr>
 <tr class="odd">
@@ -651,31 +644,37 @@ Tip
 <tbody>
 <tr class="odd">
 <td>Continuous</td>
-<td>Normal, equal variance</td>
+<td>Roughly normal residuals, similar variances</td>
 <td>One-way ANOVA</td>
 <td><a href="anova.html#sec-anova" class="quarto-xref"><span>Section 7.1</span></a></td>
 </tr>
 <tr class="even">
 <td>Continuous</td>
-<td>Non-normal or unequal variance</td>
-<td>Kruskal-Wallis</td>
-<td><a href="nonparametric-tests.html#sec-nonparametric" class="quarto-xref"><span>Section 6.1</span></a></td>
+<td>Unequal variances</td>
+<td>Welch’s ANOVA (<code>oneway.test()</code>)</td>
+<td><a href="anova.html#sec-anova" class="quarto-xref"><span>Section 7.1</span></a></td>
 </tr>
 <tr class="odd">
+<td>Continuous</td>
+<td>Small groups, clearly non-normal</td>
+<td>Kruskal-Wallis (consider a log transform first)</td>
+<td><a href="nonparametric-tests.html#sec-nonparametric" class="quarto-xref"><span>Section 6.1</span></a></td>
+</tr>
+<tr class="even">
 <td>Continuous, two factors</td>
 <td>Normal</td>
 <td>Two-way ANOVA</td>
 <td><a href="anova.html#sec-anova" class="quarto-xref"><span>Section 7.1</span></a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Continuous, repeated</td>
 <td>Normal</td>
-<td>Repeated-measures ANOVA / LMM</td>
+<td>Linear mixed model (or repeated-measures ANOVA)</td>
 <td><a href="mixed-models.html#sec-mixed-models" class="quarto-xref"><span>Section 16.1</span></a></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Binary</td>
-<td>Counts = 5</td>
+<td>Expected counts ≥ 5</td>
 <td>Chi-square (k × 2 table)</td>
 <td><a href="categorical-data-and-chi-square.html#sec-categorical" class="quarto-xref"><span>Section 8.1</span></a></td>
 </tr>
@@ -714,9 +713,9 @@ Tip
 <td><a href="categorical-data-and-chi-square.html#sec-categorical" class="quarto-xref"><span>Section 8.1</span></a></td>
 </tr>
 <tr class="even">
-<td>Time series / autocorrelated</td>
-<td>Check session on multiple regression</td>
-<td><a href="multiple-regression.html#sec-multiple-regression" class="quarto-xref"><span>Section 12.1</span></a></td>
+<td>Repeated / autocorrelated measurements</td>
+<td>Mixed models (correlation from repeated measures); dedicated time-series methods are beyond this course</td>
+<td><a href="mixed-models.html#sec-mixed-models" class="quarto-xref"><span>Section 16.1</span></a></td>
 </tr>
 </tbody>
 </table>
@@ -754,13 +753,13 @@ Tip
 </tr>
 <tr class="even">
 <td>Ordered categorical</td>
-<td>Ordinal logistic regression</td>
-<td><a href="logistic-regression.html#sec-logistic-regression" class="quarto-xref"><span>Section 13.1</span></a></td>
+<td>Ordinal (proportional-odds) logistic regression, <code>MASS::polr()</code> – not covered in this course; builds on <a href="logistic-regression.html#sec-logistic-regression" class="quarto-xref"><span>Section 13.1</span></a></td>
+<td>–</td>
 </tr>
 <tr class="odd">
 <td>Count</td>
-<td>Poisson / negative binomial regression</td>
-<td><a href="multiple-regression.html#sec-multiple-regression" class="quarto-xref"><span>Section 12.1</span></a></td>
+<td>Poisson / negative binomial regression – not covered in this course; see <span class="citation" data-cites="Agresti-2019">Agresti (<a href="#ref-Agresti-2019" role="doc-biblioref">2019</a>)</span></td>
+<td>–</td>
 </tr>
 <tr class="even">
 <td>Time-to-event</td>
@@ -794,8 +793,8 @@ Tip
 <tbody>
 <tr class="odd">
 <td>One proportion vs known value</td>
-<td>One-sample z-test / binomial test</td>
-<td><a href="hypothesis-testing.html#sec-hypothesis-testing" class="quarto-xref"><span>Section 4.1</span></a></td>
+<td><code>prop.test()</code> / exact <code>binom.test()</code></td>
+<td><a href="sampling-and-estimation.html#sec-sampling" class="quarto-xref"><span>Section 3.1</span></a></td>
 </tr>
 <tr class="even">
 <td>Two proportions</td>
@@ -803,11 +802,16 @@ Tip
 <td><a href="categorical-data-and-chi-square.html#sec-categorical" class="quarto-xref"><span>Section 8.1</span></a></td>
 </tr>
 <tr class="odd">
-<td>Relative risk / odds ratio</td>
+<td>Odds ratio (adjusted)</td>
 <td>Logistic regression</td>
 <td><a href="logistic-regression.html#sec-logistic-regression" class="quarto-xref"><span>Section 13.1</span></a></td>
 </tr>
 <tr class="even">
+<td>Relative risk</td>
+<td>From the 2×2 table (unadjusted); log-binomial or Poisson regression with robust SEs (adjusted)</td>
+<td><a href="categorical-data-and-chi-square.html#sec-categorical" class="quarto-xref"><span>Section 8.1</span></a></td>
+</tr>
+<tr class="odd">
 <td>Risk difference / NNT (effect size)</td>
 <td>Compute from the 2×2 table</td>
 <td><a href="categorical-data-and-chi-square.html#sec-categorical" class="quarto-xref"><span>Section 8.1</span></a></td>
@@ -835,7 +839,8 @@ Tip
 </div>
 </div>
 </div>
-<p><strong>Scenario:</strong> A clinical trial randomises 40 patients to drug vs placebo. You measure systolic blood pressure (continuous) before and after treatment. Which test?</p>
+<p><strong>Scenario:</strong> In a single-arm pilot study, 20 patients receive a new drug. You measure systolic blood pressure (continuous) before and after treatment. Which test?</p>
+<p>(Why single-arm? If this were a randomised trial of drug vs placebo, a before/after test <em>within</em> the drug arm would be the wrong analysis. It cannot separate the drug effect from placebo effects or regression to the mean. The correct analysis compares the arms: follow-up BP between groups, adjusted for baseline BP (ANCOVA, <code>lm(after ~ group + before)</code>). Even in this single-arm study, the paired test shows only that BP changed, not that the drug caused the change.)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Outcome = continuous (systolic BP)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Two paired groups (same patients before/after)</span></span>
@@ -846,8 +851,17 @@ Tip
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>after  <span class="ot">&lt;-</span> before <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="sc">-</span><span class="dv">8</span>, <span class="dv">10</span>)   <span class="co"># drug lowers BP ~8 mmHg</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>diff   <span class="ot">&lt;-</span> after <span class="sc">-</span> before</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Shapiro-Wilk test of normality</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(diff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># QQ-plot of the differences (the main check)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(diff); <span class="fu">qqline</span>(diff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="statistical-decision-guide_files/figure-html/decision-example-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Shapiro-Wilk, for reference only</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(diff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
@@ -866,14 +880,14 @@ W = 0.97966, p-value = 0.9297</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You should see:</p>
+<p>The QQ-plot points should lie close to the line, and Shapiro-Wilk gives:</p>
 <pre><code>W = 0.97966, p-value = 0.9297</code></pre>
-<p>p = 0.93 is nowhere near significant, so there is no evidence that the before/after differences depart from normality. Step 3 of the framework is satisfied: with a continuous outcome, paired groups, and normal differences, the decision tables (Question 1) point to the <strong>paired t-test</strong>.</p>
+<p>The QQ-plot shows no clear departure from normality. Do not lean on the Shapiro-Wilk p-value here. With n = 20 it has little power, so p = 0.93 is weak reassurance (see <a href="describing-data.html#sec-describing-data" class="quarto-xref"><span>Section 2.1</span></a>). Step 3 of the framework is satisfied: with a continuous outcome, paired measurements, and roughly normal differences, the decision tables (Question 1) point to the <strong>paired t-test</strong>.</p>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Normal? - paired t-test</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(after, before, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Normal? - paired t-test</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(after, before, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Paired t-test
@@ -904,7 +918,7 @@ mean difference
  -15.903258  -5.516578
 mean difference
       -10.70992</code></pre>
-<p>The mean within-patient drop in systolic BP is about 10.7 mmHg (95% CI 5.5 to 15.9), and this is highly significant (p &lt; 0.001) - consistent with the -8 mmHg effect built into the simulation. Notice that the <em>test statistic</em> (t = -4.3163) is large relative to its standard error precisely because the paired design removes the large between-patient variability in baseline BP; an unpaired t-test on the same data would have a much wider confidence interval.</p>
+<p>The mean within-patient drop in systolic BP is about 10.7 mmHg (95% CI 5.5 to 15.9), and this is highly significant (p &lt; 0.001) - consistent with the -8 mmHg effect built into the simulation. Notice that the <em>test statistic</em> (t = -4.3163) is large because the paired design removes the large between-patient variability in baseline BP from the standard error; an unpaired t-test on the same data would have a much wider confidence interval.</p>
 </div>
 </div>
 <p><strong>Decision path:</strong> Continuous outcome → Paired groups → Normal differences → <strong>Paired t-test</strong> → <a href="t-tests.html#sec-t-tests" class="quarto-xref"><span>Section 5.1</span></a></p>
@@ -930,15 +944,15 @@ mean difference
 </div>
 <p><strong>Scenario:</strong> You want to know if NAFLD diagnosis (yes/no) differs between males and females in a cohort of 200 patients.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sex   <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Male"</span>, <span class="st">"Female"</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Males have ~35% NAFLD, females ~20%</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>nafld <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">ifelse</span>(sex <span class="sc">==</span> <span class="st">"Male"</span>, <span class="fl">0.35</span>, <span class="fl">0.20</span>))</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>dat   <span class="ot">&lt;-</span> <span class="fu">tibble</span>(sex, <span class="at">nafld =</span> <span class="fu">factor</span>(nafld, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)))</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square for unadjusted association</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(<span class="fu">table</span>(dat<span class="sc">$</span>sex, dat<span class="sc">$</span>nafld))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">200</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>sex   <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Male"</span>, <span class="st">"Female"</span>), n, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Males have ~35% NAFLD, females ~20%</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>nafld <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fu">ifelse</span>(sex <span class="sc">==</span> <span class="st">"Male"</span>, <span class="fl">0.35</span>, <span class="fl">0.20</span>))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>dat   <span class="ot">&lt;-</span> <span class="fu">tibble</span>(sex, <span class="at">nafld =</span> <span class="fu">factor</span>(nafld, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)))</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Chi-square for unadjusted association</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(<span class="fu">table</span>(dat<span class="sc">$</span>sex, dat<span class="sc">$</span>nafld))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Pearson's Chi-squared test with Yates' continuity correction
@@ -964,12 +978,12 @@ X-squared = 1.7904, df = 1, p-value = 0.1809</code></pre>
 </div>
 <p>If you need to <strong>adjust for age and BMI</strong>, switch to logistic regression:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">50</span>, <span class="dv">10</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>bmi <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">27</span>, <span class="dv">4</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>dat2 <span class="ot">&lt;-</span> dat <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">nafld_num =</span> <span class="fu">as.integer</span>(nafld) <span class="sc">-</span> <span class="dv">1</span>, age, bmi, <span class="at">sex =</span> <span class="fu">factor</span>(sex))</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(nafld_num <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> bmi, <span class="at">data =</span> dat2, <span class="at">family =</span> binomial) <span class="sc">%&gt;%</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">50</span>, <span class="dv">10</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>bmi <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">27</span>, <span class="dv">4</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>dat2 <span class="ot">&lt;-</span> dat <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">nafld_num =</span> <span class="fu">as.integer</span>(nafld) <span class="sc">-</span> <span class="dv">1</span>, age, bmi, <span class="at">sex =</span> <span class="fu">factor</span>(sex))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(nafld_num <span class="sc">~</span> sex <span class="sc">+</span> age <span class="sc">+</span> bmi, <span class="at">data =</span> dat2, <span class="at">family =</span> binomial) <span class="sc">%&gt;%</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
   term        estimate conf.low conf.high p.value
@@ -1056,13 +1070,13 @@ X-squared = 1.7904, df = 1, p-value = 0.1809</code></pre>
 <tbody>
 <tr class="odd">
 <td>Normality</td>
-<td>Shapiro-Wilk, QQ plot</td>
-<td>Non-parametric alternative</td>
+<td>QQ plot (not Shapiro-Wilk alone)</td>
+<td>Rely on the CLT if n is large; otherwise transform, or use a non-parametric alternative</td>
 </tr>
 <tr class="even">
 <td>Equal variance</td>
-<td>Levene’s / Bartlett’s</td>
-<td>Welch t-test / Welch ANOVA</td>
+<td>Group SDs, residual plot</td>
+<td>Use Welch t-test / Welch ANOVA by default, without pre-testing</td>
 </tr>
 <tr class="odd">
 <td>Independence</td>
@@ -1090,25 +1104,25 @@ X-squared = 1.7904, df = 1, p-value = 0.1809</code></pre>
 <section id="method---assumption-summary" class="level2" data-number="20.9">
 <h2 data-number="20.9" class="anchored" data-anchor-id="method---assumption-summary"><span class="header-section-number">20.9</span> Method - Assumption Summary</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Method, <span class="sc">~</span>Outcome, <span class="sc">~</span>Key_Assumption, <span class="sc">~</span>Non_parametric_Alternative,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Independent t-test"</span>,  <span class="st">"Continuous"</span>, <span class="st">"Normal, equal variance"</span>, <span class="st">"Mann-Whitney U"</span>,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Paired t-test"</span>,       <span class="st">"Continuous"</span>, <span class="st">"Normal differences"</span>, <span class="st">"Wilcoxon signed-rank"</span>,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"One-way ANOVA"</span>,       <span class="st">"Continuous"</span>, <span class="st">"Normal, equal variance"</span>, <span class="st">"Kruskal-Wallis"</span>,</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Pearson r"</span>,           <span class="st">"Continuous"</span>, <span class="st">"Bivariate normal, linear"</span>, <span class="st">"Spearman rho"</span>,</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chi-square"</span>,          <span class="st">"Categorical"</span>, <span class="st">"Expected count &gt;= 5"</span>, <span class="st">"Fisher's exact"</span>,</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Linear regression"</span>,   <span class="st">"Continuous"</span>, <span class="st">"Normal residuals"</span>, <span class="st">"Robust regression"</span>,</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Logistic regression"</span>, <span class="st">"Binary"</span>,  <span class="st">"Sufficient events/predictor"</span>, <span class="st">"None standard"</span>,</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cox regression"</span>,      <span class="st">"Time-to-event"</span>, <span class="st">"Proportional hazards"</span>, <span class="st">"Stratified Cox"</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Method, <span class="sc">~</span>Outcome, <span class="sc">~</span>Key_Assumption, <span class="sc">~</span>Non_parametric_Alternative,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Welch t-test"</span>,        <span class="st">"Continuous"</span>, <span class="st">"Normal (or large n)"</span>, <span class="st">"Mann-Whitney U"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Paired t-test"</span>,       <span class="st">"Continuous"</span>, <span class="st">"Normal differences"</span>, <span class="st">"Wilcoxon signed-rank"</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"One-way ANOVA"</span>,       <span class="st">"Continuous"</span>, <span class="st">"Normal, equal variance"</span>, <span class="st">"Kruskal-Wallis"</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Pearson r"</span>,           <span class="st">"Continuous"</span>, <span class="st">"Bivariate normal, linear"</span>, <span class="st">"Spearman rho"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Chi-square"</span>,          <span class="st">"Categorical"</span>, <span class="st">"Expected count &gt;= 5"</span>, <span class="st">"Fisher's exact"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Linear regression"</span>,   <span class="st">"Continuous"</span>, <span class="st">"Linearity, constant variance (normal residuals matter mainly in small n)"</span>, <span class="st">"Robust regression"</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Logistic regression"</span>, <span class="st">"Binary"</span>,  <span class="st">"Sufficient events/predictor"</span>, <span class="st">"None standard"</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cox regression"</span>,      <span class="st">"Time-to-event"</span>, <span class="st">"Proportional hazards"</span>, <span class="st">"Stratified Cox"</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 22%">
-<col style="width: 15%">
-<col style="width: 31%">
-<col style="width: 30%">
+<col style="width: 14%">
+<col style="width: 10%">
+<col style="width: 54%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -1120,9 +1134,9 @@ X-squared = 1.7904, df = 1, p-value = 0.1809</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Independent t-test</td>
+<td style="text-align: left;">Welch t-test</td>
 <td style="text-align: left;">Continuous</td>
-<td style="text-align: left;">Normal, equal variance</td>
+<td style="text-align: left;">Normal (or large n)</td>
 <td style="text-align: left;">Mann-Whitney U</td>
 </tr>
 <tr class="even">
@@ -1152,7 +1166,7 @@ X-squared = 1.7904, df = 1, p-value = 0.1809</code></pre>
 <tr class="even">
 <td style="text-align: left;">Linear regression</td>
 <td style="text-align: left;">Continuous</td>
-<td style="text-align: left;">Normal residuals</td>
+<td style="text-align: left;">Linearity, constant variance (normal residuals matter mainly in small n)</td>
 <td style="text-align: left;">Robust regression</td>
 </tr>
 <tr class="odd">
@@ -1234,8 +1248,8 @@ Warning
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>One-way ANOVA (continuous outcome, =3 groups, normality met, equal variance).</li>
-<li>Mann-Whitney U (continuous outcome, 2 groups, non-normal / small n → non-parametric).</li>
+<li>One-way ANOVA (continuous outcome, ≥3 groups, normality met, equal variance).</li>
+<li>Mann-Whitney U (continuous outcome, 2 groups, skewed with small n → rank-based). Note that it does not strictly compare medians: it tests whether one group tends to have higher values. A t-test on log(CRP), comparing geometric means, is an equally good choice for a positive, right-skewed biomarker.</li>
 <li>Chi-square test (binary × binary, large n; use Fisher’s exact if any expected count &lt; 5).</li>
 <li>Logistic regression (binary outcome, multiple predictors, prediction goal).</li>
 <li>Log-rank test + Cox proportional hazards (time-to-event outcome, two groups; Cox for adjusted estimate).</li>
@@ -1250,9 +1264,9 @@ Warning
 <p>You have expression levels of a biomarker in healthy (n = 15) vs disease (n = 18) patients. The data look right-skewed with a few large values.</p>
 <ol type="1">
 <li>Plot the distribution (histogram and QQ plot).</li>
-<li>Run a Shapiro-Wilk test.</li>
-<li>Based on your test, choose between Welch t-test and Mann-Whitney U.</li>
-<li>Report the result including the effect size (Cohen’s d or rank-biserial r).</li>
+<li>Run a Shapiro-Wilk test, and note why its result should not decide the question on its own at this sample size.</li>
+<li>Based mainly on the plots and what you know about biomarker data, choose between a Welch t-test on log-transformed values and a Mann-Whitney U test. Justify the choice.</li>
+<li>Report the result with an effect size and CI: the ratio of geometric means (log t-test), or the Hodges-Lehmann shift / rank-biserial r (Mann-Whitney).</li>
 </ol>
 </section>
 <section id="exercise-3-open-ended" class="level3" data-number="20.11.3">
@@ -1308,7 +1322,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “The choice of statistical test was based on the outcome data type (continuous / binary / time-to-event), the number of groups compared, and whether the data met parametric assumptions (normality assessed by Shapiro-Wilk test and QQ-plot; homogeneity of variance assessed by Levene’s test).”</p>
+<p><strong>In a methods section:</strong> “The choice of statistical test was pre-specified based on the outcome data type (continuous / binary / time-to-event), the study design, and the expected distribution of the outcome. Distributional assumptions were assessed visually with QQ-plots. Welch’s t-test was used throughout, so equal variances were not assumed.”</p>
 <p><strong>What to always state:</strong></p>
 <ul>
 <li>The name of the test used and the R function / package</li>
@@ -1318,8 +1332,8 @@ Note
 </ul>
 <p><strong>Template sentences:</strong></p>
 <ul>
-<li>“A two-sample t-test was used because [outcome] was approximately normally distributed in both groups (Shapiro-Wilk p &gt; 0.05) and sample sizes exceeded 30.”</li>
-<li>“The Wilcoxon rank-sum test was used because [outcome] showed marked right skew (Shapiro-Wilk p = 0.003; QQ-plot confirmed departure from normality).”</li>
+<li>“Groups were compared using Welch’s t-test; [outcome] was approximately normally distributed on inspection of QQ-plots, and each group contained more than 30 participants.”</li>
+<li>“[Outcome] was markedly right-skewed (QQ-plot), so it was log-transformed and results are presented as ratios of geometric means [or: compared with the Wilcoxon rank-sum test and summarised as median (IQR)].”</li>
 <li>“Logistic regression was used because the outcome was binary (event vs.&nbsp;no event). Continuous predictors were not categorised.”</li>
 </ul>
 <p><strong>Avoid:</strong> Choosing a test after seeing the results (outcome-dependent test selection inflates the false-positive rate). Pre-specify the primary test and document any post-hoc changes.</p>
@@ -1330,13 +1344,16 @@ Note
 <section id="further-reading" class="level2" data-number="20.14">
 <h2 data-number="20.14" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">20.14</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Field-2013">Field, Miles, and Field (<a href="#ref-Field-2013" role="doc-biblioref">2013</a>)</span>: <em>Discovering Statistics Using R</em> - practical test selection guidance</li>
+<li><span class="citation" data-cites="Field-2013">Field et al. (<a href="#ref-Field-2013" role="doc-biblioref">2013</a>)</span>: <em>Discovering Statistics Using R</em> - practical test selection guidance</li>
 <li><span class="citation" data-cites="Glantz-2002">Glantz (<a href="#ref-Glantz-2002" role="doc-biblioref">2002</a>)</span>: <em>Primer of Biostatistics</em> - clear, clinically-oriented decision guide</li>
 <li><a href="https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/">UCLA Statistical Consulting: Which Statistical Test?</a> - online decision aid</li>
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Agresti-2019" class="csl-entry" role="listitem">
+Agresti, Alan. 2019. <em>An Introduction to Categorical Data Analysis</em>. 3rd ed. John Wiley &amp; Sons.
+</div>
 <div id="ref-Field-2013" class="csl-entry" role="listitem">
 Field, Andy, Jeremy Miles, and Zoe Field. 2013. <em>Discovering Statistics Using r</em>. SAGE Publications.
 </div>
@@ -1425,7 +1442,8 @@ Glantz, Stanton A. 2002. <em>Primer of Biostatistics</em>. 5th ed. McGraw-Hill.
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1434,8 +1452,69 @@ Glantz, Stanton A. 2002. <em>Primer of Biostatistics</em>. 5th ed. McGraw-Hill.
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1449,6 +1528,7 @@ Glantz, Stanton A. 2002. <em>Primer of Biostatistics</em>. 5th ed. McGraw-Hill.
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1611,44 +1691,54 @@ Glantz, Stanton A. 2002. <em>Primer of Biostatistics</em>. 5th ed. McGraw-Hill.
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1747,7 +1837,10 @@ Glantz, Stanton A. 2002. <em>Primer of Biostatistics</em>. 5th ed. McGraw-Hill.
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/mendelian-randomization.html" class="pagination-link" aria-label="Mendelian Randomisation">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></span>

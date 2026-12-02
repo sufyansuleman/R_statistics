@@ -29,7 +29,7 @@ library(gtsummary)
 | Exercise 3 (Open-ended) | 15--30 min | Practice |
 | Comprehension Check | ~10 min | Self-test |
 
-If you are short on time, focus on the `pbc-table1` chunk in Example 1: even in this genuinely randomised trial, one of six baseline comparisons (age) comes out "significant" at p = 0.020 by chance. This is the session's central lesson in one table - randomisation does not guarantee every p-value will be reassuring, and a single low p-value among several baseline comparisons is not evidence that randomisation failed.
+If you are short on time, focus on the `pbc-table1` chunk in Example 1: even in this genuinely randomised trial, one of five baseline comparisons (age) comes out "significant" at p = 0.020 by chance. This is the session's central lesson in one table - randomisation does not guarantee every p-value will be reassuring, and a single low p-value among several baseline comparisons is not evidence that randomisation failed.
 :::
 
 ::: {.callout-tip}
@@ -101,7 +101,7 @@ Every clinical study starts with a **PICO** question:
 
 ### Hierarchy of Evidence
 
-Randomised evidence sits above observational evidence because randomisation distributes confounders equally across groups. However, observational designs are essential for:
+Randomised evidence sits above observational evidence because randomisation balances confounders, measured and unmeasured, across groups in expectation. However, observational designs are essential for:
 - Rare diseases (small RCT is underpowered)
 - Long-term outcomes
 - Questions where randomisation is unethical (e.g., smoking causes cancer)
@@ -115,7 +115,7 @@ Randomised evidence sits above observational evidence because randomisation dist
 
 **Selection bias** occurs when study participants are not representative of the target population, or when selection into the study depends on both exposure and outcome.
 
-*Example:* A hospital-based case-control study of smoking and MI; hospital controls may include more smokers (Berkson's bias), inflating the apparent association.
+*Example:* A hospital-based case-control study of smoking and MI. Hospital controls are often admitted with other smoking-related diseases, so they include more smokers than the general population. That makes cases and controls look more alike on smoking and *attenuates* the apparent association (biases the OR toward 1).
 
 **Information bias** arises from systematic errors in measuring exposure or outcome.
 
@@ -149,7 +149,7 @@ Nine criteria for judging whether an observed association is causal:
 ::: {.callout-note collapse="true"}
 ### Teacher Note
 
-Before running `pbc-table1`, remind learners that `survival::pbc` is from a genuinely *randomised* trial - so on average, baseline characteristics should be balanced across treatment arms by design. Ask: if you compute six p-values comparing baseline characteristics between two randomly assigned groups, each truly equal in the population, what is the chance that at least one of those six p-values is below 0.05, just by chance? (Answer: roughly 1 - 0.95^6 ≈ 26%.) Keep this in mind when the table appears.
+Before running `pbc-table1`, remind learners that `survival::pbc` is from a genuinely *randomised* trial - so on average, baseline characteristics should be balanced across treatment arms by design. Ask: if you compute five p-values comparing baseline characteristics between two randomly assigned groups, each truly equal in the population, what is the chance that at least one of those five p-values is below 0.05, just by chance? (Answer: if the five tests were independent, 1 - 0.95^5 ≈ 23%, roughly 1 in 4 or 5.) Point out that this is an illustrative approximation: the tests here are not independent (bilirubin, albumin and histologic stage all reflect disease severity), so the true figure differs, and with positively correlated tests it is usually somewhat lower. The teaching point does not depend on the exact number: test enough baseline variables and some will look "significant" by chance. Keep this in mind when the table appears.
 :::
 
 We use the `survival::pbc` dataset (418 patients, primary biliary cholangitis trial).
@@ -168,7 +168,9 @@ pbc_clean <- pbc %>%
 
 # Table 1: baseline characteristics by treatment group
 pbc_clean %>%
-  select(trt_label, age, sex, bili, albumin, stage, status_bin) %>%
+  # Baseline variables only. Death is an outcome measured after
+  # randomisation, so it does not belong in a baseline table.
+  select(trt_label, age, sex, bili, albumin, stage) %>%
   tbl_summary(
     by       = trt_label,
     label    = list(
@@ -176,8 +178,7 @@ pbc_clean %>%
       sex        ~ "Sex",
       bili       ~ "Serum bilirubin (mg/dL)",
       albumin    ~ "Albumin (g/dL)",
-      stage      ~ "Histologic stage",
-      status_bin ~ "Died during follow-up"
+      stage      ~ "Histologic stage"
     ),
     statistic = list(
       all_continuous()  ~ "{mean} ({sd})",
@@ -191,7 +192,7 @@ pbc_clean %>%
 ::: {.callout-tip}
 ### Run It Yourself
 
-You should see a table with six rows comparing D-penicillamine (n = 158) and Placebo (n = 154):
+You should see a table with five rows comparing D-penicillamine (n = 158) and Placebo (n = 154):
 
 | Characteristic | D-penicillamine | Placebo | p-value |
 |---|---|---|---|
@@ -200,16 +201,19 @@ You should see a table with six rows comparing D-penicillamine (n = 158) and Pla
 | Serum bilirubin (mg/dL) | 2.9 (3.6) | 3.6 (5.3) | 0.8 |
 | Albumin (g/dL) | 3.52 (0.44) | 3.52 (0.40) | >0.9 |
 | Histologic stage | (distribution) | (distribution) | 0.2 |
-| Died during follow-up | 65 (41%) | 60 (39%) | 0.7 |
 
-Five of the six comparisons are comfortably non-significant (p ≥ 0.2), as expected from randomisation. The exception is **age** (p = 0.020): the D-penicillamine group is on average about 2 years older. As discussed in the Teacher Note, with six comparisons there is roughly a 1-in-4 chance that at least one would fall below p = 0.05 purely by chance, even with perfect randomisation. A 2-year age difference is also small in absolute terms and unlikely to be clinically meaningful on its own.
+Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is **age** (p = 0.020): the D-penicillamine group is on average about 2 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A 2-year age difference is also small in absolute terms.
 
-This is **not** evidence that randomisation failed - it is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance, and exactly why the adjusted analysis below includes `age` as a covariate: adjustment can account for it regardless.
+This is **not** evidence that randomisation failed. It is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance. Equally, the other non-significant p-values do not *prove* that the arms are balanced. Because every baseline difference in a randomised trial is due to chance by design, the CONSORT guideline advises against significance tests in a trial's Table 1. We show p-values here only to make this point. In a trial report you would present the descriptive columns alone.
+
+The right question is whether an imbalance is large and on a variable that strongly predicts the outcome, not whether its p-value is below 0.05. Age is strongly prognostic in PBC, so it belongs in the adjusted model below. It would belong there even if the arms had been perfectly balanced on age. Covariates for adjustment should be chosen in advance for their prognostic value, not because a baseline test happened to flag them.
 :::
 
 ### Unadjusted Analysis
 
 *Estimated time: ~5 minutes (Walkthrough)*
+
+To keep the focus on *adjustment*, we use logistic regression on "died during follow-up". As explained in [Logistic Regression](logistic-regression.qmd), this is a simplification. Follow-up time varies widely in PBC and transplanted patients count as survivors, so the proper analysis of these data is a Cox model (see [Survival Analysis](survival-and-time-to-event.qmd), where the adjusted treatment HR is 0.99). The lessons about adjustment below apply equally to both.
 
 ```{r unadjusted}
 fit_unadj <- glm(status_bin ~ trt_label, data = pbc_clean, family = binomial)
@@ -256,10 +260,10 @@ You should see (rounded):
 | factor(stage)3 | 5.30 | 0.918 | 102 | 0.127 |
 | factor(stage)4 | 7.62 | 1.28 | 148 | 0.0652 |
 
-The treatment odds ratio barely moves (0.913 → 0.819) and remains non-significant (p = 0.482) - exactly what "adjustment should not materially change the estimate" predicts for a randomised trial, *despite* the baseline age imbalance flagged above. Meanwhile, `age` itself is a highly significant predictor of death (OR = 1.05 per year, p < 0.001), as is `bili` (OR = 1.40 per unit, p < 0.001). Notice the familiar near-miss pattern for `factor(stage)4` (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session's Cox model, and for the same reason: relatively few patients reach Stage 4 with an event recorded, so the estimate is imprecise (wide CI from 1.28 to 148) even though the point estimate suggests a large effect.
+The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, `age` itself is a highly significant predictor of death (OR = 1.05 per year, p < 0.001), as is `bili` (OR = 1.40 per unit, p < 0.001). Notice the familiar near-miss pattern for `factor(stage)4` (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session's Cox model, and for the same reason: relatively few patients reach Stage 4 with an event recorded, so the estimate is imprecise (wide CI from 1.28 to 148) even though the point estimate suggests a large effect.
 :::
 
-Compare the treatment odds ratio before and after adjustment. In a well-randomised trial, adjustment should not materially change the estimate, but it can improve precision.
+Compare the treatment odds ratio before and after adjustment. In a randomised trial, adjustment is not needed to remove confounding, because randomisation already handles that. Its value is statistical efficiency: adjusting for strongly prognostic covariates increases power. How that shows up depends on the effect measure. For a mean difference in a linear model, adjustment shrinks the standard error. For an **odds ratio** it works differently. The odds ratio is *non-collapsible*, so adding prognostic covariates moves the estimate away from 1 even when there is no confounding at all. The adjusted (conditional) OR is a different quantity from the unadjusted (marginal) OR, and its confidence interval is often a little *wider*, even though the test of treatment gains power. Part of the shift from 0.913 to 0.819 is this non-collapsibility, not a correction for imbalance.
 
 
 ## Example 2: Observational Study (Confounding)
@@ -304,7 +308,7 @@ You should see (rounded):
 |------|----------|-----------|-----------|---------|----------|-----------|
 | exercise | -0.199 | 0.0522 | -3.82 | <0.001 | -0.302 | -0.0969 |
 
-This looks like a clear, highly significant result: people who exercise have HbA1c about 0.2 mg/dL lower (p < 0.001), and the confidence interval doesn't come close to including zero. If you stopped here, you would conclude that exercise reduces HbA1c.
+This looks like a clear, highly significant result: people who exercise have HbA1c about 0.2 percentage points lower (p < 0.001), and the confidence interval doesn't come close to including zero. If you stopped here, you would conclude that exercise reduces HbA1c.
 :::
 
 ```{r confounding-adjusted}
@@ -350,7 +354,7 @@ In the unadjusted model, exercise appears to lower HbA1c, but this is entirely e
 In retrospective cohort studies, if patients must survive long enough to receive a treatment, the treatment group has immortal follow-up time before exposure begins. Ignoring this biases results in favour of the treated group.
 
 **Collider bias**
-Adjusting for a variable on the causal pathway (a collider) can open a spurious association between exposure and outcome. See [Causal Inference](causal-inference.qmd) for a worked example.
+Adjusting for (or selecting on) a variable that is a common *effect* of the exposure and the outcome, or of their causes (a collider), can open a spurious association between exposure and outcome. (A variable *on* the causal pathway is a mediator, a different problem; see below.) See [Causal Inference](causal-inference.qmd) for a worked example.
 
 **Ecological fallacy**
 Associations observed at the group level (e.g., country-level sodium intake and stroke mortality) do not necessarily hold at the individual level.
@@ -428,7 +432,7 @@ tidy(fit_adj, exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-**Real output.** The Table 1 for `birthwt` shows genuine baseline imbalance between birth-weight groups - unlike the chance Age imbalance in Example 1, these differences reflect real associations in observational data: `smoke` (p = 0.026), `race` (p = 0.082), `lwt` (p = 0.013), and `age` (p = 0.2, not significant).
+**Real output.** The Table 1 for `birthwt` shows genuine differences between birth-weight groups - unlike the chance Age imbalance in Example 1, these reflect real associations in observational data: `smoke` (p = 0.026), `race` (p = 0.082), `lwt` (p = 0.013), and `age` (p = 0.2, not significant). Note what this table can and cannot show. Because it is split by the *outcome*, it shows which variables are associated with low birth weight. A confounder of the smoking effect must also be associated with the *exposure*, smoking. To see that, tabulate the covariates by smoking status (`tbl_summary(by = smoke)`).
 
 The unadjusted model gives `smokeSmoker` OR = 2.02 (95% CI 1.08-3.80, p = 0.0276) - smokers appear roughly twice as likely to have a low-birth-weight baby. After adjusting for age, race, and maternal weight, the picture is:
 
@@ -440,7 +444,7 @@ The unadjusted model gives `smokeSmoker` OR = 2.02 (95% CI 1.08-3.80, p = 0.0276
 | raceOther | 2.57 | 1.15 | 5.94 | 0.0234 |
 | lwt | 0.988 | 0.974 | 0.999 | 0.0498 |
 
-The smoking odds ratio *increases* after adjustment (2.02 -> 2.87), the opposite of the typical "confounding toward the null" pattern in Example 2's `confounding-sim`/`confounding-adjusted` pair. This is **negative confounding** (or "confounding masking"): smokers in this sample tend to have characteristics (e.g. lower `lwt`, race distribution) that are themselves protective against low birth weight, so those factors were partly cancelling out smoking's true effect in the unadjusted model. Once `age`, `race`, and `lwt` are held constant, smoking's full effect on birth weight becomes visible - and the adjusted association is *more* significant (p = 0.00552) than the unadjusted one (p = 0.0276). The lesson generalises: adjustment can move an estimate in either direction, and "the odds ratio changed after adjustment" does not by itself tell you whether confounding was inflating or masking the true effect - you have to think about the direction of each confounder's association with both exposure and outcome.
+The smoking odds ratio *increases* after adjustment (2.02 -> 2.87), the opposite of the typical "confounding toward the null" pattern in Example 2's `confounding-sim`/`confounding-adjusted` pair. This is **negative confounding** (or "confounding masking"). In this sample, smokers are much more often White (70% vs 38% of non-smokers), and White mothers have a lower risk of low birth weight (see the race ORs). Race was therefore partly hiding smoking's association in the unadjusted model. Maternal weight (`lwt`) and age differ very little between smokers and non-smokers, so they contribute little. Once race (and the others) are held constant, the smoking association is stronger, and *more* significant (p = 0.00552) than unadjusted (p = 0.0276). Part of the change from 2.02 to 2.87 also reflects the non-collapsibility of odds ratios (see Example 1), not only confounding. The lesson generalises: adjustment can move an estimate in either direction, and "the odds ratio changed after adjustment" does not by itself tell you whether confounding was inflating or masking the true effect - you have to think about the direction of each confounder's association with both exposure and outcome.
 :::
 
 ### Exercise 3 (Open-ended)

@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>15&nbsp; Missing Data and Imputation – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/model-building-and-diagnostics.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,12 +132,12 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -163,17 +168,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/data-imputation.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/data-imputation.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,7 +189,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -211,13 +216,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -270,13 +272,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +322,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -352,13 +348,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
@@ -385,7 +378,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -420,9 +413,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/data-imputation.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/data-imputation.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Missing Data and Imputation</span></h1>
 </div>
@@ -596,29 +589,30 @@ Tip
 <tr class="odd">
 <td><strong>MCAR</strong>: Missing Completely At Random</td>
 <td>Probability of missing is unrelated to any variable</td>
-<td>Complete-case analysis is unbiased</td>
+<td>Complete-case analysis is unbiased (but loses power)</td>
 </tr>
 <tr class="even">
 <td><strong>MAR</strong>: Missing At Random</td>
 <td>Probability of missing depends on <em>observed</em> variables, not on the missing value itself</td>
-<td>Multiple imputation is valid; complete-case is biased</td>
+<td>Multiple imputation (with a good imputation model) is valid; complete-case <em>may</em> be biased</td>
 </tr>
 <tr class="odd">
 <td><strong>MNAR</strong>: Missing Not At Random</td>
 <td>Probability of missing depends on the <em>unobserved</em> missing value itself</td>
-<td>Neither complete-case nor simple imputation is valid; sensitivity analysis required</td>
+<td>Standard MI is not valid; sensitivity analysis required</td>
 </tr>
 </tbody>
 </table>
+<p><strong>An important subtlety for regression.</strong> Whether complete-case analysis is biased depends on <em>what</em> missingness is related to, not only on the label. If, given the covariates in your model, missingness does not depend on the <strong>outcome</strong>, then a complete-case regression gives unbiased coefficients. That holds even under MAR, and even when missingness in a covariate depends on that covariate’s own value. It loses power, but not validity. Complete-case analysis becomes biased when missingness is related to the outcome after accounting for the covariates. MI can recover from that if the missingness is MAR, but not if it is MNAR.</p>
 <p><strong>Example:</strong> Patients with high bilirubin are less likely to have platelet counts recorded (perhaps because they were too ill for the test). Missingness depends on observed bilirubin (MAR). Imputation conditioned on bilirubin will recover unbiased estimates.</p>
 </section>
 <section id="why-not-just-drop-missing-rows" class="level3" data-number="15.4.2">
 <h3 data-number="15.4.2" class="anchored" data-anchor-id="why-not-just-drop-missing-rows"><span class="header-section-number">15.4.2</span> Why Not Just Drop Missing Rows?</h3>
 <p>Complete-case analysis:</p>
 <ul>
-<li>Reduces sample size and loses statistical power</li>
-<li>Is biased under MAR or MNAR</li>
-<li>Implicitly assumes MCAR: an assumption you should test, not ignore</li>
+<li>Reduces sample size and loses statistical power, often substantially, because a patient missing <em>any</em> variable is dropped entirely</li>
+<li>Can be biased when missingness is related to the outcome (see the subtlety above)</li>
+<li>Does not strictly require MCAR, but its validity rests on an assumption about <em>why</em> data are missing. That assumption can be argued but never fully tested from the data (MAR and MNAR cannot be told apart using the observed data alone)</li>
 </ul>
 </section>
 <section id="multiple-imputation-overview" class="level3" data-number="15.4.3">
@@ -688,6 +682,7 @@ Tip
 <div class="callout-body-container callout-body">
 <p>Run the chunk above. You should see a 12-row table sorted by <code>prop_missing</code>, with <code>trig</code> (0.325) and <code>chol</code> (0.321) at the top—about a third of patients are missing these. <code>copper</code>, <code>trt</code>, <code>ascites</code>, <code>hepato</code>, <code>spiders</code>, <code>alk_phos</code>, and <code>ast</code> are all missing for about a quarter (0.254) of patients, <code>platelet</code> for 2.6%, <code>stage</code> for 1.4%, and <code>protime</code> for less than 0.5%.</p>
 <p>Before reading on: does a third of patients missing <code>trig</code> and <code>chol</code> surprise you? What might explain such a high rate for these two variables specifically, when <code>albumin</code> and <code>bili</code> have no missing values at all?</p>
+<p>Notice also the block of variables all missing for exactly 25.4% (<code>trt</code>, <code>copper</code>, <code>ascites</code>, …). That is 106 patients: the PBC data contain 312 randomised trial patients plus 106 eligible patients who were not randomised and had only basic measurements recorded. This missingness is <strong>by design</strong>, not by chance. Always find out <em>why</em> data are missing before choosing a method. Here, the right handling depends on whether the analysis should include the non-trial patients at all.</p>
 </div>
 </div>
 <div class="cell">
@@ -749,7 +744,7 @@ Tip
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mcar_test</span>(pbc <span class="sc">%&gt;%</span> <span class="fu">select</span>(albumin, bili, platelet, protime, chol))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A significant p-value (p &lt; 0.05) means the data are not MCAR. In that case, complete-case analysis is biased and multiple imputation is necessary.</p>
+<p>A significant p-value (p &lt; 0.05) is evidence that the data are not MCAR. That does not automatically mean complete-case analysis is biased for <em>your</em> model (see the subtlety above), but it does mean you should think carefully about the mechanism and usually prefer multiple imputation.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -853,7 +848,7 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p>Run the chunk above. You should see a 2x2 grid of trace plots: mean and standard deviation of the imputed values for <code>platelet</code> (top row) and <code>chol</code> (bottom row), across 5 iterations, with one line per imputed dataset (<code>m = 10</code> lines).</p>
-<p>Good convergence looks like the lines criss-crossing back and forth without any overall upward or downward drift—a “fat hairball” rather than lines that diverge or trend in one direction. The plots above show exactly this: the lines for both variables wander up and down across iterations but show no systematic trend, which is what you want to see.</p>
+<p>Good convergence looks like the lines criss-crossing back and forth without any overall upward or downward drift—a “fat hairball” rather than lines that diverge or trend in one direction. The plots above show exactly this: the lines for both variables wander up and down across iterations but show no systematic trend, which is what you want to see. (Five iterations, the <code>mice</code> default, is a short run for judging this. For a real analysis, set <code>maxit = 20</code> or more and recheck the plots.)</p>
 </div>
 </div>
 <p>The trace plots should mix well (lines criss-crossing rather than staying in one area): this indicates the imputation algorithm has converged.</p>
@@ -1008,10 +1003,11 @@ Tip
 </tbody>
 </table>
 <p><strong>Spot the gotcha:</strong> there are no “Multiple imputation” rows for <code>stage</code>. Look closely at the <code>filter()</code> step: it keeps terms named <code>"stageStage 2"</code>, <code>"stageStage 3"</code>, <code>"stageStage 4"</code>—the names produced by <code>fit_cc</code>, where <code>stage</code> was coded as a labelled factor (<code>"Stage 1"</code>, …, <code>"Stage 4"</code>). But in <code>pbc_imp</code>, <code>stage</code> was coded as a plain numeric factor (<code>factor(stage, levels = 1:4)</code>), so <code>fit_mi</code>’s terms are named <code>"stage2"</code>, <code>"stage3"</code>, <code>"stage4"</code>—and these don’t match the filter, so they are silently dropped.</p>
-<p>This is a realistic bug: the code runs without error and produces a plausible-looking table, but it is quietly incomplete. From the <code>mice-analyse</code> Run It Yourself box above, you already have the missing numbers: <code>stage2</code> = -0.055, <code>stage3</code> = -0.040, <code>stage4</code> = -0.260 for multiple imputation, versus -0.090, -0.077, -0.300 for complete-case. The biggest gap is <code>stage 4</code>: complete-case overstates the effect (-0.300 vs -0.260)—exactly the kind of bias multiple imputation is meant to correct.</p>
+<p>This is a realistic bug: the code runs without error and produces a plausible-looking table, but it is quietly incomplete. From the <code>mice-analyse</code> Run It Yourself box above, you already have the missing numbers: <code>stage2</code> = -0.055, <code>stage3</code> = -0.040, <code>stage4</code> = -0.260 for multiple imputation, versus -0.090, -0.077, -0.300 for complete-case.</p>
+<p>Are these differences evidence of bias? No.&nbsp;The largest, for Stage 4 (−0.300 vs −0.260), is 0.04 g/dL, well under half a standard error (SE ≈ 0.096). With only 19 of 418 patients (4.5%) incomplete, the two analyses use almost the same data, and differences of this size are what you would expect from the slightly different samples and from the randomness of imputation. The honest conclusion is that <strong>the two approaches agree</strong>, which is reassuring.</p>
 </div>
 </div>
-<p>If the estimates differ substantially, the missing data were not MCAR and complete-case analysis was biased.</p>
+<p>If the estimates differ <em>substantially</em>, relative to their standard errors, that is a signal worth investigating. But it does not by itself prove that complete-case analysis was biased. The difference could also come from a misspecified imputation model, from chance, or from missingness that is MNAR, in which case <em>neither</em> analysis is fully trustworthy.</p>
 </section>
 </section>
 <section id="example-2-penguins-data" class="level2" data-number="15.6">
@@ -1125,8 +1121,9 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p><em>Estimated time: ~10 minutes (Reading)</em></p>
-<p><strong>Imputing the outcome.</strong> Never include the outcome variable as a predictor in the imputation model if missingness in the outcome is not informative. Report the proportion of missing outcomes and conduct a sensitivity analysis.</p>
-<p><strong>Too few imputed datasets.</strong> The rule of thumb is m ≥ the percentage of missing data (e.g., 20% missing → m ≥ 20). Five imputations is typically insufficient when missingness is substantial.</p>
+<p><strong>Leaving the outcome out of the imputation model.</strong> When imputing missing <em>covariates</em>, the outcome variable <strong>must</strong> be included in the imputation model. If it is left out, the imputed covariate values are generated as if they were unrelated to the outcome, and the estimated associations are biased toward zero. This is one of the most common MI mistakes. (Missing values <em>in the outcome itself</em> are a separate issue. If only the outcome is missing and the covariates are complete, imputing it adds little under MAR. Report the proportion of missing outcomes and consider a sensitivity analysis.)</p>
+<p><strong>Leaving out variables needed for the analysis.</strong> The imputation model should include every variable in your analysis model, including interactions and non-linear terms, plus auxiliary variables that predict missingness or the missing values. An imputation model that is simpler than the analysis model biases the results.</p>
+<p><strong>Too few imputed datasets.</strong> A common rule of thumb is m ≥ the percentage of <em>incomplete cases</em> (e.g., 20% of patients with any missing value → m ≥ 20). Five imputations is typically insufficient when missingness is substantial.</p>
 <p><strong>Using complete-case AIC to select variables before imputing.</strong> Model selection should be done within the multiply-imputed framework, not on complete cases only. Selecting variables on complete cases and then imputing introduces bias.</p>
 <p><strong>MNAR without sensitivity analysis.</strong> If you have reason to believe data are MNAR (e.g., lab values missing because the patient refused due to anxiety about results), standard MI is not sufficient. Perform a sensitivity analysis under plausible MNAR scenarios using <code>mice</code> with a delta adjustment.</p>
 </div>
@@ -1260,7 +1257,7 @@ Tip
 </div>
 <p>The pooled (m = 20) estimates are: <code>log_bili</code> = -0.1117 (SE = 0.0194, 95% CI -0.150 to -0.074, p &lt; 0.001); <code>platelet</code> = 0.000304 (SE = 0.000203, 95% CI -0.0000946 to 0.000703, p = 0.13, not significant); <code>stage2</code> = -0.0629 (SE = 0.0930, p = 0.50), <code>stage3</code> = -0.0471 (SE = 0.0900, p = 0.60), <code>stage4</code> = -0.268 (SE = 0.0928, 95% CI -0.451 to -0.086, p = 0.004).</p>
 <p>Now compare these SEs to the complete-case SEs (from <code>fit_cc</code>, n = 399): <code>log_bili</code> SE ≈ 0.0196, <code>platelet</code> SE ≈ 0.000208, <code>stage4</code> SE ≈ 0.0962. With m = 20 imputations, the pooled SEs here are very similar to—if anything, marginally <em>smaller</em> than—the complete-case SEs.</p>
-<p>This might seem to contradict the usual rule that imputation inflates SEs (see Comprehension Check, Q3). The resolution: that rule describes the <em>extra</em> uncertainty Rubin’s rules add on top of an analysis that otherwise uses the same information. Here, multiple imputation uses all 418 patients (plus the auxiliary variable <code>chol</code>, which is 32% missing but still informs the imputation model), whereas the complete-case analysis discards 19 patients entirely. The gain in information from the larger effective sample roughly cancels out the extra between-imputation variance, so the net SEs end up about the same. The lesson: imputation does not always widen confidence intervals—it depends on how much information is recovered versus how much uncertainty about the missing values is being honestly propagated.</p>
+<p>This is the usual pattern (see Comprehension Check, Q3). Rubin’s rules add <em>extra</em> uncertainty for the imputed values, but MI also uses more information. Here, multiple imputation uses all 418 patients (plus the auxiliary variable <code>chol</code>, which is 32% missing but still informs the imputation model), whereas the complete-case analysis discards 19 patients entirely. The gain in information from the larger effective sample roughly cancels out the extra between-imputation variance, so the net SEs end up about the same. The lesson: imputation does not always widen confidence intervals—it depends on how much information is recovered versus how much uncertainty about the missing values is being honestly propagated.</p>
 </div>
 </div>
 </div>
@@ -1294,9 +1291,9 @@ Tip
 <div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Missingness depends on an observed variable (age): this is MAR. Complete-case analysis will be biased if age also predicts the outcome. Multiple imputation conditioned on age is the appropriate approach.</li>
-<li>Significance alone does not validate the analysis. Complete-case with 40% dropout may be biased under MAR/MNAR, underestimates the true sample size, and gives artificially narrow confidence intervals. The key question is whether the missing data mechanism biases the estimates, not whether the result is still statistically significant.</li>
-<li>Multiple imputation correctly propagates two sources of uncertainty: within-imputation variance (ordinary sampling variance) and between-imputation variance (uncertainty about the missing values). Rubin’s rules add these two components together. The inflated SE is the correct, honest estimate. Complete-case analysis ignores the between-imputation uncertainty and therefore underestimates the SE.</li>
+<li>Missingness depends on an observed variable (age): this is consistent with MAR. Whether complete-case analysis is biased depends on the model. If age is a covariate in your regression and missingness does not depend on the outcome given age, complete-case estimates are unbiased but less precise. If missingness is related to the outcome, complete-case can be biased. Multiple imputation with age (and the outcome) in the imputation model handles both cases under MAR, and also recovers the lost power.</li>
+<li>Significance alone does not validate the analysis. Dropping 40% of patients may introduce bias if missingness is related to the outcome, and it wastes information: the CIs are <em>wider</em> than they would be with all 300 patients. The key question is whether the missing data mechanism biases the estimates, not whether the result is still statistically significant.</li>
+<li>Rubin’s rules combine two sources of uncertainty: within-imputation variance (ordinary sampling variance) and between-imputation variance (uncertainty about the imputed values). MI usually gives <em>smaller</em> SEs than complete-case analysis, because it uses more patients (see Exercise 2). When the pooled SE is larger, the between-imputation variance is large: the missing values carry a lot of information that the imputation model cannot pin down. That larger SE is the honest one. It is not that the complete-case analysis “ignored” imputation uncertainty. Complete-case has no imputations; its SE is correct for its smaller sample, provided its estimates are unbiased.</li>
 <li>PMM imputes values by drawing from observed cases whose predicted values are closest to the predicted value of the missing case. This preserves the actual distribution of the variable (no impossible values like negative counts or probabilities outside 0–1) and is robust to non-normality. Normal imputation assumes the variable is normally distributed, which is often violated.</li>
 <li>Imputing 60% missing is possible but requires careful consideration. The imputed values will be almost entirely model-driven with very little information, so results will be highly sensitive to the imputation model specification. You should perform sensitivity analyses, include many auxiliary variables in the imputation model, use m ≥ 60 datasets, and consider whether data with 60% missingness can meaningfully contribute to the analysis.</li>
 </ol>
@@ -1317,7 +1314,7 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>In a methods section:</strong> “Missing data were handled using multiple imputation with chained equations (MICE), generating M = [number] imputed datasets. Variables used in the imputation model included [list]. Estimates were pooled across imputed datasets using Rubin’s rules. A complete-case analysis was performed as a sensitivity analysis.”</p>
-<p><strong>In results:</strong> Report the missing data rates explicitly: “Data were missing for bilirubin (3.2%), albumin (1.4%), and copper (24.6%).”</p>
+<p><strong>In results:</strong> Report the missing data rates explicitly: “Data were missing for [variable 1] (X%), [variable 2] (Y%), and [variable 3] (Z%); N patients (P%) had at least one missing value.”</p>
 <p><strong>Always include:</strong></p>
 <ul>
 <li>Percentage of missing data per key variable (as a table or in-text)</li>
@@ -1340,12 +1337,12 @@ Note
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-vanBuuren-2018" class="csl-entry" role="listitem">
 Buuren, Stef van. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd ed. CRC Press. <a href="https://stefvanbuuren.name/fimd/">https://stefvanbuuren.name/fimd/</a>.
 </div>
 <div id="ref-Sterne-2009" class="csl-entry" role="listitem">
-Sterne, Jonathan A. C., Ian R. White, John B. Carlin, Michael Spratt, Patrick Royston, Michael G. Kenward, Angela M. Wood, and James R. Carpenter. 2009. <span>“Multiple Imputation for Missing Data in Epidemiological and Clinical Research: Potential and Pitfalls.”</span> <em>BMJ</em> 338: b2393.
+Sterne, Jonathan A. C., Ian R. White, John B. Carlin, et al. 2009. <span>“Multiple Imputation for Missing Data in Epidemiological and Clinical Research: Potential and Pitfalls.”</span> <em>BMJ</em> 338: b2393.
 </div>
 </div>
 </section>
@@ -1429,7 +1426,8 @@ Sterne, Jonathan A. C., Ian R. White, John B. Carlin, Michael Spratt, Patrick Ro
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1438,8 +1436,69 @@ Sterne, Jonathan A. C., Ian R. White, John B. Carlin, Michael Spratt, Patrick Ro
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1453,6 +1512,7 @@ Sterne, Jonathan A. C., Ian R. White, John B. Carlin, Michael Spratt, Patrick Ro
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1615,44 +1675,54 @@ Sterne, Jonathan A. C., Ian R. White, John B. Carlin, Michael Spratt, Patrick Ro
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1751,7 +1821,10 @@ Sterne, Jonathan A. C., Ian R. White, John B. Carlin, Michael Spratt, Patrick Ro
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/model-building-and-diagnostics.html" class="pagination-link" aria-label="Model Building and Diagnostics">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Model Building and Diagnostics</span></span>

@@ -134,7 +134,9 @@ of spread, from crudest to most useful:
 - **Range** = max − min. One outlier and it is meaningless.
 - **IQR** (interquartile range) = the spread of the middle 50% (75th − 25th
   percentile). Resistant, like the median.
-- **Variance** = the *average squared distance from the mean*.
+- **Variance** = the *average squared distance from the mean* (for a
+  sample, the sum of squared distances is divided by n − 1 rather than n;
+  R's `var()` and `sd()` do this automatically).
 - **Standard deviation (SD)** = the square root of the variance.
 
 **What variance actually is.** Take each value, subtract the mean to get its
@@ -162,9 +164,12 @@ Squared mg/dL, a unit with no physical meaning. Its **SD is 4.41 mg/dL**, which
 their mean. Albumin's SD is just **0.43 g/dL** -- a much tighter variable.
 
 Notice the SD (4.41) for bilirubin is actually *larger* than the mean (3.22).
-That is only possible for a strongly skewed, all-positive variable, and it is
-another red flag that the mean and SD are a poor summary here -- the IQR
-(**2.60**) and median describe it far better.
+Bilirubin cannot be negative, yet "mean − 1 SD" is below zero. A
+normal distribution with this mean and SD would put many patients at
+impossible negative values. For a variable that can only be positive,
+SD > mean is a red flag for strong right skew, and a sign that the mean
+and SD are a poor summary here. The IQR (**2.60**) and median describe
+it far better.
 :::
 
 
@@ -210,7 +215,9 @@ round(c(within_1_SD = within_1sd, within_2_SD = within_2sd), 1)
 
 Run the chunk above. For albumin, **68.4%** of patients fall within 1 SD of the
 mean and **94.7%** within 2 SD -- almost exactly the 68% and 95% the rule
-predicts. That is strong evidence albumin is close to normal. Try the same two
+predicts. That is consistent with albumin being close to normal, though
+not proof of it: many non-normal shapes also match these two
+percentages, which is why we look at the Q-Q plot next. Try the same two
 lines on `pbc$bili`: the percentages will *not* match, because the rule only
 holds for roughly normal data, and bilirubin is far from it.
 

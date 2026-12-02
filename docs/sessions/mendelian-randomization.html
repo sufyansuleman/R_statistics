@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>19&nbsp; Mendelian Randomisation – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/causal-inference.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,12 +132,12 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -163,17 +168,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,7 +189,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -211,13 +216,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -270,13 +272,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +322,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -352,13 +348,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
@@ -385,7 +378,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -396,6 +389,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#the-instrumental-variable-framework" id="toc-the-instrumental-variable-framework" class="nav-link" data-scroll-target="#the-instrumental-variable-framework"><span class="header-section-number">19.4.1</span> The Instrumental Variable Framework</a></li>
   <li><a href="#the-wald-ratio-estimator" id="toc-the-wald-ratio-estimator" class="nav-link" data-scroll-target="#the-wald-ratio-estimator"><span class="header-section-number">19.4.2</span> The Wald Ratio Estimator</a></li>
+  <li><a href="#sec-mr-independence" id="toc-sec-mr-independence" class="nav-link" data-scroll-target="#sec-mr-independence"><span class="header-section-number">19.4.3</span> Assessing Instrument Independence: Associations with Potential Confounders</a></li>
   </ul></li>
   <li><a href="#example-1-simulated-one-sample-mr" id="toc-example-1-simulated-one-sample-mr" class="nav-link" data-scroll-target="#example-1-simulated-one-sample-mr"><span class="header-section-number">19.5</span> Example 1: Simulated One-Sample MR</a>
   <ul class="collapse">
@@ -423,9 +417,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/survival-and-time-to-event.html">Part 3: Advanced Methods</a></li><li class="breadcrumb-item"><a href="../sessions/mendelian-randomization.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Mendelian Randomisation</span></h1>
 </div>
@@ -539,7 +533,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You want to know whether high LDL cholesterol causally increases the risk of liver disease. Observational studies are confounded: sick people may both have elevated LDL and worse liver function. An RCT randomising people to high or low LDL is impossible. Mendelian randomisation uses genetic variants that naturally raise LDL as a randomisation instrument: because genotype is assigned at conception, it cannot be confounded by lifestyle or disease state.</p>
+<p>You want to know whether high LDL cholesterol causally increases the risk of liver disease. Observational studies are confounded: sick people may both have elevated LDL and worse liver function. An RCT randomising people to high or low LDL is impossible. Mendelian randomisation uses genetic variants that naturally raise LDL as a randomisation instrument: because genotype is fixed at conception, it cannot be changed by later lifestyle or disease state (though, as we will see, that alone does not guarantee it is free of confounding).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -574,8 +568,8 @@ Tip
 <h2 data-number="19.3" class="anchored" data-anchor-id="the-key-idea-natures-randomised-trial"><span class="header-section-number">19.3</span> The Key Idea: Nature’s Randomised Trial</h2>
 <p><em>Estimated time: ~10 minutes (Concept)</em></p>
 <p>Randomisation is the gold standard for establishing causation because it breaks the link between who receives treatment and everything else about those people. In an RCT, you randomly assign some people to high LDL (or a drug that raises LDL) and compare their outcomes to a control group.</p>
-<p>Mendelian randomisation says: nature has already done this. Genetic variants that raise LDL are distributed essentially at random in the population (by Mendel’s laws of segregation). People who inherited more LDL-raising alleles are, on average, no different from those who inherited fewer, except for their LDL level. So we can use the genetic “dose” as a proxy for random assignment to high or low LDL.</p>
-<p>The key difference from an RCT: you cannot verify the assumptions as directly. This is why sensitivity analyses for pleiotropy are essential; see the <a href="../sessions/causal-inference.html">Causal Inference</a> session for the broader framework.</p>
+<p>Mendelian randomisation says: nature has done something similar. Within a family, which allele a child inherits from each parent is random (Mendel’s law of segregation). If that randomness carries over to the population, people who inherited more LDL-raising alleles should, on average, differ from those who inherited fewer only in their LDL level and its consequences. We can then use the genetic “dose” as a proxy for random assignment to high or low LDL.</p>
+<p>The key difference from an RCT is that this randomisation is an <em>assumption</em>, not a design feature you control. Mendel’s laws guarantee random allocation within families, not across a population. Ancestry, assortative mating and family environments can all link genotype to confounders (see <a href="#sec-mr-independence" class="quarto-xref"><span>Section 19.4.3</span></a>). You also cannot verify the other assumptions directly, which is why sensitivity analyses for pleiotropy are essential. See the <a href="../sessions/causal-inference.html">Causal Inference</a> session for the broader framework.</p>
 </section>
 <section id="background-mendelian-randomisation-as-an-instrument" class="level2" data-number="19.4">
 <h2 data-number="19.4" class="anchored" data-anchor-id="background-mendelian-randomisation-as-an-instrument"><span class="header-section-number">19.4</span> Background: Mendelian Randomisation as an Instrument</h2>
@@ -605,7 +599,7 @@ Tip
 <tr class="even">
 <td><strong>Independence (exchangeability)</strong></td>
 <td><span class="math inline">\(Z\)</span> is not associated with confounders <span class="math inline">\(U\)</span></td>
-<td>By Mendel’s laws: genes assigned randomly at meiosis</td>
+<td>Cannot be proven. Motivated by random segregation at meiosis, but can be violated by population stratification, assortative mating, dynastic effects and selection bias. Partly probed by checking associations with <em>measured</em> confounders (<a href="#sec-mr-independence" class="quarto-xref"><span>Section 19.4.3</span></a>)</td>
 </tr>
 <tr class="odd">
 <td><strong>Exclusion restriction</strong></td>
@@ -614,13 +608,73 @@ Tip
 </tr>
 </tbody>
 </table>
-<p>In MR, the IV is a <strong>genetic variant (SNP)</strong> associated with the exposure. Because genotype is determined before disease and is largely orthogonal to environmental confounders, it approximates a natural randomisation.</p>
+<p>In MR, the IV is a <strong>genetic variant (SNP)</strong> associated with the exposure. Genotype is fixed before disease develops, so it cannot be caused by the outcome. Under random segregation it is also expected to be largely unrelated to environmental confounders, so it <em>approximates</em> a natural randomisation. How well that approximation holds has to be argued for each study, not assumed.</p>
 </section>
 <section id="the-wald-ratio-estimator" class="level3" data-number="19.4.2">
 <h3 data-number="19.4.2" class="anchored" data-anchor-id="the-wald-ratio-estimator"><span class="header-section-number">19.4.2</span> The Wald Ratio Estimator</h3>
 <p>With a single SNP instrument:</p>
 <p><span class="math display">\[\hat{\beta}_{MR} = \frac{\hat{\beta}_{ZY}}{\hat{\beta}_{ZX}}\]</span></p>
 <p>where <span class="math inline">\(\hat{\beta}_{ZY}\)</span> is the SNP-outcome association and <span class="math inline">\(\hat{\beta}_{ZX}\)</span> is the SNP-exposure association. Both are obtained from GWAS summary statistics (or individual-level regression in one-sample MR).</p>
+</section>
+<section id="sec-mr-independence" class="level3" data-number="19.4.3">
+<h3 data-number="19.4.3" class="anchored" data-anchor-id="sec-mr-independence"><span class="header-section-number">19.4.3</span> Assessing Instrument Independence: Associations with Potential Confounders</h3>
+<p>The independence assumption cannot be tested directly, because it concerns <em>all</em> confounders, including unmeasured ones. You can, however, look for evidence <em>against</em> it among the confounders you did measure. If a genetic instrument for LDL is also associated with smoking or education, something other than random segregation is linking genotype to the environment, and the MR estimate may be biased.</p>
+<p><strong>Why independence can fail.</strong> Mendel’s laws randomise alleles <em>within families</em>. A population-level MR study compares people across families, where several mechanisms can create genotype–confounder associations:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Population stratification</strong></td>
+<td>Allele frequencies and the outcome (or its risk factors) both differ between ancestral subgroups of the sample, so ancestry confounds the genotype–outcome association.</td>
+</tr>
+<tr class="even">
+<td><strong>Assortative mating</strong></td>
+<td>Partners choose each other partly on heritable traits (e.g., height, education). Over generations this induces correlations between variants for different traits, so an instrument for one trait can be correlated with variants for another.</td>
+</tr>
+<tr class="odd">
+<td><strong>Dynastic effects (genetic nurture)</strong></td>
+<td>Parents’ genotypes shape the family environment their child grows up in. The child’s genotype is correlated with the parents’, so it picks up those environmental effects as well.</td>
+</tr>
+<tr class="even">
+<td><strong>Selection bias</strong></td>
+<td>If study participation or survival to enrolment depends on the genotype (or the exposure) <em>and</em> on a confounder or the outcome, selection opens a non-causal path between them. Volunteer cohorts such as UK Biobank and studies of older adults are especially prone to this.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to check, with individual-level data.</strong> Regress each measured potential confounder on the genetic instrument. Adjust for the same ancestry principal components you would use in the main analysis:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Illustrative: `dat` holds a genetic score `grs`, ancestry principal</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># components PC1-PC10, and measured potential confounders.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>covariates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"sex"</span>, <span class="st">"education"</span>, <span class="st">"smoking"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>pcs        <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"PC"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">setNames</span>(covariates, covariates), <span class="cf">function</span>(v) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">reformulate</span>(<span class="fu">c</span>(<span class="st">"grs"</span>, pcs), <span class="at">response =</span> v), <span class="at">data =</span> dat)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"grs"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(results, <span class="at">.id =</span> <span class="st">"covariate"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>For binary covariates (sex, smoking), this linear probability model is adequate for a balance check, or you can use <code>glm(..., family = binomial)</code>. Real analyses also need careful handling of relatedness (exclude relatives or use a mixed model) and of ancestry (restrict to one ancestry group, adjust for principal components).</p>
+<p>With summary-level data only (two-sample MR), the equivalent check is to look up each instrument SNP in GWAS of potential confounders, for example via the GWAS Catalog or IEU OpenGWAS. This check also flags possible pleiotropy.</p>
+<p><strong>How to interpret the results.</strong></p>
+<ul>
+<li><em>A clear association</em> with a measured confounder is a warning sign. Investigate it with tighter ancestry control, by dropping the instrument, or with a within-family design. Do not simply adjust for the confounder: adjusting for a variable that the exposure or the instrument affects can introduce bias.</li>
+<li><em>No association</em> is reassuring only for that variable, and only within the power of the test. A large-p result is not proof of independence (the same logic as baseline tests in trials; see <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>). Look at the confidence interval, not only the p-value.</li>
+<li><em>Choose covariates carefully.</em> Only check variables that could plausibly cause both exposure and outcome. A variable that sits <strong>downstream</strong> of the exposure (e.g., blood pressure as a consequence of LDL) will legitimately associate with the instrument through the exposure. That is not a violation.</li>
+<li><em>Expect multiple-testing noise and over-power.</em> Test many covariates and some will be nominally significant by chance. In biobank-scale samples, trivially small associations become significant. Judge the <em>size</em> of each association.</li>
+</ul>
+<p><strong>Why this cannot establish independence.</strong> The check covers only measured confounders, while the assumption concerns all of them, measured or not. It is a <strong>diagnostic exercise</strong>, not a validity test: it can raise doubts about an instrument but can never certify one. The strongest designs for the mechanisms above use within-family (sibling or trio) MR, in which genotype differences between siblings are randomised by meiosis. That removes population stratification, assortative mating and dynastic effects, at the cost of precision.</p>
 </section>
 </section>
 <section id="example-1-simulated-one-sample-mr" class="level2" data-number="19.5">
@@ -648,30 +702,33 @@ Tip
 </div>
 <p>We simulate a dataset where LDL causally increases liver enzyme (ALT), with confounding by BMI.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate genetic score (standardised polygenic score for LDL)</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>G <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">2</span>, <span class="fl">0.3</span>)          <span class="co"># 0/1/2 copies of effect allele</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate confounder (BMI) - NOT associated with G (by Mendel's laws)</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>BMI <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">25</span>, <span class="dv">4</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># LDL causally affected by G and BMI</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>LDL <span class="ot">&lt;-</span> <span class="fl">0.8</span> <span class="sc">*</span> G <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> BMI <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">1.5</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># ALT: true causal effect of LDL = 0.3; also affected by BMI (confounder)</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ALT <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> LDL <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> BMI <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">2</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(G, BMI, LDL, ALT)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate a single genetic variant (SNP) for LDL</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>G <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">2</span>, <span class="fl">0.3</span>)          <span class="co"># 0/1/2 copies of effect allele</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate confounder (BMI) - generated independently of G.</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># This builds the independence assumption in BY CONSTRUCTION.</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Real instruments are not guaranteed to behave this way (see the</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># section on assessing instrument independence).</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>BMI <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">25</span>, <span class="dv">4</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># LDL causally affected by G and BMI</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>LDL <span class="ot">&lt;-</span> <span class="fl">0.8</span> <span class="sc">*</span> G <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> BMI <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">1.5</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ALT: true causal effect of LDL = 0.3; also affected by BMI (confounder)</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>ALT <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> LDL <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> BMI <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tibble</span>(G, BMI, LDL, ALT)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="naive-ols-confounded" class="level3" data-number="19.5.1">
 <h3 data-number="19.5.1" class="anchored" data-anchor-id="naive-ols-confounded"><span class="header-section-number">19.5.1</span> Naive OLS (confounded)</h3>
 <p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS is biased because BMI confounds LDL-ALT association</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fit_ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(ALT <span class="sc">~</span> LDL, <span class="at">data =</span> sim)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_ols, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"LDL"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS is biased because BMI confounds LDL-ALT association</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fit_ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(ALT <span class="sc">~</span> LDL, <span class="at">data =</span> sim)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_ols, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"LDL"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 7
   term  estimate std.error statistic p.value conf.low conf.high
@@ -732,32 +789,32 @@ Tip
 <h3 data-number="19.5.2" class="anchored" data-anchor-id="wald-ratio-mr"><span class="header-section-number">19.5.2</span> Wald Ratio MR</h3>
 <p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First stage: SNP - LDL (relevance check)</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fit_z_x <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> G, <span class="at">data =</span> sim)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>beta_zx  <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_z_x)[<span class="st">"G"</span>]</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>se_zx    <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_z_x)<span class="sc">$</span>coefficients[<span class="st">"G"</span>, <span class="st">"Std. Error"</span>]</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>f_stat   <span class="ot">&lt;-</span> (beta_zx <span class="sc">/</span> se_zx)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"First-stage F-statistic:"</span>, <span class="fu">round</span>(f_stat, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First stage: SNP - LDL (relevance check)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>fit_z_x <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> G, <span class="at">data =</span> sim)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>beta_zx  <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_z_x)[<span class="st">"G"</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>se_zx    <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_z_x)<span class="sc">$</span>coefficients[<span class="st">"G"</span>, <span class="st">"Std. Error"</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>f_stat   <span class="ot">&lt;-</span> (beta_zx <span class="sc">/</span> se_zx)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"First-stage F-statistic:"</span>, <span class="fu">round</span>(f_stat, <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>First-stage F-statistic: 291.3 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reduced form: SNP - ALT</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>fit_z_y <span class="ot">&lt;-</span> <span class="fu">lm</span>(ALT <span class="sc">~</span> G, <span class="at">data =</span> sim)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>beta_zy  <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_z_y)[<span class="st">"G"</span>]</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>se_zy    <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_z_y)<span class="sc">$</span>coefficients[<span class="st">"G"</span>, <span class="st">"Std. Error"</span>]</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Wald ratio</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>beta_mr <span class="ot">&lt;-</span> beta_zy <span class="sc">/</span> beta_zx</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>se_mr   <span class="ot">&lt;-</span> se_zy <span class="sc">/</span> <span class="fu">abs</span>(beta_zx)     <span class="co"># delta method (approximate)</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Wald ratio MR estimate:"</span>, <span class="fu">round</span>(beta_mr, <span class="dv">3</span>),</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| SE:"</span>, <span class="fu">round</span>(se_mr, <span class="dv">3</span>),</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| 95% CI: ("</span>, <span class="fu">round</span>(beta_mr <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se_mr, <span class="dv">3</span>), <span class="st">","</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(beta_mr <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se_mr, <span class="dv">3</span>), <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reduced form: SNP - ALT</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>fit_z_y <span class="ot">&lt;-</span> <span class="fu">lm</span>(ALT <span class="sc">~</span> G, <span class="at">data =</span> sim)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>beta_zy  <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_z_y)[<span class="st">"G"</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>se_zy    <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit_z_y)<span class="sc">$</span>coefficients[<span class="st">"G"</span>, <span class="st">"Std. Error"</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Wald ratio</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>beta_mr <span class="ot">&lt;-</span> beta_zy <span class="sc">/</span> beta_zx</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>se_mr   <span class="ot">&lt;-</span> se_zy <span class="sc">/</span> <span class="fu">abs</span>(beta_zx)     <span class="co"># delta method (approximate)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Wald ratio MR estimate:"</span>, <span class="fu">round</span>(beta_mr, <span class="dv">3</span>),</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| SE:"</span>, <span class="fu">round</span>(se_mr, <span class="dv">3</span>),</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"| 95% CI: ("</span>, <span class="fu">round</span>(beta_mr <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se_mr, <span class="dv">3</span>), <span class="st">","</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(beta_mr <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se_mr, <span class="dv">3</span>), <span class="st">")</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Wald ratio MR estimate: 0.345 | SE: 0.085 | 95% CI: ( 0.177 , 0.512 )</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"True causal effect: 0.3</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"True causal effect: 0.3</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True causal effect: 0.3</code></pre>
 </div>
@@ -779,7 +836,7 @@ True causal effect: 0.3</code></pre>
 <p>Two things to notice:</p>
 <ol type="1">
 <li><strong>The instrument is strong.</strong> The first-stage F-statistic (291.3) is far above the rule-of-thumb threshold of 10, so the relevance assumption is well satisfied here - <code>G</code> is a good predictor of <code>LDL</code>.</li>
-<li><strong>The MR estimate recovers the true effect.</strong> 0.345 (95% CI 0.177 to 0.512) is close to the true causal effect of 0.3, and the CI comfortably contains it - unlike the OLS estimate of 0.906. Because <code>G</code> is assigned at conception (by Mendel’s laws) and is not associated with <code>BMI</code> in this simulation, the SNP-outcome association is not contaminated by the BMI confounding that biased the OLS estimate.</li>
+<li><strong>The MR estimate recovers the true effect.</strong> 0.345 (95% CI 0.177 to 0.512) is close to the true causal effect of 0.3, and the CI comfortably contains it - unlike the OLS estimate of 0.906. Because we generated <code>G</code> independently of <code>BMI</code>, the SNP-outcome association is not contaminated by the BMI confounding that biased the OLS estimate. Be careful with this result: the simulation <em>imposes</em> independence. It shows what MR delivers when its assumptions hold. It is not evidence that real genetic instruments are independent of confounders (see <a href="#sec-mr-independence" class="quarto-xref"><span>Section 19.4.3</span></a>).</li>
 </ol>
 </div>
 </div>
@@ -788,8 +845,8 @@ True causal effect: 0.3</code></pre>
 <h3 data-number="19.5.3" class="anchored" data-anchor-id="two-stage-least-squares-2sls"><span class="header-section-number">19.5.3</span> Two-Stage Least Squares (2SLS)</h3>
 <p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fit_iv <span class="ot">&lt;-</span> <span class="fu">ivreg</span>(ALT <span class="sc">~</span> LDL <span class="sc">|</span> G, <span class="at">data =</span> sim)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_iv, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"LDL"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>fit_iv <span class="ot">&lt;-</span> <span class="fu">ivreg</span>(ALT <span class="sc">~</span> LDL <span class="sc">|</span> G, <span class="at">data =</span> sim)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_iv, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"LDL"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -829,40 +886,40 @@ True causal effect: 0.3</code></pre>
 <p>Two-sample MR uses GWAS summary statistics from two independent datasets: - <strong>Exposure GWAS:</strong> SNP-LDL associations (e.g., from UK Biobank) - <strong>Outcome GWAS:</strong> SNP-liver disease associations (e.g., FinnGen)</p>
 <p>Here we use the <code>TwoSampleMR</code> package to query the MR-Base database.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(TwoSampleMR)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: LDL - coronary artery disease (publicly available data)</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>exposure <span class="ot">&lt;-</span> <span class="fu">extract_instruments</span>(<span class="st">"ieu-a-300"</span>)     <span class="co"># LDL from GLGC GWAS</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>outcome  <span class="ot">&lt;-</span> <span class="fu">extract_outcome_data</span>(</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">snps    =</span> exposure<span class="sc">$</span>SNP,</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcomes =</span> <span class="st">"ieu-a-7"</span>                           <span class="co"># CAD from CARDIoGRAM</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">harmonise_data</span>(exposure, outcome)</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Primary MR methods</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">mr</span>(dat)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>res <span class="sc">%&gt;%</span> <span class="fu">select</span>(method, b, se, pval, lo_ci, up_ci)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(TwoSampleMR)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: LDL - coronary artery disease (publicly available data)</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>exposure <span class="ot">&lt;-</span> <span class="fu">extract_instruments</span>(<span class="st">"ieu-a-300"</span>)     <span class="co"># LDL from GLGC GWAS</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>outcome  <span class="ot">&lt;-</span> <span class="fu">extract_outcome_data</span>(</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">snps    =</span> exposure<span class="sc">$</span>SNP,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcomes =</span> <span class="st">"ieu-a-7"</span>                           <span class="co"># CAD from CARDIoGRAM</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">harmonise_data</span>(exposure, outcome)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Primary MR methods</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">mr</span>(dat)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>res <span class="sc">%&gt;%</span> <span class="fu">select</span>(method, b, se, pval, lo_ci, up_ci)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The output reports: - <strong>IVW (inverse-variance weighted):</strong> Main estimate (assumes no directional pleiotropy) - <strong>MR-Egger:</strong> Allows for pleiotropy; the intercept tests for it - <strong>Weighted median:</strong> Consistent estimate if &gt;50% of instruments are valid - <strong>MR-PRESSO:</strong> Detects and corrects for outlier pleiotropy</p>
 <section id="sensitivity-analysis-pleiotropy" class="level3" data-number="19.6.1">
 <h3 data-number="19.6.1" class="anchored" data-anchor-id="sensitivity-analysis-pleiotropy"><span class="header-section-number">19.6.1</span> Sensitivity Analysis: Pleiotropy</h3>
 <p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated scatter plot: SNP effects on exposure vs outcome</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>n_snps  <span class="ot">&lt;-</span> <span class="dv">20</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>beta_x  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_snps, <span class="fl">0.05</span>, <span class="fl">0.02</span>)        <span class="co"># SNP-LDL effects</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>beta_y  <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> beta_x <span class="sc">+</span> <span class="fu">rnorm</span>(n_snps, <span class="dv">0</span>, <span class="fl">0.008</span>)  <span class="co"># SNP-outcome (no pleiotropy)</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(beta_x, beta_y) <span class="sc">%&gt;%</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> beta_x, <span class="at">y =</span> beta_y)) <span class="sc">+</span></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"MR scatter plot: SNP effects on exposure vs outcome"</span>,</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"SNP--Exposure (LDL) effect"</span>,</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"SNP--Outcome (ALT) effect"</span>) <span class="sc">+</span></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated scatter plot: SNP effects on exposure vs outcome</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>n_snps  <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>beta_x  <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_snps, <span class="fl">0.05</span>, <span class="fl">0.02</span>)        <span class="co"># SNP-LDL effects</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>beta_y  <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> beta_x <span class="sc">+</span> <span class="fu">rnorm</span>(n_snps, <span class="dv">0</span>, <span class="fl">0.008</span>)  <span class="co"># SNP-outcome (no pleiotropy)</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(beta_x, beta_y) <span class="sc">%&gt;%</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> beta_x, <span class="at">y =</span> beta_y)) <span class="sc">+</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"MR scatter plot: SNP effects on exposure vs outcome"</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"SNP--Exposure (LDL) effect"</span>,</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"SNP--Outcome (ALT) effect"</span>) <span class="sc">+</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
@@ -917,8 +974,9 @@ True causal effect: 0.3</code></pre>
 <p><em>Estimated time: ~10 minutes (Reading)</em></p>
 <p><strong>Weak instruments (F &lt; 10).</strong> When the SNP explains little variance in the exposure, the Wald ratio becomes unstable. Weak instruments bias 2SLS toward the OLS estimate in one-sample MR, and toward the null in two-sample MR. Use multiple SNPs and check F-statistics.</p>
 <p><strong>Horizontal pleiotropy.</strong> The exclusion restriction is violated if the SNP affects the outcome through pathways other than the exposure. MR-Egger, weighted median, and MR-PRESSO test for and partly correct this, but they are not definitive. Biological understanding of the genetic variant is essential.</p>
-<p><strong>Winner’s curse in instrument selection.</strong> Using the same dataset to select instruments and to estimate the causal effect inflates the apparent SNP-exposure association. Always use independent datasets for instrument selection and effect estimation (two-sample design).</p>
-<p><strong>Confounding by population stratification.</strong> If the exposure and outcome GWAS come from populations with different ancestry, SNP effects may differ by ancestry and confound the MR estimate. Use ancestry-matched datasets or multi-ancestry sensitivity analyses.</p>
+<p><strong>Winner’s curse in instrument selection.</strong> SNPs selected because they passed a significance threshold in a GWAS tend to have overestimated effects in that GWAS. In a standard two-sample design, instruments are selected in the exposure GWAS, which also supplies <span class="math inline">\(\hat\beta_{ZX}\)</span>. That estimate is inflated, which biases the MR estimate toward the null. Where possible, select instruments in one dataset and estimate SNP-exposure effects in another (a “three-sample” design), or use very stringent selection thresholds from large GWAS.</p>
+<p><strong>Confounding by population stratification.</strong> If allele frequencies and the outcome (or its risk factors) both vary across ancestral subgroups <em>within</em> a sample, ancestry confounds the SNP associations and violates the independence assumption. Adjust for genetic principal components in the GWAS, restrict to a single ancestry group, and consider within-family designs. Assortative mating, dynastic effects and selection bias can violate independence in similar ways (see <a href="#sec-mr-independence" class="quarto-xref"><span>Section 19.4.3</span></a>).</p>
+<p><strong>Non-comparable samples in two-sample MR.</strong> A separate problem: two-sample MR assumes the exposure and outcome GWAS sample the same underlying population. If they come from populations with different ancestry, SNP effects may differ between them, and the ratio no longer estimates a single causal effect. Use ancestry-matched datasets, or multi-ancestry sensitivity analyses.</p>
 </div>
 </div>
 </section>
@@ -963,17 +1021,17 @@ True causal effect: 0.3</code></pre>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>fit1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> G, <span class="at">data =</span> sim)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>f    <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit1)<span class="sc">$</span>fstatistic[<span class="st">"value"</span>]</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"F-statistic:"</span>, <span class="fu">round</span>(f, <span class="dv">1</span>), <span class="st">"--- strong if &gt; 10</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> G, <span class="at">data =</span> sim)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>f    <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit1)<span class="sc">$</span>fstatistic[<span class="st">"value"</span>]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"F-statistic:"</span>, <span class="fu">round</span>(f, <span class="dv">1</span>), <span class="st">"--- strong if &gt; 10</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>F-statistic: 291.3 --- strong if &gt; 10</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Weak instrument</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>G_weak  <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="fu">nrow</span>(sim), <span class="dv">2</span>, <span class="fl">0.05</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>LDL_alt <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> G_weak <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> sim<span class="sc">$</span>BMI <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(sim), <span class="dv">0</span>, <span class="fl">1.5</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>fit_weak <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL_alt <span class="sc">~</span> G_weak)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Weak instrument F:"</span>, <span class="fu">round</span>(<span class="fu">summary</span>(fit_weak)<span class="sc">$</span>fstatistic[<span class="st">"value"</span>], <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Weak instrument</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>G_weak  <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="fu">nrow</span>(sim), <span class="dv">2</span>, <span class="fl">0.05</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>LDL_alt <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> G_weak <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> sim<span class="sc">$</span>BMI <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(sim), <span class="dv">0</span>, <span class="fl">1.5</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>fit_weak <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL_alt <span class="sc">~</span> G_weak)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Weak instrument F:"</span>, <span class="fu">round</span>(<span class="fu">summary</span>(fit_weak)<span class="sc">$</span>fstatistic[<span class="st">"value"</span>], <span class="dv">1</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Weak instrument F: 0.2 </code></pre>
 </div>
@@ -1008,27 +1066,27 @@ Weak instrument F: 0.2</code></pre>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>ALT_p <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> sim<span class="sc">$</span>LDL <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> sim<span class="sc">$</span>BMI <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> sim<span class="sc">$</span>G <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(sim), <span class="dv">0</span>, <span class="dv">2</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># SNP-outcome (includes direct path)</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>beta_zy_p <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(ALT_p <span class="sc">~</span> sim<span class="sc">$</span>G))[<span class="st">"sim$G"</span>]</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>wald_p    <span class="ot">&lt;-</span> beta_zy_p <span class="sc">/</span> beta_zx</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"True causal effect: 0.3</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>ALT_p <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">*</span> sim<span class="sc">$</span>LDL <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> sim<span class="sc">$</span>BMI <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> sim<span class="sc">$</span>G <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(sim), <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="co"># SNP-outcome (includes direct path)</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>beta_zy_p <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">lm</span>(ALT_p <span class="sc">~</span> sim<span class="sc">$</span>G))[<span class="st">"sim$G"</span>]</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>wald_p    <span class="ot">&lt;-</span> beta_zy_p <span class="sc">/</span> beta_zx</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"True causal effect: 0.3</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>True causal effect: 0.3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Wald ratio with pleiotropy:"</span>, <span class="fu">round</span>(wald_p, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Wald ratio with pleiotropy:"</span>, <span class="fu">round</span>(wald_p, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Wald ratio with pleiotropy: 0.773 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Biased upward because SNP -&gt; ALT directly inflates beta_zy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Biased upward because SNP -&gt; ALT directly inflates beta_zy</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>You should see:</p>
 <pre><code>True causal effect: 0.3
 Wald ratio with pleiotropy: 0.773</code></pre>
 <p>Adding a direct SNP-to-ALT effect of 0.4 (independent of LDL) more than doubles the MR estimate, from a true effect of 0.3 to an apparent 0.773. This is <strong>horizontal pleiotropy</strong>: the exclusion restriction is violated because the SNP affects the outcome through a pathway other than the exposure (LDL). The Wald ratio attributes the <em>entire</em> SNP-outcome association to the SNP-LDL pathway, so the direct effect gets folded into the causal estimate as bias.</p>
-<p>In a real MR study, you would not know the true effect or the size of any direct pathway. This is exactly why sensitivity analyses such as MR-Egger (which can detect a non-zero intercept, as in Comprehension Check Q3) and the weighted median are essential: they provide a way to detect and partially correct for this kind of bias when it cannot be ruled out by design.</p>
+<p>In a real MR study, you would not know the true effect or the size of any direct pathway. This is exactly why sensitivity analyses such as MR-Egger (which can detect a non-zero intercept, as in Comprehension Check Q3) and the weighted median are essential: they provide a way to detect and partially correct for this kind of bias when it cannot be ruled out by design. Note that both need <em>many</em> independent SNPs. With a single instrument, as here, pleiotropy cannot be detected from the data at all, and only biological knowledge of the variant can argue against it.</p>
 </div>
 </div>
 </div>
@@ -1067,10 +1125,10 @@ Wald ratio with pleiotropy: 0.773</code></pre>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Genetic variants are assigned at conception by the random process of meiosis, effectively a natural randomisation that is independent of most environmental confounders, reverse causation (genes precede disease), and confounders that develop over the life course. This mimics the randomised assignment in an RCT, though only for the specific exposure pathway affected by those variants.</li>
+<li>Genetic variants are assigned at conception by the random process of meiosis, so within families allocation is effectively random. Genotype also precedes disease, which rules out reverse causation, and it cannot be altered by confounders that develop over the life course. This mimics the randomised assignment in an RCT, but only approximately: at the population level, independence from confounders is an assumption that population stratification, assortative mating, dynastic effects and selection bias can violate. It also applies only to the specific exposure pathway affected by those variants.</li>
 <li>F &lt; 10 indicates a weak instrument. Weak instruments lead to inflated standard errors, low power, and in one-sample MR, bias toward the OLS estimate. Options: add more SNPs to construct a stronger polygenic score, or restrict to SNPs from larger GWAS with better power. Do not proceed with MR if the instrument is too weak.</li>
-<li>A significant MR-Egger intercept means that the SNP effects on the outcome have a direction-dependent offset after regressing on SNP-exposure effects, evidence of directional (systematic) horizontal pleiotropy. The IVW estimate is biased. The MR-Egger slope provides a pleiotropy-corrected estimate, but it is less precise than IVW.</li>
-<li>The IVW assumes all instruments are valid; if some SNPs are pleiotropic, the IVW is biased. The weighted median is consistent if at least 50% of the instrument weight comes from valid SNPs. A large discrepancy (0.4 vs 0.1) suggests substantial pleiotropy. Report all estimates, run MR-PRESSO to identify outlier SNPs, and interpret cautiously. The true causal effect is probably closer to the more conservative weighted-median estimate.</li>
+<li>A significant MR-Egger intercept means that the SNP effects on the outcome have a direction-dependent offset after regressing on SNP-exposure effects, evidence of directional (systematic) horizontal pleiotropy. The IVW estimate is then likely biased. The MR-Egger slope provides a pleiotropy-corrected estimate, but only under the InSIDE assumption (pleiotropic effects independent of instrument strength), and it is much less precise than IVW. The intercept is also sensitive to how SNPs are oriented.</li>
+<li>The IVW assumes all instruments are valid; if some SNPs are pleiotropic, the IVW is biased. The weighted median is consistent if at least 50% of the instrument weight comes from valid SNPs. A large discrepancy (0.4 vs 0.1) suggests that some instruments are invalid. Report all estimates, check heterogeneity (Cochran’s Q), run MR-PRESSO or look at leave-one-out plots to identify outlier SNPs, and interpret cautiously. Do not simply assume the smaller estimate is right. Each method relies on a different, untestable assumption about which instruments are valid. The honest conclusion is that the causal estimate is not robust.</li>
 <li>This is the <strong>one-sample overlap</strong> problem. When instrument selection and causal estimation use the same dataset, the winner’s curse inflates the apparent instrument strength, and the 2SLS estimate is biased toward the OLS (confounded) estimate in proportion to the instrument’s weakness. A two-sample design - instrument-exposure association from one independent GWAS, instrument-outcome association from another - avoids this.</li>
 </ol>
 </div>
@@ -1092,7 +1150,7 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>In a methods section:</strong> “Two-sample Mendelian randomisation was performed using summary-level GWAS data for [exposure] (source: [citation]) and [outcome] (source: [citation]). The primary analysis used the inverse-variance weighted (IVW) method. Sensitivity analyses included the weighted median, MR-Egger, and weighted mode methods to assess robustness to pleiotropy.”</p>
-<p><strong>In results:</strong> “Genetically predicted [exposure] was associated with [outcome] (IVW 3b2 = X per SD increase, 95% CI [L, U], p = Y). The MR-Egger intercept was close to zero (intercept = X, p = Z), supporting the no-pleiotropy assumption.”</p>
+<p><strong>In results:</strong> “Genetically predicted [exposure] was associated with [outcome] (IVW β = X per SD increase, 95% CI [L, U], p = Y). The MR-Egger intercept was close to zero (intercept = X, p = Z), providing no evidence of directional pleiotropy.” (Note: a non-significant Egger intercept does not show that pleiotropy is absent. The test detects only <em>directional</em> pleiotropy and has low power.)</p>
 <p><strong>What to always include:</strong></p>
 <ul>
 <li>IVW estimate with 95% CI and p-value</li>
@@ -1110,18 +1168,18 @@ Note
 <h2 data-number="19.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">19.10</span> Further Reading</h2>
 <ul>
 <li><span class="citation" data-cites="Davey-Smith-2003">Smith and Ebrahim (<a href="#ref-Davey-Smith-2003" role="doc-biblioref">2003</a>)</span>: <em>Mendelian randomization: can genetic epidemiology contribute to understanding environmental determinants of disease?</em> (IJE - the original MR paper)</li>
-<li><span class="citation" data-cites="Bowden-2015">Bowden, Smith, and Burgess (<a href="#ref-Bowden-2015" role="doc-biblioref">2015</a>)</span>: <em>Mendelian Randomization with invalid instruments</em> - MR-Egger paper</li>
+<li><span class="citation" data-cites="Bowden-2015">Bowden et al. (<a href="#ref-Bowden-2015" role="doc-biblioref">2015</a>)</span>: <em>Mendelian Randomization with invalid instruments</em> - MR-Egger paper</li>
 <li><code>TwoSampleMR</code> package vignette (MR-Base documentation)</li>
-<li><span class="citation" data-cites="Hemani-2018">Hemani et al. (<a href="#ref-Hemani-2018" role="doc-biblioref">2018</a>)</span>: <em>The MR-Base platform supports systematic causal inference across the human phenome</em> (eLife)</li>
+<li><span class="citation" data-cites="Hemani-2018"><span class="nocase">Hemani et al.</span> (<a href="#ref-Hemani-2018" role="doc-biblioref">2018</a>)</span>: <em>The MR-Base platform supports systematic causal inference across the human phenome</em> (eLife)</li>
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-Bowden-2015" class="csl-entry" role="listitem">
 Bowden, Jack, George Davey Smith, and Stephen Burgess. 2015. <span>“Mendelian Randomization with Invalid Instruments: Effect Estimation and Bias Detection Through Egger Regression.”</span> <em>International Journal of Epidemiology</em> 44 (2): 512–25.
 </div>
 <div id="ref-Hemani-2018" class="csl-entry" role="listitem">
-Hemani, Gibran, Jie Zheng, Benjamin Elsworth, et al. 2018. <span>“The MR-Base Platform Supports Systematic Causal Inference Across the Human Phenome.”</span> <em>eLife</em> 7: e34408.
+<span class="nocase">Hemani, Gibran, Jie Zheng, Benjamin Elsworth, et al.</span> 2018. <span>“The MR-Base Platform Supports Systematic Causal Inference Across the Human Phenome.”</span> <em>eLife</em> 7: e34408.
 </div>
 <div id="ref-Davey-Smith-2003" class="csl-entry" role="listitem">
 Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization’: Can Genetic Epidemiology Contribute to Understanding Environmental Determinants of Disease?”</span> <em>International Journal of Epidemiology</em> 32 (1): 1–22.
@@ -1208,7 +1266,8 @@ Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1217,8 +1276,69 @@ Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1232,6 +1352,7 @@ Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1394,44 +1515,54 @@ Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1530,7 +1661,10 @@ Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/causal-inference.html" class="pagination-link" aria-label="Causal Inference">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Causal Inference</span></span>

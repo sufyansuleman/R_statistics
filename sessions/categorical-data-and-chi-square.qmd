@@ -157,8 +157,9 @@ chisq.test(table(pbc$sex, pbc$stage))
 ### Run It Yourself
 
 Run the chunk above (you'll see a warning about the chi-square
-approximation — some expected counts are small, which we'll check
-properly with Fisher's exact test next). You should get
+approximation, because some expected counts are small: Stage 1 has few
+men. `fisher.test(table(pbc$sex, pbc$stage))` gives an exact p-value for
+the full table. The next section explains Fisher's test). You should get
 `X-squared ≈ 0.88`, `df = 3`, `p ≈ 0.83`. Far above 0.05: no evidence
 that the distribution of disease stage differs between men and women.
 Does this match what you predicted in "Think before you run"?
@@ -190,7 +191,7 @@ pbc %>%
 
 ### Fisher's Exact Test for a Sparse Table
 
-Chi-square relies on a large-sample approximation. When any expected cell count is below 5, that approximation breaks down and the p-value becomes unreliable. Fisher's exact test computes the exact probability without any approximation: it is the right choice for sparse tables, regardless of sample size.
+Chi-square relies on a large-sample approximation. When expected cell counts are small, that approximation breaks down and the p-value becomes unreliable. A common rule of thumb (Cochran's) is that the approximation is fine if no expected count is below 1 and no more than 20% are below 5. The simpler "any expected count below 5" rule is stricter and widely used. Fisher's exact test computes the p-value exactly, conditional on the table's row and column totals. It is the right choice for sparse tables, at any sample size. (It is somewhat conservative, which is a small price for exactness.)
 
 ```{r fisher-example}
 pbc_14 <- pbc %>%
@@ -218,9 +219,9 @@ Stage 4 comparison.
 
 ### Comparing Two Proportions with a CI
 
-`prop.test()` compares two proportions and gives a confidence interval for the **difference**, the quantity you actually want to report. If the 95% CI for the difference includes zero, there is no statistically significant difference at the 5% level.
+`prop.test()` compares two proportions and gives a confidence interval for the **difference**, the quantity you actually want to report. If the 95% CI for the difference includes zero, the difference is usually not statistically significant at the 5% level.
 
-This is exactly the [equivalence between confidence intervals and hypothesis tests](hypothesis-testing.qmd) from the previous session: the CI and the p-value always agree.
+This is the [link between confidence intervals and hypothesis tests](hypothesis-testing.qmd) from the previous session. One caveat: `prop.test()` computes its p-value from a chi-square test but its CI from a separate (Wald-type) formula. The two usually agree, but they can disagree for results right at the 0.05 boundary.
 
 ```{r prop-test}
 pbc_rand <- pbc %>% filter(!is.na(trt), !is.na(died))
@@ -237,9 +238,20 @@ prop.test(x = deaths_by_trt$deaths, n = deaths_by_trt$n)
 
 Run the chunk above. You should get `X-squared ≈ 0.077`, `p ≈ 0.78`,
 and a 95% CI for the difference in death rates of about (-0.093,
-0.137) — straddling zero. The randomised treatment groups do not differ
-in mortality, consistent with the comparable baseline albumin and
-bilirubin values seen in earlier sessions.
+0.137) — straddling zero. There is no evidence of a difference in
+mortality between the randomised arms. But look at the CI: it runs from
+about 9 percentage points *lower* to 14 points *higher* on
+D-penicillamine. That is too wide to rule out a clinically important
+effect in either direction, so "no evidence of a difference" is not
+"no difference".
+
+Two further cautions. First, patients were followed for different
+lengths of time, and "died during follow-up" ignores that. The proper
+analysis of mortality here is a survival analysis (see [Survival
+Analysis](survival-and-time-to-event.qmd)). Second, a lack of difference
+in *outcome* is about the treatment's effect. It says nothing about
+whether the arms were balanced at baseline, which is a separate
+question.
 :::
 
 ### Publication-Quality Table with gtsummary
@@ -258,6 +270,13 @@ pbc %>%
 ```
 
 `add_p()` automatically selects chi-square or Fisher's exact depending on expected cell counts: no manual checking required for this table format.
+
+This table mixes baseline characteristics (sex, stage) with an outcome
+(death). That is fine for a descriptive frequency table, but it is not
+a trial's "Table 1". As [Clinical Research
+Methods](clinical-research-methods.qmd) explains, a baseline table
+should contain only pre-randomisation variables and, in a randomised
+trial, no p-values.
 
 ## Example 2: Melanoma Data
 
@@ -309,7 +328,7 @@ male patients in this sample.
 For a 2×2 table, the p-value only tells you whether an association exists. You need an effect size measure to say how strong it is. Two measures are common:
 
 - **Relative risk (RR):** The proportion in group A divided by the proportion in group B. Directly interpretable: "Men are 1.4× more likely to have ulceration."
-- **Odds ratio (OR):** More common in case-control studies and logistic regression. Numerically equals the RR only when events are rare.
+- **Odds ratio (OR):** More common in case-control studies (where the RR cannot be estimated directly) and logistic regression. It is close to the RR only when the outcome is rare. Otherwise it lies further from 1 than the RR.
 
 ```{r rr-or}
 a <- tab_mel["Male", "Yes"]
@@ -445,7 +464,9 @@ tab_sx
 chisq.test(tab_sx)$expected   # check all ≥ 5
 tidy(chisq.test(tab_sx))
 
-prop.test(tab_sx)
+# prop.test() treats the FIRST column as "successes". Columns here are
+# 0 (alive) then 1 (died), so reorder to get the proportion who died.
+prop.test(tab_sx[, c("1", "0")])
 
 pbc %>%
   filter(!is.na(sex)) %>%

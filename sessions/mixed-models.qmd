@@ -96,7 +96,7 @@ where $b_{0j} \sim \mathcal{N}(0, \sigma_b^2)$ is the random intercept for unit 
 
 $$ICC = \frac{\sigma_b^2}{\sigma_b^2 + \sigma^2}$$
 
-ICC = 0.4 means 40% of the total outcome variance is attributable to between-patient differences. High ICC means you strongly need the random effect.
+ICC = 0.4 means 40% of the total outcome variance is attributable to between-patient differences. Even a *small* ICC matters when clusters are large. The variance of a mean is inflated by the **design effect**, $1 + (m - 1) \times ICC$, where $m$ is the cluster size. With 50 patients per clinic and ICC = 0.05, that is $1 + 49 \times 0.05 \approx 3.5$: the effective sample size is less than a third of the nominal one.
 
 
 ## Example 1: Longitudinal Chick Growth (ChickWeight)
@@ -106,7 +106,7 @@ ICC = 0.4 means 40% of the total outcome variance is attributable to between-pat
 ::: {.callout-note collapse="true"}
 ### Teacher Note
 
-This example has four natural stopping points: (1) the data exploration and spaghetti plot, (2) the random-intercept model and its ICC, (3) the random-slope model and likelihood ratio test, and (4) the comparison of the two. The spaghetti plot is worth lingering on---ask learners to predict, before fitting `fit_rs`, whether the lines look "parallel" (random intercept enough) or "fanning out" (random slope needed). The real result is a dramatic one: the random-slope model improves the AIC by about 785 points, one of the largest effect sizes you will see in this course.
+This example has four natural stopping points: (1) the data exploration and spaghetti plot, (2) the random-intercept model and its ICC, (3) the random-slope model and likelihood ratio test, and (4) the comparison of the two. The spaghetti plot is worth lingering on---ask learners to predict, before fitting `fit_rs`, whether the lines look "parallel" (random intercept enough) or "fanning out" (random slope needed). The real result is a dramatic one: the random-slope model improves the AIC by about 785 points, one of the largest model-fit improvements you will see in this course. (An AIC difference measures relative fit, not an effect size.)
 :::
 
 The `ChickWeight` dataset (built into base R) records the body weight of 50 chicks measured repeatedly from hatching (day 0) to day 21, under four different diet treatments. This is a genuine repeated-measures design: the same chick is weighed multiple times, so observations within a chick are correlated.
@@ -131,7 +131,7 @@ chicks %>%
 
 Run the chunk above. `glimpse()` shows 578 rows and 4 columns: `weight`, `day`, `chick` (an ordered factor with 50 levels), and `diet` (a factor with 4 levels). The second table shows `min_obs = 2`, `max_obs = 12`, `median_obs = 12`: most chicks were weighed all 12 times (days 0, 2, 4, ..., 20, 21), but at least one chick has only 2 measurements.
 
-Before reading on: what do you think happened to the chick(s) with only 2 measurements? (This is real data---chicks occasionally die during a growth study, leaving a short, incomplete trajectory. Mixed models handle this unbalanced structure naturally; a repeated-measures ANOVA would need to drop these chicks entirely.)
+Before reading on: what do you think happened to the chick(s) with only 2 measurements? (This is real data---chicks occasionally die during a growth study, leaving a short, incomplete trajectory. Mixed models handle this unbalanced structure naturally; a repeated-measures ANOVA would need to drop these chicks entirely. The mixed model's estimates remain valid if dropout depends on the chick's *observed* earlier weights (MAR; see [Missing Data](data-imputation.qmd)). If chicks died *because* of unobserved poor growth after their last weighing, some bias remains.)
 :::
 
 ### Visualise Individual Trajectories
@@ -191,7 +191,9 @@ tidy(fit_ri, conf.int = TRUE) %>%
 
 Run the chunk above. `summary(fit_ri)` reports AIC = 5619.2; random effects `chick (Intercept)` variance = 478.0 (SD = 21.86) and `Residual` variance = 797.8 (SD = 28.25), from 578 observations across 50 chicks. The fixed effects are: `(Intercept)` = 11.23 (SE = 5.58, t = 2.01); `day` = 8.72 (SE = 0.175, t = 49.7); `diet2` = 16.22 (95% CI -1.57 to 34.0, not significant---the CI crosses zero); `diet3` = 36.55 (95% CI 18.8 to 54.3); `diet4` = 30.03 (95% CI 12.2 to 47.8).
 
-So diets 3 and 4 produce clearly heavier chicks than diet 1 by day 21, but diet 2's effect is not distinguishable from diet 1 at the 95% level---even though its point estimate (16.2) is roughly half of diet 3's.
+So diets 3 and 4 give clearly heavier chicks than diet 1, but diet 2's effect is not distinguishable from diet 1 at the 95% level---even though its point estimate (16.2) is roughly half of diet 3's.
+
+Be careful what "heavier" means in this model. With `day + diet` and no interaction, each diet coefficient is a **constant shift at every age**: the model forces all diets to grow at the same rate. But the spaghetti plot suggests the diets differ mainly in *growth rate* (the lines diverge over time). The question "does diet change growth?" needs a `day * diet` interaction. Growth here is also visibly curved, not linear. Treat this model as a teaching simplification, not the right analysis of these data.
 :::
 
 ### Calculate the ICC
@@ -235,7 +237,7 @@ anova(fit_ri, fit_rs)
 
 Run the chunk above. The likelihood ratio test compares `fit_ri` (AIC = 5619.2, 7 parameters) to `fit_rs` (AIC = 4834.1, 9 parameters): Chisq = 789.12 on 2 df, p < 2.2e-16.
 
-This is about as decisive a result as you will ever see: adding a random slope for `day` improves the AIC by **785 points**, for the cost of just 2 extra parameters. This matches the "fanning" pattern you saw in the spaghetti plot---chicks really do grow at different rates, not just from different starting weights, and the random-intercept-only model was substantially mis-specified.
+This is about as decisive a result as you will ever see: adding a random slope for `day` improves the AIC by **785 points**, for the cost of just 2 extra parameters. (A technical note: when testing whether a variance is zero, the null value sits on the boundary of the parameter space, so the standard chi-square p-value is conservative, i.e. too large. Here it makes no difference.) This matches the "fanning" pattern you saw in the spaghetti plot---chicks really do grow at different rates, not just from different starting weights, and the random-intercept-only model was substantially mis-specified.
 :::
 
 The random-slope model is biologically plausible -- some chicks simply grow faster than others. The LRT tells you whether the data support this extra complexity.
@@ -301,7 +303,7 @@ Run the chunk above. Both rows show the **same point estimate** (4.35g), but ver
 
 Two things to notice:
 
-1. **The CI is about 65% wider for the mixed model** (width 2.07 vs. 1.95... actually compute it: OLS width = 5.39 - 3.32 = 2.07; mixed width = 6.27 - 2.44 = 3.83, nearly double). The point estimate barely moved, but the honest uncertainty---reflecting that there are really only 15 independent litters, not 75 independent mice---is much larger.
+1. **The CI is nearly twice as wide for the mixed model** (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.27 − 2.44 = 3.83). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.
 2. **Why is `p.value` `NA` for the mixed model?** By default, `lme4::lmer()` does not report p-values for fixed effects, because the correct denominator degrees of freedom for the t-statistic is not straightforward to determine. If you need a p-value, use `lmerTest::lmer()` (which adds Satterthwaite-approximated degrees of freedom) or compute a likelihood ratio test as in Example 1.
 :::
 
@@ -444,7 +446,7 @@ ranef(ml1)$litter %>%
   arrange(desc(abs(`(Intercept)`)))
 ```
 
-Fitting `ml2` produces a convergence warning ("Model failed to converge: degenerate Hessian with 1 negative eigenvalue")---a direct illustration of the "Over-complex random effects structures" warning above. `AIC(ml1, ml2)` gives `ml1` AIC = 295.39 (4 parameters) versus `ml2` AIC = 297.92 (6 parameters): `ml2` is *worse* despite having 2 extra parameters to play with. With only 15 litters and one binary predictor, there simply isn't enough information to estimate a separate slope variance per litter.
+Fitting `ml2` produces a convergence warning ("Model failed to converge: degenerate Hessian with 1 negative eigenvalue")---a direct illustration of the "Over-complex random effects structures" warning above. `AIC(ml1, ml2)` gives `ml1` AIC = 295.39 (4 parameters) versus `ml2` AIC = 297.92 (6 parameters): `ml2` is *worse* despite having 2 extra parameters to play with. The deeper reason: in this experiment, treatment was assigned to *whole litters*. Every mouse in a litter got the same treatment, so no litter contains both Control and HFD mice. A "treatment effect that varies by litter" therefore cannot be estimated at all. There is no within-litter treatment contrast to vary. A random slope only makes sense for a predictor that varies *within* the grouping unit (like `day` within chick in Example 1).
 
 `ranef(ml1)$litter` reproduces the same top deviations as `fit_litter` in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, ...)---as expected, since `ml1` and `fit_litter` are the same model. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.
 :::
@@ -470,14 +472,14 @@ Write a Methods paragraph as you would in a neuroscience paper.
 1. You have 50 mice from 10 litters (5 per litter). Your outcome is tumour volume and your predictor is drug dose. Why should you use a mixed model rather than simple regression?
 2. The ICC in your model is 0.55. What does this mean?
 3. `lmer()` gives a "singular fit" warning. What should you do?
-4. The fixed effect for time is -0.015 (SE = 0.004) in your mixed model. Interpret this estimate.
+4. In a mixed model of serum albumin (g/dL) over time (months), adjusted for treatment, the fixed effect for time is -0.015 (SE = 0.004). Interpret this estimate.
 5. You want to know whether the *slope* of albumin over time differs by treatment. How would you specify this model?
 
 ::: {.callout-note collapse="true"}
 ### Answers
 1. Mice from the same litter share genetic background and early environment, making their tumour volumes correlated within litter. Ignoring this within-litter correlation treats 50 mice as 50 independent observations, but the effective sample size is closer to 10 (litters). Simple regression will produce standard errors that are too small, inflating Type I error. A random intercept per litter accounts for this correlation.
 2. ICC = 0.55 means 55% of the total outcome variance is explained by between-patient (or between-litter) differences. 45% is within-patient noise. High ICC indicates substantial clustering - the random effect is important and cannot be ignored.
-3. Singular fit means one variance component is estimated as zero or a correlation is ±1; the model is too complex for your data. First, check whether the random slope or random correlation term is the issue (`isSingular(fit)` details). Simplify the random effects structure: remove random slopes, set correlations to zero with `(0 + time | id)`, or use only a random intercept.
+3. Singular fit means one variance component is estimated as zero or a correlation is ±1; the model is too complex for your data. First, check whether the random slope or random correlation term is the issue (`isSingular(fit)` details). Simplify the random effects structure: remove random slopes, drop the intercept–slope correlation with `(1 + time || id)` (equivalent to `(1 | id) + (0 + time | id)`), or use only a random intercept. (Note: `(0 + time | id)` on its own removes the random *intercept*, not the correlation.)
 4. Holding treatment constant, albumin declines by 0.015 g/dL per month on average across patients. This is the population-average rate of decline (fixed effect), not the rate for any individual patient.
 5. Specify a treatment × time interaction in the fixed effects and a random slope for time: `lmer(albumin ~ time * trt + (1 + time | id), data = ..., REML = FALSE)`. The interaction term `time:trtDrug` gives the difference in slope between Drug and Placebo. The random slope `(1 + time | id)` allows individual patients to have their own rate of change.
 :::
@@ -488,9 +490,9 @@ Write a Methods paragraph as you would in a neuroscience paper.
 ### Reporting Mixed Model Results
 
 ::: {.callout-note}
-**In a methods section:** "Linear mixed models were fitted with [outcome] as the dependent variable and [fixed effects] as fixed effects. A random intercept for [grouping variable] was included to account for [repeated measurements / clustering]. Models were fitted using restricted maximum likelihood (REML) with the `lme4` package."
+**In a methods section:** "Linear mixed models were fitted with [outcome] as the dependent variable and [fixed effects] as fixed effects. A random intercept for [grouping variable] was included to account for [repeated measurements / clustering]. Models were fitted using restricted maximum likelihood (REML) with the `lme4` package; models differing in fixed effects were compared using maximum likelihood (ML) and likelihood ratio tests. P-values for fixed effects used Satterthwaite degrees of freedom (`lmerTest`)."
 
-**In results:** "After accounting for individual variation, [predictor] was significantly associated with [outcome] (\u03b2 = X, 95% CI [L, U], p = Y). The intraclass correlation coefficient (ICC) was X, indicating that X% of the total variance was attributable to between-[subject/litter] differences."
+**In results:** "After accounting for individual variation, [predictor] was significantly associated with [outcome] (β = X, 95% CI [L, U], p = Y). The intraclass correlation coefficient (ICC) was X, indicating that X% of the total variance was attributable to between-[subject/litter] differences."
 
 **What to always include:**
 

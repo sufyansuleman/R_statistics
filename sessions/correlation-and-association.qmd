@@ -78,7 +78,7 @@ After completing this session you will be able to:
 
 Correlation answers a simple question: "when X is above average, does Y tend to be above average too?" If yes, r is positive. If higher X goes with lower Y, r is negative. If there is no pattern, r is near zero.
 
-But r has an important limitation: it only captures *linear* relationships. You can have a perfect U-shaped relationship (Y rises steeply, then falls) and get r = 0. **Always plot your data first.** A scatter plot takes 10 seconds and can save you from a completely wrong interpretation.
+But r has an important limitation: it only captures *linear* relationships. You can have a perfect, symmetric U-shaped (or inverted-U) relationship and get r = 0. **Always plot your data first.** A scatter plot takes 10 seconds and can save you from a completely wrong interpretation.
 
 One more thing before the formulas: r = 0.6 does not mean "60% association." The variance explained by the relationship is r², not r. With r = 0.6, the two variables share r² = 0.36, or 36%, of their variance. Keep that in mind when someone tells you "there's a moderate correlation."
 
@@ -346,7 +346,7 @@ ggpairs(
 
 ### Multiple Correlations with Adjustment
 
-When testing many correlations at once, adjust p-values to control the false discovery rate:
+When testing many correlations at once, adjust the p-values. Here we use Holm's method, which controls the family-wise error rate. Use `method = "BH"` instead if you want to control the false discovery rate across a large exploratory matrix:
 
 ```{r pbc-multi}
 #| eval: true
@@ -409,7 +409,7 @@ Correlations computed on group averages (e.g., countries, hospitals) are typical
 ### Common Misinterpretations
 
 **"r = 0.37 means 37% of variance is explained."**
-No. The variance explained is r², not r. With r = 0.37, bilirubin explains r² = 0.14 = 14% of variance in albumin. Always report r² alongside r.
+No. The variance explained is r², not r. With r = 0.37, r² = 0.14, so only 14% of the variance is shared. For albumin and log(bilirubin) above (r ≈ −0.34), r² ≈ 0.12: log(bilirubin) accounts for about 12% of the variance in albumin. Always report r² alongside r.
 
 **"A statistically significant correlation is a strong correlation."**
 With n = 400 patients, even r = 0.10 will be statistically significant (p < 0.05). Statistical significance tells you that r ≠ 0; it does not tell you the association is clinically important. Report the r value and confidence interval, not just "p < 0.05".
@@ -585,7 +585,7 @@ Using your own data, identify two continuous variables you expect to be related.
 
 **What to always include:**
 
-- Correlation coefficient (r for Pearson, \u03c1 for Spearman)
+- Correlation coefficient (r for Pearson, ρ for Spearman)
 - 95% CI for the coefficient
 - Sample size (n)
 - Which method was used (Pearson or Spearman) and why

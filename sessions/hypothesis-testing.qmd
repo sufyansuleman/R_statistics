@@ -54,7 +54,9 @@ This session builds directly on the previous one. In [Sampling,
 Estimation, and Confidence Intervals](sampling-and-estimation.qmd) you
 learned how to estimate a population quantity and quantify your
 uncertainty. Hypothesis testing is the next step: instead of just
-estimating, you are now making a yes/no decision: is the effect real?
+estimating, you ask whether the data are compatible with "no effect".
+That is a weaker question than "is the effect real?", as this session
+will show.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -216,7 +218,10 @@ Power increases when:
 ### The connection to confidence intervals
 
 A 95% confidence interval and a two-sided hypothesis test at $\alpha =
-0.05$ are two ways of saying the same thing:
+0.05$ are two ways of saying the same thing, provided both come from the
+same method. This holds exactly for t-tests and regression coefficients.
+It can disagree at the margin when the CI and the test are computed
+differently, e.g. a Wilson CI alongside a chi-square test:
 
 - If the 95% CI for a difference **excludes** zero, the test is
   significant at p < 0.05.
@@ -247,11 +252,16 @@ this is a natural callback.
 The question: does serum albumin differ between patients who received
 D-penicillamine versus those who received placebo?
 
-This is a clinical trial, so the groups were randomised. Before we test
-the primary outcome (which comes after treatment), it is standard
-practice to check **baseline comparability**: were the groups similar
-on key characteristics before the intervention began? Albumin at
-baseline should be similar between groups if the randomisation worked.
+This is a clinical trial, so the groups were randomised. That makes
+baseline albumin a useful practice case: because treatment was assigned
+by chance, any difference between the arms at baseline is, by
+construction, a chance difference. We know in advance that the null
+hypothesis is true, so we can see what a test does when there is
+nothing to find.
+
+(This is a teaching device. In a real trial report you would *describe*
+baseline characteristics by arm rather than test them; see the box at
+the end of this example.)
 
 Think about this for a moment before running the test: what result do
 you *expect* to find when testing baseline albumin in a well-randomised
@@ -317,8 +327,8 @@ p-value in the next chunk: small (< 0.05) or large (> 0.05)?
 
 The two groups look nearly identical. The means differ by less than
 0.05 g/dL. Before even running the test, the plot strongly suggests a
-null result, and that is exactly what we want to see for a baseline
-variable.
+null result, which is what randomisation leads us to expect for a
+baseline variable.
 
 ### Step 3: Check assumptions and choose the test
 
@@ -354,18 +364,44 @@ to 3.52. Does this match your prediction from the plot?
 |---|---|
 | **t = −0.16** | Test statistic: the difference between means divided by the standard error. A value near zero means the difference is about the size we would expect from random sampling alone. |
 | **df = 307.7** | Welch's degrees of freedom. Not simply n₁ + n₂ − 2 because it accounts for the possibility of unequal variances. |
-| **p-value = 0.87** | If there were truly no difference in albumin, we would see a gap this large or larger 87% of the time just from sampling variation. Strong evidence that the groups are similar. |
+| **p-value = 0.87** | If there were truly no difference in albumin, we would see a gap this large or larger 87% of the time just from sampling variation. The data are entirely compatible with no difference. This is **not** evidence that the groups are the same: a large p-value is an absence of evidence against $H_0$, not evidence for it. |
 | **95% CI: −0.10 to 0.09** | The difference in means (D-pen minus placebo) is plausibly between −0.10 and +0.09 g/dL. Because the interval contains zero, the difference is not statistically significant. |
 | **Means: 3.52 vs 3.52** | The actual values (3.516 vs 3.524 to three decimals). A ~0.01 g/dL gap is both statistically and clinically negligible. |
 :::
 
 ### Step 5: Interpret
 
-The result is exactly what we hoped for: no statistically significant
-difference in baseline albumin between groups (p = 0.87, 95% CI for
-difference: −0.10 to 0.09 g/dL). This confirms that randomisation
-produced two comparable groups, which is reassuring for the validity of
-the trial.
+There is no statistically significant difference in baseline albumin
+between groups (p = 0.87). On its own, that statement is weak: a
+non-significant p-value cannot show that two groups are the same. The
+more informative number is the confidence interval. The data are
+compatible with a true difference anywhere from −0.10 to +0.09 g/dL,
+and a difference of that size is clinically negligible, so on albumin
+the two arms are close.
+
+Note what this does *not* tell us. It does not "confirm" that
+randomisation worked. Whether randomisation was done properly depends on
+how the trial was run (concealed allocation, a proper random sequence),
+not on a p-value calculated afterwards.
+
+::: {.callout-warning}
+### Why trials do not test baseline differences
+
+In a properly randomised trial, every baseline difference between arms
+is due to chance, so the null hypothesis of a baseline test is true by
+design. A p-value then answers a question whose answer we already know.
+With many baseline variables, some will come out "significant" purely
+by chance (see [Clinical Research Methods](clinical-research-methods.qmd)).
+For these reasons the CONSORT reporting guideline advises against
+significance tests in the baseline table of a randomised trial.
+
+What matters instead is whether any imbalance is **large enough** and
+on a variable that is **prognostic enough** to affect the outcome. Judge
+that from the size of the difference, not from its p-value. The usual
+safeguard is to pre-specify in the protocol adjustment for strongly
+prognostic baseline variables, regardless of how balanced they turn out
+to be.
+:::
 
 ::: {.callout-tip}
 ### Writing the result
@@ -378,6 +414,10 @@ the trial.
 Note: always report the means for both groups, the test statistic with
 degrees of freedom, the exact p-value, and the 95% CI for the
 difference. "p = 0.87" alone tells the reader almost nothing.
+
+This is the general format for reporting any two-sample comparison. For
+*baseline* variables in a real trial report, you would give the means
+by arm without the test (see the box above).
 :::
 
 
@@ -404,8 +444,10 @@ consequence of the definition of $\alpha$.
 
 Imagine you are testing 20 different drugs against placebo. All 20 are
 inert sugar pills. If you declare victory whenever p < 0.05, you would
-on average find one "effective" drug per trial just by luck. This is
-the multiple testing problem.
+on average find one "effective" drug per batch of 20 comparisons just
+by luck. The chance of at least one false positive is
+$1 - 0.95^{20} \approx 64\%$ (if the tests are independent). This is the
+multiple testing problem.
 
 ```{r multiple-testing}
 set.seed(2024)
@@ -443,13 +485,19 @@ few times. How often do you see 1 or more raw p-values below 0.05?
 | Method | Controls | Use when |
 |---|---|---|
 | **Bonferroni** | Family-wise error rate (probability of *any* false positive) | False positives are very costly: clinical decisions, regulatory submissions, few pre-specified tests |
-| **Benjamini–Hochberg (FDR)** | False discovery rate (proportion of discoveries that are false) | Screening many hypotheses: genomics, proteomics, GWAS |
+| **Holm** | Family-wise error rate, like Bonferroni | Same situations as Bonferroni. Holm is always at least as powerful, so there is rarely a reason to prefer plain Bonferroni (`p.adjust(p, "holm")`) |
+| **Benjamini–Hochberg (FDR)** | False discovery rate (expected proportion of discoveries that are false) | Screening many hypotheses where some false leads are acceptable: transcriptomics, proteomics, metabolomics |
 | **None** | Nothing | Single pre-specified primary hypothesis only |
 
 Bonferroni is conservative: it will miss real effects when you run
-many tests. For genomic studies with thousands of tests, use FDR.
-For a clinical trial with five pre-specified endpoints, use Bonferroni
-(or better: specify one primary endpoint in your protocol).
+many tests. For screening studies with thousands of tests, FDR is
+usually more appropriate. GWAS are the main exception: by convention
+they use a fixed family-wise threshold of $p < 5 \times 10^{-8}$
+(roughly a Bonferroni correction for about one million independent
+common variants). For a clinical trial with several endpoints, the
+best approach is to specify one primary endpoint in your protocol.
+Failing that, use Holm, or a pre-specified hierarchical (gatekeeping)
+testing order.
 :::
 
 
@@ -562,11 +610,14 @@ t.test(log(bili) ~ trt,
 ```
 
 The two groups have similar log-bilirubin at baseline. This is expected
-for a randomised trial: randomisation should produce comparable groups
-on all baseline characteristics, not just the ones we planned to test.
-Write-up: "There was no statistically significant difference in
-bilirubin between treatment groups at baseline (report t, df, p, and
-CI from your output)."
+for a randomised trial: randomisation makes the groups comparable *in
+expectation* on all baseline characteristics, measured or not, though
+any single trial can show chance differences. As practice in the
+reporting format: "Mean log-bilirubin did not differ significantly
+between treatment groups (report t, df, p, and the CI from your
+output)." Because you analysed `log(bili)`, `exp()` of the CI limits
+gives a CI for the *ratio* of geometric means. In a real trial report,
+remember that baseline variables are described, not tested.
 :::
 
 ### Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice
@@ -609,11 +660,12 @@ cat("Bonferroni:", sum(p.adjust(all_p, "bonferroni") < 0.05), "\n")
 cat("BH FDR:    ", sum(p.adjust(all_p, "BH")         < 0.05), "\n")
 ```
 
-Clinical trial (5 endpoints): Bonferroni, or better, pre-specify one
-primary endpoint and treat the rest as secondary. GWAS: BH FDR, or
-the conventional genome-wide significance threshold of 5 × 10⁻⁸
-(which is effectively a very conservative Bonferroni for ~1 million
-independent SNPs).
+Clinical trial (5 endpoints): Holm (or Bonferroni), or better,
+pre-specify one primary endpoint and treat the rest as secondary. GWAS:
+the conventional genome-wide significance threshold of 5 × 10⁻⁸, which
+is effectively a Bonferroni correction for ~1 million independent
+common SNPs. FDR is sometimes reported in GWAS as a secondary,
+exploratory threshold.
 :::
 
 ### Exercise 3 (Open-ended)
@@ -652,8 +704,11 @@ differently.
    is 0.04 (4%). It does not mean there is a 4% chance the null is true.
 
 2. A Type I error is incorrectly rejecting a null hypothesis that is
-   actually true (a false positive). Setting $\alpha = 0.05$ means we
-   accept a 5% chance of making this error on any single test.
+   actually true (a false positive). Setting $\alpha = 0.05$ means that,
+   *when the null is true*, each test has a 5% chance of producing this
+   error. (It is not the chance that a given significant result is a
+   false positive. That depends also on power and on how many tested
+   hypotheses are true.)
 
 3. Statistical significance does not equal clinical importance. A 0.5
    mmHg reduction in blood pressure is almost certainly not clinically
@@ -669,7 +724,8 @@ differently.
 
 5. **Bonferroni**: when any false positive is very costly: clinical
    trial with pre-specified endpoints, regulatory decision-making,
-   confirmatory studies. **FDR (BH)**: when you are screening many
+   confirmatory studies (Holm controls the same error rate with more
+   power). **FDR (BH)**: when you are screening many
    hypotheses and can tolerate some false discoveries in exchange for
    more power: genomics, proteomics, metabolomics, any exploratory
    high-dimensional study.

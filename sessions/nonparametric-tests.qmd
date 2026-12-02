@@ -119,8 +119,14 @@ the exact magnitude of extreme values.
 The Wilcoxon rank-sum test takes all observations from both groups,
 ranks them together from smallest to largest, and then checks whether
 one group's ranks are systematically higher than the other's. The null
-hypothesis is that the two groups are drawn from the same distribution:
-no tendency for one group to produce larger values.
+hypothesis is that the two groups are drawn from the same distribution.
+The test is designed to detect one group *tending to produce larger
+values* than the other: formally, that the probability a random value
+from group X exceeds a random value from group Y differs from 0.5.
+
+This means the Wilcoxon test is **not** a rank-based version of "compare
+the means". It asks a different question. That matters when you choose
+between tests and when you decide what to report.
 
 ### When to use nonparametric tests
 
@@ -136,9 +142,18 @@ Use a nonparametric test when:
    the numeric labels do not have consistent spacing
 
 When *not* to use them by default: if $n \geq 30$ and data are
-reasonably symmetric, the t-test is valid and more powerful. Using
-nonparametric tests as a universal "safe" choice costs statistical power
-unnecessarily.
+reasonably symmetric, the t-test is valid and estimates the quantity
+you usually care about (a difference in means, with a CI). The power
+cost of the Wilcoxon is actually small: with truly normal data it is
+about 95% as efficient as the t-test, and with heavy-tailed data it can
+be *more* powerful. The stronger reason not to switch by default is that
+it answers a different question and gives you no mean difference to
+report.
+
+**Consider a transformation first.** For positive, right-skewed outcomes
+(concentrations, biomarkers, costs), a t-test on the log scale is often
+the better choice than a Wilcoxon. It keeps an interpretable effect
+estimate: the ratio of geometric means, with a CI.
 
 | Parametric | Nonparametric equivalent | Use when |
 |---|---|---|
@@ -233,12 +248,14 @@ the same conclusion?
 
 | Output | What it means |
 |---|---|
-| **statistic (W)** | The sum of ranks in the first group. A large W means the first group tends to have higher values. |
+| **statistic (W)** | R's W is the Mann-Whitney U statistic: the number of (first group, second group) pairs in which the first-group value is larger (ties count ½). Equivalently, the first group's rank sum minus $n_1(n_1+1)/2$. With $10 \times 10 = 100$ pairs, W = 19.5 means ascorbic acid was larger in only about 20% of pairs. |
 | **p.value** | The probability of observing a rank distribution this extreme if both groups came from the same population. |
 
-Always report **medians and IQR**, not means and SD, alongside a
-Wilcoxon test. The test is based on ranks, so the rank-based summary
-(median) is the appropriate measure of location.
+Describe each group with **medians and IQR** alongside a Wilcoxon test.
+For an effect estimate with a CI, add `conf.int = TRUE` to
+`wilcox.test()`. This gives the **Hodges-Lehmann estimate**: the median
+of all pairwise differences between the groups. Note that this is not
+the same as the difference between the two medians.
 :::
 
 How does this compare to using the t-test on the same data?
@@ -265,15 +282,20 @@ ascorbic acid at this dose.
 :::
 
 Both reach the same conclusion here. They often agree. When they
-disagree, trust the Wilcoxon for small non-normal samples, and
-investigate why they differ (usually an outlier is driving the t-test
-result).
+disagree, remember that they test different hypotheses (means versus
+"which group tends to be larger"), so neither is automatically "right".
+Investigate why they differ: often an outlier is driving the t-test, or
+the groups differ in spread or shape rather than location. Decide which
+question you actually care about, ideally before seeing either result.
 
 ### Paired Wilcoxon signed-rank test
 
 The `sleep` dataset has 10 patients measured under two drugs: a paired
-design. For the paired Wilcoxon, what matters is the normality of the
-*within-patient differences*, not the raw values.
+design. Both paired tests work on the *within-patient differences*, not
+the raw values. The paired t-test needs those differences to be roughly
+normal (or n large enough). The Wilcoxon signed-rank test does not need
+normality, but it does assume the differences are roughly **symmetric**
+around their centre. The QQ-plot below lets you check both.
 
 ```{r sleep-wilcox}
 #| eval: true
@@ -343,11 +365,13 @@ randomised comparison (D-penicillamine vs placebo) might call for a
 different test depending on which variable you look at.
 :::
 
-Bilirubin in the PBC dataset is a genuine case for nonparametric tests:
-heavily right-skewed, extreme outliers, and meaningful biological
-variability. No log transformation changes the underlying problem:
-the distribution is better described by its median and spread than its
-mean.
+Bilirubin in the PBC dataset is heavily right-skewed with extreme
+values, so a t-test on the raw scale is a poor choice. There are two
+defensible options. A Wilcoxon test works on ranks. A t-test on
+`log(bili)` works because the log removes most of the skew (skewness
+drops from about 2.7 to 0.7; see [Describing Data](describing-data.qmd))
+and gives a ratio of geometric means as the effect estimate. Here we
+use the Wilcoxon. Exercise 1 compares the two.
 
 ```{r pbc-setup}
 #| eval: true
@@ -404,10 +428,13 @@ medians are 1.4 mg/dL (IQR: 0.8--3.2, n = 158) for D-penicillamine and
 distributions, as expected for a randomised baseline comparison.
 :::
 
-No significant difference at baseline (median bilirubin 1.4 mg/dL,
+Baseline bilirubin was similar in the two arms (median 1.4 mg/dL,
 IQR: 0.8--3.2, in the D-penicillamine group vs 1.3 mg/dL, IQR:
-0.725--3.6, in the placebo group; Wilcoxon rank-sum: W = 12007, p =
-0.84), consistent with successful randomisation.
+0.725--3.6, in the placebo group). As discussed in [Hypothesis
+Testing](hypothesis-testing.qmd), the Wilcoxon p-value here (0.84) is a
+practice exercise. A baseline test in a randomised trial cannot
+"confirm" that randomisation worked, and a trial report would show the
+medians without it.
 
 ### Kruskal-Wallis: three or more groups
 
@@ -479,8 +506,10 @@ pbc_stage %>%
 ```
 
 The post-hoc table shows which stage pairs are significantly different
-after Bonferroni correction. Early stages (1 and 2) tend not to differ
-from each other, but later stages (3 and 4) separate clearly.
+after Bonferroni correction. Stage 4 separates clearly from every other
+stage. The early stages (1 and 2) could not be distinguished from each
+other. That is not the same as showing they are equal, especially as
+Stage 1 has few patients.
 
 ::: {.callout-note}
 ### After Kruskal-Wallis: what to report
@@ -510,19 +539,19 @@ test you use when you can't make assumptions."
 **Using nonparametric tests as the default "safe" choice**
 
 Nonparametric tests are not always better. When data are approximately
-normal, the t-test is more powerful: it extracts more information
-from the same data. Switching to nonparametric by default when a t-test
-would be valid is a quiet way to reduce your power to detect real
-effects. Make the decision from the data: check the QQ-plot and the
+normal, the t-test is slightly more powerful. More importantly, it
+estimates a mean difference with a CI, which is usually what you want
+to report. Switching to nonparametric by default changes the question
+you are answering, often without anyone noticing. Make the decision
+from the design and the data: the type of outcome, the QQ-plot, and the
 sample size.
 
 **Reporting means alongside a Wilcoxon result**
 
-The Wilcoxon test is based on ranks, which correspond to the median as
-a measure of location. If you report means and SDs in your results table
-and then cite a Wilcoxon p-value in the text, you are mixing
-incompatible summaries. Report medians and IQR when using nonparametric
-tests.
+If you chose a Wilcoxon test because the data are skewed, then means
+and SDs are a poor description of those data. Report medians and IQR to
+describe each group. If you want an effect estimate, report the
+Hodges-Lehmann estimate and its CI (`wilcox.test(..., conf.int = TRUE)`).
 
 **Skipping post-hoc correction after Kruskal-Wallis**
 
@@ -541,9 +570,13 @@ sample size so readers can judge whether the study was adequately powered.
 ### Common misinterpretations
 
 **"Nonparametric tests make no assumptions"**
-They do. The Wilcoxon rank-sum test assumes the two distributions have
-the same shape and only differ in location (shift). It is more robust
-than the t-test, but not assumption-free.
+They do. All of them assume independent observations. The signed-rank
+test assumes the differences are symmetric. The rank-sum test is a
+valid test of "same distribution" without further assumptions. But if
+you want to interpret it as a *shift in location* (e.g., "group A's
+values are 3 units higher"), you must also assume the two distributions
+have the same shape. If the groups differ in spread, the test can be
+significant even when the medians are equal.
 
 **"I used a Wilcoxon test because my data failed Shapiro-Wilk"**
 Shapiro-Wilk is a poor decision tool (see [T-tests](t-tests.qmd)). Use
@@ -620,18 +653,18 @@ The Wilcoxon test gives `W ≈ 6574, p ≈ 0.029` — significant at the 0.05
 level. But the t-test on `log(bili)` gives `t ≈ -1.73, df ≈ 64,
 p ≈ 0.089` — *not* significant.
 
-This time the two tests **disagree**: the Wilcoxon says males and
-females differ significantly, the t-test on log-bilirubin does not
-quite reach 0.05. This is a useful real example, not an error. A few
-things are happening at once: the male group is small (n = 44) and the
-two group sizes are very unequal (44 vs 374), which affects the t-test's
-power and its degrees of freedom (Welch's correction gives df ≈ 64, far
-below the 416 you might naively expect). The Wilcoxon, working on ranks
-across the whole sample, is less sensitive to that imbalance here. When
-two reasonable methods disagree like this, do not pick whichever gives
-the answer you want — report both results and let the reader judge,
-or note that the result is borderline and would benefit from a larger
-male sample.
+One p-value is below 0.05 and the other is not. But look at what the
+two results actually say, not just which side of 0.05 they fall on.
+Both point in the same direction (males higher). Both p-values are
+modest (0.03 and 0.09), and the evidence is weak-to-moderate either
+way. The two tests also ask different questions. The Wilcoxon asks
+whether males tend to have higher values. The log-scale t-test compares
+geometric means, which it estimates with a CI (exponentiate the CI
+limits to get the ratio). With only 44 males, neither gives a precise
+answer. The right summary is "some evidence that bilirubin is higher in
+men, estimated imprecisely", not "the tests disagree". And never pick
+whichever test gives the answer you want. Choose the method in advance
+and report it.
 :::
 
 ### Exercise 2 (Semi-guided): Kruskal-Wallis Across Disease Stages
@@ -722,14 +755,15 @@ at the data and identify what is driving the difference.
    Kruskal-Wallis result tells you "at least one group differs";
    post-hoc tests identify which specific pairs.
 
-4. Medians and IQR. The Wilcoxon test is based on ranks, and the
-   median is the rank-based measure of location. Reporting means
-   alongside a Wilcoxon result is internally inconsistent.
+4. Medians and IQR to describe each group (you presumably chose the
+   Wilcoxon because the data are skewed, so means would mislead). For
+   the effect estimate, report the Hodges-Lehmann estimate with its CI.
 
-5. Not a good general strategy. When data are approximately normal,
-   the t-test is more powerful. Using Wilcoxon by default costs
-   statistical power unnecessarily. Make the decision based on the
-   QQ-plot and sample size, not out of caution.
+5. Not a good general strategy. The power cost is small, but the
+   Wilcoxon answers a different question from the t-test and gives you
+   no mean difference with a CI. Choose the method from the type of
+   outcome and the question you want answered. For skewed positive data,
+   a log-scale analysis is often the better alternative.
 :::
 
 
@@ -755,7 +789,8 @@ at the data and identify what is driving the difference.
 > "Bilirubin differed significantly across disease stages (Kruskal-
 > Wallis: H(3) = XX.X, p < 0.001). Post-hoc pairwise comparisons
 > with Bonferroni correction showed significant differences between
-> Stages 1 and 4 (p = 0.001) and Stages 2 and 4 (p = 0.003)."
+> [Stage A] and [Stage B] (p = X.XXX) and [Stage C] and [Stage D]
+> (p = X.XXX)."
 
 **Always include:**
 

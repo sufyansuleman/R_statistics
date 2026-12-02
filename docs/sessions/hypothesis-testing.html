@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>4&nbsp; Hypothesis Testing: Concepts and Framework – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/sampling-and-estimation.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,12 +132,12 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -163,17 +168,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,7 +189,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -211,13 +216,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -270,13 +272,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +322,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -352,13 +348,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
@@ -385,7 +378,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -422,9 +415,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/describing-data.html">Part 1: Inference, Testing, and Estimation</a></li><li class="breadcrumb-item"><a href="../sessions/hypothesis-testing.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Hypothesis Testing: Concepts and Framework</span></h1>
 </div>
@@ -529,7 +522,7 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <p>You have data from two groups of patients and you want to know whether they genuinely differ, or whether the difference you observe could simply be due to the luck of which patients ended up in each group. Or you have a new treatment and you want to know whether its effect is real or just noise. Hypothesis testing gives you a principled, reproducible framework for making these decisions from data, while keeping the rate of false positives under control.</p>
-<p>This session builds directly on the previous one. In <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a> you learned how to estimate a population quantity and quantify your uncertainty. Hypothesis testing is the next step: instead of just estimating, you are now making a yes/no decision: is the effect real?</p>
+<p>This session builds directly on the previous one. In <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a> you learned how to estimate a population quantity and quantify your uncertainty. Hypothesis testing is the next step: instead of just estimating, you ask whether the data are compatible with “no effect”. That is a weaker question than “is the effect real?”, as this session will show.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -687,7 +680,7 @@ Tip
 <section id="the-connection-to-confidence-intervals" class="level3" data-number="4.3.5">
 <h3 data-number="4.3.5" class="anchored" data-anchor-id="the-connection-to-confidence-intervals"><span class="header-section-number">4.3.5</span> The connection to confidence intervals</h3>
 <p>A 95% confidence interval and a two-sided hypothesis test at <span class="math inline">\(\alpha =
-0.05\)</span> are two ways of saying the same thing:</p>
+0.05\)</span> are two ways of saying the same thing, provided both come from the same method. This holds exactly for t-tests and regression coefficients. It can disagree at the margin when the CI and the test are computed differently, e.g.&nbsp;a Wilson CI alongside a chi-square test:</p>
 <ul>
 <li>If the 95% CI for a difference <strong>excludes</strong> zero, the test is significant at p &lt; 0.05.</li>
 <li>If the 95% CI <strong>includes</strong> zero, the test is not significant.</li>
@@ -715,7 +708,8 @@ Tip
 </div>
 </div>
 <p>The question: does serum albumin differ between patients who received D-penicillamine versus those who received placebo?</p>
-<p>This is a clinical trial, so the groups were randomised. Before we test the primary outcome (which comes after treatment), it is standard practice to check <strong>baseline comparability</strong>: were the groups similar on key characteristics before the intervention began? Albumin at baseline should be similar between groups if the randomisation worked.</p>
+<p>This is a clinical trial, so the groups were randomised. That makes baseline albumin a useful practice case: because treatment was assigned by chance, any difference between the arms at baseline is, by construction, a chance difference. We know in advance that the null hypothesis is true, so we can see what a test does when there is nothing to find.</p>
+<p>(This is a teaching device. In a real trial report you would <em>describe</em> baseline characteristics by arm rather than test them; see the box at the end of this example.)</p>
 <p>Think about this for a moment before running the test: what result do you <em>expect</em> to find when testing baseline albumin in a well-randomised trial?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
@@ -784,7 +778,7 @@ Tip
 <p>Run the chunk above. Both groups should show <code>mean ≈ 3.52</code>, with similar SDs (0.44 vs 0.40) and medians (3.56 vs 3.54). The boxplot should show two distributions that look almost identical, heavily overlapping. Based on this, what would you predict for the t-test p-value in the next chunk: small (&lt; 0.05) or large (&gt; 0.05)?</p>
 </div>
 </div>
-<p>The two groups look nearly identical. The means differ by less than 0.05 g/dL. Before even running the test, the plot strongly suggests a null result, and that is exactly what we want to see for a baseline variable.</p>
+<p>The two groups look nearly identical. The means differ by less than 0.05 g/dL. Before even running the test, the plot strongly suggests a null result, which is what randomisation leads us to expect for a baseline variable.</p>
 </section>
 <section id="step-3-check-assumptions-and-choose-the-test" class="level3" data-number="4.4.3">
 <h3 data-number="4.4.3" class="anchored" data-anchor-id="step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">4.4.3</span> Step 3: Check assumptions and choose the test</h3>
@@ -860,7 +854,7 @@ mean in group D-penicillamine         mean in group Placebo
 </tr>
 <tr class="odd">
 <td><strong>p-value = 0.87</strong></td>
-<td>If there were truly no difference in albumin, we would see a gap this large or larger 87% of the time just from sampling variation. Strong evidence that the groups are similar.</td>
+<td>If there were truly no difference in albumin, we would see a gap this large or larger 87% of the time just from sampling variation. The data are entirely compatible with no difference. This is <strong>not</strong> evidence that the groups are the same: a large p-value is an absence of evidence against <span class="math inline">\(H_0\)</span>, not evidence for it.</td>
 </tr>
 <tr class="even">
 <td><strong>95% CI: −0.10 to 0.09</strong></td>
@@ -877,7 +871,22 @@ mean in group D-penicillamine         mean in group Placebo
 </section>
 <section id="step-5-interpret" class="level3" data-number="4.4.5">
 <h3 data-number="4.4.5" class="anchored" data-anchor-id="step-5-interpret"><span class="header-section-number">4.4.5</span> Step 5: Interpret</h3>
-<p>The result is exactly what we hoped for: no statistically significant difference in baseline albumin between groups (p = 0.87, 95% CI for difference: −0.10 to 0.09 g/dL). This confirms that randomisation produced two comparable groups, which is reassuring for the validity of the trial.</p>
+<p>There is no statistically significant difference in baseline albumin between groups (p = 0.87). On its own, that statement is weak: a non-significant p-value cannot show that two groups are the same. The more informative number is the confidence interval. The data are compatible with a true difference anywhere from −0.10 to +0.09 g/dL, and a difference of that size is clinically negligible, so on albumin the two arms are close.</p>
+<p>Note what this does <em>not</em> tell us. It does not “confirm” that randomisation worked. Whether randomisation was done properly depends on how the trial was run (concealed allocation, a proper random sequence), not on a p-value calculated afterwards.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Why trials do not test baseline differences
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In a properly randomised trial, every baseline difference between arms is due to chance, so the null hypothesis of a baseline test is true by design. A p-value then answers a question whose answer we already know. With many baseline variables, some will come out “significant” purely by chance (see <a href="../sessions/clinical-research-methods.html">Clinical Research Methods</a>). For these reasons the CONSORT reporting guideline advises against significance tests in the baseline table of a randomised trial.</p>
+<p>What matters instead is whether any imbalance is <strong>large enough</strong> and on a variable that is <strong>prognostic enough</strong> to affect the outcome. Judge that from the size of the difference, not from its p-value. The usual safeguard is to pre-specify in the protocol adjustment for strongly prognostic baseline variables, regardless of how balanced they turn out to be.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -892,6 +901,7 @@ mean in group D-penicillamine         mean in group Placebo
 <p>“Serum albumin at baseline was similar between the D-penicillamine group (mean 3.52 g/dL) and placebo group (mean 3.52 g/dL; Welch’s t-test: <em>t</em>(307.7) = −0.16, p = 0.87, mean difference −0.01 g/dL, 95% CI: −0.10 to 0.09).”</p>
 </blockquote>
 <p>Note: always report the means for both groups, the test statistic with degrees of freedom, the exact p-value, and the 95% CI for the difference. “p = 0.87” alone tells the reader almost nothing.</p>
+<p>This is the general format for reporting any two-sample comparison. For <em>baseline</em> variables in a real trial report, you would give the means by arm without the test (see the box above).</p>
 </div>
 </div>
 </section>
@@ -900,7 +910,7 @@ mean in group D-penicillamine         mean in group Placebo
 <h2 data-number="4.5" class="anchored" data-anchor-id="example-2-multiple-testing"><span class="header-section-number">4.5</span> Example 2: Multiple Testing</h2>
 <p><em>Estimated time: ~15 minutes (worked example)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -909,14 +919,14 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Live activity: ask everyone in the room to silently pick a random number between 0 and 1 (or generate one on their phone/laptop). Then ask everyone whose number is below 0.05 to raise their hand. With a class of 20, you would expect about 1 hand. This makes the “1 false positive per 20 tests” arithmetic concrete before the simulation below runs the same idea computationally.</p>
 </div>
 </div>
 </div>
 <p>When you run many tests at once, the p &lt; 0.05 threshold becomes dangerous. If you test 20 genes and none are truly differentially expressed, you still expect <span class="math inline">\(20 \times 0.05 = 1\)</span> false positive by chance alone. This is not a statistical quirk; it is a direct consequence of the definition of <span class="math inline">\(\alpha\)</span>.</p>
-<p>Imagine you are testing 20 different drugs against placebo. All 20 are inert sugar pills. If you declare victory whenever p &lt; 0.05, you would on average find one “effective” drug per trial just by luck. This is the multiple testing problem.</p>
+<p>Imagine you are testing 20 different drugs against placebo. All 20 are inert sugar pills. If you declare victory whenever p &lt; 0.05, you would on average find one “effective” drug per batch of 20 comparisons just by luck. The chance of at least one false positive is <span class="math inline">\(1 - 0.95^{20} \approx 64\%\)</span> (if the tests are independent). This is the multiple testing problem.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -984,18 +994,23 @@ mean in group D-penicillamine         mean in group Placebo
 <td>False positives are very costly: clinical decisions, regulatory submissions, few pre-specified tests</td>
 </tr>
 <tr class="even">
-<td><strong>Benjamini–Hochberg (FDR)</strong></td>
-<td>False discovery rate (proportion of discoveries that are false)</td>
-<td>Screening many hypotheses: genomics, proteomics, GWAS</td>
+<td><strong>Holm</strong></td>
+<td>Family-wise error rate, like Bonferroni</td>
+<td>Same situations as Bonferroni. Holm is always at least as powerful, so there is rarely a reason to prefer plain Bonferroni (<code>p.adjust(p, "holm")</code>)</td>
 </tr>
 <tr class="odd">
+<td><strong>Benjamini–Hochberg (FDR)</strong></td>
+<td>False discovery rate (expected proportion of discoveries that are false)</td>
+<td>Screening many hypotheses where some false leads are acceptable: transcriptomics, proteomics, metabolomics</td>
+</tr>
+<tr class="even">
 <td><strong>None</strong></td>
 <td>Nothing</td>
 <td>Single pre-specified primary hypothesis only</td>
 </tr>
 </tbody>
 </table>
-<p>Bonferroni is conservative: it will miss real effects when you run many tests. For genomic studies with thousands of tests, use FDR. For a clinical trial with five pre-specified endpoints, use Bonferroni (or better: specify one primary endpoint in your protocol).</p>
+<p>Bonferroni is conservative: it will miss real effects when you run many tests. For screening studies with thousands of tests, FDR is usually more appropriate. GWAS are the main exception: by convention they use a fixed family-wise threshold of <span class="math inline">\(p &lt; 5 \times 10^{-8}\)</span> (roughly a Bonferroni correction for about one million independent common variants). For a clinical trial with several endpoints, the best approach is to specify one primary endpoint in your protocol. Failing that, use Holm, or a pre-specified hierarchical (gatekeeping) testing order.</p>
 </div>
 </div>
 </section>
@@ -1003,7 +1018,7 @@ mean in group D-penicillamine         mean in group Placebo
 <h2 data-number="4.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">4.6</span> What Can Go Wrong</h2>
 <p><em>Estimated time: ~10 minutes (reading)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1012,7 +1027,7 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The “Common misinterpretations” callout below works well as a quick true/false round: read each statement aloud, ask for a show of hands before revealing why it is wrong. This surfaces misconceptions the group already holds rather than just presenting them.</p>
 </div>
@@ -1044,7 +1059,7 @@ mean in group D-penicillamine         mean in group Placebo
 <section id="exercises" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.7</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1053,7 +1068,7 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In a live session, have students attempt Exercise 1 in pairs (~15 minutes) before revealing the solution, then work Exercise 2 individually. Exercise 3 needs a paper from the student’s own field, so it works best as a take-home or end-of-day task rather than something to complete in the room.</p>
 </div>
@@ -1070,7 +1085,7 @@ mean in group D-penicillamine         mean in group Placebo
 <li>Does the 95% CI include zero? Is this result expected for a baseline variable in a randomised trial?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1079,7 +1094,7 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
@@ -1112,7 +1127,7 @@ mean in group D-penicillamine         mean in group Placebo
                     0.5379485                     0.6143875 </code></pre>
 </div>
 </div>
-<p>The two groups have similar log-bilirubin at baseline. This is expected for a randomised trial: randomisation should produce comparable groups on all baseline characteristics, not just the ones we planned to test. Write-up: “There was no statistically significant difference in bilirubin between treatment groups at baseline (report t, df, p, and CI from your output).”</p>
+<p>The two groups have similar log-bilirubin at baseline. This is expected for a randomised trial: randomisation makes the groups comparable <em>in expectation</em> on all baseline characteristics, measured or not, though any single trial can show chance differences. As practice in the reporting format: “Mean log-bilirubin did not differ significantly between treatment groups (report t, df, p, and the CI from your output).” Because you analysed <code>log(bili)</code>, <code>exp()</code> of the CI limits gives a CI for the <em>ratio</em> of geometric means. In a real trial report, remember that baseline variables are described, not tested.</p>
 </div>
 </div>
 </div>
@@ -1135,7 +1150,7 @@ mean in group D-penicillamine         mean in group Placebo
 <li>Which correction would you use for a clinical trial with 5 pre-specified endpoints? For a GWAS?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1144,7 +1159,7 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
@@ -1168,7 +1183,7 @@ mean in group D-penicillamine         mean in group Placebo
 <pre><code>BH FDR:     6 </code></pre>
 </div>
 </div>
-<p>Clinical trial (5 endpoints): Bonferroni, or better, pre-specify one primary endpoint and treat the rest as secondary. GWAS: BH FDR, or the conventional genome-wide significance threshold of 5 × 10⁻⁸ (which is effectively a very conservative Bonferroni for ~1 million independent SNPs).</p>
+<p>Clinical trial (5 endpoints): Holm (or Bonferroni), or better, pre-specify one primary endpoint and treat the rest as secondary. GWAS: the conventional genome-wide significance threshold of 5 × 10⁻⁸, which is effectively a Bonferroni correction for ~1 million independent common SNPs. FDR is sometimes reported in GWAS as a secondary, exploratory threshold.</p>
 </div>
 </div>
 </div>
@@ -1190,7 +1205,7 @@ mean in group D-penicillamine         mean in group Placebo
 <li>When would you prefer Bonferroni over FDR correction, and vice versa?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1199,14 +1214,14 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><p>If the null hypothesis were true (no real effect), the probability of observing a test statistic as extreme as this one or more extreme is 0.04 (4%). It does not mean there is a 4% chance the null is true.</p></li>
-<li><p>A Type I error is incorrectly rejecting a null hypothesis that is actually true (a false positive). Setting <span class="math inline">\(\alpha = 0.05\)</span> means we accept a 5% chance of making this error on any single test.</p></li>
+<li><p>A Type I error is incorrectly rejecting a null hypothesis that is actually true (a false positive). Setting <span class="math inline">\(\alpha = 0.05\)</span> means that, <em>when the null is true</em>, each test has a 5% chance of producing this error. (It is not the chance that a given significant result is a false positive. That depends also on power and on how many tested hypotheses are true.)</p></li>
 <li><p>Statistical significance does not equal clinical importance. A 0.5 mmHg reduction in blood pressure is almost certainly not clinically meaningful: typical antihypertensive treatments aim for 5–10 mmHg reductions. You need the 95% CI for the difference (to see the range of plausible effect sizes) and a clinical judgement about the minimum relevant effect in this context.</p></li>
 <li><p><span class="math inline">\(500 \times 0.05 = 25\)</span> false positives are expected by chance alone. This is why multiple testing corrections are essential in omics studies and anywhere you are testing hundreds or thousands of hypotheses simultaneously.</p></li>
-<li><p><strong>Bonferroni</strong>: when any false positive is very costly: clinical trial with pre-specified endpoints, regulatory decision-making, confirmatory studies. <strong>FDR (BH)</strong>: when you are screening many hypotheses and can tolerate some false discoveries in exchange for more power: genomics, proteomics, metabolomics, any exploratory high-dimensional study.</p></li>
+<li><p><strong>Bonferroni</strong>: when any false positive is very costly: clinical trial with pre-specified endpoints, regulatory decision-making, confirmatory studies (Holm controls the same error rate with more power). <strong>FDR (BH)</strong>: when you are screening many hypotheses and can tolerate some false discoveries in exchange for more power: genomics, proteomics, metabolomics, any exploratory high-dimensional study.</p></li>
 </ol>
 </div>
 </div>
@@ -1258,7 +1273,7 @@ mean in group D-penicillamine         mean in group Placebo
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-Benjamini-Hochberg-1995" class="csl-entry" role="listitem">
 Benjamini, Yoav, and Yosef Hochberg. 1995. <span>“Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 57 (1): 289–300.
 </div>
@@ -1347,7 +1362,8 @@ Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sid
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1356,8 +1372,69 @@ Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sid
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1371,6 +1448,7 @@ Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sid
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1533,44 +1611,54 @@ Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sid
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1669,7 +1757,10 @@ Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sid
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/sampling-and-estimation.html" class="pagination-link" aria-label="Sampling, Estimation, and Confidence Intervals">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Sampling, Estimation, and Confidence Intervals</span></span>

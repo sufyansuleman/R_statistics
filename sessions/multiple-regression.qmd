@@ -54,7 +54,7 @@ before reading the explanation that follows.
 ## When Do You Use This? {#sec-multiple-regression}
 
 ::: {.callout-tip}
-You have a continuous outcome and multiple predictors, some of which are correlated with each other. Multiple regression estimates each predictor's independent effect, holding the others constant, so you can adjust for confounders and identify which variables have a genuine association with the outcome. For example: estimating the effect of bilirubin on albumin after accounting for prothrombin time and disease stage.
+You have a continuous outcome and multiple predictors, some of which are correlated with each other. Multiple regression estimates each predictor's association with the outcome while holding the others constant. That lets you adjust for confounders, if you have identified them from the causal structure of your question. For example: estimating the effect of bilirubin on albumin after accounting for prothrombin time and disease stage.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -66,7 +66,7 @@ we also adjust for prothrombin time and disease stage, do you expect the
 bilirubin coefficient to get bigger, smaller, or stay about the same?"
 Most learners will guess "smaller" once reminded that bilirubin,
 prothrombin time, and stage are all correlated measures of liver function
--- this sets up the confounding-adjustment story in Example 1.
+-- this sets up the adjustment story in Example 1, and the question of whether "adjustment" here means removing confounding at all.
 :::
 
 ## Learning Objectives
@@ -192,7 +192,7 @@ tidy(fit_full, conf.int = TRUE) %>%
 - **log_bili (−0.107):** After adjusting for prothrombin time and stage, each one-unit increase in log(bilirubin) is associated with 0.11 g/dL lower albumin.
 - **stageStage 2 (−0.111):** Stage 2 patients have 0.11 g/dL lower albumin than Stage 1 patients, after adjusting for bilirubin and prothrombin time -- though with p ≈ 0.24, this difference is not statistically significant.
 
-The coefficients change from the simple models because predictors share variance. Comparing univariable and multivariable estimates reveals confounding.
+The coefficients change from the simple models because the predictors are correlated with each other. Whether that change reflects *confounding* is not something the regression output can tell you. It depends on the causal relationships between the variables (see below).
 
 ::: {.callout-note}
 ### Reading Multiple Regression Output: Key Differences from Simple Regression
@@ -204,10 +204,10 @@ The coefficient for `log_bili` in a multivariable model is the effect of bilirub
 
 | Model | log_bili slope | What it means |
 |---|---|---|
-| Simple `lm(albumin ~ log_bili)` | −0.14 | Total association, including confounding |
-| Multiple `lm(albumin ~ log_bili + log_proto + stage)` | −0.11 | Effect of bilirubin, *adjusted for* the other predictors |
+| Simple `lm(albumin ~ log_bili)` | −0.14 | Crude association between bilirubin and albumin |
+| Multiple `lm(albumin ~ log_bili + log_proto + stage)` | −0.11 | Association of bilirubin with albumin among patients with the same prothrombin time and stage |
 
-The coefficient shrank from −0.14 to −0.11. Prothrombin time and stage were partially *confounding* the bilirubin-albumin relationship. The multivariable model gives the purer estimate.
+The coefficient shrank from −0.14 to −0.11: part of the crude association is shared with prothrombin time and stage. Be careful about calling this "confounding" and the adjusted value "the true effect". Bilirubin, prothrombin time, albumin and stage are all *markers of the same underlying disease process*. Bilirubin does not plausibly cause albumin to fall. This is a descriptive question about how markers co-vary, not a causal one. Neither estimate is "purer". They answer different questions. When you *do* have a causal question (an exposure and an outcome), whether to adjust for a variable depends on whether it is a confounder, a mediator or a collider. That is a judgement about causal structure, made before fitting the model (see [Causal Inference](causal-inference.qmd)).
 
 **Reference categories for factors.**
 `stageStage 2` coefficient means: *Stage 2 vs Stage 1 (the reference), after adjusting for other predictors.* Stage 1 is absorbed into the intercept; it is not missing, it is the baseline.
@@ -215,9 +215,9 @@ The coefficient shrank from −0.14 to −0.11. Prothrombin time and stage were 
 ::: {.callout-tip}
 ### What Does This Actually Tell Us?
 
-> *"After adjusting for prothrombin time and disease stage, each 2.7-fold increase in bilirubin was associated with 0.11 g/dL lower albumin (95% CI: −0.15 to −0.07, p < 0.001). Disease stage was independently associated with albumin overall (likelihood ratio test, p < 0.001): patients in Stage 4 had albumin about 0.32 g/dL lower than Stage 1 patients (95% CI: −0.50 to −0.14, p < 0.001), though Stage 2 and Stage 3 were not significantly different from Stage 1. The full model explained 19% of the variance in albumin (adjusted R² = 0.18)."*
+> *"After adjusting for prothrombin time and disease stage, each 2.7-fold increase in bilirubin was associated with 0.11 g/dL lower albumin (95% CI: −0.15 to −0.07, p < 0.001). Disease stage was independently associated with albumin overall (F-test for the three stage terms, p < 0.001): patients in Stage 4 had albumin about 0.32 g/dL lower than Stage 1 patients (95% CI: −0.50 to −0.14, p < 0.001), though Stage 2 and Stage 3 were not significantly different from Stage 1. The full model explained 19% of the variance in albumin (adjusted R² = 0.18)."*
 
-The key phrase is **"after adjusting for"**: this is what separates multiple regression from a simple comparison. Notice also that the *overall* effect of stage can be significant (via the likelihood ratio test below) even when not every individual stage contrast reaches significance: stage as a whole adds real explanatory value, concentrated mainly in the Stage 4 vs Stage 1 contrast.
+The key phrase is **"after adjusting for"**: this is what separates multiple regression from a simple comparison. Notice also that the *overall* effect of stage can be significant (via the nested-model F-test below) even when not every individual stage contrast reaches significance: stage as a whole adds real explanatory value, concentrated mainly in the Stage 4 vs Stage 1 contrast.
 :::
 :::
 
@@ -234,11 +234,12 @@ VIF values close to 1 indicate no problematic multicollinearity. VIF > 5 is a co
 
 Run the chunk above. All three GVIF values are close to 1 (around
 1.18--1.19), well below the warning threshold of 5. The predictors are not
-problematically collinear, so the coefficient estimates above can be
-trusted.
+problematically collinear, so collinearity is not inflating the standard
+errors. (A low VIF says nothing about whether the model is otherwise
+correctly specified, or whether the coefficients have a causal meaning.)
 :::
 
-### Model Comparison with Likelihood Ratio Test
+### Comparing Nested Models with an F-test
 
 *Estimated time: ~5 minutes*
 
@@ -247,16 +248,17 @@ fit_reduced <- lm(albumin ~ log_bili + log_proto, data = pbc)
 anova(fit_reduced, fit_full)
 ```
 
-A significant F-test means the full model fits significantly better than the reduced model: stage adds explanatory value beyond bilirubin and prothrombin time.
+For two nested linear models, `anova()` gives an **F-test**: a significant result means the full model fits significantly better than the reduced model, so stage adds explanatory value beyond bilirubin and prothrombin time. (For `glm()` models such as logistic regression, the equivalent is a likelihood ratio test: `anova(m1, m2, test = "LRT")`.)
 
 ::: {.callout-tip}
 ### Run It Yourself
 
 Run the chunk above. You should get `F = 9.456` on 3 and 404 degrees of
-freedom, `p = 4.738e-06`. This is the same comparison as "stage only" vs
-"full model" in the table above, just expressed as a direct hypothesis
-test: adding stage to a model that already has `log_bili` and `log_proto`
-significantly improves fit.
+freedom, `p = 4.738e-06`. This is a formal test of the question the
+AIC comparison above only hints at: adding stage to a model that already
+has `log_bili` and `log_proto` significantly improves fit. (It is not the
+"stage only" vs "full model" comparison. The reduced model here contains
+both liver markers.)
 :::
 
 ### Including an Interaction
@@ -280,8 +282,11 @@ The interaction terms `log_bili:stageStage X` represent how much the slope of bi
 Run the chunk above. All four rows have confidence intervals that include
 zero (p-values range from 0.45 to 0.91). There is no evidence that the
 bilirubin-albumin slope differs by disease stage, so the simpler
-main-effects model (`fit_full`, without the interaction) is preferred --
-fewer parameters, same conclusion.
+main-effects model (`fit_full`, without the interaction) is reasonable.
+Keep in mind that tests of interaction have low power, and Stage 1 has
+only about 20 patients. "No evidence of different slopes" is not proof
+that the slopes are the same. To test all three interaction terms
+together, use `anova(lm(albumin ~ log_bili + stage, data = pbc), fit_int)`.
 :::
 
 
@@ -399,7 +404,7 @@ It means Stage 2 patients have 0.11 g/dL lower albumin than Stage 1 patients *af
 
 A quick true/false check before moving to the exercises:
 
-1. "If a predictor's coefficient is not significant in the full model, it has no effect on the outcome." **False** -- with correlated predictors, an effect can be shared across several variables so that none individually reaches significance, even though jointly they matter (see the LRT for `stage`, p < 0.001).
+1. "If a predictor's coefficient is not significant in the full model, it has no effect on the outcome." **False** -- with correlated predictors, an effect can be shared across several variables so that none individually reaches significance, even though jointly they matter (see the F-test for `stage`, p < 0.001).
 2. "Adding more predictors will always increase R²." **True** for raw R² -- but adjusted R², AIC, and BIC penalise added complexity, which is why we compare models on those instead.
 3. "A coefficient that shrinks after adjustment was previously biased by confounding." **Often true, but not certain** -- shrinkage is *consistent* with confounding, but could also reflect chance variation or a collider; the causal interpretation depends on subject-matter knowledge, not the regression output alone.
 :::
@@ -412,7 +417,7 @@ A quick true/false check before moving to the exercises:
 Pair learners up for Exercise 1 and 2. For Exercise 1, ask them to predict
 the order of the three models by AIC *before* running the code -- most
 will correctly guess that the full model (with stage) has the lowest AIC,
-echoing the LRT result from Example 1. For Exercise 2, ask whether they
+echoing the F-test result from Example 1. For Exercise 2, ask whether they
 expect the flipper-length-by-species interaction to be significant; the
 answer (yes, driven mainly by Gentoo) reinforces that "adjusting for
 species" (Example 2) and "letting the slope vary by species" (this
@@ -487,7 +492,10 @@ coefficients, the flipper-length slope for Adelie (the reference species)
 is about 32.7 g/mm. The interaction term for Chinstrap is small and not
 significant (≈ 1.9, p = 0.81), but for Gentoo it is about 21.5 (95% CI:
 7.8 to 35.2, p = 0.002) -- meaning Gentoo's flipper-mass slope (≈ 32.7 +
-21.5 ≈ 54.2 g/mm) is significantly steeper than Adelie's or Chinstrap's.
+21.5 ≈ 54.2 g/mm) is significantly steeper than Adelie's. (The interaction
+terms compare each species with the reference, Adelie. Gentoo vs
+Chinstrap is not directly tested here. Relevel the factor or use
+`emmeans::emtrends()` for that comparison.)
 The interaction is "significant" mainly because Gentoo behaves
 differently, not because all three species differ from each other.
 :::
@@ -496,7 +504,7 @@ differently, not because all three species differ from each other.
 
 *Estimated time: 15--30 minutes*
 
-In your own research, identify a continuous outcome with at least two potential predictors. Fit univariable and multivariable models. Compare the coefficients: do they change after adjustment? Interpret any changes as confounding and write a Methods section justifying your final model.
+In your own research, identify a continuous outcome with at least two potential predictors. Before fitting anything, sketch which variables could be confounders, mediators or colliders for your question. Then fit univariable and multivariable models and compare the coefficients: do they change after adjustment? Use your sketch, not the size of the change, to decide whether a change reflects confounding. Write a Methods section justifying your final model.
 
 
 ## Comprehension Check
@@ -512,7 +520,7 @@ In your own research, identify a continuous outcome with at least two potential 
 ::: {.callout-note collapse="true"}
 ### Answers
 
-1. The simple regression slope was confounded: bilirubin was acting partly as a proxy for prothrombin time and disease stage. After adjustment, the partial effect of bilirubin is smaller (−0.2), reflecting the unique contribution of bilirubin above and beyond the other predictors.
+1. Much of the crude association between bilirubin and the outcome is shared with prothrombin time and stage: bilirubin was acting partly as a proxy for them. The adjusted slope (−0.2) is bilirubin's association *among patients with the same protime and stage*. Whether the crude slope was "confounded" depends on the causal structure. If protime and stage are common causes of bilirubin and the outcome, it was confounded. If they lie on the pathway, or are all markers of the same disease process (as here), the adjusted slope is simply a different, conditional quantity, not a corrected one.
 2. VIF > 10 indicates severe multicollinearity. The two predictors are so highly correlated that their individual coefficients are unreliable (large SEs, may flip sign). Options: (1) remove one of the correlated predictors; (2) combine them into a composite score; (3) use ridge regression, which handles multicollinearity by regularisation.
 3. The F-test comparing the two models is highly significant; the larger model fits significantly better than the smaller model. At least one of the additional predictors contributes meaningfully.
 4. No. AIC is a relative measure of model quality penalised for complexity. Lower AIC means a better fit-to-complexity balance among the models compared, but it does not guarantee the model is "correct" in an absolute sense.
@@ -523,7 +531,7 @@ In your own research, identify a continuous outcome with at least two potential 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Variables were selected based on [method: biological rationale / stepwise / LASSO]. Variance inflation factors (VIF) were examined to assess multicollinearity."
+**In a methods section:** "A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. (Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See [Model Building](model-building-and-diagnostics.qmd).) Variance inflation factors (VIF) were examined to assess multicollinearity."
 
 **In results:** "After adjustment for [covariates], [predictor] remained independently associated with [outcome] (β = X, 95% CI [L, U], p = Y). The full model explained X% of the variance in [outcome] (adjusted R² = X)."
 

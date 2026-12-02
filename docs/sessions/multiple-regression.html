@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>12&nbsp; Multiple Linear Regression – Basic Statistics for Researchers</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,15 +94,15 @@ div.csl-indent {
 <link href="../sessions/linear-regression.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -127,12 +132,12 @@ div.csl-indent {
 }</script>
 <meta name="description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets. Covers hypothesis testing, regression, diagnostic accuracy, survival analysis, causal inference, and Mendelian randomization.">
 <meta name="keywords" content="biostatistics, medical statistics, statistics for researchers, clinical research, epidemiology, health data science, R programming, diagnostic accuracy, sensitivity and specificity, relative risk, number needed to treat, survival analysis, regression, causal inference, Mendelian randomization">
-<meta property="og:description" content="">
-<meta name="twitter:description" content="">
+<meta property="og:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
+<meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -163,17 +168,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/multiple-regression.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/multiple-regression.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -184,7 +189,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Basic Statistics for Researchers</a> 
@@ -211,13 +216,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 1: Inference, Testing, and Estimation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part 1: Inference, Testing, and Estimation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/describing-data.html" class="sidebar-item-text sidebar-link">
@@ -270,13 +272,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 2: Regression and Modeling</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part 2: Regression and Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/correlation-and-association.html" class="sidebar-item-text sidebar-link">
@@ -323,13 +322,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 3: Advanced Methods</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part 3: Advanced Methods</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/survival-and-time-to-event.html" class="sidebar-item-text sidebar-link">
@@ -352,13 +348,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Part 4: Reference and Resources</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part 4: Reference and Resources</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sessions/statistical-decision-guide.html" class="sidebar-item-text sidebar-link">
@@ -385,7 +378,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -398,7 +391,7 @@ window.Quarto = {
   <li><a href="#build-a-multivariable-model" id="toc-build-a-multivariable-model" class="nav-link" data-scroll-target="#build-a-multivariable-model"><span class="header-section-number">12.5.1</span> Build a Multivariable Model</a></li>
   <li><a href="#interpreting-partial-coefficients" id="toc-interpreting-partial-coefficients" class="nav-link" data-scroll-target="#interpreting-partial-coefficients"><span class="header-section-number">12.5.2</span> Interpreting Partial Coefficients</a></li>
   <li><a href="#checking-for-multicollinearity" id="toc-checking-for-multicollinearity" class="nav-link" data-scroll-target="#checking-for-multicollinearity"><span class="header-section-number">12.5.3</span> Checking for Multicollinearity</a></li>
-  <li><a href="#model-comparison-with-likelihood-ratio-test" id="toc-model-comparison-with-likelihood-ratio-test" class="nav-link" data-scroll-target="#model-comparison-with-likelihood-ratio-test"><span class="header-section-number">12.5.4</span> Model Comparison with Likelihood Ratio Test</a></li>
+  <li><a href="#comparing-nested-models-with-an-f-test" id="toc-comparing-nested-models-with-an-f-test" class="nav-link" data-scroll-target="#comparing-nested-models-with-an-f-test"><span class="header-section-number">12.5.4</span> Comparing Nested Models with an F-test</a></li>
   <li><a href="#including-an-interaction" id="toc-including-an-interaction" class="nav-link" data-scroll-target="#including-an-interaction"><span class="header-section-number">12.5.5</span> Including an Interaction</a></li>
   </ul></li>
   <li><a href="#example-2-animal-data-palmerpenguins" id="toc-example-2-animal-data-palmerpenguins" class="nav-link" data-scroll-target="#example-2-animal-data-palmerpenguins"><span class="header-section-number">12.6</span> Example 2: Animal Data (palmerpenguins)</a></li>
@@ -416,9 +409,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/multiple-regression.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sessions/correlation-and-association.html">Part 2: Regression and Modeling</a></li><li class="breadcrumb-item"><a href="../sessions/multiple-regression.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Multiple Linear Regression</span></h1>
 </div>
@@ -545,7 +538,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You have a continuous outcome and multiple predictors, some of which are correlated with each other. Multiple regression estimates each predictor’s independent effect, holding the others constant, so you can adjust for confounders and identify which variables have a genuine association with the outcome. For example: estimating the effect of bilirubin on albumin after accounting for prothrombin time and disease stage.</p>
+<p>You have a continuous outcome and multiple predictors, some of which are correlated with each other. Multiple regression estimates each predictor’s association with the outcome while holding the others constant. That lets you adjust for confounders, if you have identified them from the causal structure of your question. For example: estimating the effect of bilirubin on albumin after accounting for prothrombin time and disease stage.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -560,7 +553,7 @@ Tip
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Ask the room to recall the <a href="../sessions/linear-regression.html">Linear Regression</a> session’s bilirubin-albumin example (slope ≈ −0.14, R² ≈ 0.12). Ask: “If we also adjust for prothrombin time and disease stage, do you expect the bilirubin coefficient to get bigger, smaller, or stay about the same?” Most learners will guess “smaller” once reminded that bilirubin, prothrombin time, and stage are all correlated measures of liver function – this sets up the confounding-adjustment story in Example 1.</p>
+<p>Ask the room to recall the <a href="../sessions/linear-regression.html">Linear Regression</a> session’s bilirubin-albumin example (slope ≈ −0.14, R² ≈ 0.12). Ask: “If we also adjust for prothrombin time and disease stage, do you expect the bilirubin coefficient to get bigger, smaller, or stay about the same?” Most learners will guess “smaller” once reminded that bilirubin, prothrombin time, and stage are all correlated measures of liver function – this sets up the adjustment story in Example 1, and the question of whether “adjustment” here means removing confounding at all.</p>
 </div>
 </div>
 </div>
@@ -714,7 +707,7 @@ Tip
 <li><strong>log_bili (−0.107):</strong> After adjusting for prothrombin time and stage, each one-unit increase in log(bilirubin) is associated with 0.11 g/dL lower albumin.</li>
 <li><strong>stageStage 2 (−0.111):</strong> Stage 2 patients have 0.11 g/dL lower albumin than Stage 1 patients, after adjusting for bilirubin and prothrombin time – though with p ≈ 0.24, this difference is not statistically significant.</li>
 </ul>
-<p>The coefficients change from the simple models because predictors share variance. Comparing univariable and multivariable estimates reveals confounding.</p>
+<p>The coefficients change from the simple models because the predictors are correlated with each other. Whether that change reflects <em>confounding</em> is not something the regression output can tell you. It depends on the causal relationships between the variables (see below).</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -744,16 +737,16 @@ Tip
 <tr class="odd">
 <td>Simple <code>lm(albumin ~ log_bili)</code></td>
 <td>−0.14</td>
-<td>Total association, including confounding</td>
+<td>Crude association between bilirubin and albumin</td>
 </tr>
 <tr class="even">
 <td>Multiple <code>lm(albumin ~ log_bili + log_proto + stage)</code></td>
 <td>−0.11</td>
-<td>Effect of bilirubin, <em>adjusted for</em> the other predictors</td>
+<td>Association of bilirubin with albumin among patients with the same prothrombin time and stage</td>
 </tr>
 </tbody>
 </table>
-<p>The coefficient shrank from −0.14 to −0.11. Prothrombin time and stage were partially <em>confounding</em> the bilirubin-albumin relationship. The multivariable model gives the purer estimate.</p>
+<p>The coefficient shrank from −0.14 to −0.11: part of the crude association is shared with prothrombin time and stage. Be careful about calling this “confounding” and the adjusted value “the true effect”. Bilirubin, prothrombin time, albumin and stage are all <em>markers of the same underlying disease process</em>. Bilirubin does not plausibly cause albumin to fall. This is a descriptive question about how markers co-vary, not a causal one. Neither estimate is “purer”. They answer different questions. When you <em>do</em> have a causal question (an exposure and an outcome), whether to adjust for a variable depends on whether it is a confounder, a mediator or a collider. That is a judgement about causal structure, made before fitting the model (see <a href="../sessions/causal-inference.html">Causal Inference</a>).</p>
 <p><strong>Reference categories for factors.</strong> <code>stageStage 2</code> coefficient means: <em>Stage 2 vs Stage 1 (the reference), after adjusting for other predictors.</em> Stage 1 is absorbed into the intercept; it is not missing, it is the baseline.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -766,9 +759,9 @@ Tip
 </div>
 <div class="callout-body-container callout-body">
 <blockquote class="blockquote">
-<p><em>“After adjusting for prothrombin time and disease stage, each 2.7-fold increase in bilirubin was associated with 0.11 g/dL lower albumin (95% CI: −0.15 to −0.07, p &lt; 0.001). Disease stage was independently associated with albumin overall (likelihood ratio test, p &lt; 0.001): patients in Stage 4 had albumin about 0.32 g/dL lower than Stage 1 patients (95% CI: −0.50 to −0.14, p &lt; 0.001), though Stage 2 and Stage 3 were not significantly different from Stage 1. The full model explained 19% of the variance in albumin (adjusted R² = 0.18).”</em></p>
+<p><em>“After adjusting for prothrombin time and disease stage, each 2.7-fold increase in bilirubin was associated with 0.11 g/dL lower albumin (95% CI: −0.15 to −0.07, p &lt; 0.001). Disease stage was independently associated with albumin overall (F-test for the three stage terms, p &lt; 0.001): patients in Stage 4 had albumin about 0.32 g/dL lower than Stage 1 patients (95% CI: −0.50 to −0.14, p &lt; 0.001), though Stage 2 and Stage 3 were not significantly different from Stage 1. The full model explained 19% of the variance in albumin (adjusted R² = 0.18).”</em></p>
 </blockquote>
-<p>The key phrase is <strong>“after adjusting for”</strong>: this is what separates multiple regression from a simple comparison. Notice also that the <em>overall</em> effect of stage can be significant (via the likelihood ratio test below) even when not every individual stage contrast reaches significance: stage as a whole adds real explanatory value, concentrated mainly in the Stage 4 vs Stage 1 contrast.</p>
+<p>The key phrase is <strong>“after adjusting for”</strong>: this is what separates multiple regression from a simple comparison. Notice also that the <em>overall</em> effect of stage can be significant (via the nested-model F-test below) even when not every individual stage contrast reaches significance: stage as a whole adds real explanatory value, concentrated mainly in the Stage 4 vs Stage 1 contrast.</p>
 </div>
 </div>
 </div>
@@ -796,12 +789,12 @@ stage     1.188763  3        1.029238</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. All three GVIF values are close to 1 (around 1.18–1.19), well below the warning threshold of 5. The predictors are not problematically collinear, so the coefficient estimates above can be trusted.</p>
+<p>Run the chunk above. All three GVIF values are close to 1 (around 1.18–1.19), well below the warning threshold of 5. The predictors are not problematically collinear, so collinearity is not inflating the standard errors. (A low VIF says nothing about whether the model is otherwise correctly specified, or whether the coefficients have a causal meaning.)</p>
 </div>
 </div>
 </section>
-<section id="model-comparison-with-likelihood-ratio-test" class="level3" data-number="12.5.4">
-<h3 data-number="12.5.4" class="anchored" data-anchor-id="model-comparison-with-likelihood-ratio-test"><span class="header-section-number">12.5.4</span> Model Comparison with Likelihood Ratio Test</h3>
+<section id="comparing-nested-models-with-an-f-test" class="level3" data-number="12.5.4">
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="comparing-nested-models-with-an-f-test"><span class="header-section-number">12.5.4</span> Comparing Nested Models with an F-test</h3>
 <p><em>Estimated time: ~5 minutes</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fit_reduced <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto, <span class="at">data =</span> pbc)</span>
@@ -818,7 +811,7 @@ Model 2: albumin ~ log_bili + log_proto + stage
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<p>A significant F-test means the full model fits significantly better than the reduced model: stage adds explanatory value beyond bilirubin and prothrombin time.</p>
+<p>For two nested linear models, <code>anova()</code> gives an <strong>F-test</strong>: a significant result means the full model fits significantly better than the reduced model, so stage adds explanatory value beyond bilirubin and prothrombin time. (For <code>glm()</code> models such as logistic regression, the equivalent is a likelihood ratio test: <code>anova(m1, m2, test = "LRT")</code>.)</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -829,7 +822,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>F = 9.456</code> on 3 and 404 degrees of freedom, <code>p = 4.738e-06</code>. This is the same comparison as “stage only” vs “full model” in the table above, just expressed as a direct hypothesis test: adding stage to a model that already has <code>log_bili</code> and <code>log_proto</code> significantly improves fit.</p>
+<p>Run the chunk above. You should get <code>F = 9.456</code> on 3 and 404 degrees of freedom, <code>p = 4.738e-06</code>. This is a formal test of the question the AIC comparison above only hints at: adding stage to a model that already has <code>log_bili</code> and <code>log_proto</code> significantly improves fit. (It is not the “stage only” vs “full model” comparison. The reduced model here contains both liver markers.)</p>
 </div>
 </div>
 </section>
@@ -863,7 +856,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. All four rows have confidence intervals that include zero (p-values range from 0.45 to 0.91). There is no evidence that the bilirubin-albumin slope differs by disease stage, so the simpler main-effects model (<code>fit_full</code>, without the interaction) is preferred – fewer parameters, same conclusion.</p>
+<p>Run the chunk above. All four rows have confidence intervals that include zero (p-values range from 0.45 to 0.91). There is no evidence that the bilirubin-albumin slope differs by disease stage, so the simpler main-effects model (<code>fit_full</code>, without the interaction) is reasonable. Keep in mind that tests of interaction have low power, and Stage 1 has only about 20 patients. “No evidence of different slopes” is not proof that the slopes are the same. To test all three interaction terms together, use <code>anova(lm(albumin ~ log_bili + stage, data = pbc), fit_int)</code>.</p>
 </div>
 </div>
 </section>
@@ -1010,7 +1003,7 @@ Warning
 <div class="callout-body-container callout-body">
 <p>A quick true/false check before moving to the exercises:</p>
 <ol type="1">
-<li>“If a predictor’s coefficient is not significant in the full model, it has no effect on the outcome.” <strong>False</strong> – with correlated predictors, an effect can be shared across several variables so that none individually reaches significance, even though jointly they matter (see the LRT for <code>stage</code>, p &lt; 0.001).</li>
+<li>“If a predictor’s coefficient is not significant in the full model, it has no effect on the outcome.” <strong>False</strong> – with correlated predictors, an effect can be shared across several variables so that none individually reaches significance, even though jointly they matter (see the F-test for <code>stage</code>, p &lt; 0.001).</li>
 <li>“Adding more predictors will always increase R².” <strong>True</strong> for raw R² – but adjusted R², AIC, and BIC penalise added complexity, which is why we compare models on those instead.</li>
 <li>“A coefficient that shrinks after adjustment was previously biased by confounding.” <strong>Often true, but not certain</strong> – shrinkage is <em>consistent</em> with confounding, but could also reflect chance variation or a collider; the causal interpretation depends on subject-matter knowledge, not the regression output alone.</li>
 </ol>
@@ -1032,7 +1025,7 @@ Warning
 </div>
 <div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Pair learners up for Exercise 1 and 2. For Exercise 1, ask them to predict the order of the three models by AIC <em>before</em> running the code – most will correctly guess that the full model (with stage) has the lowest AIC, echoing the LRT result from Example 1. For Exercise 2, ask whether they expect the flipper-length-by-species interaction to be significant; the answer (yes, driven mainly by Gentoo) reinforces that “adjusting for species” (Example 2) and “letting the slope vary by species” (this exercise) are related but different questions.</p>
+<p>Pair learners up for Exercise 1 and 2. For Exercise 1, ask them to predict the order of the three models by AIC <em>before</em> running the code – most will correctly guess that the full model (with stage) has the lowest AIC, echoing the F-test result from Example 1. For Exercise 2, ask whether they expect the flipper-length-by-species interaction to be significant; the answer (yes, driven mainly by Gentoo) reinforces that “adjusting for species” (Example 2) and “letting the slope vary by species” (this exercise) are related but different questions.</p>
 </div>
 </div>
 </div>
@@ -1145,7 +1138,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 3 flipper_length_mm:speciesGentoo       21.5      7.77      35.2 2.23e- 3</code></pre>
 </div>
 </div>
-<p>Run the chunk above. <code>anova(fit_no, fit_i)</code> gives <code>F = 5.346</code>, <code>p = 0.0052</code>: the interaction is statistically significant overall. Looking at the coefficients, the flipper-length slope for Adelie (the reference species) is about 32.7 g/mm. The interaction term for Chinstrap is small and not significant (≈ 1.9, p = 0.81), but for Gentoo it is about 21.5 (95% CI: 7.8 to 35.2, p = 0.002) – meaning Gentoo’s flipper-mass slope (≈ 32.7 + 21.5 ≈ 54.2 g/mm) is significantly steeper than Adelie’s or Chinstrap’s. The interaction is “significant” mainly because Gentoo behaves differently, not because all three species differ from each other.</p>
+<p>Run the chunk above. <code>anova(fit_no, fit_i)</code> gives <code>F = 5.346</code>, <code>p = 0.0052</code>: the interaction is statistically significant overall. Looking at the coefficients, the flipper-length slope for Adelie (the reference species) is about 32.7 g/mm. The interaction term for Chinstrap is small and not significant (≈ 1.9, p = 0.81), but for Gentoo it is about 21.5 (95% CI: 7.8 to 35.2, p = 0.002) – meaning Gentoo’s flipper-mass slope (≈ 32.7 + 21.5 ≈ 54.2 g/mm) is significantly steeper than Adelie’s. (The interaction terms compare each species with the reference, Adelie. Gentoo vs Chinstrap is not directly tested here. Relevel the factor or use <code>emmeans::emtrends()</code> for that comparison.) The interaction is “significant” mainly because Gentoo behaves differently, not because all three species differ from each other.</p>
 </div>
 </div>
 </div>
@@ -1153,7 +1146,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="exercise-3-open-ended" class="level3" data-number="12.8.3">
 <h3 data-number="12.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">12.8.3</span> Exercise 3 (Open-ended)</h3>
 <p><em>Estimated time: 15–30 minutes</em></p>
-<p>In your own research, identify a continuous outcome with at least two potential predictors. Fit univariable and multivariable models. Compare the coefficients: do they change after adjustment? Interpret any changes as confounding and write a Methods section justifying your final model.</p>
+<p>In your own research, identify a continuous outcome with at least two potential predictors. Before fitting anything, sketch which variables could be confounders, mediators or colliders for your question. Then fit univariable and multivariable models and compare the coefficients: do they change after adjustment? Use your sketch, not the size of the change, to decide whether a change reflects confounding. Write a Methods section justifying your final model.</p>
 </section>
 </section>
 <section id="comprehension-check" class="level2" data-number="12.9">
@@ -1179,7 +1172,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>The simple regression slope was confounded: bilirubin was acting partly as a proxy for prothrombin time and disease stage. After adjustment, the partial effect of bilirubin is smaller (−0.2), reflecting the unique contribution of bilirubin above and beyond the other predictors.</li>
+<li>Much of the crude association between bilirubin and the outcome is shared with prothrombin time and stage: bilirubin was acting partly as a proxy for them. The adjusted slope (−0.2) is bilirubin’s association <em>among patients with the same protime and stage</em>. Whether the crude slope was “confounded” depends on the causal structure. If protime and stage are common causes of bilirubin and the outcome, it was confounded. If they lie on the pathway, or are all markers of the same disease process (as here), the adjusted slope is simply a different, conditional quantity, not a corrected one.</li>
 <li>VIF &gt; 10 indicates severe multicollinearity. The two predictors are so highly correlated that their individual coefficients are unreliable (large SEs, may flip sign). Options: (1) remove one of the correlated predictors; (2) combine them into a composite score; (3) use ridge regression, which handles multicollinearity by regularisation.</li>
 <li>The F-test comparing the two models is highly significant; the larger model fits significantly better than the smaller model. At least one of the additional predictors contributes meaningfully.</li>
 <li>No.&nbsp;AIC is a relative measure of model quality penalised for complexity. Lower AIC means a better fit-to-complexity balance among the models compared, but it does not guarantee the model is “correct” in an absolute sense.</li>
@@ -1201,7 +1194,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Variables were selected based on [method: biological rationale / stepwise / LASSO]. Variance inflation factors (VIF) were examined to assess multicollinearity.”</p>
+<p><strong>In a methods section:</strong> “A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. (Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See <a href="../sessions/model-building-and-diagnostics.html">Model Building</a>.) Variance inflation factors (VIF) were examined to assess multicollinearity.”</p>
 <p><strong>In results:</strong> “After adjustment for [covariates], [predictor] remained independently associated with [outcome] (β = X, 95% CI [L, U], p = Y). The full model explained X% of the variance in [outcome] (adjusted R² = X).”</p>
 <p><strong>Always include:</strong></p>
 <ul>
@@ -1224,7 +1217,7 @@ Note
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-Bland-2015" class="csl-entry" role="listitem">
 Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
 </div>
@@ -1316,7 +1309,8 @@ Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springe
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1325,8 +1319,69 @@ Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springe
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1340,6 +1395,7 @@ Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springe
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1502,44 +1558,54 @@ Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springe
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1638,7 +1704,10 @@ Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springe
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sessions/linear-regression.html" class="pagination-link" aria-label="Simple Linear Regression">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Simple Linear Regression</span></span>
