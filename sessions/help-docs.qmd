@@ -359,7 +359,7 @@ These questions revisit the error and warning patterns from earlier in the sessi
 
 If you use this course in your teaching or research, please cite it:
 
-> Suleman, S. (2026). *Basic Statistics for Researchers*. Zenodo.
+> Suleman, S. (2026). *Statistics with R*. Zenodo.
 > <https://doi.org/10.5281/zenodo.20672940>
 
 [![DOI](https://zenodo.org/badge/762611559.svg)](https://doi.org/10.5281/zenodo.20672940)
@@ -369,7 +369,7 @@ BibTeX:
 ```bibtex
 @misc{suleman2026basicstats,
   author    = {Suleman, Sufyan},
-  title     = {Basic Statistics for Researchers},
+  title     = {Statistics with R},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20672940},

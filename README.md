@@ -1,4 +1,4 @@
-# Basic Statistics for Researchers
+# Statistics with R
 
 [![DOI](https://zenodo.org/badge/762611559.svg)](https://doi.org/10.5281/zenodo.20672940)
 
@@ -8,7 +8,7 @@ Built for clinical, biomedical, and life-sciences researchers — bridging the g
 
 ## Start here
 
-**[Open the online book](https://sufyansuleman.github.io/basic_statistics/)** — this is the main way to use the course. Everything in this repo is just the authoring source behind it.
+**[Open the online book](https://sufyansuleman.github.io/R_statistics/)** — this is the main way to use the course. Everything in this repo is just the authoring source behind it.
 
 New here? Go through it in this order:
 
@@ -45,4 +45,4 @@ This repo (`sessions/`) is the authoring source for the online book. Spotted a t
 
 If you use this course in your teaching or research, please cite:
 
-Suleman, S. (2026). *Basic Statistics for Researchers*. Zenodo. https://doi.org/10.5281/zenodo.20672940
+Suleman, S. (2026). *Statistics with R*. Zenodo. https://doi.org/10.5281/zenodo.20672940

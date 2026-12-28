@@ -3,8 +3,22 @@ project:
   output-dir: docs
 
 book:
-  title: "Basic Statistics for Researchers"
+  title: "Statistics with R"
   subtitle: "A self-paced, hands-on statistics guide in R"
+  site-url: "https://sufyansuleman.github.io/R_statistics/"
+  repo-url: "https://github.com/sufyansuleman/R_statistics"
+  repo-actions: [issue]
+  navbar:
+    title: false
+    left:
+      - text: "1. Getting Started with R"
+        href: https://sufyansuleman.github.io/R_basic/
+      - text: "2. Data Analysis with R"
+        href: https://sufyansuleman.github.io/R_analysis/
+      - text: "3. Research with R"
+        href: https://sufyansuleman.github.io/R_research/
+      - text: "4. Statistics with R"
+        href: https://sufyansuleman.github.io/R_statistics/
   chapters:
   - index.qmd
   - sessions/setup.qmd

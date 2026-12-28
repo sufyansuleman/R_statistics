@@ -1,5 +1,5 @@
 {
-  "title": "Basic Statistics for Researchers",
+  "title": "Statistics with R",
   "description": "A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught in R on real clinical and biological datasets. It covers sampling and estimation, hypothesis testing, t-tests and ANOVA, categorical data and chi-square, power and sample size, correlation and regression (linear, multiple, and logistic), diagnostic accuracy, model building and diagnostics, missing-data imputation, mixed models, survival analysis, causal inference, and Mendelian randomization, with a statistical decision guide and a clinical research methods reference.",
   "upload_type": "lesson",
   "access_right": "open",
