@@ -30,7 +30,6 @@ sessions/*_files/
 
 # Unreferenced figure byproducts regenerated on every full render (not linked in HTML)
 docs/**/figure-html/unnamed-chunk-*.png
-docs/sessions/data-imputation_files/figure-html/miss-pattern-1.png
 
 # Unused data files
 /data/*.rda
