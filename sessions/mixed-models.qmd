@@ -19,7 +19,7 @@ Mixed models extend linear regression to handle repeated measures and clustered 
 ::: {.callout-note}
 ### Session at a Glance
 
-**Total core time: ~160 minutes** (about 2.5--3 hours). A natural break point is after Example 1 (the chick growth models)---cover Example 2 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
+**Total core time: ~180 minutes** (about 3 hours). A natural break point is after Example 1 (the chick growth models)---cover Examples 2 and 3 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
 
 | Section | Time | Type |
 |---------|------|------|
@@ -27,6 +27,7 @@ Mixed models extend linear regression to handle repeated measures and clustered 
 | Background: Fixed Effects, Random Effects, Correlation | ~15 min | Concept |
 | Example 1: Longitudinal Chick Growth | ~45 min | Walkthrough |
 | Example 2: Litter Effects in a Mouse Experiment | ~25 min | Walkthrough |
+| Example 3: Yes/No Outcomes with `glmer()` | ~20 min | Walkthrough |
 | What Can Go Wrong | ~10 min | Reading |
 | Exercise 1 (Guided) | ~15 min | Practice |
 | Exercise 2 (Semi-guided) | ~15 min | Practice |
@@ -62,7 +63,7 @@ Before running anything, ask learners to think of an example from their own work
 After completing this session you will be able to:
 
 - Explain why repeated measures and clustered data violate ordinary regression assumptions
-- Fit a random-intercept model with `lmer()` and `glmer()` from `lme4`
+- Fit a random-intercept model with `lmer()` (continuous outcomes) and `glmer()` (yes/no outcomes) from `lme4`
 - Interpret fixed effects and random effects
 - Calculate the intraclass correlation coefficient (ICC)
 - Compare models with different random effects structures using AIC
@@ -350,6 +351,113 @@ These numbers are on the same scale as `weight_g`: litter 4's pups are, on avera
 Each row is one litter's deviation from the grand mean. Large deviations flag litters with unusual genetics, housing, or batch effects.
 
 
+## Example 3: Yes/No Outcomes -- Repeated Infection Tests in Children
+
+*Estimated time: ~20 minutes (Walkthrough)*
+
+::: {.callout-note collapse="true"}
+### Teacher Note
+
+Learners already know both parts of this example: logistic regression
+(yes/no outcome) and random intercepts (repeated measures). `glmer()` is
+simply the two together. Before running the models, ask: "we have 170
+tests, but only 50 children. Which number tells you how much information
+we have?" The honest answer is "something in between". Do not let the
+discussion become "significant or not": the p-values move from 0.013 to
+0.060, and the lesson is that the first model *overstated* the evidence.
+:::
+
+`lmer()` is for continuous outcomes. For a yes/no outcome, use
+`glmer(..., family = binomial)`: a logistic regression with random
+effects.
+
+The `MASS::bacteria` dataset comes from a study of 50 children with a
+history of ear infections. They were randomised to a drug or a placebo,
+and tested for the bacterium *H. influenzae* at weeks 0, 2, 4, 6 and 11.
+The outcome is whether the bacterium was found. Each child was tested
+several times, so the tests are not independent. We use only the tests
+after week 0, because week 0 was before the treatment could work.
+
+```{r bacteria-setup}
+bacteria <- MASS::bacteria %>%
+  as_tibble() %>%
+  filter(week > 0) %>%
+  mutate(
+    infected  = as.integer(y == "y"),
+    treatment = factor(ap, levels = c("p", "a"), labels = c("Placebo", "Drug"))
+  )
+
+bacteria %>%
+  group_by(treatment) %>%
+  summarise(children = n_distinct(ID), tests = n(),
+            proportion_infected = round(mean(infected), 2))
+```
+
+Now we fit two models: an ordinary logistic regression that treats all
+170 tests as independent, and a mixed model with a random intercept for
+each child.
+
+```{r bacteria-models}
+fit_glm   <- glm(infected ~ treatment + week, data = bacteria, family = binomial)
+
+# nAGQ = 10 asks for a more accurate calculation than the default (nAGQ = 1)
+fit_glmer <- glmer(infected ~ treatment + week + (1 | ID),
+                   data = bacteria, family = binomial, nAGQ = 10)
+
+bind_rows(
+  broom::tidy(fit_glm, conf.int = TRUE, exponentiate = TRUE) %>%
+    mutate(model = "Logistic"),
+  tidy(fit_glmer, conf.int = TRUE, exponentiate = TRUE, effects = "fixed") %>%
+    mutate(model = "Mixed logistic")
+) %>%
+  filter(term != "(Intercept)") %>%
+  select(model, term, OR = estimate, conf.low, conf.high, p.value) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 3)))
+
+icc(fit_glmer)
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the two chunks above. The bacterium was found in 87% of tests in the
+placebo group (21 children, 75 tests) and 71% in the drug group (29
+children, 95 tests). The models give, for drug versus placebo:
+
+| Model | OR | 95% CI | p-value |
+|---|---|---|---|
+| Logistic, ignores child | 0.36 | 0.15 to 0.78 | 0.013 |
+| Mixed logistic | 0.28 | 0.08 to 1.05 | 0.060 |
+
+Two things to notice:
+
+1. **The CI is much wider in the mixed model.** The ordinary model counts
+   170 independent tests and is too confident. The mixed model knows there
+   are only 50 children. The direction is the same (fewer infections with
+   the drug), but the evidence is weaker than the first model claims: the
+   data are compatible with a large benefit and with almost no effect.
+2. **The OR is further from 1 in the mixed model.** This is not a mistake.
+   The two ORs answer different questions, as explained below.
+
+The adjusted ICC is 0.39: tests from the same child are clearly similar.
+:::
+
+::: {.callout-important}
+### What does the OR from `glmer()` mean?
+
+The OR from `glmer()` compares the odds for **the same child** (or two
+children with the same underlying tendency) with and without the drug. It
+is called a *conditional* or *subject-specific* OR. The OR from an
+ordinary logistic regression compares **groups of children**, and is
+called *population-average*. When children differ a lot from each other,
+the subject-specific OR is further from 1.
+
+If you want the population-average effect, for example for a public health
+decision, use generalised estimating equations (GEE; `geepack` package).
+Say in your paper which of the two you report.
+:::
+
+
 ::: {.callout-note}
 ## Where to Find Data Like This
 
@@ -360,6 +468,8 @@ Each row is one litter's deviation from the grand mean. Large deviations flag li
 **`nlme::Orthodont`:** Jaw growth measurements in 27 children over four time points: classic clinical repeated-measures dataset with mixed sex groups.
 
 **`survival::pbcseq`:** The real longitudinal extension of the PBC trial: lab values measured at multiple visits per patient. More complex than `ChickWeight` but clinically authentic.
+
+**`MASS::bacteria`** (used in Example 3): Repeated yes/no infection tests in 50 children. Good for `glmer()`.
 
 **Your own data:** Any experiment with repeated measures per subject (cell line, animal, patient) or a hierarchy (animals within litters, patients within clinics) is a candidate for a mixed model.
 :::
@@ -474,6 +584,7 @@ Write a Methods paragraph as you would in a neuroscience paper.
 3. `lmer()` gives a "singular fit" warning. What should you do?
 4. In a mixed model of serum albumin (g/dL) over time (months), adjusted for treatment, the fixed effect for time is -0.015 (SE = 0.004). Interpret this estimate.
 5. You want to know whether the *slope* of albumin over time differs by treatment. How would you specify this model?
+6. Your outcome is "relapse: yes/no", recorded at four visits per patient. Which function do you use, and what does the OR for treatment mean?
 
 ::: {.callout-note collapse="true"}
 ### Answers
@@ -482,6 +593,7 @@ Write a Methods paragraph as you would in a neuroscience paper.
 3. Singular fit means one variance component is estimated as zero or a correlation is ±1; the model is too complex for your data. First, check whether the random slope or random correlation term is the issue (`isSingular(fit)` details). Simplify the random effects structure: remove random slopes, drop the intercept–slope correlation with `(1 + time || id)` (equivalent to `(1 | id) + (0 + time | id)`), or use only a random intercept. (Note: `(0 + time | id)` on its own removes the random *intercept*, not the correlation.)
 4. Holding treatment constant, albumin declines by 0.015 g/dL per month on average across patients. This is the population-average rate of decline (fixed effect), not the rate for any individual patient.
 5. Specify a treatment × time interaction in the fixed effects and a random slope for time: `lmer(albumin ~ time * trt + (1 + time | id), data = ..., REML = FALSE)`. The interaction term `time:trtDrug` gives the difference in slope between Drug and Placebo. The random slope `(1 + time | id)` allows individual patients to have their own rate of change.
+6. Use `glmer(relapse ~ treatment + visit + (1 | patient), family = binomial)`. The OR is subject-specific: it compares the odds of relapse with and without treatment for the same patient, or for patients with the same underlying tendency to relapse.
 :::
 
 
@@ -493,6 +605,8 @@ Write a Methods paragraph as you would in a neuroscience paper.
 **In a methods section:** "Linear mixed models were fitted with [outcome] as the dependent variable and [fixed effects] as fixed effects. A random intercept for [grouping variable] was included to account for [repeated measurements / clustering]. Models were fitted using restricted maximum likelihood (REML) with the `lme4` package; models differing in fixed effects were compared using maximum likelihood (ML) and likelihood ratio tests. P-values for fixed effects used Satterthwaite degrees of freedom (`lmerTest`)."
 
 **In results:** "After accounting for individual variation, [predictor] was significantly associated with [outcome] (β = X, 95% CI [L, U], p = Y). The intraclass correlation coefficient (ICC) was X, indicating that X% of the total variance was attributable to between-[subject/litter] differences."
+
+**For a yes/no outcome:** "We used a mixed-effects logistic regression with a random intercept for each [patient], fitted with adaptive Gauss-Hermite quadrature (10 points). Odds ratios are subject-specific."
 
 **What to always include:**
 

@@ -196,7 +196,8 @@ if (length(missing) == 0) {
 | `car` | ANOVA; Multiple Regression; Model Building and Diagnostics |
 | `pwr` | Power and Sample Size |
 | `GGally` | Correlation and Association |
-| `pROC`, `logistf` | Logistic Regression |
+| `pROC` | Logistic Regression; Model Building and Diagnostics |
+| `logistf` | Logistic Regression |
 | `glmnet` | Model Building and Diagnostics |
 | `mice`, `naniar` | Data Imputation |
 | `lme4`, `lmerTest`, `broom.mixed`, `performance` | Mixed Models |

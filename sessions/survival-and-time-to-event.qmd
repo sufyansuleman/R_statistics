@@ -22,13 +22,13 @@ This session assumes you are comfortable with basic inference (hypothesis testin
 ::: {.callout-note}
 ### Session at a Glance
 
-**Total core time: ~180 minutes** (about 3 hours). A natural break point is after Example 1 (the PBC survival curves and Cox models)---cover Example 2 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
+**Total core time: ~200 minutes** (about 3.5 hours). A natural break point is after Example 1 (the PBC survival curves and Cox models)---cover Example 2 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
 
 | Section | Time | Type |
 |---------|------|------|
 | The Key Idea: "Survived At Least..." | ~10 min | Concept |
 | Background: Key Concepts | ~15 min | Concept |
-| Example 1: Clinical Data (PBC) | ~60 min | Walkthrough |
+| Example 1: Clinical Data (PBC) | ~80 min | Walkthrough |
 | Example 2: Melanoma Data | ~20 min | Walkthrough |
 | What Can Go Wrong | ~10 min | Reading |
 | Exercise 1 (Guided) | ~15 min | Practice |
@@ -117,7 +117,7 @@ The **hazard ratio (HR)** for a one-unit increase in $X_j$ is $e^{\beta_j}$. HR 
 
 ## Example 1: Clinical Data (PBC)
 
-*Estimated time: ~60 minutes (Walkthrough)*
+*Estimated time: ~80 minutes (Walkthrough)*
 
 ::: {.callout-note collapse="true"}
 ### Teacher Note
@@ -351,6 +351,119 @@ A significant p-value for a term indicates the hazard ratio for that variable ch
 
 In practice, one or two terms with modest evidence of non-proportionality are not unusual in a 5-predictor model with over a decade of follow-up, and many analysts would still report `cox_full` while noting this limitation -- but you should always report whether you checked, and what you found.
 
+### Fix 1: Stratify by the Problem Variable
+
+*Estimated time: ~10 minutes (Walkthrough)*
+
+A stratified Cox model lets each disease stage have its own baseline
+hazard, with its own shape over time. The other hazard ratios are assumed
+to be the same in every stage. Use this when the problem variable is
+something you want to adjust for, not something you want to estimate.
+
+```{r cox-strata}
+cox_strat <- coxph(
+  Surv(time, died) ~ trt + log_bili + albumin + log_proto + strata(stage),
+  data = pbc
+)
+
+tidy(cox_strat, conf.int = TRUE, exponentiate = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value) %>%
+  mutate(p.value = ifelse(p.value < 0.001, "<0.001", sprintf("%.3f", p.value))) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 3)))
+
+cox.zph(cox_strat)
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. The table has no rows for `stage`: that is the price
+of stratifying. The model adjusts for stage but does not give you a
+hazard ratio for it. The other results barely change. For example,
+`log_bili` has HR 2.28 (95% CI 1.85 to 2.81), compared with 2.30 before.
+
+The proportional hazards test is now fine: GLOBAL p = 0.18, and
+`log_proto` has p = 0.10. When the main results are the same before and
+after the fix, as here, you can say in your paper that they do not depend
+on the assumption for stage.
+
+Do not compare `cox_strat` and `cox_full` by AIC. Stratifying changes how
+the likelihood is calculated, so the two values are not on the same
+scale.
+:::
+
+### Fix 2: Let the Effect Change Over Time
+
+*Estimated time: ~10 minutes (Walkthrough)*
+
+If you *do* want to know how an effect changes, model the change. The
+`tt()` function ("time transform") adds a term that depends on follow-up
+time. Here the effect of prothrombin time is allowed to change with
+log(time):
+
+```{r cox-tt}
+cox_tt <- coxph(
+  Surv(time, died) ~ trt + log_bili + albumin + stage + log_proto + tt(log_proto),
+  data = pbc,
+  tt   = function(x, t, ...) x * log(t)
+)
+
+terms_pt <- c("log_proto", "tt(log_proto)")
+summary(cox_tt)$coefficients[terms_pt, c("coef", "se(coef)", "Pr(>|z|)")]
+
+# Hazard ratio for a 10% longer prothrombin time, at chosen follow-up times
+hr_at <- function(years) {
+  w   <- c(1, log(years * 365.25)) * log(1.1)
+  est <- sum(w * coef(cox_tt)[terms_pt])
+  se  <- sqrt(drop(t(w) %*% vcov(cox_tt)[terms_pt, terms_pt] %*% w))
+  tibble(years = years, HR = exp(est),
+         conf.low = exp(est - 1.96 * se), conf.high = exp(est + 1.96 * se))
+}
+bind_rows(lapply(c(1, 2, 5, 8), hr_at)) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 2)))
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. The `tt(log_proto)` coefficient is −2.47
+(p = 0.007). The negative sign means the effect of prothrombin time gets
+weaker as follow-up continues. The second table makes this readable. For
+a 10% longer prothrombin time at baseline, the hazard ratio is:
+
+| Follow-up time | HR | 95% CI |
+|---|---|---|
+| 1 year | 1.73 | 1.36 to 2.20 |
+| 2 years | 1.47 | 1.19 to 1.81 |
+| 5 years | 1.18 | 0.91 to 1.54 |
+| 8 years | 1.06 | 0.77 to 1.46 |
+
+This makes clinical sense. A blood test tells you a lot about the next
+year or two, and much less about what happens many years later. The
+ordinary model gives a single HR of 1.45 for the whole period, which is
+too low early on and too high later.
+
+These values depend on our choice of log(time) as the shape of the
+change. Another choice would give somewhat different numbers.
+:::
+
+::: {.callout-note}
+### Which fix should I use?
+
+| Situation | Use |
+|---|---|
+| The problem variable is only there for adjustment | `strata()` |
+| You want to know *how* the effect changes over time | `tt()` |
+| You want one simple summary of a treatment effect | Restricted mean survival time |
+| The hazard ratio changes only slightly, and your conclusions stay the same | Keep the simple model, and report the check |
+
+A **time-varying effect** (a fixed baseline value whose *effect* changes)
+is not the same as a **time-varying covariate** (a value that itself
+changes, such as bilirubin measured at every visit). For the second, you
+need a dataset with several rows per patient; see `?tmerge` in the
+`survival` package.
+:::
+
 
 ## Example 2: Melanoma Data
 
@@ -543,7 +656,7 @@ Using `survival::lung`, fit a multivariable Cox model predicting death from ECOG
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "Time-to-event data were analysed using the Kaplan-Meier estimator and log-rank test to compare survival between groups. Cox proportional hazards regression was used to estimate hazard ratios adjusted for [covariates]. The proportional hazards assumption was assessed using Schoenfeld residuals."
+**In a methods section:** "Time-to-event data were analysed using the Kaplan-Meier estimator and log-rank test to compare survival between groups. Cox proportional hazards regression was used to estimate hazard ratios adjusted for [covariates]. The proportional hazards assumption was assessed using Schoenfeld residuals. Where it did not hold, we stratified by [variable] / allowed the effect of [variable] to change with log(time)."
 
 **In results (Kaplan-Meier):** "Median survival was X months (95% CI [L, U]) in [group A] and Y months (95% CI [L, U]) in [group B] (log-rank p = Z). The 1-year survival probability was X% (95% CI [L, U]) in [group A]."
 

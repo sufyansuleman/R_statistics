@@ -413,6 +413,8 @@ window.Quarto = {
   <li><a href="#model-discrimination-roc-curve-and-c-statistic" id="toc-model-discrimination-roc-curve-and-c-statistic" class="nav-link" data-scroll-target="#model-discrimination-roc-curve-and-c-statistic"><span class="header-section-number">13.5.5</span> Model Discrimination: ROC Curve and C-statistic</a></li>
   <li><a href="#diagnostic-accuracy-sensitivity-specificity-and-predictive-values" id="toc-diagnostic-accuracy-sensitivity-specificity-and-predictive-values" class="nav-link" data-scroll-target="#diagnostic-accuracy-sensitivity-specificity-and-predictive-values"><span class="header-section-number">13.5.6</span> Diagnostic Accuracy: Sensitivity, Specificity, and Predictive Values</a></li>
   <li><a href="#goodness-of-fit" id="toc-goodness-of-fit" class="nav-link" data-scroll-target="#goodness-of-fit"><span class="header-section-number">13.5.7</span> Goodness of Fit</a></li>
+  <li><a href="#sec-calibration" id="toc-sec-calibration" class="nav-link" data-scroll-target="#sec-calibration"><span class="header-section-number">13.5.8</span> Calibration: Are the Predicted Risks Right?</a></li>
+  <li><a href="#good-ranking-wrong-risks" id="toc-good-ranking-wrong-risks" class="nav-link" data-scroll-target="#good-ranking-wrong-risks"><span class="header-section-number">13.5.9</span> Good Ranking, Wrong Risks</a></li>
   </ul></li>
   <li><a href="#example-2-melanoma-data" id="toc-example-2-melanoma-data" class="nav-link" data-scroll-target="#example-2-melanoma-data"><span class="header-section-number">13.6</span> Example 2: Melanoma Data</a></li>
   <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">13.7</span> What Can Go Wrong</a></li>
@@ -473,7 +475,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: ~150 minutes</strong> (plus extra time for Exercise 3, which is open-ended).</p>
+<p><strong>Total core time: ~170 minutes</strong> (plus extra time for Exercise 3, which is open-ended).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -500,7 +502,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>Example 1: Clinical Data (PBC)</td>
-<td>~45 min</td>
+<td>~65 min</td>
 <td>Walkthrough</td>
 </tr>
 <tr class="even">
@@ -535,7 +537,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>If you are working through this self-paced and have limited time, the Example 1 walkthrough (PBC data) is the core of this session – it covers everything from fitting a model to checking discrimination with a ROC curve. Example 2 (melanoma) repeats the same steps on a smaller dataset and can be skimmed or done as homework. Exercise 3 is open-ended: budget extra time if you want to apply this to your own data.</p>
+<p>If you are working through this self-paced and have limited time, the Example 1 walkthrough (PBC data) is the core of this session – it covers everything from fitting a model to checking discrimination (ROC curve) and calibration. Example 2 (melanoma) repeats the same steps on a smaller dataset and can be skimmed or done as homework. Exercise 3 is open-ended: budget extra time if you want to apply this to your own data.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -591,6 +593,7 @@ Tip
 <li>Fit a logistic regression with <code>glm(..., family = binomial)</code> in R</li>
 <li>Interpret odds ratios and convert them to probabilities</li>
 <li>Assess model discrimination with ROC curves and the C-statistic</li>
+<li>Check calibration: do the predicted risks match what actually happened?</li>
 <li>Build a multivariable logistic model and adjust for confounders</li>
 </ul>
 </section>
@@ -615,7 +618,7 @@ Tip
 </section>
 <section id="example-1-clinical-data-pbc" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">13.5</span> Example 1: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~45 minutes (walkthrough)</em></p>
+<p><em>Estimated time: ~65 minutes (walkthrough)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -628,7 +631,7 @@ Tip
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This example has six natural stopping points: (1) fit <code>fit_log</code> and read the <code>summary()</code> output, (2) extract odds ratios with <code>tidy()</code>, (3) compute predicted probabilities, (4) fit the multivariable model <code>fit_multi</code>, (5) assess discrimination with the ROC curve and C-statistic, and (6) check <code>glance()</code> output. For a self-paced learner with limited time, stops 1, 2, and 5 give the core story (single-predictor model, odds ratio, discrimination); stops 3, 4, and 6 can be done as homework or skimmed.</p>
+<p>This example has seven natural stopping points: (1) fit <code>fit_log</code> and read the <code>summary()</code> output, (2) extract odds ratios with <code>tidy()</code>, (3) compute predicted probabilities, (4) fit the multivariable model <code>fit_multi</code>, (5) assess discrimination with the ROC curve and C-statistic, (6) check <code>glance()</code> output, and (7) check calibration. For a self-paced learner with limited time, stops 1, 2, and 5 give the core story (single-predictor model, odds ratio, discrimination); stops 3, 4, and 6 can be done as homework or skimmed. Stop 7 is essential for anyone who wants to use a model to predict risk for patients.</p>
 </div>
 </div>
 </div>
@@ -923,7 +926,7 @@ log_bili      1.14      0.13      8.74    &lt;2e-16 ***</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get a C-statistic of about 0.825, meaning the model assigns a higher predicted probability of death to the patient who died, versus the patient who survived, in about 83% of all possible (died, survived) pairs. <strong>Check:</strong> is 0.825 closer to the 0.75 considered “moderate” or the 0.90+ considered “excellent” discrimination in the Comprehension Check question below? Remember that this C-statistic still says nothing about <em>calibration</em>. It is also <em>optimistic</em>: it was computed on the same patients used to fit the model. A real prediction model needs internal validation (bootstrap or cross-validation; see <a href="../sessions/model-building-and-diagnostics.html">Model Building</a>) or, better, testing on new patients.</p>
+<p>Run the chunk above. You should get a C-statistic of about 0.825, meaning the model assigns a higher predicted probability of death to the patient who died, versus the patient who survived, in about 83% of all possible (died, survived) pairs. <strong>Check:</strong> is 0.825 closer to the 0.75 considered “moderate” or the 0.90+ considered “excellent” discrimination in the Comprehension Check question below? Remember that this C-statistic still says nothing about <em>calibration</em>. It is also <em>optimistic</em>: it was computed on the same patients used to fit the model. A real prediction model needs internal validation (bootstrap or cross-validation; see <a href="model-building-and-diagnostics.html#sec-validation" class="quarto-xref"><span>Section 14.8</span></a>) or, better, testing on new patients.</p>
 </div>
 </div>
 </section>
@@ -1006,14 +1009,150 @@ Predicted   0   1
 <p>Run the chunk above. You should see <code>null.deviance</code> ≈ 545 (409 df), <code>deviance</code> ≈ 402 (403 df), <code>AIC</code> ≈ 416, and <code>nobs</code> = 410. Compare this AIC to the single-predictor <code>fit_log</code> model’s AIC of 446.71: the multivariable model is about 31 AIC points lower, indicating a meaningfully better fit despite adding three more predictors – consistent with the higher C-statistic (0.825 vs the discrimination you would get from <code>log_bili</code> alone).</p>
 </div>
 </div>
-<p>A large drop from null to residual deviance means the predictors explain a substantial part of the variation in the outcome. That is <em>not</em> the same as good fit. A model can explain a lot and still be badly calibrated, or miss a non-linear effect. To check fit, look at a calibration plot (observed vs predicted proportions across risk groups) and check that continuous predictors enter the model with the right functional form. Use AIC to compare candidate models fitted to the same data.</p>
+<p>A large drop from null to residual deviance means the predictors explain a substantial part of the variation in the outcome. That is <em>not</em> the same as good fit. A model can explain a lot and still be badly calibrated, or miss a non-linear effect. To check fit, look at a calibration plot (next section) and check that continuous predictors enter the model with the right functional form. Use AIC to compare candidate models fitted to the same data.</p>
+</section>
+<section id="sec-calibration" class="level3" data-number="13.5.8">
+<h3 data-number="13.5.8" class="anchored" data-anchor-id="sec-calibration"><span class="header-section-number">13.5.8</span> Calibration: Are the Predicted Risks Right?</h3>
+<p>The C-statistic asks: does the model give <em>higher</em> risks to the patients who die? Calibration asks a different question: are the risks themselves <em>correct</em>? If the model says “30% risk” for a group of patients, did about 30% of them die? When a doctor tells a patient their risk, calibration is what makes that number true.</p>
+<p>A <strong>calibration plot</strong> checks this. Sort the patients by predicted risk, divide them into 10 equal groups, and compare the average predicted risk in each group with the proportion who actually died.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>calibration_table <span class="ot">&lt;-</span> <span class="cf">function</span>(risk, died) {</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">risk =</span> risk, <span class="at">died =</span> died) <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">group =</span> <span class="fu">ntile</span>(risk, <span class="dv">10</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(group) <span class="sc">%&gt;%</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">n         =</span> <span class="fu">n</span>(),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">predicted =</span> <span class="fu">mean</span>(risk),</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">observed  =</span> <span class="fu">mean</span>(died),</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">lower     =</span> <span class="fu">binom.test</span>(<span class="fu">sum</span>(died), <span class="fu">n</span>())<span class="sc">$</span>conf.int[<span class="dv">1</span>],   <span class="co"># 95% CI</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">upper     =</span> <span class="fu">binom.test</span>(<span class="fu">sum</span>(died), <span class="fu">n</span>())<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>cal <span class="ot">&lt;-</span> <span class="fu">calibration_table</span>(pred_prob, pbc<span class="sc">$</span>died)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>cal <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="fu">across</span>(predicted<span class="sc">:</span>upper, \(x) <span class="fu">round</span>(x, <span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 6
+   group     n predicted observed lower upper
+   &lt;int&gt; &lt;int&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+ 1     1    41      0.06     0.07  0.02  0.2 
+ 2     2    41      0.11     0.1   0.03  0.23
+ 3     3    41      0.15     0.12  0.04  0.26
+ 4     4    41      0.2      0.24  0.12  0.4 
+ 5     5    41      0.26     0.22  0.11  0.38
+ 6     6    41      0.33     0.34  0.2   0.51
+ 7     7    41      0.44     0.46  0.31  0.63
+ 8     8    41      0.59     0.61  0.45  0.76
+ 9     9    41      0.75     0.71  0.54  0.84
+10    10    41      0.91     0.93  0.8   0.98</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cal, <span class="fu">aes</span>(<span class="at">x =</span> predicted, <span class="at">y =</span> observed)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper), <span class="at">width =</span> <span class="fl">0.015</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Calibration plot: predicted vs observed risk of death"</span>,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Dashed line = perfect calibration; bars = 95% CI"</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Predicted risk"</span>, <span class="at">y =</span> <span class="st">"Observed proportion who died"</span>) <span class="sc">+</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="logistic-regression_files/figure-html/calibration-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Run It Yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. You should see 10 groups of 41 patients. In the lowest-risk group the model predicts 6% on average and 7% died. In the highest-risk group it predicts 91% and 93% died. All points lie close to the dashed line, and every CI crosses it. Points <em>below</em> the line would mean the model predicts too much risk; points <em>above</em> it, too little.</p>
+<p>Notice how wide the CIs are: with 41 patients per group, each observed proportion is uncertain.</p>
+</div>
+</div>
+</section>
+<section id="good-ranking-wrong-risks" class="level3" data-number="13.5.9">
+<h3 data-number="13.5.9" class="anchored" data-anchor-id="good-ranking-wrong-risks"><span class="header-section-number">13.5.9</span> Good Ranking, Wrong Risks</h3>
+<p>Can a model have a good C-statistic and still be wrong? Yes, easily. Here we take our model and make it overconfident on purpose, by doubling every prediction on the log-odds scale. High risks become higher and low risks become lower, but the <em>order</em> of the patients does not change.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>pred_over <span class="ot">&lt;-</span> <span class="fu">plogis</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="fu">qlogis</span>(pred_prob))   <span class="co"># same order, too extreme</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">model       =</span> <span class="fu">c</span>(<span class="st">"Our model"</span>, <span class="st">"Overconfident version"</span>),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">c_statistic =</span> <span class="fu">c</span>(<span class="fu">auc</span>(<span class="fu">roc</span>(pbc<span class="sc">$</span>died, pred_prob, <span class="at">quiet =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">auc</span>(<span class="fu">roc</span>(pbc<span class="sc">$</span>died, pred_over, <span class="at">quiet =</span> <span class="cn">TRUE</span>))),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">calibration_slope =</span> <span class="fu">c</span>(<span class="fu">coef</span>(<span class="fu">glm</span>(pbc<span class="sc">$</span>died <span class="sc">~</span> <span class="fu">qlogis</span>(pred_prob), <span class="at">family =</span> binomial))[<span class="dv">2</span>],</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">coef</span>(<span class="fu">glm</span>(pbc<span class="sc">$</span>died <span class="sc">~</span> <span class="fu">qlogis</span>(pred_over), <span class="at">family =</span> binomial))[<span class="dv">2</span>])</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  model                 c_statistic calibration_slope
+  &lt;chr&gt;                       &lt;dbl&gt;             &lt;dbl&gt;
+1 Our model                   0.825             1.000
+2 Overconfident version       0.825             0.500</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calibration_table</span>(pred_prob, pbc<span class="sc">$</span>died) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Our model"</span>),</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calibration_table</span>(pred_over, pbc<span class="sc">$</span>died) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Overconfident version"</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> predicted, <span class="at">y =</span> observed)) <span class="sc">+</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper), <span class="at">width =</span> <span class="fl">0.02</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_equal</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Same C-statistic, different calibration"</span>,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Predicted risk"</span>, <span class="at">y =</span> <span class="st">"Observed proportion who died"</span>) <span class="sc">+</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="logistic-regression_files/figure-html/miscalibration-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Run It Yourself
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Run the chunk above. Both versions have a C-statistic of 0.825, but the overconfident one is badly calibrated. For example, in its fourth group it predicts a 6% risk, while 24% of those patients died. A doctor using that model would falsely reassure them. The ROC curve would never show the problem.</p>
+<p>The <strong>calibration slope</strong> puts one number on this. The ideal is 1. The overconfident version has a slope of 0.5: its predictions are twice as extreme as they should be, on the log-odds scale.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Good calibration in your own data proves little
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Look at the slope for our model: it is exactly 1. That is not an achievement. A logistic model <em>always</em> has a calibration slope of 1 in the data used to fit it. A calibration plot in the same data can still reveal a wrong functional form, but it cannot show overfitting. For that you need new patients, or a bootstrap correction. In <a href="model-building-and-diagnostics.html#sec-validation" class="quarto-xref"><span>Section 14.8</span></a> we validate this same model and get a corrected slope of about 0.92.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="example-2-melanoma-data" class="level2" data-number="13.6">
 <h2 data-number="13.6" class="anchored" data-anchor-id="example-2-melanoma-data"><span class="header-section-number">13.6</span> Example 2: Melanoma Data</h2>
 <p><em>Estimated time: ~15 minutes (walkthrough)</em></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1022,7 +1161,7 @@ Predicted   0   1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>This example repeats the same steps as Example 1 on a smaller dataset with a different multivariable model – use it to check whether learners can apply the workflow independently. Before running the chunk below, ask: which of <code>log_thick</code>, <code>ulceration</code>, and <code>sex</code> do you expect to be the strongest predictor of melanoma death, and in which direction?</p>
 </div>
@@ -1030,20 +1169,20 @@ Predicted   0   1
 </div>
 <p>We predict melanoma mortality from tumour thickness and ulceration.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>mel <span class="ot">&lt;-</span> boot<span class="sc">::</span>melanoma <span class="sc">%&gt;%</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">died       =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ulceration =</span> <span class="fu">factor</span>(ulcer, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)),</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex        =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_thick  =</span> <span class="fu">log</span>(thickness)</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>fit_mel <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration <span class="sc">+</span> sex,</span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_mel, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>mel <span class="ot">&lt;-</span> boot<span class="sc">::</span>melanoma <span class="sc">%&gt;%</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">died       =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">1</span>),</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ulceration =</span> <span class="fu">factor</span>(ulcer, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)),</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex        =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_thick  =</span> <span class="fu">log</span>(thickness)</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>fit_mel <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration <span class="sc">+</span> sex,</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_mel, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 5
   term          estimate conf.low conf.high  p.value
@@ -1068,14 +1207,14 @@ Predicted   0   1
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>mel <span class="sc">%&gt;%</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> log_thick, <span class="at">y =</span> died, <span class="at">colour =</span> ulceration)) <span class="sc">+</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">height =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"glm"</span>, <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">"binomial"</span>), <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Melanoma mortality by tumour thickness and ulceration"</span>,</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Thickness)"</span>, <span class="at">y =</span> <span class="st">"Died from melanoma (0/1)"</span>) <span class="sc">+</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mel <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> log_thick, <span class="at">y =</span> died, <span class="at">colour =</span> ulceration)) <span class="sc">+</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">height =</span> <span class="fl">0.05</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"glm"</span>, <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">"binomial"</span>), <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Melanoma mortality by tumour thickness and ulceration"</span>,</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Thickness)"</span>, <span class="at">y =</span> <span class="st">"Died from melanoma (0/1)"</span>) <span class="sc">+</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
@@ -1120,7 +1259,7 @@ Warning
 <p><strong>Separation (complete or quasi-complete).</strong> If a predictor perfectly separates the outcome, the algorithm fails to converge and produces extreme coefficients with huge SEs. Check with a contingency table or histogram. Use Firth’s penalised logistic regression (<code>logistf</code> package) as a remedy.</p>
 <p><strong>Interpreting ORs as relative risks for common outcomes.</strong> When the outcome prevalence is &gt; 15–20%, OR &gt; RR substantially. If you report ORs, state them clearly and note that they do not equal relative risks.</p>
 <p><strong>Events per variable (EPV) rule of thumb.</strong> Logistic models require approximately 10–20 events per predictor variable for stable estimates. Our <code>fit_multi</code> model above has 156 deaths and 6 predictors (<code>log_bili</code>, <code>log_proto</code>, <code>albumin</code>, and three stage dummies), giving EPV ≈ 26 – comfortably above the rule of thumb. If you had a dataset with, say, 50 events and 6 predictors, EPV ≈ 8 would be borderline, and you would want to reduce predictors or use penalised methods. (Note that the huge <code>log_proto</code> OR we saw earlier was not an EPV problem either – it was a units problem: a “one-unit” change in log(protime) is far outside the observed range.)</p>
-<p><strong>Not checking calibration.</strong> A high C-statistic does not guarantee good calibration (that predicted probabilities match observed proportions). Use a calibration plot (<code>val.prob()</code> from the <code>rms</code> package) for clinical prediction models.</p>
+<p><strong>Not checking calibration.</strong> A high C-statistic does not guarantee good calibration (that predicted probabilities match observed proportions). Always make a calibration plot (see <a href="#sec-calibration" class="quarto-xref"><span>Section 13.5.8</span></a>) for a clinical prediction model, and check it with a bootstrap or in new patients. (<code>val.prob()</code> in the <code>rms</code> package gives a more detailed version of the plot.)</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -1141,7 +1280,7 @@ Warning
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1150,7 +1289,7 @@ Warning
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Pose these statements to learners (true/false, with justification):</p>
 <ol type="1">
@@ -1166,7 +1305,7 @@ Warning
 <section id="exercises" class="level2" data-number="13.8">
 <h2 data-number="13.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">13.8</span> Exercises</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1175,7 +1314,7 @@ Warning
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Before learners run Exercise 1, ask them to predict: of <code>log_bili</code>, <code>albumin</code>, <code>log_proto</code>, and <code>stage</code>, which single predictor do they expect to have the strongest association with death (largest OR away from 1, smallest p-value)? After they run it, discuss why <code>log_proto</code>’s huge OR is misleading (the same units issue as in <code>fit_multi</code> above), and why neither the raw OR nor the p-value is a good way to rank predictors measured on different scales.</p>
 </div>
@@ -1191,7 +1330,7 @@ Warning
 <li>Which single predictor has the largest OR?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1200,22 +1339,22 @@ Warning
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"log_bili"</span>, <span class="st">"albumin"</span>, <span class="st">"log_proto"</span>)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(predictors, <span class="cf">function</span>(pred) {</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"died ~"</span>, pred))</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">glm</span>(f, <span class="at">data =</span> pbc, <span class="at">family =</span> binomial)</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">predictor =</span> pred)</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>results <span class="sc">%&gt;%</span></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(predictor, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"log_bili"</span>, <span class="st">"albumin"</span>, <span class="st">"log_proto"</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">map_dfr</span>(predictors, <span class="cf">function</span>(pred) {</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  f <span class="ot">&lt;-</span> <span class="fu">as.formula</span>(<span class="fu">paste</span>(<span class="st">"died ~"</span>, pred))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">glm</span>(f, <span class="at">data =</span> pbc, <span class="at">family =</span> binomial)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">predictor =</span> pred)</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>results <span class="sc">%&gt;%</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(predictor, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
   predictor  estimate conf.low  conf.high  p.value
@@ -1224,8 +1363,8 @@ Warning
 2 log_proto 43331.    2392.    986265.    3.39e-12
 3 albumin       0.258    0.151      0.430 3.60e- 7</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>fit_s <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> stage, <span class="at">data =</span> pbc, <span class="at">family =</span> binomial)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_s, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fit_s <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> stage, <span class="at">data =</span> pbc, <span class="at">family =</span> binomial)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_s, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 7
   term         estimate std.error statistic  p.value conf.low conf.high
@@ -1253,7 +1392,7 @@ Warning
 <li>Compare all three models by AIC.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1262,20 +1401,20 @@ Warning
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick,               <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration,  <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration <span class="sc">+</span> sex, <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m1, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"1: thickness"</span>),</span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m2, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"2: + ulceration"</span>),</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m3, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"3: + sex"</span>)</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"log_thick"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick,               <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration,  <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration <span class="sc">+</span> sex, <span class="at">data =</span> mel, <span class="at">family =</span> binomial)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m1, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"1: thickness"</span>),</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m2, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"2: + ulceration"</span>),</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m3, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"3: + sex"</span>)</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"log_thick"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 3
   model           estimate    p.value
@@ -1284,7 +1423,7 @@ Warning
 2 2: + ulceration     1.91 0.00332   
 3 3: + sex            1.84 0.00591   </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2, m3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2, m3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   df      AIC
 m1  2 219.3203
@@ -1314,7 +1453,7 @@ m3  4 214.3350</code></pre>
 <li>Your model fails to converge. The output shows a coefficient of 25 with SE = 1000 for one predictor. What is likely happening?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1323,7 +1462,7 @@ m3  4 214.3350</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>OR = exp(0.8) = 2.23. Each one-unit increase in log(bilirubin) is associated with 2.23 times higher odds of the event (e.g., death), holding other predictors constant.</li>
@@ -1358,6 +1497,7 @@ Note
 <li>Number of events and total sample size (e.g., “87 deaths among 312 patients”)</li>
 </ul>
 <p><strong>AUC/ROC:</strong> If you report a ROC curve, include AUC with 95% CI. Do not report only p-values without ORs and CIs.</p>
+<p><strong>If the model is used to predict risk:</strong> report discrimination <em>and</em> calibration, both corrected for optimism, and show a calibration plot. The TRIPOD+AI guideline lists what a prediction model paper should contain.</p>
 </div>
 </div>
 </section>
@@ -1366,6 +1506,8 @@ Note
 <ul>
 <li><span class="citation" data-cites="Hosmer-2013">Hosmer et al. (<a href="#ref-Hosmer-2013" role="doc-biblioref">2013</a>)</span>: <em>Applied Logistic Regression</em>, the standard reference</li>
 <li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: Logistic regression in <em>An Introduction to Medical Statistics</em></li>
+<li><span class="citation" data-cites="VanCalster-2019"><span class="nocase">Van Calster et al.</span> (<a href="#ref-VanCalster-2019" role="doc-biblioref">2019</a>)</span>: <em>Calibration: the Achilles heel of predictive analytics</em> (free online)</li>
+<li><span class="citation" data-cites="Harrell-2015">Harrell (<a href="#ref-Harrell-2015" role="doc-biblioref">2015</a>)</span>: <em>Regression Modeling Strategies</em>, on validation and calibration</li>
 <li><code>?glm</code> in R: full documentation for generalised linear models</li>
 <li><code>pROC</code> package vignette for ROC analysis</li>
 <li><code>logistf</code> package for Firth’s penalised logistic regression</li>
@@ -1376,8 +1518,14 @@ Note
 <div id="ref-Bland-2015" class="csl-entry" role="listitem">
 Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
 </div>
+<div id="ref-Harrell-2015" class="csl-entry" role="listitem">
+Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springer.
+</div>
 <div id="ref-Hosmer-2013" class="csl-entry" role="listitem">
 Hosmer, David W., Stanley Lemeshow, and Rodney X. Sturdivant. 2013. <em>Applied Logistic Regression</em>. 3rd ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-VanCalster-2019" class="csl-entry" role="listitem">
+<span class="nocase">Van Calster, Ben, David J. McLernon, Maarten van Smeden, Laure Wynants, and Ewout W. Steyerberg</span>. 2019. <span>“Calibration: The <span>Achilles</span> Heel of Predictive Analytics.”</span> <em>BMC Medicine</em> 17 (1): 230. <a href="https://doi.org/10.1186/s12916-019-1466-7">https://doi.org/10.1186/s12916-019-1466-7</a>.
 </div>
 </div>
 </section>

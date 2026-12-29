@@ -20,14 +20,14 @@ library(broom)
 ::: {.callout-note}
 ### Session at a Glance
 
-**Total core time: about 115 minutes (~2 hours).**
+**Total core time: about 125 minutes (~2 hours).**
 
 | Section | Time | Type |
 |---|---|---|
 | When Do You Use This? + Learning Objectives | 5 min | Reading |
 | The Key Idea: Comparing Observed to Expected | 15 min | Reading |
 | Example 1: Clinical Data (PBC) | 30 min | Worked example |
-| Example 2: Melanoma Data | 15 min | Worked example |
+| Example 2: Melanoma Data | 25 min | Worked example |
 | What Can Go Wrong | 10 min | Reading |
 | Exercises 1 & 2 | 30 min | Practice |
 | Comprehension Check | 10 min | Self-test |
@@ -70,6 +70,7 @@ After completing this session you will be able to:
 - Explain what "expected counts" are and why they matter
 - Construct a contingency table and run `chisq.test()` and `fisher.test()` in R
 - Use `prop.test()` to compare two proportions with a confidence interval
+- Calculate a relative risk, odds ratio and risk difference, each with a 95% CI
 - Build publication-quality frequency tables with `gtsummary`
 - Report an association correctly: test result *plus* the actual proportions
 
@@ -355,7 +356,47 @@ exaggerates the association relative to the RR when the outcome is not
 rare (ulceration occurs in roughly a third to a half of patients here).
 :::
 
-For logistic regression-based ORs with 95% CIs, see the [Logistic Regression](logistic-regression.qmd) session.
+#### Adding 95% confidence intervals
+
+An RR or OR without a CI is only half a result: it does not tell you how
+precise the estimate is. Ratios cannot go below 0 but have no upper
+limit, so their CIs are not symmetric. The standard method is to
+calculate the CI on the log scale, where it *is* roughly symmetric, and
+then transform back with `exp()`.
+
+```{r rr-or-ci}
+# Standard errors on the log scale
+se_log_rr <- sqrt(1/a - 1/(a + b) + 1/c - 1/(c + d))
+se_log_or <- sqrt(1/a + 1/b + 1/c + 1/d)
+
+tibble(
+  measure   = c("Relative risk", "Odds ratio"),
+  estimate  = c(rr, or),
+  conf.low  = exp(log(estimate) - 1.96 * c(se_log_rr, se_log_or)),
+  conf.high = exp(log(estimate) + 1.96 * c(se_log_rr, se_log_or))
+) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 2)))
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. You should get RR = 1.46 (95% CI 1.08 to 1.98) and
+OR = 2.01 (95% CI 1.13 to 3.55), in 79 men and 126 women. Both CIs
+exclude 1, the value that means "no association". This agrees with the
+chi-square test (p = 0.024).
+
+Read the CI, not only the estimate. The data are compatible with men
+being only 8% more likely to have ulceration, or almost twice as likely.
+Notice also that the estimate is not in the middle of its CI: that is
+normal for ratios.
+
+**When does this method fail?** If any cell in the table is 0, the
+formula divides by zero. If cells are very small, the CI is unreliable.
+Use `fisher.test()` for the OR in those cases: it reports an exact CI.
+:::
+
+To get an OR that is adjusted for other variables, use [Logistic Regression](logistic-regression.qmd).
 
 ### Risk Difference and Number Needed to Treat
 
@@ -375,13 +416,17 @@ cat("Risk (men):        ", round(risk_male, 3), "\n")
 cat("Risk (women):      ", round(risk_female, 3), "\n")
 cat("Risk difference:   ", round(rd, 3), "\n")
 cat("1 / risk difference:", round(1 / rd, 1), "\n")
+
+# 95% CI for the risk difference
+rd_ci <- prop.test(x = c(a, c), n = c(a + b, c + d))$conf.int
+cat("95% CI for difference:", round(rd_ci, 3), "\n")
 ```
 
 ::: {.callout-tip}
 ### Run It Yourself
 
 Run the chunk above. Ulceration affects about 54% of men and 37% of women, a
-**risk difference of 0.171** -- 17 *percentage points*. Notice how differently
+**risk difference of 0.171** (95% CI 0.022 to 0.320) -- 17 *percentage points*. Notice how differently
 the same association reads on the two scales: the relative risk (1.46) sounds
 modest, while "17 in every 100 men" is concrete and clinically vivid. Always
 report the absolute difference alongside the relative one; a large relative risk
@@ -489,7 +534,7 @@ Using `boot::melanoma`, test whether ulceration status differs by sex.
 
 1. Build a 2×2 contingency table.
 2. Check expected counts and choose chi-square or Fisher's exact.
-3. Compute the odds ratio manually and interpret it in one plain-language sentence.
+3. Compute the odds ratio and its 95% CI manually, and interpret them in one plain-language sentence.
 
 ::: {.callout-tip collapse="true"}
 ### Exercise 2: Solution
@@ -502,8 +547,15 @@ tidy(chisq.test(tab_m))
 
 a <- tab_m["Male", "Yes"];  b <- tab_m["Male", "No"]
 c <- tab_m["Female", "Yes"]; d <- tab_m["Female", "No"]
-cat("OR:", round((a * d) / (b * c), 2))
+or_ex <- (a * d) / (b * c)
+se_ex <- sqrt(1/a + 1/b + 1/c + 1/d)
+ci_ex <- exp(log(or_ex) + c(-1, 1) * 1.96 * se_ex)
+cat("OR:", round(or_ex, 2), " 95% CI:", round(ci_ex, 2), "\n")
 ```
+
+In plain language: "The odds of ulceration were about twice as high in
+men as in women (OR 2.01, 95% CI 1.13 to 3.55)." Do not write "men were
+twice as *likely*": that would describe the relative risk, which is 1.46.
 :::
 
 ### Exercise 3 (Open-ended)

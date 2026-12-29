@@ -26,7 +26,7 @@ This session covers model selection and diagnostics for regression models. Compl
 ::: {.callout-note}
 ### Session at a Glance
 
-**Total core time: ~170 minutes** (plus extra time for Exercise 3, which is open-ended).
+**Total core time: ~200 minutes** (plus extra time for Exercise 3, which is open-ended).
 
 | Section | Time | Type |
 |---|---|---|
@@ -35,6 +35,7 @@ This session covers model selection and diagnostics for regression models. Compl
 | Example 1: Linear Regression Diagnostics (PBC) | ~40 min | Walkthrough |
 | Example 2: Logistic Regression Diagnostics (PBC Mortality) | ~25 min | Walkthrough |
 | Example 3: Penalised Regression (Lasso) | ~15 min | Walkthrough |
+| Example 4: Validation | ~30 min | Walkthrough |
 | What Can Go Wrong | ~10 min | Reading |
 | Exercise 1 (Guided) | ~15 min | Practice |
 | Exercise 2 (Semi-guided) | ~15 min | Practice |
@@ -46,7 +47,8 @@ Example 1 (linear regression diagnostics) is the core of this session
 -- it introduces residual plots, Cook's distance, VIF, and the
 Breusch-Pagan test, all of which reappear in Example 2. Example 3
 (lasso) can be skimmed or done as homework if the `glmnet` package is
-not available. Exercise 3 is open-ended: budget extra time if you want
+not available. Example 4 (validation) is essential if you want to use a
+model for *prediction*. Exercise 3 is open-ended: budget extra time if you want
 to apply this to your own data.
 :::
 
@@ -86,6 +88,7 @@ After completing this session you will be able to:
 - Diagnose assumption violations using ggplot-based residual plots and leverage diagnostics
 - Detect influential observations with Cook's distance
 - Evaluate model performance: R², AIC, and cross-validation RMSE
+- Validate a prediction model with the bootstrap and report corrected performance
 - Apply penalised regression (lasso) when variable selection is needed
 
 ## The Key Idea: Fit a Model, Then Check It
@@ -109,7 +112,7 @@ Good regression modelling is a structured process, not a p-value fishing expedit
 3. **Pre-specify the model**: driven by domain knowledge, not by initial results
 4. **Fit and assess assumptions**: residuals, influential points
 5. **Compare a small number of pre-specified candidate models**: use AIC/BIC or likelihood ratio tests, not stepwise selection. (Searching through many models by AIC is itself a form of data-driven selection, with the same over-optimism as stepwise.)
-6. **Validate**: internal (bootstrap) or external (hold-out data)
+6. **Validate**: internal (cross-validation or bootstrap) and, ideally, external (patients from another place or time)
 7. **Report**: all results, including assumption checks
 
 **The selection problem:** Choosing predictors based on their p-values from the same data you use to estimate coefficients inflates the apparent significance and overfits the model. Pre-specification and penalised methods address this.
@@ -430,6 +433,192 @@ still within one SE of the best.
 
 Lasso selects predictors by shrinking small coefficients to zero. It is useful for exploratory modelling with many candidates, but coefficients are biased (shrunk toward zero) and should not be interpreted as effect estimates without post-selection inference.
 
+
+## Example 4: Validation -- Will the Model Work on New Patients? {#sec-validation}
+
+*Estimated time: ~30 minutes (walkthrough)*
+
+::: {.callout-note collapse="true"}
+### Teacher Note
+
+An analogy that works well: testing a model on the data used to build it
+is like giving students the exam questions the day before. The marks will
+look good, but they do not tell you what the students can do with new
+questions. Before running the `cv-rmse` chunk, ask: "if I add 40 columns
+of random numbers to the model, will R² go up or down?" Many will say
+down. It always goes up, and that surprise is the point of the example.
+:::
+
+A model is always tested on easy terms when you check it on the same
+patients you used to build it. It has already seen the answers. The
+difference between performance on the original patients and performance
+on new patients is called **optimism**. The more predictors you have, and
+the fewer patients, the larger the optimism.
+
+There are two common ways to estimate performance on new patients without
+collecting new data:
+
+| Method | How it works |
+|---|---|
+| **k-fold cross-validation** | Split the patients into k groups. Fit the model on all groups but one, predict the group left out, and repeat until every patient has been predicted once. |
+| **Bootstrap validation** | Draw many new samples from your own data, with replacement. Build the model again in each one, and measure how much worse it does on the original data. |
+
+### Cross-Validation for a Linear Model
+
+For a continuous outcome we measure prediction error with the **RMSE**
+(root mean squared error): roughly, the typical size of a prediction
+error, in the units of the outcome. Lower is better.
+
+We compare three models for albumin. The third adds 40 columns of pure
+random numbers, so it is a bad model by design.
+
+```{r cv-rmse}
+rmse <- function(observed, predicted) sqrt(mean((observed - predicted)^2))
+
+# 10-fold cross-validation for a linear model of albumin
+cv_rmse <- function(formula, data, k = 10) {
+  fold      <- sample(rep(1:k, length.out = nrow(data)))  # random group for each patient
+  predicted <- numeric(nrow(data))
+  for (i in 1:k) {
+    model <- lm(formula, data = data[fold != i, ])        # fit without group i
+    predicted[fold == i] <- predict(model, newdata = data[fold == i, ])  # predict group i
+  }
+  rmse(data$albumin, predicted)
+}
+
+# Add 40 columns of random numbers that have nothing to do with albumin
+set.seed(2024)
+noise <- as_tibble(matrix(rnorm(nrow(pbc) * 40), ncol = 40,
+                          dimnames = list(NULL, paste0("noise", 1:40))))
+pbc_noise <- bind_cols(pbc, noise)
+
+models <- list(
+  "Bilirubin only"       = albumin ~ log_bili,
+  "Our model"            = albumin ~ log_bili + log_proto + stage,
+  "Our model + 40 noise" = reformulate(c("log_bili", "log_proto", "stage", names(noise)),
+                                       response = "albumin")
+)
+
+# The split is random, so repeat the cross-validation 20 times and average
+bind_rows(lapply(names(models), function(m) {
+  fit_m <- lm(models[[m]], data = pbc_noise)
+  tibble(
+    model          = m,
+    r_squared      = summary(fit_m)$r.squared,
+    rmse_same_data = rmse(pbc_noise$albumin, fitted(fit_m)),
+    rmse_cv        = mean(replicate(20, cv_rmse(models[[m]], pbc_noise)))
+  )
+})) %>%
+  mutate(across(where(is.numeric), \(x) round(x, 3)))
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. You should see:
+
+| Model | R² | RMSE, same data | RMSE, cross-validated |
+|---|---|---|---|
+| Bilirubin only | 0.124 | 0.395 | 0.397 |
+| Our model | 0.193 | 0.379 | 0.384 |
+| Our model + 40 noise | 0.264 | 0.362 | **0.409** |
+
+Judged on the same data, the noise model looks best: highest R², lowest
+error. Cross-validation shows the truth. It is the *worst* of the three
+on patients it has not seen, worse even than bilirubin alone. This is
+**overfitting**: the model has learned random patterns that do not
+repeat.
+
+For our real model, the two errors are close (0.379 and 0.384 g/dL). It
+has only 5 coefficients plus an intercept and 410 patients, so there is
+little overfitting. **Check:** the SD of albumin is about 0.42 g/dL. How
+much better is our model than simply predicting the average albumin for
+everyone?
+:::
+
+### Bootstrap Validation for a Logistic Model
+
+For a yes/no outcome we usually report two things: **discrimination**
+(the C-statistic) and **calibration** (are the predicted risks right?).
+Both are explained in [Logistic Regression](logistic-regression.qmd). The
+bootstrap corrects both for optimism, and it uses all patients, so it is
+often preferred over splitting the data into two halves.
+
+The steps, for our mortality model `fit_log`:
+
+1. Draw a bootstrap sample: 410 patients, chosen with replacement.
+2. Fit the model again in that sample.
+3. Measure the C-statistic in the bootstrap sample and in the original
+   data. The difference is the optimism.
+4. Repeat 200 times and average. Subtract the average optimism from the
+   original C-statistic.
+
+```{r bootstrap-validation}
+c_stat <- function(outcome, prediction) {
+  as.numeric(pROC::auc(outcome, prediction, direction = "<", quiet = TRUE))
+}
+
+one_bootstrap <- function() {
+  boot_data <- slice_sample(pbc2, prop = 1, replace = TRUE)
+  boot_fit  <- glm(formula(fit_log), data = boot_data, family = binomial)
+  # Predictions (log-odds) of the bootstrap model for the original patients
+  lp_original <- predict(boot_fit, newdata = pbc2)
+
+  tibble(
+    c_boot     = c_stat(boot_data$died, predict(boot_fit)),
+    c_original = c_stat(pbc2$died, lp_original),
+    slope      = coef(glm(pbc2$died ~ lp_original, family = binomial))[2]
+  )
+}
+
+set.seed(2024)
+boot_results <- bind_rows(replicate(200, one_bootstrap(), simplify = FALSE))
+
+boot_results %>%
+  summarise(
+    c_apparent        = c_stat(pbc2$died, fitted(fit_log)),
+    optimism          = mean(c_boot - c_original),
+    c_corrected       = c_apparent - optimism,
+    calibration_slope = mean(slope)
+  ) %>%
+  mutate(across(everything(), \(x) round(x, 3)))
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above (it takes a few seconds). You should see an apparent
+C-statistic of 0.825, an optimism of 0.012, a corrected C-statistic of
+**0.814**, and a calibration slope of **0.916**.
+
+- **C-statistic:** the model still separates patients well after the
+  correction. The optimism is small because there are 156 deaths for 6
+  coefficients.
+- **Calibration slope:** the ideal value is 1. A slope below 1 means the
+  predictions are too extreme: high risks are predicted too high and low
+  risks too low. Here 0.92 is close to 1, so only slight overfitting. A
+  value of, say, 0.6 would be a clear warning.
+
+Report the corrected values, not only the apparent ones.
+:::
+
+::: {.callout-warning}
+### Three rules for honest validation
+
+**Repeat every step.** If you chose the predictors by looking at the data
+(stepwise, lasso, or "dropping what was not significant"), that choice
+must be repeated inside every fold or bootstrap sample. Validating only
+the final model hides most of the optimism.
+
+**Avoid one random split.** Splitting a small dataset once into
+"training" and "test" halves wastes data, and the result depends heavily
+on which patients land in which half.
+
+**Internal validation is not external validation.** Both methods here
+answer "how would the model do on new patients *like these*?" Whether it
+works in another hospital, country or decade needs data from there.
+:::
+
 ::: {.callout-note}
 ## Where to Find Data Like This
 
@@ -455,7 +644,7 @@ A model that violates assumptions (non-linearity, heteroscedasticity, non-normal
 Influential observations may be genuine extreme cases, not errors. Removing them without documenting and justifying the decision is a form of selective reporting.
 
 **Confusing in-sample fit with predictive performance.**
-R² measures how well the model fits the data it was built on. AIC goes a step further: its penalty for extra parameters makes it an estimate of *relative* fit to new data. But it only ranks models fitted to the same data; it does not tell you how accurate the predictions will be. A model that fits the data well may not predict new observations accurately (overfitting). Use cross-validation or a hold-out test set to estimate predictive performance.
+R² measures how well the model fits the data it was built on. AIC goes a step further: its penalty for extra parameters makes it an estimate of *relative* fit to new data. But it only ranks models fitted to the same data; it does not tell you how accurate the predictions will be. A model that fits the data well may not predict new observations accurately (overfitting). Use cross-validation or the bootstrap to estimate predictive performance (see @sec-validation).
 :::
 
 ::: {.callout-note collapse="true"}
@@ -581,6 +770,7 @@ Take a model from your own research and apply the full diagnostic workflow: resi
 3. All VIFs are 1.1 except one predictor with VIF = 9.2. What does this mean, and what are your options?
 4. You compare three models with AIC: 312, 308, 307. Which should you prefer?
 5. A lasso model shrinks 14 out of 20 coefficients to zero, leaving 6 non-zero predictors. Can you interpret those 6 coefficients as the "true" effects?
+6. A prediction model has a C-statistic of 0.88 in the data used to build it, and 0.71 after bootstrap correction. The calibration slope is 0.55. What has happened, and what would you do?
 
 ::: {.callout-note collapse="true"}
 ### Answers
@@ -590,6 +780,7 @@ Take a model from your own research and apply the full diagnostic workflow: resi
 3. VIF = 9.2 indicates high collinearity with other predictors: that predictor's SE is inflated about 3-fold (√9.2). First ask whether it matters. If the collinear variable is an adjustment covariate and not the exposure of interest, collinearity among covariates does not harm the exposure estimate, and removing a needed confounder would reintroduce bias. If it is the predictor you care about: (1) consider whether it and its correlated partner measure the same thing, and keep one; (2) combine correlated predictors into a composite score; (3) use ridge regression (for prediction rather than inference).
 4. The third model (AIC = 307) is preferred; it has the lowest AIC. However, the difference from model 2 (AIC = 308) is only 1, which is not a meaningful improvement. Models within 2 AIC units of the minimum are considered roughly equivalent.
 5. No. Lasso coefficients are deliberately shrunk toward zero by the penalty. Refitting ordinary regression on the selected variables removes the shrinkage, but it does **not** give valid CIs or p-values. The same data chose the variables, so the refitted estimates are biased away from zero and the CIs are too narrow. Valid inference after selection needs specialised methods (e.g., the `selectiveInference` package) or a separate dataset. In practice, treat lasso as a tool for prediction or exploration, and pre-specify the variables for any confirmatory model.
+6. The model is badly overfitted. An optimism of 0.17 is large, and a slope of 0.55 means the predicted risks are far too extreme. The usual cause is too many predictors for the number of events. Use fewer, pre-specified predictors, or a penalised model, or collect more data, and then validate again. Do not report 0.88 as the model's performance.
 :::
 
 
@@ -597,6 +788,10 @@ Take a model from your own research and apply the full diagnostic workflow: resi
 
 ::: {.callout-note}
 **In a methods section:** "Model assumptions were assessed using residual vs. fitted plots (linearity, homoscedasticity), normal QQ-plots (residual normality), and Cook's distance (influential observations; threshold: 4/n). Model selection was guided by AIC, with lower values indicating better relative fit."
+
+**If the model is for prediction, add:** "Internal validation used 200 bootstrap samples, repeating all modelling steps in each. We report optimism-corrected C-statistics and calibration slopes."
+
+**In results:** "The C-statistic was 0.83 in the original data and 0.81 after correction for optimism; the calibration slope was 0.92 (410 patients, 156 deaths)."
 
 **In results:** "Diagnostic plots showed no important departures from model assumptions [or: showed mild heteroscedasticity; robust standard errors gave the same conclusions]. [N] observations with Cook's distance > 4/n were identified; excluding them did not materially change conclusions (β changed from X to Y). The final model had AIC = X vs. AIC = Y for the null model."
 

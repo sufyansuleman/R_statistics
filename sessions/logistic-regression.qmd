@@ -22,13 +22,13 @@ Logistic regression shares the same structure as linear regression but models a 
 ::: {.callout-note}
 ### Session at a Glance
 
-**Total core time: ~150 minutes** (plus extra time for Exercise 3, which is open-ended).
+**Total core time: ~170 minutes** (plus extra time for Exercise 3, which is open-ended).
 
 | Section | Time | Type |
 |---|---|---|
 | The Key Idea: Why Not Just Use Linear Regression? | ~10 min | Concept |
 | Background: The Logistic Model | ~15 min | Concept |
-| Example 1: Clinical Data (PBC) | ~45 min | Walkthrough |
+| Example 1: Clinical Data (PBC) | ~65 min | Walkthrough |
 | Example 2: Melanoma Data | ~15 min | Walkthrough |
 | What Can Go Wrong | ~10 min | Reading |
 | Exercise 1 (Guided) | ~15 min | Practice |
@@ -38,8 +38,8 @@ Logistic regression shares the same structure as linear regression but models a 
 
 If you are working through this self-paced and have limited time, the
 Example 1 walkthrough (PBC data) is the core of this session -- it covers
-everything from fitting a model to checking discrimination with a ROC
-curve. Example 2 (melanoma) repeats the same steps on a smaller dataset
+everything from fitting a model to checking discrimination (ROC curve)
+and calibration. Example 2 (melanoma) repeats the same steps on a smaller dataset
 and can be skimmed or done as homework. Exercise 3 is open-ended: budget
 extra time if you want to apply this to your own data.
 :::
@@ -73,6 +73,7 @@ After completing this session you will be able to:
 - Fit a logistic regression with `glm(..., family = binomial)` in R
 - Interpret odds ratios and convert them to probabilities
 - Assess model discrimination with ROC curves and the C-statistic
+- Check calibration: do the predicted risks match what actually happened?
 - Build a multivariable logistic model and adjust for confounders
 
 ## The Key Idea: Why Not Just Use Linear Regression?
@@ -108,12 +109,12 @@ $$\hat{P} = \frac{1}{1 + e^{-(\hat{\beta}_0 + \hat{\beta}_1 X_1 + \cdots)}}$$
 
 ## Example 1: Clinical Data (PBC)
 
-*Estimated time: ~45 minutes (walkthrough)*
+*Estimated time: ~65 minutes (walkthrough)*
 
 ::: {.callout-note collapse="true"}
 ### Teacher Note
 
-This example has six natural stopping points: (1) fit `fit_log` and read the `summary()` output, (2) extract odds ratios with `tidy()`, (3) compute predicted probabilities, (4) fit the multivariable model `fit_multi`, (5) assess discrimination with the ROC curve and C-statistic, and (6) check `glance()` output. For a self-paced learner with limited time, stops 1, 2, and 5 give the core story (single-predictor model, odds ratio, discrimination); stops 3, 4, and 6 can be done as homework or skimmed.
+This example has seven natural stopping points: (1) fit `fit_log` and read the `summary()` output, (2) extract odds ratios with `tidy()`, (3) compute predicted probabilities, (4) fit the multivariable model `fit_multi`, (5) assess discrimination with the ROC curve and C-statistic, (6) check `glance()` output, and (7) check calibration. For a self-paced learner with limited time, stops 1, 2, and 5 give the core story (single-predictor model, odds ratio, discrimination); stops 3, 4, and 6 can be done as homework or skimmed. Stop 7 is essential for anyone who wants to use a model to predict risk for patients.
 :::
 
 ### Predict Mortality from Bilirubin
@@ -334,7 +335,7 @@ discrimination in the Comprehension Check question below? Remember
 that this C-statistic still says nothing about *calibration*. It is
 also *optimistic*: it was computed on the same patients used to fit the
 model. A real prediction model needs internal validation (bootstrap or
-cross-validation; see [Model Building](model-building-and-diagnostics.qmd))
+cross-validation; see @sec-validation)
 or, better, testing on new patients.
 :::
 
@@ -414,7 +415,119 @@ consistent with the higher C-statistic (0.825 vs the discrimination
 you would get from `log_bili` alone).
 :::
 
-A large drop from null to residual deviance means the predictors explain a substantial part of the variation in the outcome. That is *not* the same as good fit. A model can explain a lot and still be badly calibrated, or miss a non-linear effect. To check fit, look at a calibration plot (observed vs predicted proportions across risk groups) and check that continuous predictors enter the model with the right functional form. Use AIC to compare candidate models fitted to the same data.
+A large drop from null to residual deviance means the predictors explain a substantial part of the variation in the outcome. That is *not* the same as good fit. A model can explain a lot and still be badly calibrated, or miss a non-linear effect. To check fit, look at a calibration plot (next section) and check that continuous predictors enter the model with the right functional form. Use AIC to compare candidate models fitted to the same data.
+
+
+### Calibration: Are the Predicted Risks Right? {#sec-calibration}
+
+The C-statistic asks: does the model give *higher* risks to the patients
+who die? Calibration asks a different question: are the risks themselves
+*correct*? If the model says "30% risk" for a group of patients, did
+about 30% of them die? When a doctor tells a patient their risk,
+calibration is what makes that number true.
+
+A **calibration plot** checks this. Sort the patients by predicted risk,
+divide them into 10 equal groups, and compare the average predicted risk
+in each group with the proportion who actually died.
+
+```{r calibration-plot}
+calibration_table <- function(risk, died) {
+  tibble(risk = risk, died = died) %>%
+    mutate(group = ntile(risk, 10)) %>%
+    group_by(group) %>%
+    summarise(
+      n         = n(),
+      predicted = mean(risk),
+      observed  = mean(died),
+      lower     = binom.test(sum(died), n())$conf.int[1],   # 95% CI
+      upper     = binom.test(sum(died), n())$conf.int[2]
+    )
+}
+
+cal <- calibration_table(pred_prob, pbc$died)
+cal %>% mutate(across(predicted:upper, \(x) round(x, 2)))
+
+ggplot(cal, aes(x = predicted, y = observed)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.015, colour = "grey60") +
+  geom_point(size = 2.5, colour = "steelblue") +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  labs(title = "Calibration plot: predicted vs observed risk of death",
+       subtitle = "Dashed line = perfect calibration; bars = 95% CI",
+       x = "Predicted risk", y = "Observed proportion who died") +
+  theme_bw()
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. You should see 10 groups of 41 patients. In the
+lowest-risk group the model predicts 6% on average and 7% died. In the
+highest-risk group it predicts 91% and 93% died. All points lie close to
+the dashed line, and every CI crosses it. Points *below* the line would
+mean the model predicts too much risk; points *above* it, too little.
+
+Notice how wide the CIs are: with 41 patients per group, each observed
+proportion is uncertain.
+:::
+
+### Good Ranking, Wrong Risks
+
+Can a model have a good C-statistic and still be wrong? Yes, easily. Here
+we take our model and make it overconfident on purpose, by doubling every
+prediction on the log-odds scale. High risks become higher and low risks
+become lower, but the *order* of the patients does not change.
+
+```{r miscalibration}
+pred_over <- plogis(2 * qlogis(pred_prob))   # same order, too extreme
+
+tibble(
+  model       = c("Our model", "Overconfident version"),
+  c_statistic = c(auc(roc(pbc$died, pred_prob, quiet = TRUE)),
+                  auc(roc(pbc$died, pred_over, quiet = TRUE))),
+  calibration_slope = c(coef(glm(pbc$died ~ qlogis(pred_prob), family = binomial))[2],
+                        coef(glm(pbc$died ~ qlogis(pred_over), family = binomial))[2])
+)
+
+bind_rows(
+  calibration_table(pred_prob, pbc$died) %>% mutate(model = "Our model"),
+  calibration_table(pred_over, pbc$died) %>% mutate(model = "Overconfident version")
+) %>%
+  ggplot(aes(x = predicted, y = observed)) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.02, colour = "grey60") +
+  geom_point(size = 2, colour = "steelblue") +
+  facet_wrap(~model) +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  labs(title = "Same C-statistic, different calibration",
+       x = "Predicted risk", y = "Observed proportion who died") +
+  theme_bw()
+```
+
+::: {.callout-tip}
+### Run It Yourself
+
+Run the chunk above. Both versions have a C-statistic of 0.825, but the
+overconfident one is badly calibrated. For example, in its fourth group
+it predicts a 6% risk, while 24% of those patients died. A doctor using
+that model would falsely reassure them. The ROC curve would never show
+the problem.
+
+The **calibration slope** puts one number on this. The ideal is 1. The
+overconfident version has a slope of 0.5: its predictions are twice as
+extreme as they should be, on the log-odds scale.
+:::
+
+::: {.callout-important}
+### Good calibration in your own data proves little
+
+Look at the slope for our model: it is exactly 1. That is not an
+achievement. A logistic model *always* has a calibration slope of 1 in
+the data used to fit it. A calibration plot in the same data can still
+reveal a wrong functional form, but it cannot show overfitting. For that
+you need new patients, or a bootstrap correction. In @sec-validation we
+validate this same model and get a corrected slope of about 0.92.
+:::
 
 
 ## Example 2: Melanoma Data
@@ -505,7 +618,7 @@ When the outcome prevalence is > 15--20%, OR > RR substantially. If you report O
 Logistic models require approximately 10--20 events per predictor variable for stable estimates. Our `fit_multi` model above has 156 deaths and 6 predictors (`log_bili`, `log_proto`, `albumin`, and three stage dummies), giving EPV ≈ 26 -- comfortably above the rule of thumb. If you had a dataset with, say, 50 events and 6 predictors, EPV ≈ 8 would be borderline, and you would want to reduce predictors or use penalised methods. (Note that the huge `log_proto` OR we saw earlier was not an EPV problem either -- it was a units problem: a "one-unit" change in log(protime) is far outside the observed range.)
 
 **Not checking calibration.**
-A high C-statistic does not guarantee good calibration (that predicted probabilities match observed proportions). Use a calibration plot (`val.prob()` from the `rms` package) for clinical prediction models.
+A high C-statistic does not guarantee good calibration (that predicted probabilities match observed proportions). Always make a calibration plot (see @sec-calibration) for a clinical prediction model, and check it with a bootstrap or in new patients. (`val.prob()` in the `rms` package gives a more detailed version of the plot.)
 :::
 
 ::: {.callout-warning}
@@ -688,12 +801,16 @@ Using your own data, identify a binary outcome and at least two predictors. Fit 
 - Number of events and total sample size (e.g., "87 deaths among 312 patients")
 
 **AUC/ROC:** If you report a ROC curve, include AUC with 95% CI. Do not report only p-values without ORs and CIs.
+
+**If the model is used to predict risk:** report discrimination *and* calibration, both corrected for optimism, and show a calibration plot. The TRIPOD+AI guideline lists what a prediction model paper should contain.
 :::
 
 ## Further Reading
 
 - @Hosmer-2013: *Applied Logistic Regression*, the standard reference
 - @Bland-2015: Logistic regression in *An Introduction to Medical Statistics*
+- @VanCalster-2019: *Calibration: the Achilles heel of predictive analytics* (free online)
+- @Harrell-2015: *Regression Modeling Strategies*, on validation and calibration
 - `?glm` in R: full documentation for generalised linear models
 - `pROC` package vignette for ROC analysis
 - `logistf` package for Firth's penalised logistic regression
