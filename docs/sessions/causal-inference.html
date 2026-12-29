@@ -718,11 +718,11 @@ Tip
 <div class="callout-body-container callout-body">
 <p>You should see:</p>
 <pre><code>{ stage }</code></pre>
-<p><code>dagitty</code> agrees with the visual reasoning: <code>stage</code> is the only variable you need to adjust for. <code>protime</code> does not need to be in the adjustment set. It is not on any path from <code>bili</code> to <code>albumin</code>, so in <em>this</em> DAG adjusting for it is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if <code>protime</code> were a <em>mediator</em> of the bilirubin effect, as in the next section.</p>
+<p><code>dagitty</code> agrees with the visual reasoning: <code>stage</code> is the only variable you need to adjust for. <code>protime</code> does not need to be in the adjustment set. It lies on one backdoor path, <code>bili ← stage → protime → albumin</code>, but adjusting for <code>stage</code> already blocks that path. So in <em>this</em> DAG adjusting for <code>protime</code> as well is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if <code>protime</code> were a <em>mediator</em> of the bilirubin effect, as in the next section.</p>
 <p>A caveat on the example itself: this DAG is a teaching device. Biologically, bilirubin and albumin are both <em>markers</em> of liver damage, and bilirubin does not plausibly cause albumin to fall. A more realistic DAG would have an unmeasured “liver dysfunction” node causing both. Drawing that DAG would show immediately that no adjustment set can identify a causal effect of <code>bili</code> on <code>albumin</code>, because there probably is none to identify. Drawing the DAG honestly is often the most valuable step.</p>
 </div>
 </div>
-<p>The backdoor criterion says: block all non-causal paths from <code>bili</code> to <code>albumin</code>. In this DAG, <code>stage</code> is a common cause (confounder) - it opens a backdoor path. Adjusting for <code>stage</code> closes this path.</p>
+<p>The backdoor criterion says: block all non-causal paths from <code>bili</code> to <code>albumin</code>. In this DAG, <code>stage</code> is a common cause (confounder). It opens two backdoor paths: <code>bili ← stage → albumin</code> and <code>bili ← stage → protime → albumin</code>. Adjusting for <code>stage</code> closes both.</p>
 </section>
 <section id="what-if-we-adjust-for-a-mediator" class="level3" data-number="18.5.3">
 <h3 data-number="18.5.3" class="anchored" data-anchor-id="what-if-we-adjust-for-a-mediator"><span class="header-section-number">18.5.3</span> What If We Adjust for a Mediator?</h3>

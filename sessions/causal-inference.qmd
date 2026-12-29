@@ -165,12 +165,12 @@ You should see:
 { stage }
 ```
 
-`dagitty` agrees with the visual reasoning: `stage` is the only variable you need to adjust for. `protime` does not need to be in the adjustment set. It is not on any path from `bili` to `albumin`, so in *this* DAG adjusting for it is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if `protime` were a *mediator* of the bilirubin effect, as in the next section.
+`dagitty` agrees with the visual reasoning: `stage` is the only variable you need to adjust for. `protime` does not need to be in the adjustment set. It lies on one backdoor path, `bili ← stage → protime → albumin`, but adjusting for `stage` already blocks that path. So in *this* DAG adjusting for `protime` as well is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if `protime` were a *mediator* of the bilirubin effect, as in the next section.
 
 A caveat on the example itself: this DAG is a teaching device. Biologically, bilirubin and albumin are both *markers* of liver damage, and bilirubin does not plausibly cause albumin to fall. A more realistic DAG would have an unmeasured "liver dysfunction" node causing both. Drawing that DAG would show immediately that no adjustment set can identify a causal effect of `bili` on `albumin`, because there probably is none to identify. Drawing the DAG honestly is often the most valuable step.
 :::
 
-The backdoor criterion says: block all non-causal paths from `bili` to `albumin`. In this DAG, `stage` is a common cause (confounder) - it opens a backdoor path. Adjusting for `stage` closes this path.
+The backdoor criterion says: block all non-causal paths from `bili` to `albumin`. In this DAG, `stage` is a common cause (confounder). It opens two backdoor paths: `bili ← stage → albumin` and `bili ← stage → protime → albumin`. Adjusting for `stage` closes both.
 
 ### What If We Adjust for a Mediator?
 

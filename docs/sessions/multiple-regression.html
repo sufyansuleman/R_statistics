@@ -707,17 +707,18 @@ Tip
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_full, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">ifelse</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt;0.001"</span>, <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, p.value))) <span class="sc">%&gt;%</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 5
   term         estimate conf.low conf.high p.value
-  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
-1 (Intercept)     4.41     3.32      5.50    0    
-2 log_bili       -0.107   -0.146    -0.067   0    
-3 log_proto      -0.283   -0.74      0.173   0.223
-4 stageStage 2   -0.111   -0.297     0.075   0.241
-5 stageStage 3   -0.103   -0.284     0.077   0.26 
-6 stageStage 4   -0.32    -0.503    -0.136   0.001</code></pre>
+  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;  
+1 (Intercept)     4.41     3.32      5.50  &lt;0.001 
+2 log_bili       -0.107   -0.146    -0.067 &lt;0.001 
+3 log_proto      -0.283   -0.74      0.173 0.223  
+4 stageStage 2   -0.111   -0.297     0.075 0.241  
+5 stageStage 3   -0.103   -0.284     0.077 0.260  
+6 stageStage 4   -0.32    -0.503    -0.136 &lt;0.001 </code></pre>
 </div>
 </div>
 <p><strong>Reading the output:</strong></p>
@@ -1212,7 +1213,8 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. (Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See <a href="../sessions/model-building-and-diagnostics.html">Model Building</a>.) Variance inflation factors (VIF) were examined to assess multicollinearity.”</p>
+<p><strong>In a methods section:</strong> “A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. Variance inflation factors (VIF) were examined to assess multicollinearity.”</p>
+<p>Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See <a href="../sessions/model-building-and-diagnostics.html">Model Building</a>.</p>
 <p><strong>In results:</strong> “After adjustment for [covariates], [predictor] remained independently associated with [outcome] (β = X, 95% CI [L, U], p = Y). The full model explained X% of the variance in [outcome] (adjusted R² = X).”</p>
 <p><strong>Always include:</strong></p>
 <ul>

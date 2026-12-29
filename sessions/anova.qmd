@@ -390,7 +390,7 @@ tg %>%
     title    = "Interaction plot: mean tooth length by dose and supplement",
     subtitle = "Error bars = ±1 SE; non-parallel lines suggest an interaction",
     x        = "Dose (mg/day)",
-    y        = "Mean tooth length (mm)",
+    y        = "Mean tooth length",
     colour   = "Supplement"
   ) +
   theme_bw()
@@ -457,7 +457,7 @@ TukeyHSD(fit2) %>%
 Run the chunk above. `TukeyHSD()` on a two-way model returns 19 rows
 of three kinds: 1 contrast for `supp`, 3 for `dose`, and 15 for the six
 `supp:dose` cells. The ten shown are the most significant. The largest
-effect is `dose 2-0.5` (estimate ≈ 15.5 mm, adj.p ≈ 4e-13): the dose
+effect is `dose 2-0.5` (estimate ≈ 15.5, adj.p ≈ 4e-13): the dose
 effect dwarfs the supplement effect, consistent with `dose` having by
 far the largest F-statistic above.
 
@@ -497,7 +497,7 @@ error rate for all pairwise comparisons at 5%.
 **Ignoring a significant interaction in two-way ANOVA**
 
 If `supp:dose` is significant, reporting only the main effects is
-wrong. "Orange juice increases tooth length by 3.7 mm on average" is
+wrong. "Orange juice increases tooth length by 3.7 on average" is
 misleading if orange juice is only better at low doses. Always check
 the interaction term and plot the group means before summarising the
 results.

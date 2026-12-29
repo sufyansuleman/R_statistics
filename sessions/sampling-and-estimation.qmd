@@ -272,9 +272,9 @@ that the CI computed by hand below is the *same interval* that
 just with different questions attached.
 :::
 
-The `survival::pbc` dataset contains data from a clinical trial of
-418 patients with primary biliary cirrhosis (PBC), a chronic liver
-disease. We will use it to estimate key population quantities.
+The `survival::pbc` dataset contains data on 418 patients with primary
+biliary cirrhosis (PBC), a chronic liver disease: 312 who took part in a
+randomised trial and 106 who were eligible but were not randomised. We will use it to estimate key population quantities.
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -376,7 +376,7 @@ the p-value in this context.
 
 ### Confidence interval for a proportion
 
-What proportion of trial participants are female? Use `prop.test()`,
+What proportion of the patients are female? Use `prop.test()`,
 which gives a Wilson score interval (with a continuity correction by
 default) rather than the simple Wald formula. The Wilson interval is
 more reliable than the Wald interval when the proportion is near 0 or 1

@@ -28,10 +28,10 @@ researchers. If you work with patient records, cohort or registry data, lab
 measurements, or any quantitative health data and need to analyse it yourself,
 this is for you.
 
-The examples are drawn from **real clinical and biological datasets**: patient
-survival, disease registries, NHANES population-health data, and
-genetic-epidemiology studies, so the worked analyses look like the problems you
-actually face. The **methods themselves are general**, though: a t-test, a
+Most examples use **real clinical and biological datasets**: a liver-disease
+trial, melanoma survival, birth weights, and animal experiments. A few, such as
+the genetic examples, use simulated data where the true answer is known. The
+worked analyses look like the problems you actually face. The **methods themselves are general**, though: a t-test, a
 regression model, or a survival curve works the same whether your data come from
 a clinic, a field study, or a lab, so researchers outside the health sciences
 will still find everything here directly usable.

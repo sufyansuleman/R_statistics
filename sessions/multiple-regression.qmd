@@ -184,6 +184,7 @@ fit-to-complexity trade-off -- the full model is preferred.
 ```{r coef-table}
 tidy(fit_full, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high, p.value) %>%
+  mutate(p.value = ifelse(p.value < 0.001, "<0.001", sprintf("%.3f", p.value))) %>%
   mutate(across(where(is.numeric), \(x) round(x, 3)))
 ```
 
@@ -531,7 +532,9 @@ In your own research, identify a continuous outcome with at least two potential 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. (Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See [Model Building](model-building-and-diagnostics.qmd).) Variance inflation factors (VIF) were examined to assess multicollinearity."
+**In a methods section:** "A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. Variance inflation factors (VIF) were examined to assess multicollinearity."
+
+Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See [Model Building](model-building-and-diagnostics.qmd).
 
 **In results:** "After adjustment for [covariates], [predictor] remained independently associated with [outcome] (β = X, 95% CI [L, U], p = Y). The full model explained X% of the variance in [outcome] (adjusted R² = X)."
 

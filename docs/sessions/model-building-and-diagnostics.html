@@ -870,7 +870,7 @@ Chisquare = 6.050681, Df = 1, p = 0.013901</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run both chunks above. In the deviance-residuals plot, you will see <strong>two curving bands</strong> of points – one trending from a large positive residual down to near zero (the patients who survived, <code>died = 0</code>, moving from low to high fitted probability), and a mirror-image band for <code>died = 1</code>. This X-shaped pattern is <strong>expected</strong> for binary outcomes and is not, by itself, evidence of a problem; the red LOESS line staying close to zero across the range is the reassuring sign.</p>
+<p>Run both chunks above. In the deviance-residuals plot, you will see <strong>two curving bands</strong> of points – one trending from a large positive residual down to near zero (the patients who died, <code>died = 1</code>, moving from low to high fitted probability), and one going from near zero down to a large negative residual (the patients who survived, <code>died = 0</code>). The largest residuals are the surprises: deaths the model thought unlikely, and survivors it expected to die. This two-band pattern is <strong>expected</strong> for binary outcomes and is not, by itself, evidence of a problem; the red LOESS line staying close to zero across the range is the reassuring sign.</p>
 <p>In the Cook’s distance plot, with <code>n = 410</code> the 4/n threshold is again about 0.0098. A handful of points clearly exceed it, including one around Cook’s distance ≈ 0.12 – noticeably larger than anything we saw for the linear model. <strong>Check:</strong> would you expect a single PBC patient to have more influence on a model predicting their own death (binary) than on a model predicting their albumin level (continuous)? Why might that be?</p>
 </div>
 </div>
@@ -1001,7 +1001,7 @@ platelet     0.0005532384</code></pre>
 <p><strong>Stepwise selection.</strong> Automated forward/backward stepwise selection based on p-values produces overfit models with inflated effect estimates and incorrect standard errors. Avoid for inference; use only for exploration.</p>
 <p><strong>Ignoring assumption violations.</strong> A model that violates assumptions (non-linearity, heteroscedasticity, non-normality of residuals) gives incorrect CIs and p-values. Check diagnostics before reporting.</p>
 <p><strong>Removing outliers without justification.</strong> Influential observations may be genuine extreme cases, not errors. Removing them without documenting and justifying the decision is a form of selective reporting.</p>
-<p><strong>Confusing in-sample fit with predictive performance.</strong> R² and AIC measure in-sample fit. A model that fits the data well may not predict new observations accurately (overfitting). Use cross-validation or a hold-out test set to estimate predictive performance.</p>
+<p><strong>Confusing in-sample fit with predictive performance.</strong> R² measures how well the model fits the data it was built on. AIC goes a step further: its penalty for extra parameters makes it an estimate of <em>relative</em> fit to new data. But it only ranks models fitted to the same data; it does not tell you how accurate the predictions will be. A model that fits the data well may not predict new observations accurately (overfitting). Use cross-validation or a hold-out test set to estimate predictive performance.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">

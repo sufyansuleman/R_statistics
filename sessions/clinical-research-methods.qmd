@@ -152,7 +152,7 @@ Nine criteria for judging whether an observed association is causal:
 Before running `pbc-table1`, remind learners that `survival::pbc` is from a genuinely *randomised* trial - so on average, baseline characteristics should be balanced across treatment arms by design. Ask: if you compute five p-values comparing baseline characteristics between two randomly assigned groups, each truly equal in the population, what is the chance that at least one of those five p-values is below 0.05, just by chance? (Answer: if the five tests were independent, 1 - 0.95^5 ≈ 23%, roughly 1 in 4 or 5.) Point out that this is an illustrative approximation: the tests here are not independent (bilirubin, albumin and histologic stage all reflect disease severity), so the true figure differs, and with positively correlated tests it is usually somewhat lower. The teaching point does not depend on the exact number: test enough baseline variables and some will look "significant" by chance. Keep this in mind when the table appears.
 :::
 
-We use the `survival::pbc` dataset (418 patients, primary biliary cholangitis trial).
+We use the `survival::pbc` dataset (primary biliary cholangitis: 312 patients randomised in a trial, plus 106 who were eligible but not randomised).
 
 ```{r pbc-table1}
 data(pbc, package = "survival")
@@ -202,7 +202,7 @@ You should see a table with five rows comparing D-penicillamine (n = 158) and Pl
 | Albumin (g/dL) | 3.52 (0.44) | 3.52 (0.40) | >0.9 |
 | Histologic stage | (distribution) | (distribution) | 0.2 |
 
-Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is **age** (p = 0.020): the D-penicillamine group is on average about 2 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A 2-year age difference is also small in absolute terms.
+Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is **age** (p = 0.020): the D-penicillamine group is on average about 2.8 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A difference of 2.8 years is also modest compared with the spread of ages within each group.
 
 This is **not** evidence that randomisation failed. It is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance. Equally, the other non-significant p-values do not *prove* that the arms are balanced. Because every baseline difference in a randomised trial is due to chance by design, the CONSORT guideline advises against significance tests in a trial's Table 1. We show p-values here only to make this point. In a trial report you would present the descriptive columns alone.
 
@@ -260,7 +260,7 @@ You should see (rounded):
 | factor(stage)3 | 5.30 | 0.918 | 102 | 0.127 |
 | factor(stage)4 | 7.62 | 1.28 | 148 | 0.0652 |
 
-The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, `age` itself is a highly significant predictor of death (OR = 1.05 per year, p < 0.001), as is `bili` (OR = 1.40 per unit, p < 0.001). Notice the familiar near-miss pattern for `factor(stage)4` (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session's Cox model, and for the same reason: relatively few patients reach Stage 4 with an event recorded, so the estimate is imprecise (wide CI from 1.28 to 148) even though the point estimate suggests a large effect.
+The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, `age` itself is a highly significant predictor of death (OR = 1.05 per year, p < 0.001), as is `bili` (OR = 1.40 per unit, p < 0.001). Notice the familiar near-miss pattern for `factor(stage)4` (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session's Cox model, and for the same reason: the *reference group* is tiny. Stage 1 has only 16 patients and 1 death, while Stage 4 has 109 patients and 65 deaths. Every stage is compared with Stage 1, so every stage estimate is imprecise (for Stage 4, a CI from 1.28 to 148) even though the point estimate suggests a large effect.
 :::
 
 Compare the treatment odds ratio before and after adjustment. In a randomised trial, adjustment is not needed to remove confounding, because randomisation already handles that. Its value is statistical efficiency: adjusting for strongly prognostic covariates increases power. How that shows up depends on the effect measure. For a mean difference in a linear model, adjustment shrinks the standard error. For an **odds ratio** it works differently. The odds ratio is *non-collapsible*, so adding prognostic covariates moves the estimate away from 1 even when there is no confounding at all. The adjusted (conditional) OR is a different quantity from the unadjusted (marginal) OR, and its confidence interval is often a little *wider*, even though the test of treatment gains power. Part of the shift from 0.913 to 0.819 is this non-collapsibility, not a correction for imbalance.
@@ -335,7 +335,7 @@ In the unadjusted model, exercise appears to lower HbA1c, but this is entirely e
 ## Where to Find Data Like This
 
 ::: {.callout-note}
-**`survival::pbc`:** An RCT in primary biliary cholangitis: 418 patients, 17 variables, continuous follow-up. Ideal for survival analysis and clinical regression.
+**`survival::pbc`:** An RCT in primary biliary cholangitis: 312 randomised patients plus 106 who were not randomised, 20 columns, continuous follow-up. Ideal for survival analysis and clinical regression.
 
 **`MASS::birthwt`:** Birth weight data with maternal risk factors (smoking, hypertension, race). Good for logistic regression teaching.
 

@@ -380,7 +380,7 @@ platelet and protime correlations are than the bilirubin one.
 
 **`survival::pbc`** (used in Example 2): Multiple skewed clinical biomarkers (albumin, bilirubin, protime, platelet). Real-world case for choosing Spearman over Pearson.
 
-**NHANES:** `nhanesA` or `nhanes` package: population-level continuous variables (blood pressure, cholesterol, BMI, age).
+**NHANES:** `NHANES` or `nhanesA` package: population-level continuous variables (blood pressure, cholesterol, BMI, age).
 :::
 
 
@@ -552,7 +552,7 @@ Using your own data, identify two continuous variables you expect to be related.
 1. When should you use Spearman's ρ instead of Pearson's r?
 2. You compute r = 0.85, p < 0.001 between two blood biomarkers. Can you conclude one biomarker causes changes in the other?
 3. A correlation matrix of 10 variables has 45 pairwise tests. Three are significant at p < 0.05. Is this noteworthy?
-4. You observe a strong negative correlation between overall bill length and bill depth in penguins, but a positive correlation within each species. What is this called, and what causes it?
+4. You observe a weak negative correlation (r = −0.24) between bill length and bill depth across all penguins, but a positive correlation within each species. What is this called, and what causes it?
 5. You want to correlate a Likert-scale pain score (1--10) with serum CRP. Which coefficient should you use?
 
 ::: {.callout-note collapse="true"}

@@ -154,7 +154,8 @@ Notice also the block of variables all missing for exactly 25.4% (`trt`, `copper
 
 ```{r miss-pattern}
 #| eval: !expr requireNamespace("naniar", quietly = TRUE)
-vis_miss(pbc %>% select(albumin, bili, platelet, protime, chol, trig, copper))
+vis_miss(pbc %>% select(albumin, bili, platelet, protime, chol, trig, copper)) +
+  theme(plot.margin = margin(t = 35, r = 45, b = 5, l = 5))  # room for the labels
 ```
 
 ::: {.callout-note collapse="true"}
@@ -194,7 +195,7 @@ If the distributions differ, missingness is related to bilirubin, consistent wit
 mcar_test(pbc %>% select(albumin, bili, platelet, protime, chol))
 ```
 
-A significant p-value (p < 0.05) is evidence that the data are not MCAR. That does not automatically mean complete-case analysis is biased for *your* model (see the subtlety above), but it does mean you should think carefully about the mechanism and usually prefer multiple imputation.
+Here the test gives a chi-squared statistic of 38.0 (df = 14, p = 0.0005, n = 418). A significant p-value (p < 0.05) is evidence that the data are not MCAR. The reason is mostly the study design: the 106 patients outside the trial have no cholesterol measurement at all. Among the 312 trial patients alone, the same test gives p = 0.73. A significant result does not automatically mean complete-case analysis is biased for *your* model (see the subtlety above), but it does mean you should think carefully about the mechanism and usually prefer multiple imputation.
 
 ::: {.callout-note collapse="true"}
 ### Teacher Note

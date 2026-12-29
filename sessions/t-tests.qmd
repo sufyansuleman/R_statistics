@@ -180,23 +180,26 @@ effect size (the mean difference) and its 95% CI.
 
 Live-session idea: before showing the boxplot below, ask students to
 predict which delivery method will show higher tooth growth, and by
-roughly how much. Reveal the plot, then run the test. The plot makes a
-difference look obvious; the test result (p = 0.18) tells a more
-cautious story. That tension, a visually convincing plot paired with an
-inconclusive test, is the core lesson of this example and is worth
-dwelling on rather than rushing past.
+roughly how much. Many will expect orange juice to win. At this dose the
+two means are almost identical (p = 0.96). Then ask: "so have we shown
+that the delivery method makes no difference?" The 95% CI (−3.64 to
+3.80) says no: it still allows a difference of almost 4 in either
+direction. That gap between "not significant" and "no difference" is the
+core lesson of this example and is worth dwelling on.
 :::
 
 ### Two-sample: does supplement type affect tooth growth?
 
 The `ToothGrowth` dataset records the length of odontoblast cells in
 60 guinea pigs given Vitamin C either as ascorbic acid (VC) or orange
-juice (OJ) at three doses. At 1 mg/day, does the delivery method
-change tooth-cell growth?
+juice (OJ) at three doses. At the highest dose, 2 mg/day, does the
+delivery method change tooth-cell growth? (R's help page does not state
+the unit of length, so we report the numbers without one.)
 
 Before running any test, look at the data. As you study the plot below,
-focus on one thing: does the confidence interval for the difference
-between groups cross zero? That is the whole story.
+compare two things: how far apart the centres of the two groups are, and
+how widely the points spread within each group. The t-test weighs the
+first against the second.
 
 ```{r toothgrowth-setup}
 #| eval: true
@@ -209,29 +212,30 @@ tg <- ToothGrowth %>%
     dose = factor(dose)
   )
 
-tg_1mg <- tg %>% filter(dose == "1")
+tg_2mg <- tg %>% filter(dose == "2")
 
-tg_1mg %>%
+tg_2mg %>%
   ggplot(aes(x = supp, y = len, fill = supp)) +
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
   geom_jitter(width = 0.1, alpha = 0.6, size = 2.5) +
   scale_fill_manual(values = c("steelblue", "tomato")) +
   labs(
-    title = "Tooth length by supplement type (1.0 mg/day)",
+    title = "Tooth length by supplement type (2.0 mg/day)",
     x     = NULL,
-    y     = "Odontoblast length (mm)"
+    y     = "Odontoblast length"
   ) +
   theme_bw() +
   theme(legend.position = "none")
 ```
 
-Orange juice looks higher, but with only 10 animals per group the
-overlap is substantial. Let the test decide:
+The two groups are centred at about the same length, but the ascorbic
+acid values are much more spread out. Welch's test does not assume equal
+spread, so it is the right choice here:
 
 ```{r toothgrowth-test}
 #| eval: true
 
-res_tg <- t.test(len ~ supp, data = tg_1mg, var.equal = FALSE)
+res_tg <- t.test(len ~ supp, data = tg_2mg, var.equal = FALSE)
 tidy(res_tg)
 ```
 
@@ -239,11 +243,11 @@ tidy(res_tg)
 ### Run It Yourself
 
 Execute the two chunks above. Your plot should show orange juice (OJ)
-somewhat higher than ascorbic acid (VC), with overlapping spread between
-the two groups. Your table should match: `t ≈ -1.41`, `p.value ≈ 0.18`,
-`conf.low ≈ -8.78`, `conf.high ≈ 1.78`. Before reading the table below,
-decide for yourself: based on the plot and these numbers, would you say
-the delivery method matters at this dose?
+and ascorbic acid (VC) at a similar level, with a wider spread for
+ascorbic acid. Your table should match: `t ≈ 0.05`, `p.value ≈ 0.96`,
+`conf.low ≈ -3.64`, `conf.high ≈ 3.80`. Before reading the table below,
+decide for yourself: do these numbers show that the delivery method
+makes no difference at this dose?
 :::
 
 ::: {.callout-note}
@@ -251,14 +255,16 @@ the delivery method matters at this dose?
 
 | Column | What it means |
 |---|---|
-| **statistic (t = −1.41)** | The means differ by 1.41 standard errors. Negative because VC < OJ. Close to zero: the gap could easily be noise. |
-| **parameter (df = 15.36)** | Welch's degrees of freedom. Not a whole number: this is expected and correct. |
-| **p.value (0.18)** | If there were truly no difference, we would see a gap this large 18% of the time from chance alone. Not significant. |
-| **conf.low / conf.high (−8.78 to 1.78)** | The true difference could range from OJ being 8.78 mm better to VC being 1.78 mm better. The CI contains zero. |
-| **estimate1 / estimate2** | OJ mean = 22.70 mm; VC mean = 16.77 mm. The raw difference is 5.93 mm: always report this, not just p. |
+| **statistic (t = 0.05)** | The means differ by only 0.05 standard errors: the signal is tiny compared with the noise. The sign is positive because the VC mean is (very slightly) above the OJ mean. |
+| **parameter (df = 14.04)** | Welch's degrees of freedom. Not a whole number: this is expected and correct. It is below the 18 that Student's test would use because the two groups have unequal spread. |
+| **p.value (0.96)** | If there were truly no difference, we would see a gap at least this large about 96% of the time. Not significant. |
+| **conf.low / conf.high (−3.64 to 3.80)** | The data are compatible with OJ being up to 3.64 longer or VC being up to 3.80 longer. The CI contains zero, but it also contains differences that could matter. |
+| **estimate1 / estimate2** | VC mean = 26.14; OJ mean = 26.06. The raw difference is 0.08: always report this and its CI, not just p. |
 
-The difference is not significant at 1 mg/day. At 0.5 mg/day it is:
-try it in Exercise 1.
+The difference is not significant at 2 mg/day. This is **not** proof that
+the delivery method has no effect at this dose. With 10 animals per
+group, the CI is too wide to rule out a difference of 3 or more. At the
+lowest dose the picture is different: try it in Exercise 1.
 :::
 
 ### Paired: do two sleep drugs differ?
@@ -499,12 +505,12 @@ diagonal line, normality is a reasonable assumption. What to watch for:
 - **Outliers**: one or two points far off the line
 
 ```{r qq-plot}
-tg_1mg %>%
+tg_2mg %>%
   ggplot(aes(sample = len)) +
   stat_qq() +
   stat_qq_line(colour = "red") +
   facet_wrap(~supp) +
-  labs(title = "QQ-plot: tooth length by supplement (1.0 mg/day)") +
+  labs(title = "QQ-plot: tooth length by supplement (2.0 mg/day)") +
   theme_bw()
 ```
 
@@ -600,13 +606,12 @@ the room.
 *Estimated time: ~15 minutes*
 
 Using `ToothGrowth`, test whether tooth length differs by supplement
-type at the **0.5 mg/day** dose (where the difference looks larger than
-at 1 mg/day).
+type at the **0.5 mg/day** dose (the lowest dose in the experiment).
 
 1. Filter to dose = 0.5, plot, then run a Welch's two-sample t-test.
 2. Report the result: t-statistic, df, p-value, 95% CI, and group
    means.
-3. How does the conclusion change compared to the 1 mg/day result?
+3. How does the conclusion change compared to the 2 mg/day result?
 
 ::: {.callout-tip collapse="true"}
 ### Exercise 1: Solution
@@ -620,21 +625,23 @@ tg_0.5mg %>%
   geom_jitter(width = 0.1, alpha = 0.6, size = 2.5) +
   scale_fill_manual(values = c("steelblue", "tomato")) +
   labs(title = "Tooth length by supplement (0.5 mg/day)",
-       x = NULL, y = "Odontoblast length (mm)") +
+       x = NULL, y = "Odontoblast length") +
   theme_bw() + theme(legend.position = "none")
 
 tidy(t.test(len ~ supp, data = tg_0.5mg, var.equal = FALSE))
 ```
 
-At 0.5 mg/day the difference is statistically significant and the CI
-excludes zero.
+At 0.5 mg/day the mean is 7.98 for ascorbic acid and 13.23 for orange
+juice: a difference of −5.25 (95% CI −8.78 to −1.72; t = −3.17,
+df = 14.97, p = 0.006; n = 10 per group). The difference is
+statistically significant and the CI excludes zero.
 
 Be careful with the next step. It is tempting to conclude "delivery
-method matters at 0.5 mg/day but not at 1 mg/day". But *the difference
+method matters at 0.5 mg/day but not at 2 mg/day". But *the difference
 between "significant" and "not significant" is not itself statistically
-significant*. Compare the two CIs: they overlap heavily, so these two
-tests alone do not show that the supplement effect differs between
-doses. To answer that question you need a formal test of the
+significant*. Two separate tests never test whether the supplement
+effect *differs* between doses, and comparing the two CIs by eye
+(−8.78 to −1.72 and −3.64 to 3.80) is not a test either. To answer that question you need a formal test of the
 supplement × dose **interaction** (two-way ANOVA; see
 [ANOVA](anova.qmd)).
 :::

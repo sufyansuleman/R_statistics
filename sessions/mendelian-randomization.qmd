@@ -265,10 +265,10 @@ tidy(fit_iv, conf.int = TRUE) %>% filter(term == "LDL")
 ::: {.callout-tip}
 ### Run It Yourself
 
-This chunk only runs if the `AER` package is installed (it is skipped otherwise, with a message from the setup chunk). If you have `AER` available, run it and compare the `LDL` row to the Wald ratio above: with a single instrument, 2SLS is mathematically equivalent to the Wald ratio, so you should get the same estimate (≈0.345) and a very similar standard error.
+This chunk only runs if the `AER` package is installed. Compare the `LDL` row to the Wald ratio above. With a single instrument, 2SLS gives exactly the same estimate (0.345). The standard error is a little smaller (0.074 against 0.085), so the 95% CI is a little narrower: 0.199 to 0.490 against 0.177 to 0.512. The two methods calculate it differently: the simple Wald formula uses all the variation in ALT that `G` does not explain, while 2SLS first removes the part explained by LDL.
 :::
 
-2SLS is the multi-instrument generalisation of the Wald ratio. The result should match the Wald ratio when only one instrument is used.
+2SLS is the multi-instrument generalisation of the Wald ratio. The estimate matches the Wald ratio when only one instrument is used.
 
 
 ## Example 2: Summary-Level Two-Sample MR
@@ -299,16 +299,28 @@ outcome  <- extract_outcome_data(
 )
 dat <- harmonise_data(exposure, outcome)
 
-# Primary MR methods
+# Main estimates: IVW, MR-Egger, weighted median and mode-based methods
 res <- mr(dat)
-res %>% select(method, b, se, pval, lo_ci, up_ci)
+res %>%
+  mutate(lo_ci = b - 1.96 * se, up_ci = b + 1.96 * se) %>%
+  select(method, nsnp, b, lo_ci, up_ci, pval)
+
+# Sensitivity analyses: these are separate functions
+mr_pleiotropy_test(dat)   # MR-Egger intercept
+run_mr_presso(dat)        # MR-PRESSO (outlier SNPs)
 ```
 
-The output reports:
+::: {.callout-note}
+### You need a free access token
+Since May 2024, OpenGWAS has asked users to log in. Create a token at [api.opengwas.io](https://api.opengwas.io/), add the line `OPENGWAS_JWT=<your token>` to your `.Renviron` file, and restart R. Treat the token like a password: never put it in a script you share.
+:::
+
+The exposure and outcome effects are per SNP, and CAD is a yes/no outcome, so `b` is a log odds ratio: use `exp()` to turn the estimate and its CI into an odds ratio. The methods are:
+
 - **IVW (inverse-variance weighted):** Main estimate (assumes no directional pleiotropy)
-- **MR-Egger:** Allows for pleiotropy; the intercept tests for it
+- **MR-Egger:** Allows for pleiotropy; `mr_pleiotropy_test()` tests whether its intercept differs from zero
 - **Weighted median:** Consistent estimate if >50% of instruments are valid
-- **MR-PRESSO:** Detects and corrects for outlier pleiotropy
+- **MR-PRESSO:** Detects and corrects for outlier pleiotropy; run with `run_mr_presso()`, not with `mr()`
 
 ### Sensitivity Analysis: Pleiotropy
 
@@ -317,9 +329,9 @@ The output reports:
 ```{r pleiotropy-sim}
 # Simulated scatter plot: SNP effects on exposure vs outcome
 set.seed(42)
-n_snps  <- 20
-beta_x  <- rnorm(n_snps, 0.05, 0.02)        # SNP-LDL effects
-beta_y  <- 0.3 * beta_x + rnorm(n_snps, 0, 0.008)  # SNP-outcome (no pleiotropy)
+n_snps  <- 50
+beta_x  <- runif(n_snps, 0.02, 0.10)        # SNP-LDL effects (all positive)
+beta_y  <- 0.3 * beta_x + rnorm(n_snps, 0, 0.005)  # SNP-outcome (no pleiotropy)
 
 tibble(beta_x, beta_y) %>%
   ggplot(aes(x = beta_x, y = beta_y)) +
@@ -330,14 +342,18 @@ tibble(beta_x, beta_y) %>%
        x = "SNP--Exposure (LDL) effect",
        y = "SNP--Outcome (ALT) effect") +
   theme_bw()
+
+# The red line: intercept (tests for pleiotropy) and slope (causal effect)
+tidy(lm(beta_y ~ beta_x), conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
 ```
 
 ::: {.callout-tip}
 ### Run It Yourself
 
-The plot shows 20 points (one per simulated SNP), with SNP-exposure effects (`beta_x`) on the x-axis and SNP-outcome effects (`beta_y`) on the y-axis. The points trend upward from bottom-left to top-right, and the fitted regression line (red) passes close to the origin - near `beta_x = 0`, the fitted `beta_y` is close to 0.
+The plot shows 50 points (one per simulated SNP), with SNP-exposure effects (`beta_x`) on the x-axis and SNP-outcome effects (`beta_y`) on the y-axis. The points trend upward from bottom-left to top-right. The table gives the fitted red line: slope ≈ 0.298 (95% CI 0.240 to 0.356) and intercept ≈ −0.0001 (95% CI −0.0043 to 0.0041, p = 0.95).
 
-This is what an MR-Egger plot looks like when there is **no directional pleiotropy**: the line's slope (≈0.3, matching how `beta_y` was simulated from `beta_x`) represents the causal effect estimate, and an intercept close to zero means the SNPs' effects on the outcome are well explained by their effects on the exposure alone - none of them appear to have a "shortcut" direct effect on the outcome. Compare this to Exercise 2, where a SNP with a genuine direct effect on the outcome (horizontal pleiotropy) biases the corresponding estimate.
+This is what an MR-Egger plot looks like when there is **no directional pleiotropy**. The slope estimates the causal effect, and it is close to the true value of 0.3 used in the simulation. The intercept is the average effect of the SNPs on the outcome that does *not* go through the exposure. Here it is close to zero, with a CI that includes zero, so there is no sign of directional pleiotropy. A non-significant intercept does not prove its absence, though: with few SNPs this test has low power. (A real MR-Egger analysis also weights each SNP by its precision. Here all SNPs have the same precision, so the unweighted line gives the same estimate.) Compare this to Exercise 2, where a SNP with a genuine direct effect on the outcome (horizontal pleiotropy) biases the corresponding estimate.
 :::
 
 ::: {.callout-note}
@@ -349,7 +365,7 @@ This is what an MR-Egger plot looks like when there is **no directional pleiotro
 
 **FinnGen:** European biobank GWAS summary data at finngen.fi.
 
-**PhenoScanner:** Query SNP associations across thousands of traits at phenoscanner.medschl.cam.ac.uk.
+**GWAS Catalog:** Look up which traits a SNP has been associated with at [ebi.ac.uk/gwas](https://www.ebi.ac.uk/gwas/). Useful for spotting possible pleiotropy.
 :::
 
 
@@ -402,6 +418,7 @@ f    <- summary(fit1)$fstatistic["value"]
 cat("F-statistic:", round(f, 1), "--- strong if > 10\n")
 
 # Weak instrument
+set.seed(2)
 G_weak  <- rbinom(nrow(sim), 2, 0.05)
 LDL_alt <- 0.1 * G_weak + 0.4 * sim$BMI + rnorm(nrow(sim), 0, 1.5)
 fit_weak <- lm(LDL_alt ~ G_weak)
@@ -412,10 +429,10 @@ You should see:
 
 ```
 F-statistic: 291.3 --- strong if > 10
-Weak instrument F: 0.2
+Weak instrument F: 1.2
 ```
 
-The original instrument is comfortably strong (F = 291.3 ≫ 10). The weak instrument - constructed with a much rarer effect allele (allele frequency 0.05 instead of 0.3) and a smaller per-allele effect (0.1 instead of 0.8) - has an F-statistic of just 0.2, far below the threshold. With an instrument this weak, the Wald ratio's denominator ($\hat{\beta}_{ZX}$) is estimated so imprecisely that the resulting MR estimate would be highly unstable, with a huge standard error, and in one-sample MR would be biased toward the (confounded) OLS estimate.
+The original instrument is comfortably strong (F = 291.3 ≫ 10). The weak instrument - constructed with a much rarer effect allele (allele frequency 0.05 instead of 0.3) and a smaller per-allele effect (0.1 instead of 0.8) - has an F-statistic of just 1.2, far below the threshold. With an instrument this weak, the Wald ratio's denominator ($\hat{\beta}_{ZX}$) is estimated so imprecisely that the resulting MR estimate would be highly unstable, with a huge standard error, and in one-sample MR would be biased toward the (confounded) OLS estimate.
 :::
 
 ### Exercise 2 (Semi-guided): Horizontal Pleiotropy Check
@@ -432,6 +449,7 @@ Extend the simulation to add horizontal pleiotropy: the SNP also directly affect
 ### Exercise 2: Solution
 
 ```{r}
+set.seed(4)
 ALT_p <- 0.3 * sim$LDL + 0.5 * sim$BMI + 0.4 * sim$G + rnorm(nrow(sim), 0, 2)
 
 # SNP-outcome (includes direct path)
@@ -447,10 +465,10 @@ You should see:
 
 ```
 True causal effect: 0.3
-Wald ratio with pleiotropy: 0.773
+Wald ratio with pleiotropy: 0.764
 ```
 
-Adding a direct SNP-to-ALT effect of 0.4 (independent of LDL) more than doubles the MR estimate, from a true effect of 0.3 to an apparent 0.773. This is **horizontal pleiotropy**: the exclusion restriction is violated because the SNP affects the outcome through a pathway other than the exposure (LDL). The Wald ratio attributes the *entire* SNP-outcome association to the SNP-LDL pathway, so the direct effect gets folded into the causal estimate as bias.
+Adding a direct SNP-to-ALT effect of 0.4 (independent of LDL) more than doubles the MR estimate, from a true effect of 0.3 to an apparent 0.764. This is **horizontal pleiotropy**: the exclusion restriction is violated because the SNP affects the outcome through a pathway other than the exposure (LDL). The Wald ratio attributes the *entire* SNP-outcome association to the SNP-LDL pathway, so the direct effect gets folded into the causal estimate as bias.
 
 In a real MR study, you would not know the true effect or the size of any direct pathway. This is exactly why sensitivity analyses such as MR-Egger (which can detect a non-zero intercept, as in Comprehension Check Q3) and the weighted median are essential: they provide a way to detect and partially correct for this kind of bias when it cannot be ruled out by design. Note that both need *many* independent SNPs. With a single instrument, as here, pleiotropy cannot be detected from the data at all, and only biological knowledge of the variant can argue against it.
 :::

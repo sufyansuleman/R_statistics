@@ -717,7 +717,7 @@ Tip
 </div>
 </div>
 </div>
-<p>The <code>survival::pbc</code> dataset contains data from a clinical trial of 418 patients with primary biliary cirrhosis (PBC), a chronic liver disease. We will use it to estimate key population quantities.</p>
+<p>The <code>survival::pbc</code> dataset contains data on 418 patients with primary biliary cirrhosis (PBC), a chronic liver disease: 312 who took part in a randomised trial and 106 who were eligible but were not randomised. We will use it to estimate key population quantities.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
@@ -847,7 +847,7 @@ mean of x
 </section>
 <section id="confidence-interval-for-a-proportion" class="level3" data-number="3.4.3">
 <h3 data-number="3.4.3" class="anchored" data-anchor-id="confidence-interval-for-a-proportion"><span class="header-section-number">3.4.3</span> Confidence interval for a proportion</h3>
-<p>What proportion of trial participants are female? Use <code>prop.test()</code>, which gives a Wilson score interval (with a continuity correction by default) rather than the simple Wald formula. The Wilson interval is more reliable than the Wald interval when the proportion is near 0 or 1 or the sample is small. (<code>binom.test()</code> gives the exact Clopper-Pearson interval, which is more conservative.)</p>
+<p>What proportion of the patients are female? Use <code>prop.test()</code>, which gives a Wilson score interval (with a continuity correction by default) rather than the simple Wald formula. The Wilson interval is more reliable than the Wald interval when the proportion is near 0 or 1 or the sample is small. (<code>binom.test()</code> gives the exact Clopper-Pearson interval, which is more conservative.)</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>n_female <span class="ot">&lt;-</span> <span class="fu">sum</span>(pbc<span class="sc">$</span>sex <span class="sc">==</span> <span class="st">"Female"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n_total  <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(pbc<span class="sc">$</span>sex))</span>

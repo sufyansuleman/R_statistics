@@ -272,6 +272,7 @@ fit_multi <- glm(died ~ log_bili + log_proto + albumin + stage,
 
 tidy(fit_multi, conf.int = TRUE, exponentiate = TRUE) %>%
   select(term, estimate, conf.low, conf.high, p.value) %>%
+  mutate(p.value = ifelse(p.value < 0.001, "<0.001", sprintf("%.3f", p.value))) %>%
   mutate(across(where(is.numeric), \(x) round(x, 3)))
 ```
 
@@ -314,8 +315,8 @@ roc_obj   <- roc(pbc$died, pred_prob, quiet = TRUE)
 
 cat("C-statistic:", round(auc(roc_obj), 3), "\n")
 
-ggroc(roc_obj, colour = "steelblue", linewidth = 1) +
-  geom_abline(intercept = 1, slope = 1, linetype = "dashed", colour = "grey60") +
+ggroc(roc_obj, legacy.axes = TRUE, colour = "steelblue", linewidth = 1) +
+  geom_abline(intercept = 0, slope = 1, linetype = "dashed", colour = "grey60") +
   labs(title = paste("ROC curve - AUC =", round(auc(roc_obj), 3)),
        x = "1 - Specificity", y = "Sensitivity") +
   theme_bw()

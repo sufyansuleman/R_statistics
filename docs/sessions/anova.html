@@ -946,7 +946,7 @@ This warning is displayed once per session.</code></pre>
 <span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="st">"Interaction plot: mean tooth length by dose and supplement"</span>,</span>
 <span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Error bars = ±1 SE; non-parallel lines suggest an interaction"</span>,</span>
 <span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x        =</span> <span class="st">"Dose (mg/day)"</span>,</span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y        =</span> <span class="st">"Mean tooth length (mm)"</span>,</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y        =</span> <span class="st">"Mean tooth length"</span>,</span>
 <span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour   =</span> <span class="st">"Supplement"</span></span>
 <span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1057,7 +1057,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. <code>TukeyHSD()</code> on a two-way model returns 19 rows of three kinds: 1 contrast for <code>supp</code>, 3 for <code>dose</code>, and 15 for the six <code>supp:dose</code> cells. The ten shown are the most significant. The largest effect is <code>dose 2-0.5</code> (estimate ≈ 15.5 mm, adj.p ≈ 4e-13): the dose effect dwarfs the supplement effect, consistent with <code>dose</code> having by far the largest F-statistic above.</p>
+<p>Run the chunk above. <code>TukeyHSD()</code> on a two-way model returns 19 rows of three kinds: 1 contrast for <code>supp</code>, 3 for <code>dose</code>, and 15 for the six <code>supp:dose</code> cells. The ten shown are the most significant. The largest effect is <code>dose 2-0.5</code> (estimate ≈ 15.5, adj.p ≈ 4e-13): the dose effect dwarfs the supplement effect, consistent with <code>dose</code> having by far the largest F-statistic above.</p>
 <p>Be careful, though. The <code>supp</code> and <code>dose</code> rows are <em>main-effect</em> contrasts, averaged over the other factor. We have just said those cannot be interpreted on their own when the interaction is significant. For the question this design is really asking, use the <code>supp:dose</code> rows instead, or compute <em>simple effects</em> (e.g., the supplement difference within each dose) with the <code>emmeans</code> package: <code>emmeans::emmeans(fit2, pairwise ~ supp | dose)</code>.</p>
 </div>
 </div>
@@ -1085,7 +1085,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p><strong>Running multiple t-tests instead of ANOVA</strong></p>
 <p>With four groups and six pairwise t-tests at α = 0.05, the chance of at least one false positive, when no group truly differs, is roughly 20–26%. (26% is the figure if the tests were independent. Pairwise tests that share groups are correlated, so the exact value is somewhat lower.) This is not a minor concern. Tukey’s HSD keeps the family-wise error rate for all pairwise comparisons at 5%.</p>
 <p><strong>Ignoring a significant interaction in two-way ANOVA</strong></p>
-<p>If <code>supp:dose</code> is significant, reporting only the main effects is wrong. “Orange juice increases tooth length by 3.7 mm on average” is misleading if orange juice is only better at low doses. Always check the interaction term and plot the group means before summarising the results.</p>
+<p>If <code>supp:dose</code> is significant, reporting only the main effects is wrong. “Orange juice increases tooth length by 3.7 on average” is misleading if orange juice is only better at low doses. Always check the interaction term and plot the group means before summarising the results.</p>
 <p><strong>Claiming “all groups differ” after a significant ANOVA</strong></p>
 <p>A significant F-test means <em>at least one</em> pair differs. The post-hoc test identifies which ones. Stage 1 vs Stage 4 may differ significantly while Stage 1 vs Stage 2 may not.</p>
 <p><strong>Using ANOVA with very small, non-normal groups</strong></p>

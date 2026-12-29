@@ -716,7 +716,7 @@ Tip
 </div>
 </div>
 </div>
-<p>We use the <code>survival::pbc</code> dataset (418 patients, primary biliary cholangitis trial).</p>
+<p>We use the <code>survival::pbc</code> dataset (primary biliary cholangitis: 312 patients randomised in a trial, plus 106 who were eligible but not randomised).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pbc, <span class="at">package =</span> <span class="st">"survival"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -751,23 +751,23 @@ Tip
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_p</span>() <span class="sc">%&gt;%</span></span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="dnyrjcrkmg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#dnyrjcrkmg table {
+<div id="qfpalgamxr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#qfpalgamxr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#dnyrjcrkmg thead, #dnyrjcrkmg tbody, #dnyrjcrkmg tfoot, #dnyrjcrkmg tr, #dnyrjcrkmg td, #dnyrjcrkmg th {
+#qfpalgamxr thead, #qfpalgamxr tbody, #qfpalgamxr tfoot, #qfpalgamxr tr, #qfpalgamxr td, #qfpalgamxr th {
   border-style: none;
 }
 
-#dnyrjcrkmg p {
+#qfpalgamxr p {
   margin: 0;
   padding: 0;
 }
 
-#dnyrjcrkmg .gt_table {
+#qfpalgamxr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -793,12 +793,12 @@ Tip
   border-left-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_caption {
+#qfpalgamxr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#dnyrjcrkmg .gt_title {
+#qfpalgamxr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -810,7 +810,7 @@ Tip
   border-bottom-width: 0;
 }
 
-#dnyrjcrkmg .gt_subtitle {
+#qfpalgamxr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -822,7 +822,7 @@ Tip
   border-top-width: 0;
 }
 
-#dnyrjcrkmg .gt_heading {
+#qfpalgamxr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -834,13 +834,13 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_bottom_border {
+#qfpalgamxr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_col_headings {
+#qfpalgamxr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -855,7 +855,7 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_col_heading {
+#qfpalgamxr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -875,7 +875,7 @@ Tip
   overflow-x: hidden;
 }
 
-#dnyrjcrkmg .gt_column_spanner_outer {
+#qfpalgamxr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -887,15 +887,15 @@ Tip
   padding-right: 4px;
 }
 
-#dnyrjcrkmg .gt_column_spanner_outer:first-child {
+#qfpalgamxr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#dnyrjcrkmg .gt_column_spanner_outer:last-child {
+#qfpalgamxr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#dnyrjcrkmg .gt_column_spanner {
+#qfpalgamxr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -907,11 +907,11 @@ Tip
   width: 100%;
 }
 
-#dnyrjcrkmg .gt_spanner_row {
+#qfpalgamxr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#dnyrjcrkmg .gt_group_heading {
+#qfpalgamxr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -937,7 +937,7 @@ Tip
   text-align: left;
 }
 
-#dnyrjcrkmg .gt_empty_group_heading {
+#qfpalgamxr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -952,15 +952,15 @@ Tip
   vertical-align: middle;
 }
 
-#dnyrjcrkmg .gt_from_md > :first-child {
+#qfpalgamxr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#dnyrjcrkmg .gt_from_md > :last-child {
+#qfpalgamxr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#dnyrjcrkmg .gt_row {
+#qfpalgamxr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -979,7 +979,7 @@ Tip
   overflow-x: hidden;
 }
 
-#dnyrjcrkmg .gt_stub {
+#qfpalgamxr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -992,7 +992,7 @@ Tip
   padding-right: 5px;
 }
 
-#dnyrjcrkmg .gt_stub_row_group {
+#qfpalgamxr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1006,15 +1006,15 @@ Tip
   vertical-align: top;
 }
 
-#dnyrjcrkmg .gt_row_group_first td {
+#qfpalgamxr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#dnyrjcrkmg .gt_row_group_first th {
+#qfpalgamxr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#dnyrjcrkmg .gt_summary_row {
+#qfpalgamxr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1024,16 +1024,16 @@ Tip
   padding-right: 5px;
 }
 
-#dnyrjcrkmg .gt_first_summary_row {
+#qfpalgamxr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_first_summary_row.thick {
+#qfpalgamxr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#dnyrjcrkmg .gt_last_summary_row {
+#qfpalgamxr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1043,7 +1043,7 @@ Tip
   border-bottom-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_grand_summary_row {
+#qfpalgamxr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1053,7 +1053,7 @@ Tip
   padding-right: 5px;
 }
 
-#dnyrjcrkmg .gt_first_grand_summary_row {
+#qfpalgamxr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1063,7 +1063,7 @@ Tip
   border-top-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_last_grand_summary_row_top {
+#qfpalgamxr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1073,11 +1073,11 @@ Tip
   border-bottom-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_striped {
+#qfpalgamxr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#dnyrjcrkmg .gt_table_body {
+#qfpalgamxr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1086,7 +1086,7 @@ Tip
   border-bottom-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_footnotes {
+#qfpalgamxr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1100,7 +1100,7 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_footnote {
+#qfpalgamxr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1109,7 +1109,7 @@ Tip
   padding-right: 5px;
 }
 
-#dnyrjcrkmg .gt_sourcenotes {
+#qfpalgamxr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1123,7 +1123,7 @@ Tip
   border-right-color: #D3D3D3;
 }
 
-#dnyrjcrkmg .gt_sourcenote {
+#qfpalgamxr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1131,72 +1131,72 @@ Tip
   padding-right: 5px;
 }
 
-#dnyrjcrkmg .gt_left {
+#qfpalgamxr .gt_left {
   text-align: left;
 }
 
-#dnyrjcrkmg .gt_center {
+#qfpalgamxr .gt_center {
   text-align: center;
 }
 
-#dnyrjcrkmg .gt_right {
+#qfpalgamxr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#dnyrjcrkmg .gt_font_normal {
+#qfpalgamxr .gt_font_normal {
   font-weight: normal;
 }
 
-#dnyrjcrkmg .gt_font_bold {
+#qfpalgamxr .gt_font_bold {
   font-weight: bold;
 }
 
-#dnyrjcrkmg .gt_font_italic {
+#qfpalgamxr .gt_font_italic {
   font-style: italic;
 }
 
-#dnyrjcrkmg .gt_super {
+#qfpalgamxr .gt_super {
   font-size: 65%;
 }
 
-#dnyrjcrkmg .gt_footnote_marks {
+#qfpalgamxr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#dnyrjcrkmg .gt_asterisk {
+#qfpalgamxr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#dnyrjcrkmg .gt_indent_1 {
+#qfpalgamxr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#dnyrjcrkmg .gt_indent_2 {
+#qfpalgamxr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#dnyrjcrkmg .gt_indent_3 {
+#qfpalgamxr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#dnyrjcrkmg .gt_indent_4 {
+#qfpalgamxr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#dnyrjcrkmg .gt_indent_5 {
+#qfpalgamxr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#dnyrjcrkmg .katex-display {
+#qfpalgamxr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#dnyrjcrkmg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#qfpalgamxr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1362,7 +1362,7 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </tr>
 </tbody>
 </table>
-<p>Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is <strong>age</strong> (p = 0.020): the D-penicillamine group is on average about 2 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A 2-year age difference is also small in absolute terms.</p>
+<p>Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is <strong>age</strong> (p = 0.020): the D-penicillamine group is on average about 2.8 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A difference of 2.8 years is also modest compared with the spread of ages within each group.</p>
 <p>This is <strong>not</strong> evidence that randomisation failed. It is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance. Equally, the other non-significant p-values do not <em>prove</em> that the arms are balanced. Because every baseline difference in a randomised trial is due to chance by design, the CONSORT guideline advises against significance tests in a trial’s Table 1. We show p-values here only to make this point. In a trial report you would present the descriptive columns alone.</p>
 <p>The right question is whether an imbalance is large and on a variable that strongly predicts the outcome, not whether its p-value is below 0.05. Age is strongly prognostic in PBC, so it belongs in the adjusted model below. It would belong there even if the arms had been perfectly balanced on age. Covariates for adjustment should be chosen in advance for their prognostic value, not because a baseline test happened to flag them.</p>
 </div>
@@ -1525,7 +1525,7 @@ N = 154<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </tr>
 </tbody>
 </table>
-<p>The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, <code>age</code> itself is a highly significant predictor of death (OR = 1.05 per year, p &lt; 0.001), as is <code>bili</code> (OR = 1.40 per unit, p &lt; 0.001). Notice the familiar near-miss pattern for <code>factor(stage)4</code> (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session’s Cox model, and for the same reason: relatively few patients reach Stage 4 with an event recorded, so the estimate is imprecise (wide CI from 1.28 to 148) even though the point estimate suggests a large effect.</p>
+<p>The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, <code>age</code> itself is a highly significant predictor of death (OR = 1.05 per year, p &lt; 0.001), as is <code>bili</code> (OR = 1.40 per unit, p &lt; 0.001). Notice the familiar near-miss pattern for <code>factor(stage)4</code> (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session’s Cox model, and for the same reason: the <em>reference group</em> is tiny. Stage 1 has only 16 patients and 1 death, while Stage 4 has 109 patients and 65 deaths. Every stage is compared with Stage 1, so every stage estimate is imprecise (for Stage 4, a CI from 1.28 to 148) even though the point estimate suggests a large effect.</p>
 </div>
 </div>
 <p>Compare the treatment odds ratio before and after adjustment. In a randomised trial, adjustment is not needed to remove confounding, because randomisation already handles that. Its value is statistical efficiency: adjusting for strongly prognostic covariates increases power. How that shows up depends on the effect measure. For a mean difference in a linear model, adjustment shrinks the standard error. For an <strong>odds ratio</strong> it works differently. The odds ratio is <em>non-collapsible</em>, so adding prognostic covariates moves the estimate away from 1 even when there is no confounding at all. The adjusted (conditional) OR is a different quantity from the unadjusted (marginal) OR, and its confidence interval is often a little <em>wider</em>, even though the test of treatment gains power. Part of the shift from 0.913 to 0.819 is this non-collapsibility, not a correction for imbalance.</p>
@@ -1696,7 +1696,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong><code>survival::pbc</code>:</strong> An RCT in primary biliary cholangitis: 418 patients, 17 variables, continuous follow-up. Ideal for survival analysis and clinical regression.</p>
+<p><strong><code>survival::pbc</code>:</strong> An RCT in primary biliary cholangitis: 312 randomised patients plus 106 who were not randomised, 20 columns, continuous follow-up. Ideal for survival analysis and clinical regression.</p>
 <p><strong><code>MASS::birthwt</code>:</strong> Birth weight data with maternal risk factors (smoking, hypertension, race). Good for logistic regression teaching.</p>
 <p><strong>NHANES:</strong> US population health survey, accessible via the <code>nhanesA</code> package. A rich observational dataset for confounding and epidemiology examples.</p>
 <p><strong>Epidemiological methods textbooks:</strong> Often provide study datasets. <span class="citation" data-cites="Rothman-2012">Rothman (<a href="#ref-Rothman-2012" role="doc-biblioref">2012</a>)</span> includes examples from case-control and cohort designs.</p>

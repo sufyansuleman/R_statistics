@@ -450,7 +450,7 @@ $1 - 0.95^{20} \approx 64\%$ (if the tests are independent). This is the
 multiple testing problem.
 
 ```{r multiple-testing}
-set.seed(2024)
+set.seed(2025)
 
 # Simulate 20 p-values where the null is true for every test
 p_values <- runif(20, min = 0, max = 1)
@@ -470,12 +470,12 @@ sum(p_bh < 0.05)
 ::: {.callout-tip}
 ### Run It Yourself
 
-Run the chunk above with `set.seed(2024)`. All three lines should print
-`0`: none of the 20 raw p-values are below 0.05, and so none survive
-Bonferroni or BH correction either. Every one of these 20 tests is
-testing a true null, so this is a "good" outcome, but it is partly
-luck: on average you'd expect about $20 \times 0.05 = 1$ false positive
-among the raw p-values. Try removing `set.seed(2024)` and re-running a
+Run the chunk above with `set.seed(2025)`. The three lines should print
+`1`, `0` and `0`: one of the 20 raw p-values is below 0.05 (it is 0.024),
+but it does not survive Bonferroni or BH correction. Every one of these
+20 tests is testing a true null, so that one "significant" result is a
+false positive. It is also what you should expect on average:
+$20 \times 0.05 = 1$. Try removing `set.seed(2025)` and re-running a
 few times. How often do you see 1 or more raw p-values below 0.05?
 :::
 

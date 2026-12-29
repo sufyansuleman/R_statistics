@@ -116,7 +116,7 @@ Every R help page has the same structure:
 Error in plot(my_data) : object 'my_data' not found
 ```
 
-**Cause:** The object does not exist in your environment. You may have forgotten to run the line that creates it, or you misspelled the name. R is case-sensitive: `mydata` - `MyData`.
+**Cause:** The object does not exist in your environment. You may have forgotten to run the line that creates it, or you misspelled the name. R is case-sensitive: `mydata` and `MyData` are two different names.
 
 **Fix:** Check `ls()` to list all objects in your environment. Re-run the code that creates the object.
 
@@ -324,11 +324,11 @@ These questions revisit the error and warning patterns from earlier in the sessi
 
 ::: {.callout-note collapse="true"}
 ### Answers
-1. (a) The column `y` does not exist in `mydata`: check column names with `names(mydata)`. A common cause is a typo or capitalisation mismatch (R is case-sensitive: `Y` ≠ `y`). (b) The object `mydata` itself does not exist in the environment; run `ls()` to check, and re-run the code that creates `mydata`.
+1. (a) The column `y` does not exist in `mydata`: check column names with `names(mydata)`. A common cause is a typo or capitalisation mismatch (R is case-sensitive: `Y` ≠ `y`). (b) `mydata` is not the version you think it is: for example, the step that creates or renames `y` was not run, or a later step dropped the column. Re-run the script from the top. (If `mydata` itself were missing, the message would name it instead: `object 'mydata' not found`.)
 2. An **error** stops execution and produces no output; you must fix it before R will continue. A **warning** means R completed the computation but flagged something potentially problematic. Warnings you should not ignore include: fitted probabilities of 0 or 1 in logistic regression (complete separation); NAs introduced by coercion (unexpected missing data); rank-deficient fits (collinearity in regression). A warning you can usually ignore: `package 'X' was built under R version Y.Z`: just means the package was built with a slightly different R version.
 3. Two approaches: (1) `help.search("survival")` or `??survival` searches all help pages for the keyword; (2) Look at the **CRAN Task View for Survival Analysis** at [https://cran.r-project.org/web/views/Survival.html](https://cran.r-project.org/web/views/Survival.html): this lists all packages and key functions for survival analysis. The `survival` package and its `Surv()`, `survfit()`, `coxph()` functions are the standard starting point.
-4. The model was trained on data where a factor had certain levels (e.g., `race`: "White", "Black"), but the new data contains a level not seen during training (e.g., "Other"). R cannot encode this new level. Fix: ensure all factor levels in new data are present in the training data; use `levels(new_data$race) <- levels(training_data$race)` or use consistent factor encoding before splitting into train/test sets.
-5. Yes, be concerned. 152 missing values could mean: (a) a column has systematic missingness: check `colSums(is.na(df))` to identify which variable; (b) the missing data is not missing at random (MCAR); if missingness is related to the outcome or exposure, complete-case analysis will be biased. Steps: identify which variables have missing data, check whether missingness is associated with the outcome, and consider whether imputation is needed (see @sec-imputation).
+4. The model was trained on data where a factor had certain levels (e.g., `race`: "White", "Black"), but the new data contains a level not seen during training (e.g., "Other"). R cannot encode this new level. The model has no coefficient for that level, so it cannot predict for those rows. Fix: first check for typos and spelling differences. If the level is genuinely new, either refit the model on data that include it, or group rare levels together *before* fitting. To get predictions for the remaining rows, use `new_data$race <- factor(new_data$race, levels = levels(training_data$race))`, which turns unseen levels into `NA`. Never use `levels(new_data$race) <- levels(training_data$race)`: it renames the levels by position and can silently turn "Other" into "Black".
+5. Yes, be concerned. 152 missing values could mean: (a) a column has systematic missingness: check `colSums(is.na(df))` to identify which variable; (b) the data are not missing completely at random (MCAR): if missingness is related to the outcome or exposure, a complete-case analysis can be biased. Steps: identify which variables have missing data, check whether missingness is associated with the outcome, and consider whether imputation is needed (see @sec-imputation).
 :::
 
 ## Common Pitfalls When Getting Help

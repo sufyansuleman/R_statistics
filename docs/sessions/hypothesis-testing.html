@@ -946,7 +946,7 @@ mean in group D-penicillamine         mean in group Placebo
 <p>When you run many tests at once, the p &lt; 0.05 threshold becomes dangerous. If you test 20 genes and none are truly differentially expressed, you still expect <span class="math inline">\(20 \times 0.05 = 1\)</span> false positive by chance alone. This is not a statistical quirk; it is a direct consequence of the definition of <span class="math inline">\(\alpha\)</span>.</p>
 <p>Imagine you are testing 20 different drugs against placebo. All 20 are inert sugar pills. If you declare victory whenever p &lt; 0.05, you would on average find one “effective” drug per batch of 20 comparisons just by luck. The chance of at least one false positive is <span class="math inline">\(1 - 0.95^{20} \approx 64\%\)</span> (if the tests are independent). This is the multiple testing problem.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate 20 p-values where the null is true for every test</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">20</span>, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">1</span>)</span>
@@ -954,7 +954,7 @@ mean in group D-penicillamine         mean in group Placebo
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># How many look "significant" by chance?</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_values <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0</code></pre>
+<pre><code>[1] 1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bonferroni: divide alpha by the number of tests</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>p_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(p_values, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
@@ -979,7 +979,7 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above with <code>set.seed(2024)</code>. All three lines should print <code>0</code>: none of the 20 raw p-values are below 0.05, and so none survive Bonferroni or BH correction either. Every one of these 20 tests is testing a true null, so this is a “good” outcome, but it is partly luck: on average you’d expect about <span class="math inline">\(20 \times 0.05 = 1\)</span> false positive among the raw p-values. Try removing <code>set.seed(2024)</code> and re-running a few times. How often do you see 1 or more raw p-values below 0.05?</p>
+<p>Run the chunk above with <code>set.seed(2025)</code>. The three lines should print <code>1</code>, <code>0</code> and <code>0</code>: one of the 20 raw p-values is below 0.05 (it is 0.024), but it does not survive Bonferroni or BH correction. Every one of these 20 tests is testing a true null, so that one “significant” result is a false positive. It is also what you should expect on average: <span class="math inline">\(20 \times 0.05 = 1\)</span>. Try removing <code>set.seed(2025)</code> and re-running a few times. How often do you see 1 or more raw p-values below 0.05?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">

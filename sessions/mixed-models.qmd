@@ -184,7 +184,7 @@ tidy(fit_ri, conf.int = TRUE) %>%
 **Reading the output:**
 
 - **Fixed effects:** `day` is the population-average weight gain per day. `diet2`, `diet3`, `diet4` are mean weight differences versus Diet 1.
-- **Random effects:** `sd__(Intercept)` is the SD of starting weights across chicks; `sd__Observation` is the residual SD.
+- **Random effects:** `sd__(Intercept)` is the SD of the chick-level shifts: how far each chick's whole growth line sits above or below the average line. In this model the shift is the same at every age; `sd__Observation` is the residual SD.
 
 ::: {.callout-tip}
 ### Run It Yourself
@@ -282,8 +282,7 @@ mouse_data <- tibble(
 #| eval: true
 
 fit_naive  <- lm(weight_g ~ treatment, data = mouse_data)
-fit_litter <- lmer(weight_g ~ treatment + (1 | litter), data = mouse_data,
-                   REML = FALSE)
+fit_litter <- lmer(weight_g ~ treatment + (1 | litter), data = mouse_data)  # REML (default)
 
 bind_rows(
   broom::tidy(fit_naive, conf.int = TRUE) %>%
@@ -299,12 +298,13 @@ bind_rows(
 ::: {.callout-tip}
 ### Run It Yourself
 
-Run the chunk above. Both rows show the **same point estimate** (4.35g), but very different intervals: the OLS row gives 95% CI 3.32--5.39 (p = 2.85e-12), while the mixed-model row gives 95% CI 2.44--6.27 with `p.value = NA`.
+Run the chunk above. Both rows show the **same point estimate** (4.35g), but very different intervals: the OLS row gives 95% CI 3.32--5.39 (p = 2.85e-12), while the mixed-model row gives 95% CI 2.30--6.41 with `p.value = NA`.
 
-Two things to notice:
+Three things to notice:
 
-1. **The CI is nearly twice as wide for the mixed model** (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.27 − 2.44 = 3.83). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.
+1. **The CI is about twice as wide for the mixed model** (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.41 − 2.30 = 4.12). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.
 2. **Why is `p.value` `NA` for the mixed model?** By default, `lme4::lmer()` does not report p-values for fixed effects, because the correct denominator degrees of freedom for the t-statistic is not straightforward to determine. If you need a p-value, use `lmerTest::lmer()` (which adds Satterthwaite-approximated degrees of freedom) or compute a likelihood ratio test as in Example 1.
+3. **Even this CI is slightly too narrow.** It uses the normal distribution, which is optimistic with only 15 litters. A t-distribution with 13 degrees of freedom (15 litters minus 2 groups) gives 2.08 to 6.62: exactly what an equal-variance t-test on the 15 litter means gives. For the same reason we fit this model with **REML**. Maximum likelihood (`REML = FALSE`) underestimates the between-litter variance when there are few litters, and would give a CI of 2.44 to 6.27. Use ML only to compare models with different fixed effects.
 :::
 
 ```{r litter-plot}
@@ -325,7 +325,7 @@ mouse_data %>%
 ::: {.callout-tip}
 ### Run It Yourself
 
-Run the chunk above. You should see a jittered scatter plot with two groups (Control, HFD) on the x-axis, each point coloured by its litter of origin. HFD mice are clearly heavier overall, but within each treatment group you can also see clustering by colour---some litters (e.g., the greens, litters 5--7) sit consistently near the top of the HFD group, while others (e.g., litter 4, olive) sit near the bottom of Control. This visual clustering is exactly what the random intercept in `fit_litter` is modelling.
+Run the chunk above. You should see a jittered scatter plot with two groups (Control, HFD) on the x-axis, each point coloured by its litter of origin. HFD mice are clearly heavier overall, but within each treatment group you can also see clustering by colour---some litters (e.g., litters 5, 7 and 8) sit mostly near the top of the HFD group, while others sit near the bottom of their group (litter 12 in HFD, litter 4 in Control). This visual clustering is exactly what the random intercept in `fit_litter` is modelling.
 :::
 
 ### Extracting Random Effects
@@ -342,7 +342,7 @@ ranef(fit_litter)$litter %>%
 ::: {.callout-tip}
 ### Run It Yourself
 
-Run the chunk above. You should see 15 rows, one per litter, sorted by the size of their deviation from the grand mean. The largest deviations are litter 4 (-3.27), litter 15 (+2.50), litter 1 (+2.36), litter 12 (-2.28), and litter 2 (-2.27); the smallest is litter 10 (-0.15, essentially average).
+Run the chunk above. You should see 15 rows, one per litter, sorted by the size of their deviation from the grand mean. The largest deviations are litter 4 (-3.32), litter 15 (+2.54), litter 1 (+2.39), litter 12 (-2.31), and litter 2 (-2.30); the smallest is litter 10 (-0.15, essentially average).
 
 These numbers are on the same scale as `weight_g`: litter 4's pups are, on average, about 3.3g lighter than the population mean (after accounting for treatment), and litter 15's are about 2.5g heavier. With `litter_re` simulated as `rnorm(15, 0, 1.8)`, deviations of this magnitude are entirely expected---this is the random variation the model is designed to soak up.
 :::
@@ -448,7 +448,7 @@ ranef(ml1)$litter %>%
 
 Fitting `ml2` produces a convergence warning ("Model failed to converge: degenerate Hessian with 1 negative eigenvalue")---a direct illustration of the "Over-complex random effects structures" warning above. `AIC(ml1, ml2)` gives `ml1` AIC = 295.39 (4 parameters) versus `ml2` AIC = 297.92 (6 parameters): `ml2` is *worse* despite having 2 extra parameters to play with. The deeper reason: in this experiment, treatment was assigned to *whole litters*. Every mouse in a litter got the same treatment, so no litter contains both Control and HFD mice. A "treatment effect that varies by litter" therefore cannot be estimated at all. There is no within-litter treatment contrast to vary. A random slope only makes sense for a predictor that varies *within* the grouping unit (like `day` within chick in Example 1).
 
-`ranef(ml1)$litter` reproduces the same top deviations as `fit_litter` in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, ...)---as expected, since `ml1` and `fit_litter` are the same model. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.
+`ranef(ml1)$litter` shows the same litters at the top as `fit_litter` in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, ...). The values are slightly closer to zero because `ml1` is fitted with ML and `fit_litter` with REML. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.
 :::
 
 ### Exercise 3 (Open-ended)

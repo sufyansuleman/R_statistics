@@ -690,14 +690,14 @@ Tip
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Live-session idea: before showing the boxplot below, ask students to predict which delivery method will show higher tooth growth, and by roughly how much. Reveal the plot, then run the test. The plot makes a difference look obvious; the test result (p = 0.18) tells a more cautious story. That tension, a visually convincing plot paired with an inconclusive test, is the core lesson of this example and is worth dwelling on rather than rushing past.</p>
+<p>Live-session idea: before showing the boxplot below, ask students to predict which delivery method will show higher tooth growth, and by roughly how much. Many will expect orange juice to win. At this dose the two means are almost identical (p = 0.96). Then ask: “so have we shown that the delivery method makes no difference?” The 95% CI (−3.64 to 3.80) says no: it still allows a difference of almost 4 in either direction. That gap between “not significant” and “no difference” is the core lesson of this example and is worth dwelling on.</p>
 </div>
 </div>
 </div>
 <section id="two-sample-does-supplement-type-affect-tooth-growth" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="two-sample-does-supplement-type-affect-tooth-growth"><span class="header-section-number">5.4.1</span> Two-sample: does supplement type affect tooth growth?</h3>
-<p>The <code>ToothGrowth</code> dataset records the length of odontoblast cells in 60 guinea pigs given Vitamin C either as ascorbic acid (VC) or orange juice (OJ) at three doses. At 1 mg/day, does the delivery method change tooth-cell growth?</p>
-<p>Before running any test, look at the data. As you study the plot below, focus on one thing: does the confidence interval for the difference between groups cross zero? That is the whole story.</p>
+<p>The <code>ToothGrowth</code> dataset records the length of odontoblast cells in 60 guinea pigs given Vitamin C either as ascorbic acid (VC) or orange juice (OJ) at three doses. At the highest dose, 2 mg/day, does the delivery method change tooth-cell growth? (R’s help page does not state the unit of length, so we report the numbers without one.)</p>
+<p>Before running any test, look at the data. As you study the plot below, compare two things: how far apart the centres of the two groups are, and how widely the points spread within each group. The t-test weighs the first against the second.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> ToothGrowth <span class="sc">%&gt;%</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
@@ -707,17 +707,17 @@ Tip
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">dose =</span> <span class="fu">factor</span>(dose)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>tg_1mg <span class="ot">&lt;-</span> tg <span class="sc">%&gt;%</span> <span class="fu">filter</span>(dose <span class="sc">==</span> <span class="st">"1"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="ot">&lt;-</span> tg <span class="sc">%&gt;%</span> <span class="fu">filter</span>(dose <span class="sc">==</span> <span class="st">"2"</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>tg_1mg <span class="sc">%&gt;%</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="sc">%&gt;%</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> supp, <span class="at">y =</span> len, <span class="at">fill =</span> supp)) <span class="sc">+</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Tooth length by supplement type (1.0 mg/day)"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Tooth length by supplement type (2.0 mg/day)"</span>,</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Odontoblast length (mm)"</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Odontoblast length"</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -729,15 +729,15 @@ Tip
 </div>
 </div>
 </div>
-<p>Orange juice looks higher, but with only 10 animals per group the overlap is substantial. Let the test decide:</p>
+<p>The two groups are centred at about the same length, but the ascorbic acid values are much more spread out. Welch’s test does not assume equal spread, so it is the right choice here:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>res_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_1mg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>res_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_2mg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res_tg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 10
   estimate estimate1 estimate2 statistic p.value parameter conf.low conf.high
      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1    -5.93      16.8      22.7     -4.03 0.00104      15.4    -9.06     -2.80
+1   0.0800      26.1      26.1    0.0461   0.964      14.0    -3.64      3.80
 # ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
 </div>
 </div>
@@ -751,7 +751,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Execute the two chunks above. Your plot should show orange juice (OJ) somewhat higher than ascorbic acid (VC), with overlapping spread between the two groups. Your table should match: <code>t ≈ -1.41</code>, <code>p.value ≈ 0.18</code>, <code>conf.low ≈ -8.78</code>, <code>conf.high ≈ 1.78</code>. Before reading the table below, decide for yourself: based on the plot and these numbers, would you say the delivery method matters at this dose?</p>
+<p>Execute the two chunks above. Your plot should show orange juice (OJ) and ascorbic acid (VC) at a similar level, with a wider spread for ascorbic acid. Your table should match: <code>t ≈ 0.05</code>, <code>p.value ≈ 0.96</code>, <code>conf.low ≈ -3.64</code>, <code>conf.high ≈ 3.80</code>. Before reading the table below, decide for yourself: do these numbers show that the delivery method makes no difference at this dose?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -777,28 +777,28 @@ Tip
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>statistic (t = −1.41)</strong></td>
-<td>The means differ by 1.41 standard errors. Negative because VC &lt; OJ. Close to zero: the gap could easily be noise.</td>
+<td><strong>statistic (t = 0.05)</strong></td>
+<td>The means differ by only 0.05 standard errors: the signal is tiny compared with the noise. The sign is positive because the VC mean is (very slightly) above the OJ mean.</td>
 </tr>
 <tr class="even">
-<td><strong>parameter (df = 15.36)</strong></td>
-<td>Welch’s degrees of freedom. Not a whole number: this is expected and correct.</td>
+<td><strong>parameter (df = 14.04)</strong></td>
+<td>Welch’s degrees of freedom. Not a whole number: this is expected and correct. It is below the 18 that Student’s test would use because the two groups have unequal spread.</td>
 </tr>
 <tr class="odd">
-<td><strong>p.value (0.18)</strong></td>
-<td>If there were truly no difference, we would see a gap this large 18% of the time from chance alone. Not significant.</td>
+<td><strong>p.value (0.96)</strong></td>
+<td>If there were truly no difference, we would see a gap at least this large about 96% of the time. Not significant.</td>
 </tr>
 <tr class="even">
-<td><strong>conf.low / conf.high (−8.78 to 1.78)</strong></td>
-<td>The true difference could range from OJ being 8.78 mm better to VC being 1.78 mm better. The CI contains zero.</td>
+<td><strong>conf.low / conf.high (−3.64 to 3.80)</strong></td>
+<td>The data are compatible with OJ being up to 3.64 longer or VC being up to 3.80 longer. The CI contains zero, but it also contains differences that could matter.</td>
 </tr>
 <tr class="odd">
 <td><strong>estimate1 / estimate2</strong></td>
-<td>OJ mean = 22.70 mm; VC mean = 16.77 mm. The raw difference is 5.93 mm: always report this, not just p.</td>
+<td>VC mean = 26.14; OJ mean = 26.06. The raw difference is 0.08: always report this and its CI, not just p.</td>
 </tr>
 </tbody>
 </table>
-<p>The difference is not significant at 1 mg/day. At 0.5 mg/day it is: try it in Exercise 1.</p>
+<p>The difference is not significant at 2 mg/day. This is <strong>not</strong> proof that the delivery method has no effect at this dose. With 10 animals per group, the CI is too wide to rule out a difference of 3 or more. At the lowest dose the picture is different: try it in Exercise 1.</p>
 </div>
 </div>
 </section>
@@ -1033,12 +1033,12 @@ Tip
 <li><strong>Outliers</strong>: one or two points far off the line</li>
 </ul>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tg_1mg <span class="sc">%&gt;%</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="sc">%&gt;%</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">sample =</span> len)) <span class="sc">+</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>supp) <span class="sc">+</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"QQ-plot: tooth length by supplement (1.0 mg/day)"</span>) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"QQ-plot: tooth length by supplement (2.0 mg/day)"</span>) <span class="sc">+</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -1115,11 +1115,11 @@ Tip
 <section id="exercise-1-guided-two-sample-test-at-a-different-dose" class="level3" data-number="5.8.1">
 <h3 data-number="5.8.1" class="anchored" data-anchor-id="exercise-1-guided-two-sample-test-at-a-different-dose"><span class="header-section-number">5.8.1</span> Exercise 1 (Guided): Two-Sample Test at a Different Dose</h3>
 <p><em>Estimated time: ~15 minutes</em></p>
-<p>Using <code>ToothGrowth</code>, test whether tooth length differs by supplement type at the <strong>0.5 mg/day</strong> dose (where the difference looks larger than at 1 mg/day).</p>
+<p>Using <code>ToothGrowth</code>, test whether tooth length differs by supplement type at the <strong>0.5 mg/day</strong> dose (the lowest dose in the experiment).</p>
 <ol type="1">
 <li>Filter to dose = 0.5, plot, then run a Welch’s two-sample t-test.</li>
 <li>Report the result: t-statistic, df, p-value, 95% CI, and group means.</li>
-<li>How does the conclusion change compared to the 1 mg/day result?</li>
+<li>How does the conclusion change compared to the 2 mg/day result?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
@@ -1142,7 +1142,7 @@ Tip
 <span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Tooth length by supplement (0.5 mg/day)"</span>,</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Odontoblast length (mm)"</span>) <span class="sc">+</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Odontoblast length"</span>) <span class="sc">+</span></span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
@@ -1160,8 +1160,8 @@ Tip
 # ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
 </div>
 </div>
-<p>At 0.5 mg/day the difference is statistically significant and the CI excludes zero.</p>
-<p>Be careful with the next step. It is tempting to conclude “delivery method matters at 0.5 mg/day but not at 1 mg/day”. But <em>the difference between “significant” and “not significant” is not itself statistically significant</em>. Compare the two CIs: they overlap heavily, so these two tests alone do not show that the supplement effect differs between doses. To answer that question you need a formal test of the supplement × dose <strong>interaction</strong> (two-way ANOVA; see <a href="../sessions/anova.html">ANOVA</a>).</p>
+<p>At 0.5 mg/day the mean is 7.98 for ascorbic acid and 13.23 for orange juice: a difference of −5.25 (95% CI −8.78 to −1.72; t = −3.17, df = 14.97, p = 0.006; n = 10 per group). The difference is statistically significant and the CI excludes zero.</p>
+<p>Be careful with the next step. It is tempting to conclude “delivery method matters at 0.5 mg/day but not at 2 mg/day”. But <em>the difference between “significant” and “not significant” is not itself statistically significant</em>. Two separate tests never test whether the supplement effect <em>differs</em> between doses, and comparing the two CIs by eye (−8.78 to −1.72 and −3.64 to 3.80) is not a test either. To answer that question you need a formal test of the supplement × dose <strong>interaction</strong> (two-way ANOVA; see <a href="../sessions/anova.html">ANOVA</a>).</p>
 </div>
 </div>
 </div>

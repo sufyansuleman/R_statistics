@@ -339,14 +339,22 @@ tidy(res_sleep)
 ### Run It Yourself
 
 Run the chunk above (you'll see two warnings about ties and zeroes —
-these are expected with small integer-valued data and do not invalidate
-the test). You should get `V ≈ 45` and `p ≈ 0.009`. This is well below
+one patient slept equally long on both drugs, and some differences are
+equal because sleep was rounded to 0.1 hours. R then uses an approximate
+p-value, which is acceptable here). You should get `V ≈ 45` and `p ≈ 0.009`. This is well below
 0.05: Drug 2 gives significantly more extra sleep than Drug 1.
 :::
 
-With n = 10 differences, the QQ-plot shows reasonable normality:
-a paired t-test would also be valid. The Wilcoxon and t-test conclusions
-agree here, which is reassuring.
+Look again at the QQ-plot. Most differences follow the line, but one
+patient slept 4.6 hours longer on Drug 2, far above it. With only 10
+differences, one value like this can matter. It weakens the normality
+assumption of the paired t-test, and also the symmetry assumption of the
+Wilcoxon signed-rank test, so neither test is perfect here. The conclusion
+does not depend on that patient's exact value, though: 9 of the 10
+patients slept longer on Drug 2 and the tenth showed no difference. The
+paired t-test gives the same answer (p ≈ 0.003). When tests with different
+assumptions agree, you can be more confident in the result. Report the
+outlier rather than removing it.
 
 
 ## Example 2: Clinical Data (PBC)

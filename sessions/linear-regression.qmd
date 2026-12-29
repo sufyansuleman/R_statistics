@@ -266,8 +266,8 @@ You are looking for a flat, horizontal cloud of points with no pattern.
 You are checking whether residuals follow a normal distribution.
 
 - ✓ **Good:** Points follow the diagonal line closely.
-- ✗ **Bad (S-curve):** Residuals are skewed.
-- ✗ **Bad (heavy tails):** More extreme values than expected; mild deviation is usually acceptable for large samples.
+- ✗ **Bad (one-way bend, like a banana):** Residuals are skewed; try log-transforming Y.
+- ✗ **Bad (S-curve, the two ends leave the line in opposite directions):** The tails are heavier or lighter than normal. Heavy tails mean more extreme values than expected: low points fall below the line and high points rise above it. Mild deviation is usually acceptable for large samples.
 :::
 
 ### Predictions

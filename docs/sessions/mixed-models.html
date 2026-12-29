@@ -776,7 +776,7 @@ diet4 -0.548 -0.012  0.339  0.339</code></pre>
 <p><strong>Reading the output:</strong></p>
 <ul>
 <li><strong>Fixed effects:</strong> <code>day</code> is the population-average weight gain per day. <code>diet2</code>, <code>diet3</code>, <code>diet4</code> are mean weight differences versus Diet 1.</li>
-<li><strong>Random effects:</strong> <code>sd__(Intercept)</code> is the SD of starting weights across chicks; <code>sd__Observation</code> is the residual SD.</li>
+<li><strong>Random effects:</strong> <code>sd__(Intercept)</code> is the SD of the chick-level shifts: how far each chick’s whole growth line sits above or below the average line. In this model the shift is the same at every age; <code>sd__Observation</code> is the residual SD.</li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -905,24 +905,23 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 data-number="16.6.1" class="anchored" data-anchor-id="why-ignoring-litter-inflates-false-positives"><span class="header-section-number">16.6.1</span> Why Ignoring Litter Inflates False Positives</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit_naive  <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight_g <span class="sc">~</span> treatment, <span class="at">data =</span> mouse_data)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>fit_litter <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight_g <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> litter), <span class="at">data =</span> mouse_data,</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit_naive, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"OLS -- ignores litter"</span>),</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_litter, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Mixed model -- random litter intercept"</span>)</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>fit_litter <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight_g <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> litter), <span class="at">data =</span> mouse_data)  <span class="co"># REML (default)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit_naive, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"OLS -- ignores litter"</span>),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_litter, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Mixed model -- random litter intercept"</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   model                                  estimate conf.low conf.high   p.value
   &lt;chr&gt;                                     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
 1 OLS -- ignores litter                      4.35     3.32      5.39  2.85e-12
-2 Mixed model -- random litter intercept     4.35     2.44      6.27 NA       </code></pre>
+2 Mixed model -- random litter intercept     4.35     2.30      6.41 NA       </code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -935,11 +934,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. Both rows show the <strong>same point estimate</strong> (4.35g), but very different intervals: the OLS row gives 95% CI 3.32–5.39 (p = 2.85e-12), while the mixed-model row gives 95% CI 2.44–6.27 with <code>p.value = NA</code>.</p>
-<p>Two things to notice:</p>
+<p>Run the chunk above. Both rows show the <strong>same point estimate</strong> (4.35g), but very different intervals: the OLS row gives 95% CI 3.32–5.39 (p = 2.85e-12), while the mixed-model row gives 95% CI 2.30–6.41 with <code>p.value = NA</code>.</p>
+<p>Three things to notice:</p>
 <ol type="1">
-<li><strong>The CI is nearly twice as wide for the mixed model</strong> (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.27 − 2.44 = 3.83). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.</li>
+<li><strong>The CI is about twice as wide for the mixed model</strong> (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.41 − 2.30 = 4.12). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.</li>
 <li><strong>Why is <code>p.value</code> <code>NA</code> for the mixed model?</strong> By default, <code>lme4::lmer()</code> does not report p-values for fixed effects, because the correct denominator degrees of freedom for the t-statistic is not straightforward to determine. If you need a p-value, use <code>lmerTest::lmer()</code> (which adds Satterthwaite-approximated degrees of freedom) or compute a likelihood ratio test as in Example 1.</li>
+<li><strong>Even this CI is slightly too narrow.</strong> It uses the normal distribution, which is optimistic with only 15 litters. A t-distribution with 13 degrees of freedom (15 litters minus 2 groups) gives 2.08 to 6.62: exactly what an equal-variance t-test on the 15 litter means gives. For the same reason we fit this model with <strong>REML</strong>. Maximum likelihood (<code>REML = FALSE</code>) underestimates the between-litter variance when there are few litters, and would give a CI of 2.44 to 6.27. Use ML only to compare models with different fixed effects.</li>
 </ol>
 </div>
 </div>
@@ -976,7 +976,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a jittered scatter plot with two groups (Control, HFD) on the x-axis, each point coloured by its litter of origin. HFD mice are clearly heavier overall, but within each treatment group you can also see clustering by colour—some litters (e.g., the greens, litters 5–7) sit consistently near the top of the HFD group, while others (e.g., litter 4, olive) sit near the bottom of Control. This visual clustering is exactly what the random intercept in <code>fit_litter</code> is modelling.</p>
+<p>Run the chunk above. You should see a jittered scatter plot with two groups (Control, HFD) on the x-axis, each point coloured by its litter of origin. HFD mice are clearly heavier overall, but within each treatment group you can also see clustering by colour—some litters (e.g., litters 5, 7 and 8) sit mostly near the top of the HFD group, while others sit near the bottom of their group (litter 12 in HFD, litter 4 in Control). This visual clustering is exactly what the random intercept in <code>fit_litter</code> is modelling.</p>
 </div>
 </div>
 </section>
@@ -989,21 +989,21 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(intercept_deviation)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   litter intercept_deviation
-1       4          -3.2698135
-2      15           2.5024270
-3       1           2.3598236
-4      12          -2.2757547
-5       2          -2.2703598
-6       7           1.5912817
-7       9           1.5080267
-8       5           1.1836743
-9       8           1.0956077
-10     11           0.9558338
-11      3          -0.9148005
-12     13          -0.8711373
-13     14          -0.8393823
-14      6          -0.6084064
-15     10          -0.1470204</code></pre>
+1       4          -3.3153226
+2      15           2.5372557
+3       1           2.3926675
+4      12          -2.3074285
+5       2          -2.3019586
+6       7           1.6134291
+7       9           1.5290153
+8       5           1.2001486
+9       8           1.1108563
+10     11           0.9691370
+11      3          -0.9275326
+12     13          -0.8832617
+13     14          -0.8510648
+14      6          -0.6168742
+15     10          -0.1490666</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -1016,7 +1016,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see 15 rows, one per litter, sorted by the size of their deviation from the grand mean. The largest deviations are litter 4 (-3.27), litter 15 (+2.50), litter 1 (+2.36), litter 12 (-2.28), and litter 2 (-2.27); the smallest is litter 10 (-0.15, essentially average).</p>
+<p>Run the chunk above. You should see 15 rows, one per litter, sorted by the size of their deviation from the grand mean. The largest deviations are litter 4 (-3.32), litter 15 (+2.54), litter 1 (+2.39), litter 12 (-2.31), and litter 2 (-2.30); the smallest is litter 10 (-0.15, essentially average).</p>
 <p>These numbers are on the same scale as <code>weight_g</code>: litter 4’s pups are, on average, about 3.3g lighter than the population mean (after accounting for treatment), and litter 15’s are about 2.5g heavier. With <code>litter_re</code> simulated as <code>rnorm(15, 0, 1.8)</code>, deviations of this magnitude are entirely expected—this is the random variation the model is designed to soak up.</p>
 </div>
 </div>
@@ -1194,7 +1194,7 @@ ml2  6 297.9186</code></pre>
 </div>
 </div>
 <p>Fitting <code>ml2</code> produces a convergence warning (“Model failed to converge: degenerate Hessian with 1 negative eigenvalue”)—a direct illustration of the “Over-complex random effects structures” warning above. <code>AIC(ml1, ml2)</code> gives <code>ml1</code> AIC = 295.39 (4 parameters) versus <code>ml2</code> AIC = 297.92 (6 parameters): <code>ml2</code> is <em>worse</em> despite having 2 extra parameters to play with. The deeper reason: in this experiment, treatment was assigned to <em>whole litters</em>. Every mouse in a litter got the same treatment, so no litter contains both Control and HFD mice. A “treatment effect that varies by litter” therefore cannot be estimated at all. There is no within-litter treatment contrast to vary. A random slope only makes sense for a predictor that varies <em>within</em> the grouping unit (like <code>day</code> within chick in Example 1).</p>
-<p><code>ranef(ml1)$litter</code> reproduces the same top deviations as <code>fit_litter</code> in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, …)—as expected, since <code>ml1</code> and <code>fit_litter</code> are the same model. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.</p>
+<p><code>ranef(ml1)$litter</code> shows the same litters at the top as <code>fit_litter</code> in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, …). The values are slightly closer to zero because <code>ml1</code> is fitted with ML and <code>fit_litter</code> with REML. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.</p>
 </div>
 </div>
 </div>

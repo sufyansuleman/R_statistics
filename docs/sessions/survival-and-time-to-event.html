@@ -918,18 +918,19 @@ trt=Placebo         154     60   3428    3090      NA</code></pre>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_full, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">ifelse</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt;0.001"</span>, <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, p.value))) <span class="sc">%&gt;%</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 7 × 5
   term         estimate conf.low conf.high p.value
-  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
-1 trtPlacebo      0.994    0.696     1.42    0.975
-2 log_bili        2.30     1.88      2.82    0    
-3 albumin         0.365    0.23      0.581   0    
-4 log_proto      48.6      5.27    448.      0.001
-5 stageStage 2    4.34     0.559    33.7     0.16 
-6 stageStage 3    5.49     0.739    40.8     0.096
-7 stageStage 4    7.03     0.947    52.1     0.057</code></pre>
+  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;  
+1 trtPlacebo      0.994    0.696     1.42  0.975  
+2 log_bili        2.30     1.88      2.82  &lt;0.001 
+3 albumin         0.365    0.23      0.581 &lt;0.001 
+4 log_proto      48.6      5.27    448.    &lt;0.001 
+5 stageStage 2    4.34     0.559    33.7   0.160  
+6 stageStage 3    5.49     0.739    40.8   0.096  
+7 stageStage 4    7.03     0.947    52.1   0.057  </code></pre>
 </div>
 </div>
 <div class="cell">
@@ -988,7 +989,7 @@ trt=Placebo         154     60   3428    3090      NA</code></pre>
 <td>log_proto</td>
 <td>48.6</td>
 <td>5.27–448</td>
-<td>0.001</td>
+<td>&lt;0.001</td>
 </tr>
 <tr class="odd">
 <td>stageStage 2</td>
@@ -1018,7 +1019,7 @@ trt=Placebo         154     60   3428    3090      NA</code></pre>
 <li><strong>trt:</strong> <code>trtPlacebo</code> has HR = 0.994 (95% CI 0.696–1.42, p = 0.975) – still indistinguishable from 1 once bilirubin, albumin, prothrombin time, and stage are accounted for. Treatment assignment adds nothing once disease severity is in the model, consistent with the log-rank test and univariable models above.</li>
 <li><strong>log_bili:</strong> HR = 2.30 (95% CI 1.88–2.82, p &lt; 0.001). Each one-unit increase in log(bilirubin) – a roughly 2.7-fold increase in bilirubin on the original scale – multiplies the hazard of death by about 2.3, i.e.&nbsp;a 130% higher hazard, after adjusting for the other predictors.</li>
 <li><strong>albumin:</strong> HR = 0.365 (95% CI 0.23–0.581, p &lt; 0.001). Each 1 g/dL increase in albumin is associated with a 63.5% <em>lower</em> hazard (HR &lt; 1, protective), after adjustment.</li>
-<li><strong>log_proto:</strong> HR = 48.6 (95% CI 5.27–448, p = 0.001). This HR looks enormous, but <code>protime</code> (prothrombin time) varies over a very narrow range in this data, so a full one-unit change in <code>log_proto</code> represents a large relative change in clotting time. Large HRs for log-transformed lab values with a narrow range are common – always check the range of the original variable before reacting to the size of the HR. Rescaled to a realistic change, a 10% longer prothrombin time, the HR is <span class="math inline">\(1.1^{\ln 48.6} \approx 1.45\)</span> (95% CI about 1.17 to 1.79): a strong, sensible effect (see the same issue in <a href="../sessions/logistic-regression.html">Logistic Regression</a>).</li>
+<li><strong>log_proto:</strong> HR = 48.6 (95% CI 5.27–448, p &lt; 0.001). This HR looks enormous, but <code>protime</code> (prothrombin time) varies over a very narrow range in this data, so a full one-unit change in <code>log_proto</code> represents a large relative change in clotting time. Large HRs for log-transformed lab values with a narrow range are common – always check the range of the original variable before reacting to the size of the HR. Rescaled to a realistic change, a 10% longer prothrombin time, the HR is <span class="math inline">\(1.1^{\ln 48.6} \approx 1.45\)</span> (95% CI about 1.17 to 1.79): a strong, sensible effect (see the same issue in <a href="../sessions/logistic-regression.html">Logistic Regression</a>).</li>
 <li><strong>stageStage 4:</strong> HR = 7.03 (95% CI 0.947–52.1, p = 0.057). The point estimate suggests roughly 7 times the hazard of Stage 1 patients after adjustment, but the confidence interval includes 1 and the p-value sits just above the conventional 0.05 threshold. With only 16 Stage 1 patients (and just 1 death among them), this comparison is imprecise – “not quite significant” here reflects limited data for Stage 1 as much as a weak effect.</li>
 </ul>
 <p>Note that the HR is <strong>not</strong> the same as an odds ratio or a relative risk. See the <a href="../sessions/logistic-regression.html">Logistic Regression</a> session for the OR comparison.</p>
@@ -1119,10 +1120,10 @@ GLOBAL    14.413  7 0.044</code></pre>
 <p>A significant p-value for a term indicates the hazard ratio for that variable changes over time (non-proportional hazards). Here, the global test and the <code>log_proto</code> and <code>stage</code> terms suggest the model would benefit from one of the following:</p>
 <ul>
 <li><strong>Stratification:</strong> <code>coxph(... + strata(stage), ...)</code>: allows separate baseline hazards by stage, not estimating a stage HR</li>
-<li><strong>Time-varying coefficients:</strong> <code>tt()</code> in <code>coxph</code></li>
+<li><strong>Time-varying coefficients:</strong> <code>tt()</code> in <code>coxph</code>, for example <code>coxph(... + log_proto + tt(log_proto), tt = function(x, t, ...) x * log(t))</code>. Do not write <code>log_proto:log(time)</code> in the formula instead: that treats each patient’s own follow-up time as if it were known at baseline, and gives wrong results</li>
 <li><strong>Restricted mean survival time</strong> as an alternative summary measure</li>
 </ul>
-<p>In practice, a single borderline term in a 5-predictor model followed for over a decade is not unusual, and many analysts would still report <code>cox_full</code> while noting this limitation – but you should always report whether you checked, and what you found.</p>
+<p>In practice, one or two terms with modest evidence of non-proportionality are not unusual in a 5-predictor model with over a decade of follow-up, and many analysts would still report <code>cox_full</code> while noting this limitation – but you should always report whether you checked, and what you found.</p>
 </section>
 </section>
 <section id="example-2-melanoma-data" class="level2" data-number="17.6">
@@ -1443,7 +1444,7 @@ GLOBAL      7.99  3 0.0461</code></pre>
 <li>The patient was alive at 800 days when observation ended, whether by end of study, loss to follow-up, or administrative censoring. The Cox model uses this as a partial likelihood contribution: the patient was in the risk set at all times up to 800 days and did not have the event. Their data provides information about who was at risk but does not contribute a completed failure time.</li>
 <li>The log-rank test evaluates the null hypothesis that the two survival curves are identical over the entire follow-up period: expected and observed numbers of deaths are equal across all time points. p = 0.04 means the evidence against identical survival curves reaches conventional significance. It does not specify where the curves diverge or by how much.</li>
 <li>Each 2.72-fold increase in bilirubin (one unit on the log scale) is associated with a 2.30-times higher instantaneous rate of dying (hazard), after adjustment for the other variables in the model (treatment, albumin, prothrombin time, and disease stage). Patients with bilirubin 2.72 times higher are estimated to die at roughly 2.3 times the rate of otherwise similar patients – this is the actual <code>cox_full</code> result computed earlier in this session.</li>
-<li>The proportional hazards assumption is violated for stage (and, with a GLOBAL p = 0.044, for the model overall); the hazard ratio between stages is not constant over time. Options: (1) stratify by stage using <code>strata(stage)</code>, which allows separate baseline hazards per stage but does not estimate a stage HR; (2) include a <code>stage:log(time)</code> interaction term to model the time-varying hazard ratio; (3) use restricted mean survival time (RMST) as an alternative summary that does not assume proportionality.</li>
+<li>The proportional hazards assumption is violated for stage (and, with a GLOBAL p = 0.044, for the model overall); the hazard ratio between stages is not constant over time. Options: (1) stratify by stage using <code>strata(stage)</code>, which allows separate baseline hazards per stage but does not estimate a stage HR; (2) let the effect of stage change over time with a <code>tt()</code> term in <code>coxph()</code> (a literal <code>stage:log(time)</code> term in the formula gives wrong results); (3) use restricted mean survival time (RMST) as an alternative summary that does not assume proportionality.</li>
 <li>Transplant is a <strong>competing risk</strong> for death from liver disease; a patient who receives a transplant can no longer die from the disease. Treating transplant as censoring falsely assumes these patients had the same underlying risk as uncensored patients, which overestimates the cumulative incidence of disease-specific death. The correct analysis uses cumulative incidence functions and the Fine-Gray or cause-specific Cox model.</li>
 </ol>
 </div>

@@ -131,7 +131,7 @@ you use chi-square?" The answer is no — chi-square is for the
 
 The PBC dataset (`survival::pbc`) records 418 patients with primary biliary cirrhosis. Before running anything, take a moment to think:
 
-> **Think before you run:** Do you expect sex and disease stage to be associated? In a randomised trial, baseline characteristics should not differ between arms by design. But this is an observational cohort. Is there a clinical reason men and women might present at different stages?
+> **Think before you run:** Do you expect sex and disease stage to be associated? Most of these patients were in a randomised trial, but randomisation only balances the *treatment arms*. It does not make sex and stage unrelated to each other. Is there a clinical reason men and women might present at different stages?
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -171,7 +171,7 @@ Does this match what you predicted in "Think before you run"?
 |---|---|
 | `X-squared = ...` | The chi-square statistic: how far observed counts are from expected |
 | `df = 3` | Degrees of freedom: (2 rows − 1) × (4 cols − 1) = 1 × 3 = 3 |
-| `p-value = ...` | Probability of seeing this much difference by chance alone |
+| `p-value = ...` | If sex and stage were unrelated, the probability of a chi-square statistic at least this large |
 
 A significant p-value tells you the distribution of stages differs between men and women. It does **not** tell you which stages drive the difference: you need the table and the plot for that.
 
@@ -195,7 +195,8 @@ Chi-square relies on a large-sample approximation. When expected cell counts are
 
 ```{r fisher-example}
 pbc_14 <- pbc %>%
-  filter(!is.na(sex), stage %in% c("Stage 1", "Stage 4"))
+  filter(!is.na(sex), stage %in% c("Stage 1", "Stage 4")) %>%
+  mutate(stage = droplevels(stage))   # drop the now-empty Stage 2 and 3
 
 tab_14 <- table(pbc_14$sex, pbc_14$stage)
 tab_14
@@ -212,9 +213,10 @@ fisher.test(tab_14)
 
 Run the chunk above. The expected count for Male/Stage 1 is only
 ≈ 2.5, below the rule-of-thumb minimum of 5 — chi-square would not be
-reliable here. Fisher's exact test gives `p ≈ 0.72`: no evidence of
-association between sex and stage in this restricted Stage 1 vs
-Stage 4 comparison.
+reliable here. Fisher's exact test gives `p ≈ 0.72` and an odds ratio of 0.80 (95% CI
+0.20 to 4.70): no evidence of association between sex and stage in this
+restricted Stage 1 vs Stage 4 comparison. With only 3 men in Stage 1, the
+CI is very wide, so the data cannot rule out a strong association either.
 :::
 
 ### Comparing Two Proportions with a CI
@@ -327,7 +329,7 @@ male patients in this sample.
 
 For a 2×2 table, the p-value only tells you whether an association exists. You need an effect size measure to say how strong it is. Two measures are common:
 
-- **Relative risk (RR):** The proportion in group A divided by the proportion in group B. Directly interpretable: "Men are 1.4× more likely to have ulceration."
+- **Relative risk (RR):** The proportion in group A divided by the proportion in group B. Directly interpretable: "Men are 1.46 times as likely as women to have ulceration."
 - **Odds ratio (OR):** More common in case-control studies (where the RR cannot be estimated directly) and logistic regression. It is close to the RR only when the outcome is rare. Otherwise it lies further from 1 than the RR.
 
 ```{r rr-or}
@@ -403,7 +405,7 @@ more effective the intervention.
 
 **MASS::birthwt:** Binary outcome (low birth weight) with categorical predictors.
 
-**NHANES (nhanes package):** Large population survey with many categorical health variables.
+**NHANES (`NHANES` or `nhanesA` package):** Large population survey with many categorical health variables.
 :::
 
 ::: {.callout-warning}

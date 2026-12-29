@@ -353,12 +353,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#sec-setup" id="toc-sec-setup" class="nav-link active" data-scroll-target="#sec-setup"><span class="header-section-number">1.1</span> Step 1: Install R and RStudio</a></li>
-  <li><a href="#step-1b-install-rtools-windows-only" id="toc-step-1b-install-rtools-windows-only" class="nav-link" data-scroll-target="#step-1b-install-rtools-windows-only">Step 1b: Install Rtools (Windows Only)</a></li>
+  <li><a href="#step-1b-install-rtools-windows-only-optional" id="toc-step-1b-install-rtools-windows-only-optional" class="nav-link" data-scroll-target="#step-1b-install-rtools-windows-only-optional">Step 1b: Install Rtools (Windows Only, Optional)</a></li>
   <li><a href="#step-2-install-course-packages-cran" id="toc-step-2-install-course-packages-cran" class="nav-link" data-scroll-target="#step-2-install-course-packages-cran"><span class="header-section-number">1.2</span> Step 2: Install Course Packages (CRAN)</a></li>
-  <li><a href="#step-3-install-bioconductor-packages" id="toc-step-3-install-bioconductor-packages" class="nav-link" data-scroll-target="#step-3-install-bioconductor-packages"><span class="header-section-number">1.3</span> Step 3: Install Bioconductor Packages</a></li>
-  <li><a href="#step-4-install-twosamplemr-github" id="toc-step-4-install-twosamplemr-github" class="nav-link" data-scroll-target="#step-4-install-twosamplemr-github"><span class="header-section-number">1.4</span> Step 4: Install TwoSampleMR (GitHub)</a></li>
-  <li><a href="#step-5-verify-your-setup" id="toc-step-5-verify-your-setup" class="nav-link" data-scroll-target="#step-5-verify-your-setup"><span class="header-section-number">1.5</span> Step 5: Verify Your Setup</a></li>
-  <li><a href="#quick-reference-which-session-uses-which-package" id="toc-quick-reference-which-session-uses-which-package" class="nav-link" data-scroll-target="#quick-reference-which-session-uses-which-package"><span class="header-section-number">1.6</span> Quick Reference: Which Session Uses Which Package</a></li>
+  <li><a href="#step-3-install-twosamplemr-github" id="toc-step-3-install-twosamplemr-github" class="nav-link" data-scroll-target="#step-3-install-twosamplemr-github"><span class="header-section-number">1.3</span> Step 3: Install TwoSampleMR (GitHub)</a></li>
+  <li><a href="#step-4-verify-your-setup" id="toc-step-4-verify-your-setup" class="nav-link" data-scroll-target="#step-4-verify-your-setup"><span class="header-section-number">1.4</span> Step 4: Verify Your Setup</a></li>
+  <li><a href="#quick-reference-which-session-uses-which-package" id="toc-quick-reference-which-session-uses-which-package" class="nav-link" data-scroll-target="#quick-reference-which-session-uses-which-package"><span class="header-section-number">1.5</span> Quick Reference: Which Session Uses Which Package</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -384,7 +383,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This page tells you everything you need to do <strong>once</strong>, before starting the course. Setting up R, RStudio, and the core packages takes about <strong>20-35 minutes</strong>, most of it spent waiting for installations to finish (Step 2 alone takes 10-20 minutes, mostly unattended). Steps 3 and 4 are optional and only needed for specific sessions; add ~10-15 minutes if you need them. After that, each session just works.</p>
+<p>This page tells you everything you need to do <strong>once</strong>, before starting the course. Setting up R, RStudio, and the core packages takes about <strong>20-35 minutes</strong>, most of it spent waiting for installations to finish (Step 2 alone takes 10-20 minutes, mostly unattended). Step 3 is optional and only needed for the Mendelian Randomization session; add ~5 minutes if you need it. After that, each session just works.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -395,7 +394,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If your goal is to understand statistical concepts and methods (not to learn R programming), you can <strong>skip Parts 1 and 2</strong> and start directly at <strong>Part 3: Inference</strong>. The statistics begins there. You can still follow the Examples in each session by reading the code output without running it yourself, but you will still need R and the packages installed to run anything interactively.</p>
+<p>If your goal is to understand statistical concepts and methods (not to run R code), you can <strong>skip this page</strong> and go straight to <strong>Part 1: Inference, Testing, and Estimation</strong>, starting with <a href="describing-data.html#sec-describing-data" class="quarto-xref"><span>Section 2.1</span></a>. You can follow the examples in each session by reading the code output. If you later want to run the code yourself, come back here and install R and the packages first.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -425,7 +424,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>R</strong> (version = 4.2)</td>
+<td><strong>R</strong> (version 4.2 or later)</td>
 <td>The statistical computing language</td>
 <td><a href="https://cran.r-project.org">cran.r-project.org</a></td>
 </tr>
@@ -442,20 +441,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="step-1b-install-rtools-windows-only" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="step-1b-install-rtools-windows-only">Step 1b: Install Rtools (Windows Only)</h2>
+<section id="step-1b-install-rtools-windows-only-optional" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="step-1b-install-rtools-windows-only-optional">Step 1b: Install Rtools (Windows Only, Optional)</h2>
 <p><em>Estimated time: ~5 minutes (Setup, Windows only)</em></p>
-<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Windows users must do this before installing packages
+<span class="screen-reader-only">Note</span>Most Windows users can skip this
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Many R packages compile C or Fortran code during installation. Without <strong>Rtools</strong>, Windows will silently install outdated pre-compiled versions of packages, which can cause version conflicts that break Quarto rendering later.</p>
+<p>On Windows, <code>install.packages()</code> downloads ready-built packages from CRAN, so you do not need Rtools for Step 2. <strong>Rtools</strong> is only needed to build a package from its source code, for example some packages from GitHub. If R asks “Do you want to install from sources the package which needs compilation?”, you can answer <strong>no</strong>. Install Rtools only if an installation fails and the message says it is needed:</p>
 <ol type="1">
 <li>Go to <a href="https://cran.r-project.org/bin/windows/Rtools/">cran.r-project.org/bin/windows/Rtools/</a></li>
 <li>Download and install the version that matches your R version (e.g., Rtools44 for R 4.4, Rtools43 for R 4.3)</li>
@@ -493,54 +492,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Core data wrangling and visualization (used in every session)</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidyverse"</span>,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"patchwork"</span>,</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Exploration and summary tables</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"skimr"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"janitor"</span>,</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"gtsummary"</span>,</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"GGally"</span>,</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"nhanesA"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Exploration and summary tables</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"janitor"</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"gtsummary"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"GGally"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Practice data</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"palmerpenguins"</span>,</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Data import</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"readxl"</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"palmerpenguins"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Missing data</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"naniar"</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mice"</span>,</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Missing data</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"naniar"</span>,</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"mice"</span>,</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Survival analysis</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"survival"</span>,</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ggsurvfit"</span>,</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Regression and modeling</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="st">"broom"</span>,</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  <span class="st">"broom.mixed"</span>,</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"car"</span>,</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lme4"</span>,</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  <span class="st">"glmnet"</span>,</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="st">"parsnip"</span>,</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">"performance"</span>,</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pROC"</span>,</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>  <span class="st">"AER"</span>,</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Causal inference</span></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dagitty"</span>,</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ggdag"</span>,</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Inference and testing</span></span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pwr"</span>,</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reproducibility</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"reprex"</span></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install Bioconductor packages used in some sessions</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="do">## (Omics session removed)</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="do">## Bioconductor note: advanced visualization only</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Survival analysis</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"survival"</span>,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ggsurvfit"</span>,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidycmprsk"</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Regression and modeling</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"broom"</span>,</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"broom.mixed"</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"car"</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  <span class="st">"emmeans"</span>,</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lme4"</span>,</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lmerTest"</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>  <span class="st">"glmnet"</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  <span class="st">"logistf"</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="st">"performance"</span>,</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pROC"</span>,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="st">"AER"</span>,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Causal inference</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  <span class="st">"dagitty"</span>,</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  <span class="st">"ggdag"</span>,</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Inference and testing</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pwr"</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Reproducibility</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">"reprex"</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -556,56 +548,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="step-3-install-bioconductor-packages" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="step-3-install-bioconductor-packages"><span class="header-section-number">1.3</span> Step 3: Install Bioconductor Packages</h2>
-<p><em>Estimated time: ~5-10 minutes (Setup, optional)</em></p>
-<p>The Advanced Visualization session optionally uses a Bioconductor package. Install it with:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"GEOquery"</span>        <span class="co"># fetching GEO datasets (advanced-visualization session)</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>When BiocManager asks about updates, press <code>a</code>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>During installation you may see:</p>
-<pre><code>Update all/some/none? [a/s/n]:</code></pre>
-<p><strong>Type <code>a</code> and press Enter.</strong> This updates all dependent packages to compatible versions. Pressing <code>n</code> can leave you with mismatched package versions that cause errors later.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Bioconductor packages can take 5-10 minutes to install. If you are not doing the Advanced Visualization session, you can skip this step.</p>
-</div>
-</div>
-</section>
-<section id="step-4-install-twosamplemr-github" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="step-4-install-twosamplemr-github"><span class="header-section-number">1.4</span> Step 4: Install TwoSampleMR (GitHub)</h2>
+<section id="step-3-install-twosamplemr-github" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="step-3-install-twosamplemr-github"><span class="header-section-number">1.3</span> Step 3: Install TwoSampleMR (GitHub)</h2>
 <p><em>Estimated time: ~5 minutes (Setup, optional)</em></p>
 <p>The Mendelian Randomization session uses a package hosted on GitHub:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"remotes"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"MRCIEU/TwoSampleMR"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"remotes"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"MRCIEU/TwoSampleMR"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -621,33 +572,37 @@ Note
 </div>
 </div>
 </section>
-<section id="step-5-verify-your-setup" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="step-5-verify-your-setup"><span class="header-section-number">1.5</span> Step 5: Verify Your Setup</h2>
+<section id="step-4-verify-your-setup" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="step-4-verify-your-setup"><span class="header-section-number">1.4</span> Step 4: Verify Your Setup</h2>
 <p><em>Estimated time: ~2 minutes (Setup)</em></p>
 <p>Run this block to confirm the core packages are installed. You should see no errors.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>core_pkgs <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span>, <span class="st">"xfun"</span>,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidyverse"</span>, <span class="st">"patchwork"</span>, <span class="st">"skimr"</span>, <span class="st">"janitor"</span>, <span class="st">"gtsummary"</span>, <span class="st">"broom"</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"survival"</span>, <span class="st">"ggsurvfit"</span>, <span class="st">"lme4"</span>, <span class="st">"broom.mixed"</span>, <span class="st">"car"</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"glmnet"</span>, <span class="st">"performance"</span>, <span class="st">"pROC"</span>, <span class="st">"mice"</span>, <span class="st">"naniar"</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pwr"</span>, <span class="st">"dagitty"</span>, <span class="st">"ggdag"</span>, <span class="st">"GGally"</span>, <span class="st">"nhanesA"</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"palmerpenguins"</span>, <span class="st">"AER"</span>, <span class="st">"reprex"</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>missing <span class="ot">&lt;-</span> core_pkgs[<span class="sc">!</span><span class="fu">sapply</span>(core_pkgs, requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>)]</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(missing) <span class="sc">==</span> <span class="dv">0</span>) {</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"All core packages are installed. You are ready to start."</span>)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"Missing packages: "</span>, <span class="fu">paste</span>(missing, <span class="at">collapse =</span> <span class="st">", "</span>))</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"Run: install.packages(c("</span>, <span class="fu">paste0</span>(<span class="st">'"'</span>, missing, <span class="st">'"'</span>, <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"))"</span>)</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>core_pkgs <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"knitr"</span>, <span class="st">"rmarkdown"</span>, <span class="st">"xfun"</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"tidyverse"</span>, <span class="st">"janitor"</span>, <span class="st">"gtsummary"</span>, <span class="st">"broom"</span>, <span class="st">"broom.mixed"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"survival"</span>, <span class="st">"ggsurvfit"</span>, <span class="st">"tidycmprsk"</span>, <span class="st">"lme4"</span>, <span class="st">"lmerTest"</span>, <span class="st">"car"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"emmeans"</span>, <span class="st">"glmnet"</span>, <span class="st">"logistf"</span>, <span class="st">"performance"</span>, <span class="st">"pROC"</span>, <span class="st">"mice"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"naniar"</span>, <span class="st">"pwr"</span>, <span class="st">"dagitty"</span>, <span class="st">"ggdag"</span>, <span class="st">"GGally"</span>, <span class="st">"palmerpenguins"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"AER"</span>, <span class="st">"reprex"</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>missing <span class="ot">&lt;-</span> core_pkgs[<span class="sc">!</span><span class="fu">sapply</span>(core_pkgs, requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>)]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">length</span>(missing) <span class="sc">==</span> <span class="dv">0</span>) {</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"All core packages are installed. You are ready to start."</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"Missing packages: "</span>, <span class="fu">paste</span>(missing, <span class="at">collapse =</span> <span class="st">", "</span>))</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"Run: install.packages(c("</span>, <span class="fu">paste0</span>(<span class="st">'"'</span>, missing, <span class="st">'"'</span>, <span class="at">collapse =</span> <span class="st">", "</span>), <span class="st">"))"</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="quick-reference-which-session-uses-which-package" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="quick-reference-which-session-uses-which-package"><span class="header-section-number">1.6</span> Quick Reference: Which Session Uses Which Package</h2>
+<section id="quick-reference-which-session-uses-which-package" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="quick-reference-which-session-uses-which-package"><span class="header-section-number">1.5</span> Quick Reference: Which Session Uses Which Package</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Package</th>
@@ -660,78 +615,66 @@ Note
 <td>All sessions</td>
 </tr>
 <tr class="even">
-<td><code>survival</code>, <code>broom</code></td>
-<td>Most Part 3-5 sessions</td>
+<td><code>survival</code>, <code>broom</code>, <code>janitor</code></td>
+<td>Most sessions</td>
 </tr>
 <tr class="odd">
-<td><code>janitor</code></td>
-<td>All Part 2–5 sessions (clean column names)</td>
+<td><code>palmerpenguins</code></td>
+<td>Correlation; Linear Regression; Multiple Regression; Data Imputation</td>
 </tr>
 <tr class="even">
-<td><code>gtsummary</code>, <code>skimr</code></td>
-<td>Descriptive Statistics, Explore Clinical Data</td>
+<td><code>gtsummary</code></td>
+<td>Categorical Data and Chi-square; Clinical Research Methods</td>
 </tr>
 <tr class="odd">
-<td><code>ggsurvfit</code></td>
-<td>Survival Analysis</td>
-</tr>
-<tr class="even">
-<td><code>lme4</code>, <code>broom.mixed</code>, <code>performance</code></td>
-<td>Mixed Models</td>
-</tr>
-<tr class="odd">
-<td><code>mice</code>, <code>naniar</code></td>
-<td>Data Imputation; Tidy Data</td>
-</tr>
-<tr class="even">
-<td><code>glmnet</code></td>
-<td>Model Building and Diagnostics</td>
-</tr>
-<tr class="odd">
-<td><code>pROC</code></td>
-<td>Logistic Regression</td>
+<td><code>emmeans</code></td>
+<td>ANOVA; Multiple Regression</td>
 </tr>
 <tr class="even">
 <td><code>car</code></td>
-<td>Multiple Regression; Model Diagnostics</td>
-</tr>
-<tr class="odd">
-<td><code>GGally</code></td>
-<td>Correlation and Association</td>
-</tr>
-<tr class="even">
-<td><code>dagitty</code>, <code>ggdag</code></td>
-<td>Causal Inference</td>
-</tr>
-<tr class="odd">
-<td><code>AER</code></td>
-<td>Mendelian Randomization</td>
-</tr>
-<tr class="even">
-<td><code>TwoSampleMR</code></td>
-<td>Mendelian Randomization</td>
+<td>ANOVA; Multiple Regression; Model Building and Diagnostics</td>
 </tr>
 <tr class="odd">
 <td><code>pwr</code></td>
 <td>Power and Sample Size</td>
 </tr>
 <tr class="even">
-<td><code>GEOquery</code></td>
-<td>Advanced Visualization</td>
+<td><code>GGally</code></td>
+<td>Correlation and Association</td>
 </tr>
 <tr class="odd">
-<td><code>nhanesA</code></td>
-<td>Descriptive Statistics; Tidy Data; Explore Clinical Data</td>
+<td><code>pROC</code>, <code>logistf</code></td>
+<td>Logistic Regression</td>
 </tr>
 <tr class="even">
-<td><code>palmerpenguins</code></td>
-<td>Multiple sessions (practice data)</td>
+<td><code>glmnet</code></td>
+<td>Model Building and Diagnostics</td>
 </tr>
 <tr class="odd">
+<td><code>mice</code>, <code>naniar</code></td>
+<td>Data Imputation</td>
+</tr>
+<tr class="even">
+<td><code>lme4</code>, <code>lmerTest</code>, <code>broom.mixed</code>, <code>performance</code></td>
+<td>Mixed Models</td>
+</tr>
+<tr class="odd">
+<td><code>ggsurvfit</code>, <code>tidycmprsk</code></td>
+<td>Survival Analysis</td>
+</tr>
+<tr class="even">
+<td><code>dagitty</code>, <code>ggdag</code></td>
+<td>Causal Inference</td>
+</tr>
+<tr class="odd">
+<td><code>AER</code>, <code>TwoSampleMR</code></td>
+<td>Mendelian Randomization</td>
+</tr>
+<tr class="even">
 <td><code>knitr</code>, <code>rmarkdown</code>, <code>xfun</code></td>
 <td>All sessions (Quarto rendering)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>reprex</code></td>
 <td>Getting Help</td>
 </tr>

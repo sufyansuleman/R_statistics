@@ -7,11 +7,11 @@ title: "Before You Begin: Setup"
 #| eval: false
 ```
 
-This page tells you everything you need to do **once**, before starting the course. Setting up R, RStudio, and the core packages takes about **20-35 minutes**, most of it spent waiting for installations to finish (Step 2 alone takes 10-20 minutes, mostly unattended). Steps 3 and 4 are optional and only needed for specific sessions; add ~10-15 minutes if you need them. After that, each session just works.
+This page tells you everything you need to do **once**, before starting the course. Setting up R, RStudio, and the core packages takes about **20-35 minutes**, most of it spent waiting for installations to finish (Step 2 alone takes 10-20 minutes, mostly unattended). Step 3 is optional and only needed for the Mendelian Randomization session; add ~5 minutes if you need it. After that, each session just works.
 
 ::: {.callout-note}
 ### Only here for the statistics, not learning R?
-If your goal is to understand statistical concepts and methods (not to learn R programming), you can **skip Parts 1 and 2** and start directly at **Part 3: Inference**. The statistics begins there. You can still follow the Examples in each session by reading the code output without running it yourself, but you will still need R and the packages installed to run anything interactively.
+If your goal is to understand statistical concepts and methods (not to run R code), you can **skip this page** and go straight to **Part 1: Inference, Testing, and Estimation**, starting with @sec-describing-data. You can follow the examples in each session by reading the code output. If you later want to run the code yourself, come back here and install R and the packages first.
 :::
 
 ::: {.callout-tip}
@@ -34,7 +34,7 @@ You need two things on your computer:
 
 | Software | What it is | Download |
 |---|---|---|
-| **R** (version = 4.2) | The statistical computing language | [cran.r-project.org](https://cran.r-project.org) |
+| **R** (version 4.2 or later) | The statistical computing language | [cran.r-project.org](https://cran.r-project.org) |
 | **RStudio Desktop** | The editor you will use to write and run R code | [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/) |
 
 Install R first, then RStudio. On Windows, accept all defaults during installation.
@@ -47,13 +47,13 @@ R.version.string
 ```
 
 
-## Step 1b: Install Rtools (Windows Only) {.unnumbered}
+## Step 1b: Install Rtools (Windows Only, Optional) {.unnumbered}
 
 *Estimated time: ~5 minutes (Setup, Windows only)*
 
-::: {.callout-important}
-### Windows users must do this before installing packages
-Many R packages compile C or Fortran code during installation. Without **Rtools**, Windows will silently install outdated pre-compiled versions of packages, which can cause version conflicts that break Quarto rendering later.
+::: {.callout-note}
+### Most Windows users can skip this
+On Windows, `install.packages()` downloads ready-built packages from CRAN, so you do not need Rtools for Step 2. **Rtools** is only needed to build a package from its source code, for example some packages from GitHub. If R asks "Do you want to install from sources the package which needs compilation?", you can answer **no**. Install Rtools only if an installation fails and the message says it is needed:
 
 1. Go to [cran.r-project.org/bin/windows/Rtools/](https://cran.r-project.org/bin/windows/Rtools/)
 2. Download and install the version that matches your R version (e.g., Rtools44 for R 4.4, Rtools43 for R 4.3)
@@ -88,17 +88,13 @@ install.packages(c(
 
   # Core data wrangling and visualization (used in every session)
   "tidyverse",
-  "patchwork",
 
   # Exploration and summary tables
-  "skimr",
   "janitor",
   "gtsummary",
   "GGally",
-  "nhanesA",
 
-  # Data import
-  "readxl",
+  # Practice data
   "palmerpenguins",
 
   # Missing data
@@ -108,14 +104,17 @@ install.packages(c(
   # Survival analysis
   "survival",
   "ggsurvfit",
+  "tidycmprsk",
 
   # Regression and modeling
   "broom",
   "broom.mixed",
   "car",
+  "emmeans",
   "lme4",
+  "lmerTest",
   "glmnet",
-  "parsnip",
+  "logistf",
   "performance",
   "pROC",
   "AER",
@@ -132,51 +131,13 @@ install.packages(c(
 ))
 ```
 
-```{r}
-#| eval: false
-# Install Bioconductor packages used in some sessions
-if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
-## (Omics session removed)
-## Bioconductor note: advanced visualization only
-```
-
 ::: {.callout-tip}
 ### If a package fails to install
 Run `install.packages("packagename")` individually to see the specific error message. On Windows, restart RStudio and try again; some packages need RTools. On macOS, you may need to install Xcode Command Line Tools first: `xcode-select --install` in the Terminal.
 :::
 
 
-## Step 3: Install Bioconductor Packages
-
-*Estimated time: ~5-10 minutes (Setup, optional)*
-
-The Advanced Visualization session optionally uses a Bioconductor package. Install it with:
-
-```{r}
-#| eval: false
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
-
-BiocManager::install(c(
-  "GEOquery"        # fetching GEO datasets (advanced-visualization session)
-))
-```
-
-::: {.callout-warning}
-### When BiocManager asks about updates, press `a`
-During installation you may see:
-```
-Update all/some/none? [a/s/n]:
-```
-**Type `a` and press Enter.** This updates all dependent packages to compatible versions. Pressing `n` can leave you with mismatched package versions that cause errors later.
-:::
-
-::: {.callout-note}
-Bioconductor packages can take 5-10 minutes to install. If you are not doing the Advanced Visualization session, you can skip this step.
-:::
-
-
-## Step 4: Install TwoSampleMR (GitHub)
+## Step 3: Install TwoSampleMR (GitHub)
 
 *Estimated time: ~5 minutes (Setup, optional)*
 
@@ -195,7 +156,7 @@ This requires an internet connection. If you are not doing the Mendelian Randomi
 :::
 
 
-## Step 5: Verify Your Setup
+## Step 4: Verify Your Setup
 
 *Estimated time: ~2 minutes (Setup)*
 
@@ -205,11 +166,11 @@ Run this block to confirm the core packages are installed. You should see no err
 #| eval: false
 core_pkgs <- c(
   "knitr", "rmarkdown", "xfun",
-  "tidyverse", "patchwork", "skimr", "janitor", "gtsummary", "broom",
-  "survival", "ggsurvfit", "lme4", "broom.mixed", "car",
-  "glmnet", "performance", "pROC", "mice", "naniar",
-  "pwr", "dagitty", "ggdag", "GGally", "nhanesA",
-  "palmerpenguins", "AER", "reprex"
+  "tidyverse", "janitor", "gtsummary", "broom", "broom.mixed",
+  "survival", "ggsurvfit", "tidycmprsk", "lme4", "lmerTest", "car",
+  "emmeans", "glmnet", "logistf", "performance", "pROC", "mice",
+  "naniar", "pwr", "dagitty", "ggdag", "GGally", "palmerpenguins",
+  "AER", "reprex"
 )
 
 missing <- core_pkgs[!sapply(core_pkgs, requireNamespace, quietly = TRUE)]
@@ -228,22 +189,19 @@ if (length(missing) == 0) {
 | Package | Sessions |
 |---|---|
 | `tidyverse` | All sessions |
-| `survival`, `broom` | Most Part 3-5 sessions |
-| `janitor` | All Part 2--5 sessions (clean column names) |
-| `gtsummary`, `skimr` | Descriptive Statistics, Explore Clinical Data |
-| `ggsurvfit` | Survival Analysis |
-| `lme4`, `broom.mixed`, `performance` | Mixed Models |
-| `mice`, `naniar` | Data Imputation; Tidy Data |
-| `glmnet` | Model Building and Diagnostics |
-| `pROC` | Logistic Regression |
-| `car` | Multiple Regression; Model Diagnostics |
-| `GGally` | Correlation and Association |
-| `dagitty`, `ggdag` | Causal Inference |
-| `AER` | Mendelian Randomization |
-| `TwoSampleMR` | Mendelian Randomization |
+| `survival`, `broom`, `janitor` | Most sessions |
+| `palmerpenguins` | Correlation; Linear Regression; Multiple Regression; Data Imputation |
+| `gtsummary` | Categorical Data and Chi-square; Clinical Research Methods |
+| `emmeans` | ANOVA; Multiple Regression |
+| `car` | ANOVA; Multiple Regression; Model Building and Diagnostics |
 | `pwr` | Power and Sample Size |
-| `GEOquery` | Advanced Visualization |
-| `nhanesA` | Descriptive Statistics; Tidy Data; Explore Clinical Data |
-| `palmerpenguins` | Multiple sessions (practice data) |
+| `GGally` | Correlation and Association |
+| `pROC`, `logistf` | Logistic Regression |
+| `glmnet` | Model Building and Diagnostics |
+| `mice`, `naniar` | Data Imputation |
+| `lme4`, `lmerTest`, `broom.mixed`, `performance` | Mixed Models |
+| `ggsurvfit`, `tidycmprsk` | Survival Analysis |
+| `dagitty`, `ggdag` | Causal Inference |
+| `AER`, `TwoSampleMR` | Mendelian Randomization |
 | `knitr`, `rmarkdown`, `xfun` | All sessions (Quarto rendering) |
 | `reprex` | Getting Help |
