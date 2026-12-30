@@ -10,14 +10,6 @@ Built for clinical, biomedical, and life-sciences researchers — bridging the g
 
 **[Open the online book](https://sufyansuleman.github.io/R_statistics/)** — this is the main way to use the course. Everything in this repo is just the authoring source behind it.
 
-New here? Go through it in this order:
-
-1. **Setup** — tools, packages, and a reproducible workflow
-2. **Part 1 — Inference, Testing, and Estimation** — describing data (distributions, variance, normality), sampling, hypothesis testing, t-tests, nonparametric tests, ANOVA, chi-square, and power
-3. **Part 2 — Regression and Modeling** — correlation, linear, multiple, and logistic regression, model diagnostics, imputation, and mixed models
-4. **Part 3 — Advanced Methods** — survival analysis, causal inference, and Mendelian randomization
-5. **Part 4 — Reference and Resources** — statistical decision guide, clinical research methods, and getting help
-
 ## Who this is for
 
 - PhD students in the health and life sciences building statistical intuition for their thesis work
