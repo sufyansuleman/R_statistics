@@ -104,7 +104,6 @@ install.packages(c(
   # Survival analysis
   "survival",
   "ggsurvfit",
-  "tidycmprsk",
 
   # Regression and modeling
   "broom",
@@ -167,7 +166,7 @@ Run this block to confirm the core packages are installed. You should see no err
 core_pkgs <- c(
   "knitr", "rmarkdown", "xfun",
   "tidyverse", "janitor", "gtsummary", "broom", "broom.mixed",
-  "survival", "ggsurvfit", "tidycmprsk", "lme4", "lmerTest", "car",
+  "survival", "ggsurvfit", "lme4", "lmerTest", "car",
   "emmeans", "glmnet", "logistf", "performance", "pROC", "mice",
   "naniar", "pwr", "dagitty", "ggdag", "GGally", "palmerpenguins",
   "AER", "reprex"
@@ -190,10 +189,10 @@ if (length(missing) == 0) {
 |---|---|
 | `tidyverse` | All sessions |
 | `survival`, `broom`, `janitor` | Most sessions |
-| `palmerpenguins` | Correlation; Linear Regression; Multiple Regression; Data Imputation |
+| `palmerpenguins` | Correlation; Linear Regression; Multiple Regression; Model Building and Diagnostics |
 | `gtsummary` | Categorical Data and Chi-square; Clinical Research Methods |
-| `emmeans` | ANOVA; Multiple Regression |
-| `car` | ANOVA; Multiple Regression; Model Building and Diagnostics |
+| `emmeans` | ANOVA |
+| `car` | ANOVA; Multiple Regression; Model Building and Diagnostics; Causal Inference |
 | `pwr` | Power and Sample Size |
 | `GGally` | Correlation and Association |
 | `pROC` | Logistic Regression; Model Building and Diagnostics |
@@ -201,7 +200,7 @@ if (length(missing) == 0) {
 | `glmnet` | Model Building and Diagnostics |
 | `mice`, `naniar` | Data Imputation |
 | `lme4`, `lmerTest`, `broom.mixed`, `performance` | Mixed Models |
-| `ggsurvfit`, `tidycmprsk` | Survival Analysis |
+| `ggsurvfit` | Survival Analysis |
 | `dagitty`, `ggdag` | Causal Inference |
 | `AER`, `TwoSampleMR` | Mendelian Randomization |
 | `knitr`, `rmarkdown`, `xfun` | All sessions (Quarto rendering) |

@@ -12,521 +12,422 @@ if (!requireNamespace("AER", quietly = TRUE)) {
 } else {
   library(AER)
 }
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: ~145 minutes** (about 2.5 hours). A natural break point is after Example 1 (the simulated one-sample MR analysis)---cover Example 2 (two-sample MR) and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---------|------|------|
-| The Key Idea: Nature's Randomised Trial | ~10 min | Concept |
-| Background: MR as an Instrument | ~15 min | Concept |
-| Example 1: Simulated One-Sample MR | ~30 min | Walkthrough |
-| Example 2: Summary-Level Two-Sample MR | ~20 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~15 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
+**By the end of this session you'll be able to**
 
-If you are short on time, focus on Example 1's `naive-ols` and `wald-ratio` chunks: they show, side by side, how a confounded OLS estimate (0.906, more than triple the true effect) and an MR estimate (0.345, close to the true effect of 0.3) can disagree dramatically for the *same* simulated data.
+-   Explain how your genes can work like the coin in a trial.
+-   Calculate a causal effect from two simple regressions.
+-   Name the three rules that must hold, and say how they can fail.
+-   Understand a Mendelian randomisation plot and the most common methods.
+-   Read such a paper with a critical eye.
+
+**Before you start.** Complete [Causal Inference](causal-inference.qmd). You need to know what a confounder is.
+
+**Self-paced tip.** You don't need to know much about genetics. The idea is simple, and the calculation is only one division.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `ivreg(y ~ x | variant)` | Estimates the effect of `x` with the help of a genetic variant. It is in the `AER` package. |
+| `lm(y ~ 0 + x)` | Fits a line that must go through zero |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[35,65]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(broom)
+library(AER)
+```
 
 ## When Do You Use This? {#sec-mr}
 
-::: {.callout-tip}
-You want to know whether high LDL cholesterol causally increases the risk of liver disease. Observational studies are confounded: sick people may both have elevated LDL and worse liver function. An RCT randomising people to high or low LDL is impossible. Mendelian randomisation uses genetic variants that naturally raise LDL as a randomisation instrument: because genotype is fixed at conception, it cannot be changed by later lifestyle or disease state (though, as we will see, that alone does not guarantee it is free of confounding).
+People who drink a little alcohol have fewer strokes than people who never drink. You have probably seen this in the news. So should everybody have a glass of wine each day?
+
+You know what to ask now. Who are the people who never drink? Some of them stopped **because** they were ill. Others live a very different life. A trial would help, but nobody can tell thousands of people to drink for 20 years.
+
+Is there something else that decides how much people drink, and that has nothing to do with their health or their life? There is. It is in their genes.
+
+## The Idea of Nature's Coin
+
+Many people in East Asia have a genetic variant that makes them red and sick when they drink alcohol. So they drink much less. They didn't choose this variant. They got it from their parents by chance, before they were born.
+
+So nature has tossed a coin. One group drinks less and the other drinks more, and otherwise the groups should be alike. Now you only have to count the strokes.
+
+A study in China did this with 160,000 people. The answer was clear. The more people drank because of their genes, the **more** strokes they had, and a little alcohol didn't protect them ([Millwood and others, 2019](https://doi.org/10.1016/S0140-6736(18)31772-0)).
+
+This is called **Mendelian randomisation**, or MR. Gregor Mendel was the monk who found out how parents pass things on to their children.
+
+### Three Rules
+
+A **variant** is a place in the DNA where people differ. You have 0, 1 or 2 copies of it. To use it as a coin, three things must be true.
+
+| Rule | In plain words | In the alcohol study |
+|---|---|---|
+| **Relevance** | The variant really changes the exposure. | It makes people drink less. |
+| **Independence** | The variant isn't connected to the confounders. | Rich and poor people have it equally often. |
+| **Exclusion** | The variant affects the outcome **only** through the exposure. | It doesn't cause strokes in another way. |
+
+: {tbl-colwidths="[20,42,38]"}
+
+Which of the three can you check in your data?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+Only the first one. You can measure if people with the variant drink less.
+
+You can check a part of the second one, for the confounders that you have measured. The third one you can't check with one variant. You need to know what the gene does in the body.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+## Example 1: One Variant
 
-Before going further, ask learners: if LDL and a liver enzyme (ALT) are both raised by a common factor (say, BMI), what would you expect a simple `lm(ALT ~ LDL)` regression to show, compared to the *true* causal effect of LDL on ALT? Will the OLS estimate be too high, too low, or about right? Keep this prediction in mind for Example 1, where both numbers are computed directly.
-:::
+We want to know if LDL cholesterol harms the liver. We measure the harm with ALT, a blood value that goes up when the liver suffers. We make our own data, so that we know the truth. For each unit of LDL, ALT goes up by **0.3**.
 
-## Learning Objectives
-
-After completing this session you will be able to:
-
-- Explain the IV/MR framework and the three core instrument assumptions
-- Simulate MR data and estimate a causal effect with the Wald ratio and two-stage least squares (2SLS)
-- Apply MR with summary-level GWAS data using the `TwoSampleMR` package
-- Interpret MR effect estimates and report them correctly
-- Recognise horizontal pleiotropy and apply sensitivity analyses (MR-Egger, weighted median, MR-PRESSO)
-
-
-## The Key Idea: Nature's Randomised Trial
-
-*Estimated time: ~10 minutes (Concept)*
-
-Randomisation is the gold standard for establishing causation because it breaks the link between who receives treatment and everything else about those people. In an RCT, you randomly assign some people to high LDL (or a drug that raises LDL) and compare their outcomes to a control group.
-
-Mendelian randomisation says: nature has done something similar. Within a family, which allele a child inherits from each parent is random (Mendel's law of segregation). If that randomness carries over to the population, people who inherited more LDL-raising alleles should, on average, differ from those who inherited fewer only in their LDL level and its consequences. We can then use the genetic "dose" as a proxy for random assignment to high or low LDL.
-
-The key difference from an RCT is that this randomisation is an *assumption*, not a design feature you control. Mendel's laws guarantee random allocation within families, not across a population. Ancestry, assortative mating and family environments can all link genotype to confounders (see @sec-mr-independence). You also cannot verify the other assumptions directly, which is why sensitivity analyses for pleiotropy are essential. See the [Causal Inference](causal-inference.qmd) session for the broader framework.
-
-## Background: Mendelian Randomisation as an Instrument
-
-*Estimated time: ~15 minutes (Concept)*
-
-### The Instrumental Variable Framework
-
-An **instrumental variable (IV)** $Z$ satisfies three assumptions:
-
-| Assumption | Condition | How to check |
-|------------|-----------|--------------|
-| **Relevance** | $Z$ is associated with the exposure $X$ | F-statistic > 10 in first stage |
-| **Independence (exchangeability)** | $Z$ is not associated with confounders $U$ | Cannot be proven. Motivated by random segregation at meiosis, but can be violated by population stratification, assortative mating, dynastic effects and selection bias. Partly probed by checking associations with *measured* confounders (@sec-mr-independence) |
-| **Exclusion restriction** | $Z$ affects the outcome $Y$ *only* through $X$ | Untestable; violated by horizontal pleiotropy |
-
-In MR, the IV is a **genetic variant (SNP)** associated with the exposure. Genotype is fixed before disease develops, so it cannot be caused by the outcome. Under random segregation it is also expected to be largely unrelated to environmental confounders, so it *approximates* a natural randomisation. How well that approximation holds has to be argued for each study, not assumed.
-
-### The Wald Ratio Estimator
-
-With a single SNP instrument:
-
-$$\hat{\beta}_{MR} = \frac{\hat{\beta}_{ZY}}{\hat{\beta}_{ZX}}$$
-
-where $\hat{\beta}_{ZY}$ is the SNP-outcome association and $\hat{\beta}_{ZX}$ is the SNP-exposure association. Both are obtained from GWAS summary statistics (or individual-level regression in one-sample MR).
-
-### Assessing Instrument Independence: Associations with Potential Confounders {#sec-mr-independence}
-
-The independence assumption cannot be tested directly, because it concerns *all* confounders, including unmeasured ones. You can, however, look for evidence *against* it among the confounders you did measure. If a genetic instrument for LDL is also associated with smoking or education, something other than random segregation is linking genotype to the environment, and the MR estimate may be biased.
-
-**Why independence can fail.** Mendel's laws randomise alleles *within families*. A population-level MR study compares people across families, where several mechanisms can create genotype–confounder associations:
-
-| Mechanism | What happens |
-|---|---|
-| **Population stratification** | Allele frequencies and the outcome (or its risk factors) both differ between ancestral subgroups of the sample, so ancestry confounds the genotype–outcome association. |
-| **Assortative mating** | Partners choose each other partly on heritable traits (e.g., height, education). Over generations this induces correlations between variants for different traits, so an instrument for one trait can be correlated with variants for another. |
-| **Dynastic effects (genetic nurture)** | Parents' genotypes shape the family environment their child grows up in. The child's genotype is correlated with the parents', so it picks up those environmental effects as well. |
-| **Selection bias** | If study participation or survival to enrolment depends on the genotype (or the exposure) *and* on a confounder or the outcome, selection opens a non-causal path between them. Volunteer cohorts such as UK Biobank and studies of older adults are especially prone to this. |
-
-**How to check, with individual-level data.** Regress each measured potential confounder on the genetic instrument. Adjust for the same ancestry principal components you would use in the main analysis:
-
-```{r mr-covariate-balance}
-#| eval: false
-
-# Illustrative: `dat` holds a genetic score `grs`, ancestry principal
-# components PC1-PC10, and measured potential confounders.
-covariates <- c("age", "sex", "education", "smoking")
-pcs        <- paste0("PC", 1:10)
-
-results <- lapply(setNames(covariates, covariates), function(v) {
-  fit <- lm(reformulate(c("grs", pcs), response = v), data = dat)
-  broom::tidy(fit, conf.int = TRUE) |>
-    dplyr::filter(term == "grs")
-})
-
-dplyr::bind_rows(results, .id = "covariate")
-```
-
-For binary covariates (sex, smoking), this linear probability model is adequate for a balance check, or you can use `glm(..., family = binomial)`. Real analyses also need careful handling of relatedness (exclude relatives or use a mixed model) and of ancestry (restrict to one ancestry group, adjust for principal components).
-
-With summary-level data only (two-sample MR), the equivalent check is to look up each instrument SNP in GWAS of potential confounders, for example via the GWAS Catalog or IEU OpenGWAS. This check also flags possible pleiotropy.
-
-**How to interpret the results.**
-
-- *A clear association* with a measured confounder is a warning sign. Investigate it with tighter ancestry control, by dropping the instrument, or with a within-family design. Do not simply adjust for the confounder: adjusting for a variable that the exposure or the instrument affects can introduce bias.
-- *No association* is reassuring only for that variable, and only within the power of the test. A large-p result is not proof of independence (the same logic as baseline tests in trials; see [Hypothesis Testing](hypothesis-testing.qmd)). Look at the confidence interval, not only the p-value.
-- *Choose covariates carefully.* Only check variables that could plausibly cause both exposure and outcome. A variable that sits **downstream** of the exposure (e.g., blood pressure as a consequence of LDL) will legitimately associate with the instrument through the exposure. That is not a violation.
-- *Expect multiple-testing noise and over-power.* Test many covariates and some will be nominally significant by chance. In biobank-scale samples, trivially small associations become significant. Judge the *size* of each association.
-
-**Why this cannot establish independence.** The check covers only measured confounders, while the assumption concerns all of them, measured or not. It is a **diagnostic exercise**, not a validity test: it can raise doubts about an instrument but can never certify one. The strongest designs for the mechanisms above use within-family (sibling or trio) MR, in which genotype differences between siblings are randomised by meiosis. That removes population stratification, assortative mating and dynastic effects, at the cost of precision.
-
-
-## Example 1: Simulated One-Sample MR
-
-*Estimated time: ~30 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example has the data-generating process spelled out in code (`simulate-mr`), so the "true" causal effect (0.3) is known by construction - a luxury we never have with real data. Use this to make predictions concrete:
-
-- Before running `naive-ols`: ask learners to predict whether the naive `lm(ALT ~ LDL)` estimate will be above, below, or equal to 0.3, and why (BMI raises both LDL and ALT).
-- Before running `wald-ratio`: ask learners to predict whether the genetic-instrument-based estimate will be closer to 0.3 than the OLS estimate, and why genotype `G` is not affected by BMI.
-:::
-
-We simulate a dataset where LDL causally increases liver enzyme (ALT), with confounding by BMI.
+But there is a confounder. A high BMI raises both LDL and ALT.
 
 ```{r simulate-mr}
 set.seed(2024)
 n <- 5000
 
-# Simulate a single genetic variant (SNP) for LDL
-G <- rbinom(n, 2, 0.3)          # 0/1/2 copies of effect allele
+variant <- rbinom(n, 2, 0.3)                         # 0, 1 or 2 copies
+bmi     <- rnorm(n, 25, 4)                           # not connected to the variant
+ldl     <- 0.8 * variant + 0.4 * bmi + rnorm(n, 0, 1.5)
+alt     <- 0.3 * ldl + 0.5 * bmi + rnorm(n, 0, 2)    # the true effect is 0.3
 
-# Simulate confounder (BMI) - generated independently of G.
-# This builds the independence assumption in BY CONSTRUCTION.
-# Real instruments are not guaranteed to behave this way (see the
-# section on assessing instrument independence).
-BMI <- rnorm(n, 25, 4)
-
-# LDL causally affected by G and BMI
-LDL <- 0.8 * G + 0.4 * BMI + rnorm(n, 0, 1.5)
-
-# ALT: true causal effect of LDL = 0.3; also affected by BMI (confounder)
-ALT <- 0.3 * LDL + 0.5 * BMI + rnorm(n, 0, 2)
-
-sim <- tibble(G, BMI, LDL, ALT)
+sim <- tibble(variant, bmi, ldl, alt)
 ```
 
-### Naive OLS (confounded)
+### The Usual Way
 
-*Estimated time: ~5 minutes (Walkthrough)*
+First a normal regression. Will it be too high, too low or right?
 
-```{r naive-ols}
-# OLS is biased because BMI confounds LDL-ALT association
-fit_ols <- lm(ALT ~ LDL, data = sim)
-tidy(fit_ols, conf.int = TRUE) %>% filter(term == "LDL")
+```{r usual}
+coef(lm(alt ~ ldl, data = sim))["ldl"]
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It is 0.91, three times the truth. People with a high LDL also have a high BMI, and the BMI does most of the harm.
 
-You should see (rounded):
+You could adjust for the BMI. But only because I told you about it! In real life there is always something that you didn't measure, or didn't think of.
 
-| term | estimate | std.error | statistic | p.value | conf.low | conf.high |
-|------|----------|-----------|-----------|---------|----------|-----------|
-| LDL | 0.906 | 0.0155 | 58.6 | <0.001 | 0.876 | 0.937 |
+### Toss the Coin
 
-The naive OLS estimate (0.906) is roughly **three times** the true causal effect of 0.3 that we built into the simulation. The confidence interval (0.876, 0.937) does not even come close to containing 0.3. This is exactly the bias predicted in the Teacher Note: BMI raises both LDL and ALT, so part of the LDL-ALT association in this regression reflects their shared dependence on BMI, not a direct causal effect of LDL on ALT.
-:::
+Now we forget about the BMI and use the variant. First look at the three groups.
 
-The OLS estimate is inflated because BMI raises both LDL and ALT.
-
-### Wald Ratio MR
-
-*Estimated time: ~10 minutes (Walkthrough)*
-
-```{r wald-ratio}
-# First stage: SNP - LDL (relevance check)
-fit_z_x <- lm(LDL ~ G, data = sim)
-beta_zx  <- coef(fit_z_x)["G"]
-se_zx    <- summary(fit_z_x)$coefficients["G", "Std. Error"]
-f_stat   <- (beta_zx / se_zx)^2
-cat("First-stage F-statistic:", round(f_stat, 1), "\n")
-
-# Reduced form: SNP - ALT
-fit_z_y <- lm(ALT ~ G, data = sim)
-beta_zy  <- coef(fit_z_y)["G"]
-se_zy    <- summary(fit_z_y)$coefficients["G", "Std. Error"]
-
-# Wald ratio
-beta_mr <- beta_zy / beta_zx
-se_mr   <- se_zy / abs(beta_zx)     # delta method (approximate)
-
-cat("Wald ratio MR estimate:", round(beta_mr, 3),
-    "| SE:", round(se_mr, 3),
-    "| 95% CI: (", round(beta_mr - 1.96 * se_mr, 3), ",",
-    round(beta_mr + 1.96 * se_mr, 3), ")\n")
-cat("True causal effect: 0.3\n")
+```{r three-groups}
+sim %>%
+  group_by(variant) %>%
+  summarise(people = n(), bmi = mean(bmi), ldl = mean(ldl), alt = mean(alt))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+What do you see in each column?
 
-You should see:
+The BMI is the same in all three groups, just as in a good trial. LDL goes up with each copy, and ALT goes up too. So LDL does something to the liver. How much?
 
+We need only two numbers. How much does one copy change LDL, and how much does it change ALT?
+
+```{r two-steps}
+to_ldl <- coef(lm(ldl ~ variant, data = sim))["variant"]
+to_alt <- coef(lm(alt ~ variant, data = sim))["variant"]
+
+to_ldl
+to_alt
+to_alt / to_ldl
 ```
-First-stage F-statistic: 291.3
-Wald ratio MR estimate: 0.345 | SE: 0.085 | 95% CI: ( 0.177 , 0.512 )
-True causal effect: 0.3
-```
 
-Two things to notice:
+One copy raises LDL by 0.82 and ALT by 0.28. So for **one** unit of LDL, ALT goes up by $0.28 / 0.82 = 0.34$. That is close to the truth of 0.3, and we never used the BMI. This is called the **Wald ratio**.
 
-1. **The instrument is strong.** The first-stage F-statistic (291.3) is far above the rule-of-thumb threshold of 10, so the relevance assumption is well satisfied here - `G` is a good predictor of `LDL`.
-2. **The MR estimate recovers the true effect.** 0.345 (95% CI 0.177 to 0.512) is close to the true causal effect of 0.3, and the CI comfortably contains it - unlike the OLS estimate of 0.906. Because we generated `G` independently of `BMI`, the SNP-outcome association is not contaminated by the BMI confounding that biased the OLS estimate. Be careful with this result: the simulation *imposes* independence. It shows what MR delivers when its assumptions hold. It is not evidence that real genetic instruments are independent of confounders (see @sec-mr-independence).
-:::
+### Get the Confidence Interval
 
-### Two-Stage Least Squares (2SLS)
+The function `ivreg()` does both steps at once and gives you an interval. The variant comes after the `|`.
 
-*Estimated time: ~5 minutes (Walkthrough)*
-
-```{r tsls}
+```{r ivreg}
 #| eval: !expr requireNamespace("AER", quietly = TRUE)
-fit_iv <- ivreg(ALT ~ LDL | G, data = sim)
-tidy(fit_iv, conf.int = TRUE) %>% filter(term == "LDL")
+fit_iv <- ivreg(alt ~ ldl | variant, data = sim)
+
+coef(fit_iv)["ldl"]
+confint(fit_iv)["ldl", ]
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It gives the same estimate, 0.34 (95% CI 0.20 to 0.49). The truth is inside. Compare the width with the usual regression, where the interval goes only from 0.88 to 0.94. It is much more precise, and it is **wrong**. MR is less precise, because one variant changes LDL only a little. This is why MR
+studies need so many people.
 
-This chunk only runs if the `AER` package is installed. Compare the `LDL` row to the Wald ratio above. With a single instrument, 2SLS gives exactly the same estimate (0.345). The standard error is a little smaller (0.074 against 0.085), so the 95% CI is a little narrower: 0.199 to 0.490 against 0.177 to 0.512. The two methods calculate it differently: the simple Wald formula uses all the variation in ALT that `G` does not explain, while 2SLS first removes the part explained by LDL.
-:::
+> Each unit of LDL that comes from the genes raised ALT by 0.34 (95% CI 0.20 to 0.49, n = 5,000).
 
-2SLS is the multi-instrument generalisation of the Wald ratio. The estimate matches the Wald ratio when only one instrument is used.
+### Is the Coin Strong Enough?
 
+A variant that hardly changes LDL is a bad coin. You check it with the **F-statistic** from the first step. It should be above 10.
 
-## Example 2: Summary-Level Two-Sample MR
+```{r f-statistic}
+summary(lm(ldl ~ variant, data = sim))$fstatistic["value"]
+```
 
-*Estimated time: ~20 minutes (Walkthrough)*
+It is 291, so this coin is strong. You will see in Exercise 1 what happens with a weak one.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Is the Coin Fair? {#sec-mr-independence}
 
-The `two-sample-mr` chunk below is marked `eval: false` because it queries the live MR-Base/IEU OpenGWAS database over the internet and requires the `TwoSampleMR` package. It will not run as part of this session, but the code is realistic - if learners have internet access and the package installed, they can run it themselves outside the session to fetch real LDL/CAD summary statistics. The `pleiotropy-sim` chunk that follows is a self-contained simulation that *does* run, and illustrates the kind of scatter plot the `TwoSampleMR` package would produce from real data.
-:::
+In our data the coin is fair, because we made it so. In real data you can't be sure. Chance decides which variant a child gets from its **parents**. But when you compare people from different families, other things can sneak in.
 
-Two-sample MR uses GWAS summary statistics from two independent datasets:
-- **Exposure GWAS:** SNP-LDL associations (e.g., from UK Biobank)
-- **Outcome GWAS:** SNP-liver disease associations (e.g., FinnGen)
+| What can happen | Example |
+|---|---|
+| **People come from different places.** | A variant is more common in the north, and people there also eat differently. Then the variant is connected to the food. |
+| **People choose partners who are like them.** | Tall people often marry tall people, and people with a long education marry each other. After some generations, variants for different things go together. |
+| **Parents also make the home.** | A child gets the variant from its parents. But the parents have it too, and it can affect the home they give the child. |
+| **Only some people take part.** | People who join large studies are healthier than others. If the variant affects who joins, you get a collider. |
 
-Here we use the `TwoSampleMR` package to query the MR-Base database.
+: {tbl-colwidths="[35,65]"}
+
+What can you do? Check if the variant goes together with things such as age, education or smoking. Real studies always adjust for where people come from. They use the **principal components** of the genes, which are numbers that describe a person's ancestry. This is what the code looks like in a
+real study.
+
+```{r mr-check}
+#| eval: false
+# Only to show the idea. `dat` has a genetic score, 10 principal components
+# and some possible confounders.
+pcs <- paste0("PC", 1:10)
+
+lapply(c("age", "education", "smoking"), function(v) {
+  lm(reformulate(c("score", pcs), response = v), data = dat) %>%
+    tidy(conf.int = TRUE) %>%
+    filter(term == "score") %>%
+    mutate(checked = v)
+}) %>%
+  bind_rows()
+```
+
+If the score goes together with smoking, be careful. If it doesn't, that is good news, but only for smoking. You can never check what you didn't measure. The best studies compare **brothers and sisters**, because between them it really is chance.
+
+This is a good place for a break.
+
+## Example 2: Many Variants
+
+Most things, such as LDL, are affected by hundreds of variants. Each one is a small coin, so we can use them all. We don't even need the data of the single people. Large studies publish a list that says how much each variant changes LDL. Other studies publish the same list for a disease. We put the two
+lists together. This is called **two-sample MR**.
+
+Here we make a list with 50 variants. The truth is 0.3 again. In the second list the coin is **unfair**. There each variant also affects the outcome a little in another way, not through LDL. This is called **pleiotropy**.
+
+```{r many-variants}
+#| fig-alt: "Two plots with 50 variants. With fair variants the points follow a line that starts at zero. With unfair variants all points are higher, and a line through zero is too steep"
+#| fig-height: 4
+set.seed(42)
+variants <- tibble(
+  on_ldl = runif(50, 0.02, 0.10),
+  fair   = 0.3 * on_ldl + rnorm(50, 0, 0.005),
+  unfair = fair + 0.015
+)
+
+variants %>%
+  pivot_longer(c(fair, unfair), names_to = "list", values_to = "on_outcome") %>%
+  ggplot(aes(x = on_ldl, y = on_outcome)) +
+  geom_point(colour = "steelblue", alpha = 0.7) +
+  geom_smooth(method = "lm", formula = y ~ 0 + x, se = FALSE, colour = "tomato", fullrange = TRUE) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "grey40",
+              linetype = "dashed", fullrange = TRUE) +
+  facet_wrap(~list) +
+  expand_limits(x = 0, y = 0) +
+  labs(x = "Effect of the variant on LDL", y = "Effect of the variant on the outcome") +
+  theme_bw()
+```
+
+Each point is one variant. The **slope** of the line is the effect of LDL. The red line must go through zero. Why does this make sense? A variant that does nothing to LDL should do nothing to the outcome.
+
+The dashed line is free. It can start where it wants. Compare the two plots. What do you notice?
+
+```{r slopes}
+# The red line must go through zero
+coef(lm(fair ~ 0 + on_ldl, data = variants))
+coef(lm(unfair ~ 0 + on_ldl, data = variants))
+
+# The dashed line is free
+coef(lm(unfair ~ on_ldl, data = variants))
+```
+
+With fair variants the red line gives 0.30, which is the truth. With unfair variants it gives 0.49, and that is much too high.
+
+The dashed line helps. It starts at 0.015 and not at 0, and this tells you that something is wrong. Its slope is 0.30 again.
+
+These two lines have names, and you will see them in nearly every MR paper.
+
+| Method | The idea | When does it work? |
+|---|---|---|
+| **IVW** | The red line, through zero. This is the main result. | When the variants are fair, or when their mistakes cancel each other out. |
+| **MR-Egger** | The dashed line. If it doesn't start at zero, be careful. | When the size of the mistake has nothing to do with how strong the variant is. It is much less precise. |
+| **Weighted median** | The result in the middle of all the variants. | When at least half of the information comes from fair variants. |
+| **MR-PRESSO** | Looks for single variants that don't fit, and removes them. | When only some variants are unfair. |
+
+: {tbl-colwidths="[20,42,38]"}
+
+In a paper, look if all of them say about the same. If they do, you can trust the result more. If they don't, some variants are probably unfair.
+
+Our example is very clean. All the variants had the same mistake and the same precision. Real plots are messier, and real methods give more weight to the variants that are measured well.
+
+### With Real Data
+
+The package `TwoSampleMR` can download the lists for you. This code asks if LDL causes heart disease.
 
 ```{r two-sample-mr}
 #| eval: false
 library(TwoSampleMR)
 
-# Example: LDL - coronary artery disease (publicly available data)
-exposure <- extract_instruments("ieu-a-300")     # LDL from GLGC GWAS
-outcome  <- extract_outcome_data(
-  snps    = exposure$SNP,
-  outcomes = "ieu-a-7"                           # CAD from CARDIoGRAM
-)
-dat <- harmonise_data(exposure, outcome)
+exposure <- extract_instruments("ieu-a-300")                  # variants for LDL
+outcome  <- extract_outcome_data(exposure$SNP, "ieu-a-7")     # heart disease
 
-# Main estimates: IVW, MR-Egger, weighted median and mode-based methods
-res <- mr(dat)
-res %>%
-  mutate(lo_ci = b - 1.96 * se, up_ci = b + 1.96 * se) %>%
-  select(method, nsnp, b, lo_ci, up_ci, pval)
+both <- harmonise_data(exposure, outcome)    # makes sure both lists count the same copy
 
-# Sensitivity analyses: these are separate functions
-mr_pleiotropy_test(dat)   # MR-Egger intercept
-run_mr_presso(dat)        # MR-PRESSO (outlier SNPs)
+mr(both)                     # IVW, MR-Egger, weighted median and others
+mr_pleiotropy_test(both)     # does the MR-Egger line start at zero?
 ```
 
-::: {.callout-note}
-### You need a free access token
-Since May 2024, OpenGWAS has asked users to log in. Create a token at [api.opengwas.io](https://api.opengwas.io/), add the line `OPENGWAS_JWT=<your token>` to your `.Renviron` file, and restart R. Treat the token like a password: never put it in a script you share.
+Heart disease is a "yes or no" outcome. So the column `b` is on the log scale, and you need `exp()` to get the odds ratio.
+
+::: {.callout-tip collapse="true" title="Do you want to run it yourself? Click to open"}
+You need two things.
+
+1.  The package. It isn't in the normal R library, so follow Step 3 on the page [Before You Begin](setup.qmd). The [TwoSampleMR website](https://mrcieu.github.io/TwoSampleMR/) shows you everything it can do.
+2.  A free token. Log in at [api.opengwas.io](https://api.opengwas.io/) and make one. Put the line `OPENGWAS_JWT=your_token` in the file `.Renviron`, and start R again. The token is like a password, so never write it in a script that you share.
 :::
 
-The exposure and outcome effects are per SNP, and CAD is a yes/no outcome, so `b` is a log odds ratio: use `exp()` to turn the estimate and its CI into an odds ratio. The methods are:
-
-- **IVW (inverse-variance weighted):** Main estimate (assumes no directional pleiotropy)
-- **MR-Egger:** Allows for pleiotropy; `mr_pleiotropy_test()` tests whether its intercept differs from zero
-- **Weighted median:** Consistent estimate if >50% of instruments are valid
-- **MR-PRESSO:** Detects and corrects for outlier pleiotropy; run with `run_mr_presso()`, not with `mr()`
-
-### Sensitivity Analysis: Pleiotropy
-
-*Estimated time: ~10 minutes (Walkthrough)*
-
-```{r pleiotropy-sim}
-# Simulated scatter plot: SNP effects on exposure vs outcome
-set.seed(42)
-n_snps  <- 50
-beta_x  <- runif(n_snps, 0.02, 0.10)        # SNP-LDL effects (all positive)
-beta_y  <- 0.3 * beta_x + rnorm(n_snps, 0, 0.005)  # SNP-outcome (no pleiotropy)
-
-tibble(beta_x, beta_y) %>%
-  ggplot(aes(x = beta_x, y = beta_y)) +
-  geom_point(size = 2, colour = "steelblue") +
-  geom_smooth(method = "lm", se = TRUE, colour = "tomato") +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  labs(title = "MR scatter plot: SNP effects on exposure vs outcome",
-       x = "SNP--Exposure (LDL) effect",
-       y = "SNP--Outcome (ALT) effect") +
-  theme_bw()
-
-# The red line: intercept (tests for pleiotropy) and slope (causal effect)
-tidy(lm(beta_y ~ beta_x), conf.int = TRUE) %>%
-  select(term, estimate, conf.low, conf.high, p.value)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-The plot shows 50 points (one per simulated SNP), with SNP-exposure effects (`beta_x`) on the x-axis and SNP-outcome effects (`beta_y`) on the y-axis. The points trend upward from bottom-left to top-right. The table gives the fitted red line: slope ≈ 0.298 (95% CI 0.240 to 0.356) and intercept ≈ −0.0001 (95% CI −0.0043 to 0.0041, p = 0.95).
-
-This is what an MR-Egger plot looks like when there is **no directional pleiotropy**. The slope estimates the causal effect, and it is close to the true value of 0.3 used in the simulation. The intercept is the average effect of the SNPs on the outcome that does *not* go through the exposure. Here it is close to zero, with a CI that includes zero, so there is no sign of directional pleiotropy. A non-significant intercept does not prove its absence, though: with few SNPs this test has low power. (A real MR-Egger analysis also weights each SNP by its precision. Here all SNPs have the same precision, so the unweighted line gives the same estimate.) Compare this to Exercise 2, where a SNP with a genuine direct effect on the outcome (horizontal pleiotropy) biases the corresponding estimate.
+::: {.callout-warning title="Common Mistakes"}
+-   **Using weak variants.** With an F-statistic below 10, the result can be anything.
+-   **Forgetting that a variant can do several things.** Look it up in the [GWAS Catalog](https://www.ebi.ac.uk/gwas/). If your LDL variant also affects the weight, you have a problem.
+-   **Trusting MR-Egger too much.** "The test was not significant" doesn't mean that all the variants are fair. The test often misses it.
+-   **Thinking of it as a pill.** Your genes change your LDL for your whole **life**. A pill at the age of 60 will usually do less.
+-   **Mixing different peoples.** Both lists should come from people with the same ancestry. A variant can be common in one group and rare in another.
+-   **Picking the variants from the same study that measures them.** The ones with the largest effects were partly lucky, so their effects look too large. This is called the winner's curse.
+-   **Writing "we proved".** Two of the three rules can't be proved. Write that the result supports a causal effect.
 :::
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**MR-Base (IEU Open GWAS):** `TwoSampleMR::available_outcomes()`: thousands of GWAS summary datasets freely accessible via the `TwoSampleMR` package.
-
-**UK Biobank GWAS:** Downloadable summary statistics for thousands of traits at ukbiobank.ac.uk.
-
-**FinnGen:** European biobank GWAS summary data at finngen.fi.
-
-**GWAS Catalog:** Look up which traits a SNP has been associated with at [ebi.ac.uk/gwas](https://www.ebi.ac.uk/gwas/). Useful for spotting possible pleiotropy.
-:::
-
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (Reading)*
-
-**Weak instruments (F < 10).**
-When the SNP explains little variance in the exposure, the Wald ratio becomes unstable. Weak instruments bias 2SLS toward the OLS estimate in one-sample MR, and toward the null in two-sample MR. Use multiple SNPs and check F-statistics.
-
-**Horizontal pleiotropy.**
-The exclusion restriction is violated if the SNP affects the outcome through pathways other than the exposure. MR-Egger, weighted median, and MR-PRESSO test for and partly correct this, but they are not definitive. Biological understanding of the genetic variant is essential.
-
-**Winner's curse in instrument selection.**
-SNPs selected because they passed a significance threshold in a GWAS tend to have overestimated effects in that GWAS. In a standard two-sample design, instruments are selected in the exposure GWAS, which also supplies $\hat\beta_{ZX}$. That estimate is inflated, which biases the MR estimate toward the null. Where possible, select instruments in one dataset and estimate SNP-exposure effects in another (a "three-sample" design), or use very stringent selection thresholds from large GWAS.
-
-**Confounding by population stratification.**
-If allele frequencies and the outcome (or its risk factors) both vary across ancestral subgroups *within* a sample, ancestry confounds the SNP associations and violates the independence assumption. Adjust for genetic principal components in the GWAS, restrict to a single ancestry group, and consider within-family designs. Assortative mating, dynastic effects and selection bias can violate independence in similar ways (see @sec-mr-independence).
-
-**Non-comparable samples in two-sample MR.**
-A separate problem: two-sample MR assumes the exposure and outcome GWAS sample the same underlying population. If they come from populations with different ancestry, SNP effects may differ between them, and the ratio no longer estimates a single causal effect. Use ancestry-matched datasets, or multi-ancestry sensitivity analyses.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: A Weak Coin
 
-Both exercises take the strong instrument from Example 1 (F = 291.3, MR estimate close to the truth) and break one of the IV assumptions on purpose. Exercise 1 breaks **relevance** (a much weaker SNP-exposure association); Exercise 2 breaks the **exclusion restriction** (the SNP also has a direct effect on the outcome). Ask learners, before they run either solution, which IV assumption is being violated and what direction of bias they expect.
+This function does a whole MR study with new people, and gives you the result. The truth is always 0.3.
+
+```{r one-study}
+one_study <- function(effect, share) {
+  variant <- rbinom(5000, 2, share)
+  bmi     <- rnorm(5000, 25, 4)
+  ldl     <- effect * variant + 0.4 * bmi + rnorm(5000, 0, 1.5)
+  alt     <- 0.3 * ldl + 0.5 * bmi + rnorm(5000, 0, 2)
+  coef(lm(alt ~ variant))[["variant"]] / coef(lm(ldl ~ variant))[["variant"]]
+}
+```
+
+1.  Do 8 studies with the strong variant from Example 1, `one_study(0.8, 0.3)`. How much do the results differ? The function `replicate()` helps you.
+2.  Now use a weak and rare variant, `one_study(0.1, 0.05)`. What happens?
+3.  Why? Think of what you divide by.
+
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+```{r ex1-weak}
+set.seed(1)
+round(replicate(8, one_study(0.8, 0.3)), 2)
+round(replicate(8, one_study(0.1, 0.05)), 2)
+```
+
+**1.** They go from 0.08 to 0.44. Most of them are close to 0.3.
+
+**2.** Now they go from -0.84 to 11.31! Each of these studies has 5,000 people, and the results still tell you nothing.
+
+**3.** You divide by the effect of the variant on LDL. If that number is close to 0, a tiny change makes the result jump. This is why everybody asks for the F-statistic.
 :::
 
-### Exercise 1 (Guided): First-Stage F-Statistic
+### Exercise 2: An Unfair Coin
 
-*Estimated time: ~15 minutes (Practice)*
+Now the variant from Example 1 also harms the liver in its own way, and not through LDL. One copy raises ALT by 0.4.
 
-Using the simulated `sim` dataset:
+1.  Which of the three rules is broken?
+2.  Will the result be too high or too low? Calculate it.
+3.  How would you find out in a real study with only this one variant?
 
-1. Regress `LDL ~ G` and compute the F-statistic for the instrument.
-2. What is the rule of thumb? Is your instrument strong?
-3. Now simulate a weak instrument: replace `G` with `G_weak <- rbinom(n, 2, 0.05)`. Recompute the F-statistic. What changes?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
-```{r}
-fit1 <- lm(LDL ~ G, data = sim)
-f    <- summary(fit1)$fstatistic["value"]
-cat("F-statistic:", round(f, 1), "--- strong if > 10\n")
-
-# Weak instrument
-set.seed(2)
-G_weak  <- rbinom(nrow(sim), 2, 0.05)
-LDL_alt <- 0.1 * G_weak + 0.4 * sim$BMI + rnorm(nrow(sim), 0, 1.5)
-fit_weak <- lm(LDL_alt ~ G_weak)
-cat("Weak instrument F:", round(summary(fit_weak)$fstatistic["value"], 1), "\n")
-```
-
-You should see:
-
-```
-F-statistic: 291.3 --- strong if > 10
-Weak instrument F: 1.2
-```
-
-The original instrument is comfortably strong (F = 291.3 ≫ 10). The weak instrument - constructed with a much rarer effect allele (allele frequency 0.05 instead of 0.3) and a smaller per-allele effect (0.1 instead of 0.8) - has an F-statistic of just 1.2, far below the threshold. With an instrument this weak, the Wald ratio's denominator ($\hat{\beta}_{ZX}$) is estimated so imprecisely that the resulting MR estimate would be highly unstable, with a huge standard error, and in one-sample MR would be biased toward the (confounded) OLS estimate.
-:::
-
-### Exercise 2 (Semi-guided): Horizontal Pleiotropy Check
-
-*Estimated time: ~15 minutes (Practice)*
-
-Extend the simulation to add horizontal pleiotropy: the SNP also directly affects ALT (independent of LDL).
-
-1. Simulate `ALT_pleiotropic <- 0.3 * LDL + 0.5 * BMI + 0.4 * G + rnorm(n, 0, 2)` (direct SNP effect = 0.4).
-2. Compute the Wald ratio MR estimate. Is it biased?
-3. Interpret: what would this mean in a real MR study?
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
-```{r}
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-unfair}
 set.seed(4)
-ALT_p <- 0.3 * sim$LDL + 0.5 * sim$BMI + 0.4 * sim$G + rnorm(nrow(sim), 0, 2)
+alt_unfair <- 0.3 * sim$ldl + 0.5 * sim$bmi + 0.4 * sim$variant + rnorm(5000, 0, 2)
 
-# SNP-outcome (includes direct path)
-beta_zy_p <- coef(lm(ALT_p ~ sim$G))["sim$G"]
-wald_p    <- beta_zy_p / beta_zx
-
-cat("True causal effect: 0.3\n")
-cat("Wald ratio with pleiotropy:", round(wald_p, 3), "\n")
-# Biased upward because SNP -> ALT directly inflates beta_zy
+coef(lm(alt_unfair ~ sim$variant))[2] / to_ldl
 ```
 
-You should see:
+**1.** The third one. The variant has a second way to the outcome.
 
-```
-True causal effect: 0.3
-Wald ratio with pleiotropy: 0.764
-```
+**2.** Too high. It is 0.76, more than twice the truth. MR gives LDL the blame for everything that the variant does.
 
-Adding a direct SNP-to-ALT effect of 0.4 (independent of LDL) more than doubles the MR estimate, from a true effect of 0.3 to an apparent 0.764. This is **horizontal pleiotropy**: the exclusion restriction is violated because the SNP affects the outcome through a pathway other than the exposure (LDL). The Wald ratio attributes the *entire* SNP-outcome association to the SNP-LDL pathway, so the direct effect gets folded into the causal estimate as bias.
-
-In a real MR study, you would not know the true effect or the size of any direct pathway. This is exactly why sensitivity analyses such as MR-Egger (which can detect a non-zero intercept, as in Comprehension Check Q3) and the weighted median are essential: they provide a way to detect and partially correct for this kind of bias when it cannot be ruled out by design. Note that both need *many* independent SNPs. With a single instrument, as here, pleiotropy cannot be detected from the data at all, and only biological knowledge of the variant can argue against it.
+**3.** You can't, not from the data. With one variant you must know what the gene does in the body. With many variants you can use the plot from Example 2.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes (Practice)*
+Think of something in your field where a trial is impossible. Is there a variant that changes the exposure? Search for it in the [GWAS Catalog](https://www.ebi.ac.uk/gwas/). Then go through the three rules, and write one sentence for each. Which one worries you the most?
 
-Identify a trait relevant to your research that has publicly available GWAS summary data (check MR-Base or GWAS Catalog). Design an MR study:
+## Summary & Self-Check
 
-1. State your causal hypothesis (exposure → outcome).
-2. List the MR assumptions and how they might be violated for your chosen instrument.
-3. Specify which sensitivity analyses you would run and what conclusions you could draw if they disagree with the IVW result.
+**Main points**
 
+-   Your genes were decided by chance, before you had any disease.
+-   The effect on the outcome divided by the effect on the exposure gives you the causal effect.
+-   Three rules must hold, and you can fully check only the first one.
+-   With many variants, compare several methods.
+-   MR tells you about a whole life, and not about a short treatment.
 
-## Comprehension Check
+**Check your understanding**
 
-*Estimated time: ~10 minutes (Self-test)*
+One copy of a variant raises LDL by 0.5 and the outcome by 0.2. What is the effect of one unit of LDL? `r fitb(0.4)`
 
-1. Why does Mendelian randomisation approximate an RCT?
-2. The F-statistic for your genetic instrument is 7.2. What is the concern, and what should you do?
-3. MR-Egger gives a non-zero intercept (p = 0.02). What does this mean?
-4. The IVW MR estimate is 0.4 but the weighted median estimate is 0.1. How should you interpret this discrepancy?
-5. Your exposure and outcome GWAS come from the same cohort. What problem does this introduce?
+Why can a disease not change the result, as it can in a normal study?
+`r mcq(c("The genes are measured very precisely", answer = "You got your genes long before the disease", "MR studies are large"))`
 
-::: {.callout-note collapse="true"}
-### Answers
-1. Genetic variants are assigned at conception by the random process of meiosis, so within families allocation is effectively random. Genotype also precedes disease, which rules out reverse causation, and it cannot be altered by confounders that develop over the life course. This mimics the randomised assignment in an RCT, but only approximately: at the population level, independence from confounders is an assumption that population stratification, assortative mating, dynastic effects and selection bias can violate. It also applies only to the specific exposure pathway affected by those variants.
-2. F < 10 indicates a weak instrument. Weak instruments lead to inflated standard errors, low power, and in one-sample MR, bias toward the OLS estimate. Options: add more SNPs to construct a stronger polygenic score, or restrict to SNPs from larger GWAS with better power. Do not proceed with MR if the instrument is too weak.
-3. A significant MR-Egger intercept means that the SNP effects on the outcome have a direction-dependent offset after regressing on SNP-exposure effects, evidence of directional (systematic) horizontal pleiotropy. The IVW estimate is then likely biased. The MR-Egger slope provides a pleiotropy-corrected estimate, but only under the InSIDE assumption (pleiotropic effects independent of instrument strength), and it is much less precise than IVW. The intercept is also sensitive to how SNPs are oriented.
-4. The IVW assumes all instruments are valid; if some SNPs are pleiotropic, the IVW is biased. The weighted median is consistent if at least 50% of the instrument weight comes from valid SNPs. A large discrepancy (0.4 vs 0.1) suggests that some instruments are invalid. Report all estimates, check heterogeneity (Cochran's Q), run MR-PRESSO or look at leave-one-out plots to identify outlier SNPs, and interpret cautiously. Do not simply assume the smaller estimate is right. Each method relies on a different, untestable assumption about which instruments are valid. The honest conclusion is that the causal estimate is not robust.
-5. This is the **one-sample overlap** problem. When instrument selection and causal estimation use the same dataset, the winner's curse inflates the apparent instrument strength, and the 2SLS estimate is biased toward the OLS (confounded) estimate in proportion to the instrument's weakness. A two-sample design - instrument-exposure association from one independent GWAS, instrument-outcome association from another - avoids this.
+True or false? A variant with an F-statistic of 3 is good enough. `r torf(FALSE)`
+
+IVW gives 0.4 and the weighted median gives 0.1. What do you write?
+`r mcq(c("The effect is 0.4, because IVW is the main method", "The effect is 0.1, because it is safer", answer = "The methods don't agree, so some variants may be unfair"))`
+
+An LDL variant also makes people eat more. Which rule is in danger?
+`r mcq(c("Relevance", answer = "Exclusion, because there is a second way to the outcome", "None of them"))`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  $0.2 / 0.5 = 0.4$.
+2.  A disease can change your LDL, your weight and your habits. It can't change the variant you were born with.
+3.  Below 10 the coin is too weak, and the result can be anything.
+4.  Nobody knows which one is right. Show both, and look for variants that don't fit.
+5.  Eating more can harm the liver without LDL. This is pleiotropy.
 :::
-
 
 ## How to Report
 
-### Reporting Mendelian Randomisation Results
-
 ::: {.callout-note}
-**In a methods section:** "Two-sample Mendelian randomisation was performed using summary-level GWAS data for [exposure] (source: [citation]) and [outcome] (source: [citation]). The primary analysis used the inverse-variance weighted (IVW) method. Sensitivity analyses included the weighted median, MR-Egger, and weighted mode methods to assess robustness to pleiotropy."
+### Reporting a Mendelian Randomisation
 
-**In results:** "Genetically predicted [exposure] was associated with [outcome] (IVW β = X per SD increase, 95% CI [L, U], p = Y). The MR-Egger intercept was close to zero (intercept = X, p = Z), providing no evidence of directional pleiotropy." (Note: a non-significant Egger intercept does not show that pleiotropy is absent. The test detects only *directional* pleiotropy and has low power.)
+**In the methods section**
 
-**What to always include:**
+> "We used N variants for [exposure] from [study] and their effects on [outcome] from [study]. Both studies had people of [ancestry]. The main analysis was IVW. We also used MR-Egger and the weighted median to look for pleiotropy."
 
-- IVW estimate with 95% CI and p-value
-- Number of genetic instruments used
-- Results from at least two sensitivity analyses
-- Cochran Q statistic or I² for instrument heterogeneity
-- GWAS sources for both exposure and outcome
+**In the results section**
 
-**Avoid causal language:** State that findings are "consistent with a causal effect" or "provide evidence supporting causality" rather than claiming causation directly.
+> "Higher [exposure], as predicted by the genes, was associated with [outcome] (IVW, X.XX for each [unit], 95% CI L to U, p = 0.XXX, N variants). MR-Egger and the weighted median gave X.XX and X.XX. The MR-Egger intercept was X.XX (p = 0.XXX)."
+
+**Before you send it, check that you have**
+
+-   how you chose the variants, how many there are, and the F-statistic
+-   the source and the ancestry of both lists
+-   at least two other methods, and what they said
+-   a sentence about each of the three rules
+-   careful words, such as "supports a causal effect"
 :::
+
+The [STROBE-MR checklist](https://www.strobe-mr.org/) has a full list of what journals want to see.
 
 ## Further Reading
 
-- @Davey-Smith-2003: *Mendelian randomization: can genetic epidemiology contribute to understanding environmental determinants of disease?* (IJE - the original MR paper)
-- @Bowden-2015: *Mendelian Randomization with invalid instruments* - MR-Egger paper
-- `TwoSampleMR` package vignette (MR-Base documentation)
-- @Hemani-2018: *The MR-Base platform supports systematic causal inference across the human phenome* (eLife)
+-   @Davey-Smith-2003. The article that started it all. It is easy to read.
+-   @Bowden-2015. The article about MR-Egger.
+-   @Hemani-2018. Describes the large collection of data behind `TwoSampleMR`.
+
+**What's next.** You have finished Part 3, and that was the last method in this course! In Part 4 you find help for your daily work. Start with the [Statistical Decision Guide](statistical-decision-guide.qmd), which helps you to choose the right method for your own question.

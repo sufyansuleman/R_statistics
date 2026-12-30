@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -402,35 +383,32 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-survival" id="toc-sec-survival" class="nav-link active" data-scroll-target="#sec-survival"><span class="header-section-number">17.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">17.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-what-to-do-with-survived-at-least" id="toc-the-key-idea-what-to-do-with-survived-at-least" class="nav-link" data-scroll-target="#the-key-idea-what-to-do-with-survived-at-least"><span class="header-section-number">17.3</span> The Key Idea: What to Do with “Survived At Least…”</a></li>
-  <li><a href="#background-key-concepts" id="toc-background-key-concepts" class="nav-link" data-scroll-target="#background-key-concepts"><span class="header-section-number">17.4</span> Background: Key Concepts</a>
+  <li><a href="#the-idea-of-alive-at-least-until" id="toc-the-idea-of-alive-at-least-until" class="nav-link" data-scroll-target="#the-idea-of-alive-at-least-until"><span class="header-section-number">17.2</span> The Idea of “Alive at Least Until”</a>
   <ul class="collapse">
-  <li><a href="#time-to-event-data" id="toc-time-to-event-data" class="nav-link" data-scroll-target="#time-to-event-data"><span class="header-section-number">17.4.1</span> Time-to-event data</a></li>
-  <li><a href="#the-survival-and-hazard-functions" id="toc-the-survival-and-hazard-functions" class="nav-link" data-scroll-target="#the-survival-and-hazard-functions"><span class="header-section-number">17.4.2</span> The Survival and Hazard Functions</a></li>
-  <li><a href="#the-cox-proportional-hazards-model" id="toc-the-cox-proportional-hazards-model" class="nav-link" data-scroll-target="#the-cox-proportional-hazards-model"><span class="header-section-number">17.4.3</span> The Cox Proportional Hazards Model</a></li>
+  <li><a href="#do-it-by-hand" id="toc-do-it-by-hand" class="nav-link" data-scroll-target="#do-it-by-hand"><span class="header-section-number">17.2.1</span> Do It by Hand</a></li>
   </ul></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">17.5</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#example-1-did-the-drug-help" id="toc-example-1-did-the-drug-help" class="nav-link" data-scroll-target="#example-1-did-the-drug-help"><span class="header-section-number">17.3</span> Example 1: Did the Drug Help?</a>
   <ul class="collapse">
-  <li><a href="#prepare-the-data" id="toc-prepare-the-data" class="nav-link" data-scroll-target="#prepare-the-data"><span class="header-section-number">17.5.1</span> Prepare the Data</a></li>
-  <li><a href="#kaplan-meier-survival-curves" id="toc-kaplan-meier-survival-curves" class="nav-link" data-scroll-target="#kaplan-meier-survival-curves"><span class="header-section-number">17.5.2</span> Kaplan-Meier Survival Curves</a></li>
-  <li><a href="#log-rank-test" id="toc-log-rank-test" class="nav-link" data-scroll-target="#log-rank-test"><span class="header-section-number">17.5.3</span> Log-Rank Test</a></li>
-  <li><a href="#estimating-median-survival" id="toc-estimating-median-survival" class="nav-link" data-scroll-target="#estimating-median-survival"><span class="header-section-number">17.5.4</span> Estimating Median Survival</a></li>
-  <li><a href="#cox-proportional-hazards-model" id="toc-cox-proportional-hazards-model" class="nav-link" data-scroll-target="#cox-proportional-hazards-model"><span class="header-section-number">17.5.5</span> Cox Proportional Hazards Model</a></li>
-  <li><a href="#checking-the-proportional-hazards-assumption" id="toc-checking-the-proportional-hazards-assumption" class="nav-link" data-scroll-target="#checking-the-proportional-hazards-assumption"><span class="header-section-number">17.5.6</span> Checking the Proportional Hazards Assumption</a></li>
-  <li><a href="#fix-1-stratify-by-the-problem-variable" id="toc-fix-1-stratify-by-the-problem-variable" class="nav-link" data-scroll-target="#fix-1-stratify-by-the-problem-variable"><span class="header-section-number">17.5.7</span> Fix 1: Stratify by the Problem Variable</a></li>
-  <li><a href="#fix-2-let-the-effect-change-over-time" id="toc-fix-2-let-the-effect-change-over-time" class="nav-link" data-scroll-target="#fix-2-let-the-effect-change-over-time"><span class="header-section-number">17.5.8</span> Fix 2: Let the Effect Change Over Time</a></li>
+  <li><a href="#draw-the-curves" id="toc-draw-the-curves" class="nav-link" data-scroll-target="#draw-the-curves"><span class="header-section-number">17.3.1</span> Draw the Curves</a></li>
+  <li><a href="#put-numbers-on-it" id="toc-put-numbers-on-it" class="nav-link" data-scroll-target="#put-numbers-on-it"><span class="header-section-number">17.3.2</span> Put Numbers on It</a></li>
+  <li><a href="#the-log-rank-test" id="toc-the-log-rank-test" class="nav-link" data-scroll-target="#the-log-rank-test"><span class="header-section-number">17.3.3</span> The Log-Rank Test</a></li>
   </ul></li>
-  <li><a href="#example-2-melanoma-data" id="toc-example-2-melanoma-data" class="nav-link" data-scroll-target="#example-2-melanoma-data"><span class="header-section-number">17.6</span> Example 2: Melanoma Data</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.7</span> Exercises</a>
+  <li><a href="#example-2-what-affects-how-long-patients-live" id="toc-example-2-what-affects-how-long-patients-live" class="nav-link" data-scroll-target="#example-2-what-affects-how-long-patients-live"><span class="header-section-number">17.4</span> Example 2: What Affects How Long Patients Live?</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-km-curves-by-disease-stage" id="toc-exercise-1-guided-km-curves-by-disease-stage" class="nav-link" data-scroll-target="#exercise-1-guided-km-curves-by-disease-stage"><span class="header-section-number">17.7.1</span> Exercise 1 (Guided): KM Curves by Disease Stage</a></li>
-  <li><a href="#exercise-2-semi-guided-adjusted-cox-model-for-melanoma" id="toc-exercise-2-semi-guided-adjusted-cox-model-for-melanoma" class="nav-link" data-scroll-target="#exercise-2-semi-guided-adjusted-cox-model-for-melanoma"><span class="header-section-number">17.7.2</span> Exercise 2 (Semi-guided): Adjusted Cox Model for Melanoma</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">17.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#the-idea-of-a-hazard" id="toc-the-idea-of-a-hazard" class="nav-link" data-scroll-target="#the-idea-of-a-hazard"><span class="header-section-number">17.4.1</span> The Idea of a Hazard</a></li>
+  <li><a href="#several-variables" id="toc-several-variables" class="nav-link" data-scroll-target="#several-variables"><span class="header-section-number">17.4.2</span> Several Variables</a></li>
+  <li><a href="#does-the-effect-stay-the-same" id="toc-does-the-effect-stay-the-same" class="nav-link" data-scroll-target="#does-the-effect-stay-the-same"><span class="header-section-number">17.4.3</span> Does the Effect Stay the Same?</a></li>
+  <li><a href="#one-hazard-ratio-for-each-period" id="toc-one-hazard-ratio-for-each-period" class="nav-link" data-scroll-target="#one-hazard-ratio-for-each-period"><span class="header-section-number">17.4.4</span> One Hazard Ratio for Each Period</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">17.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">17.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">17.10</span> Further Reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.5</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-the-four-stages" id="toc-exercise-1-the-four-stages" class="nav-link" data-scroll-target="#exercise-1-the-four-stages"><span class="header-section-number">17.5.1</span> Exercise 1: The Four Stages</a></li>
+  <li><a href="#exercise-2-melanoma" id="toc-exercise-2-melanoma" class="nav-link" data-scroll-target="#exercise-2-melanoma"><span class="header-section-number">17.5.2</span> Exercise 2: Melanoma</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">17.5.3</span> Exercise 3: Your Own Data</a></li>
+  </ul></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">17.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">17.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">17.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -456,987 +434,488 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2.5 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Explain why “did they die?” is not enough when patients are followed over time.</li>
+<li>Calculate and plot a survival curve.</li>
+<li>Compare two groups with the log-rank test.</li>
+<li>Fit a Cox model and explain a hazard ratio in words.</li>
+<li>Check if an effect changes over time.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a> and <a href="../sessions/logistic-regression.html">Logistic Regression</a>.</p>
+<p><strong>Self-paced tip.</strong> Do the small example with five patients by hand. When you understand it, the rest of the session is much easier.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Before You Start
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This session assumes you are comfortable with basic inference (hypothesis testing, p-values) and regression concepts. Complete at least the <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a> and <a href="../sessions/linear-regression.html">Linear Regression</a> sessions before starting here.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Total core time: ~200 minutes</strong> (about 3.5 hours). A natural break point is after Example 1 (the PBC survival curves and Cox models)—cover Example 2 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>The Key Idea: “Survived At Least…”</td>
-<td>~10 min</td>
-<td>Concept</td>
+<td><code>Surv(time, event)</code></td>
+<td>Puts the time and the event together, so that R knows what belongs together</td>
 </tr>
 <tr class="even">
-<td>Background: Key Concepts</td>
-<td>~15 min</td>
-<td>Concept</td>
+<td><code>survfit2()</code></td>
+<td>Calculates a survival curve. It is in the <code>ggsurvfit</code> package.</td>
 </tr>
 <tr class="odd">
-<td>Example 1: Clinical Data (PBC)</td>
-<td>~80 min</td>
-<td>Walkthrough</td>
+<td><code>ggsurvfit()</code></td>
+<td>Plots the curve</td>
 </tr>
 <tr class="even">
-<td>Example 2: Melanoma Data</td>
-<td>~20 min</td>
-<td>Walkthrough</td>
+<td><code>survdiff()</code></td>
+<td>Runs the log-rank test</td>
 </tr>
 <tr class="odd">
-<td>What Can Go Wrong</td>
-<td>~10 min</td>
-<td>Reading</td>
+<td><code>coxph()</code></td>
+<td>Fits a Cox model</td>
 </tr>
 <tr class="even">
-<td>Exercise 1 (Guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Exercise 2 (Semi-guided)</td>
-<td>~20 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Exercise 3 (Open-ended)</td>
-<td>15–30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>~10 min</td>
-<td>Self-test</td>
+<td><code>cox.zph()</code></td>
+<td>Checks if the effects stay the same over time</td>
 </tr>
 </tbody>
 </table>
-<p>If you are short on time, focus on the multivariable Cox model (<code>cox_full</code>) and its proportional-hazards check in Example 1 – together they show both how to adjust for multiple predictors and how to detect when the model’s central assumption does not hold.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggsurvfit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-survival" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="sec-survival"><span class="header-section-number">17.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Your outcome is the time until an event: death, disease recurrence, treatment response, or any clearly defined endpoint, and some participants did not experience the event by the end of observation (censored). Standard methods cannot handle censoring correctly because a censored observation is not a missing value: you know the person survived <em>at least</em> to that time. Survival analysis models both event probability and time to event while making full use of censored information.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before starting, ask learners for their own “survived at least…” example: a patient who hasn’t relapsed yet, a machine part that hasn’t failed yet, a customer who hasn’t churned yet. Then ask: in the PBC liver disease data below, out of 312 patients with treatment information, roughly how many do you expect to have died by the end of follow-up – a quarter, a third, half? (The real answer, revealed in the log-rank test output, is 125 of 312, about 40%.) Holding a guess in mind makes the first KM plot land harder.</p>
-</div>
-</div>
-</div>
+<p>How long do patients live after a diagnosis? When does the cancer come back? How long until a new hip has to be replaced? These questions are about <strong>time</strong>, and that makes them different from everything you have done so far.</p>
+<p>In <a href="../sessions/logistic-regression.html">Logistic Regression</a> we only asked if a patient died. But one patient died after a month and another one after ten years. Is this the same result?</p>
+<p>And there is a second problem. When the study ends, many patients are still alive. We don’t know when they will die. What should we write for them?</p>
+<p>Do you have an outcome in your own work where the time matters?</p>
 </section>
-<section id="learning-objectives" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">17.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Explain censoring and why ordinary regression cannot handle it</li>
-<li>Estimate and plot Kaplan-Meier survival curves and compare groups with the log-rank test</li>
-<li>Fit a Cox proportional hazards model and interpret hazard ratios</li>
-<li>Check the proportional hazards assumption using Schoenfeld residuals</li>
-<li>Extend the model to stratified and time-varying coefficient analyses</li>
-</ul>
-</section>
-<section id="the-key-idea-what-to-do-with-survived-at-least" class="level2" data-number="17.3">
-<h2 data-number="17.3" class="anchored" data-anchor-id="the-key-idea-what-to-do-with-survived-at-least"><span class="header-section-number">17.3</span> The Key Idea: What to Do with “Survived At Least…”</h2>
-<p><em>Estimated time: ~10 minutes (Concept)</em></p>
-<p>Here is the problem that makes survival analysis different from everything else in this course.</p>
-<p>You follow 100 patients for five years. At the end, 60 have died. The other 40 are alive, or were lost to follow-up, or withdrew. Can you use logistic regression on the “died/alive” outcome? No, because a patient who dropped out at year 1 is counted the same as one who stayed healthy for 4.9 years. You are throwing away timing information.</p>
-<p>Can you use linear regression on time-to-death? No, because 40 patients have no death time. You can’t include them.</p>
-<p>Survival analysis keeps everyone in the analysis: the 60 who died contribute their full event time, and the 40 who were censored contribute their partial time (they were at risk until they left). No one is wasted.</p>
-</section>
-<section id="background-key-concepts" class="level2" data-number="17.4">
-<h2 data-number="17.4" class="anchored" data-anchor-id="background-key-concepts"><span class="header-section-number">17.4</span> Background: Key Concepts</h2>
-<p><em>Estimated time: ~15 minutes (Concept)</em></p>
-<section id="time-to-event-data" class="level3" data-number="17.4.1">
-<h3 data-number="17.4.1" class="anchored" data-anchor-id="time-to-event-data"><span class="header-section-number">17.4.1</span> Time-to-event data</h3>
-<p>Each patient contributes: - <strong>Event time</strong> <span class="math inline">\(T_i\)</span>: the time from study entry to the event (death, relapse, etc.) - <strong>Event indicator</strong> <span class="math inline">\(\delta_i\)</span>: 1 if the event occurred, 0 if censored</p>
-<p><strong>Right censoring</strong> is the most common type: the event has not happened by the time observation ends.</p>
-</section>
-<section id="the-survival-and-hazard-functions" class="level3" data-number="17.4.2">
-<h3 data-number="17.4.2" class="anchored" data-anchor-id="the-survival-and-hazard-functions"><span class="header-section-number">17.4.2</span> The Survival and Hazard Functions</h3>
-<p>The <strong>survival function</strong> <span class="math inline">\(S(t)\)</span> is the probability of surviving past time <span class="math inline">\(t\)</span>:</p>
-<p><span class="math display">\[S(t) = P(T &gt; t)\]</span></p>
-<p>The <strong>hazard function</strong> <span class="math inline">\(h(t)\)</span> is the instantaneous rate of the event at time <span class="math inline">\(t\)</span>, given survival to <span class="math inline">\(t\)</span>:</p>
-<p><span class="math display">\[h(t) = \lim_{\Delta t \to 0} \frac{P(t \leq T &lt; t + \Delta t \mid T \geq t)}{\Delta t}\]</span></p>
-</section>
-<section id="the-cox-proportional-hazards-model" class="level3" data-number="17.4.3">
-<h3 data-number="17.4.3" class="anchored" data-anchor-id="the-cox-proportional-hazards-model"><span class="header-section-number">17.4.3</span> The Cox Proportional Hazards Model</h3>
-<p>The Cox model relates covariates to the hazard:</p>
-<p><span class="math display">\[h(t \mid X) = h_0(t) \cdot \exp(\beta_1 X_1 + \cdots + \beta_p X_p)\]</span></p>
-<p>The <strong>hazard ratio (HR)</strong> for a one-unit increase in <span class="math inline">\(X_j\)</span> is <span class="math inline">\(e^{\beta_j}\)</span>. HR &gt; 1 means increased risk; HR &lt; 1 means reduced risk. The baseline hazard <span class="math inline">\(h_0(t)\)</span> is left unspecified: this is the “semi-parametric” nature of the Cox model.</p>
-<p><strong>Proportional hazards assumption:</strong> The ratio of hazards between any two covariate patterns is constant over time. This must be checked.</p>
-</section>
-</section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="17.5">
-<h2 data-number="17.5" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">17.5</span> Example 1: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~80 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example has several natural stopping points – pause and ask learners to predict before running each one:</p>
-<ol type="1">
-<li><strong>After <code>pbc-setup</code>:</strong> the <code>filter(!is.na(trt))</code> step quietly drops 106 of the 418 PBC patients (these are an observational follow-up cohort with no treatment assignment), leaving 312 for the trial comparison. Ask: does this filter introduce bias? (Worth discussing, but in this case the 106 are simply a separate cohort, not a non-random subset of the 312.)</li>
-<li><strong>Before <code>km-plot</code>:</strong> D-penicillamine was the experimental drug in the real PBC trial. Ask learners to predict whether the two KM curves will separate. (They will not – the trial famously found no survival benefit.)</li>
-<li><strong>Before <code>cox-multi</code>:</strong> ask which single predictor learners expect to have the strongest hazard ratio once everything is adjusted – bilirubin, albumin, or disease stage? (Bilirubin and albumin remain strong; stage becomes less precise once bilirubin and albumin are in the model, because they partly capture the same underlying liver damage.)</li>
-<li><strong>Before <code>ph-test</code>:</strong> ask whether learners expect the proportional hazards assumption to hold perfectly for a 5-predictor model followed for over 10 years. (It does not – two terms show evidence of violation, a realistic outcome worth normalising.)</li>
-</ol>
-</div>
-</div>
-</div>
-<section id="prepare-the-data" class="level3" data-number="17.5.1">
-<h3 data-number="17.5.1" class="anchored" data-anchor-id="prepare-the-data"><span class="header-section-number">17.5.1</span> Prepare the Data</h3>
+<section id="the-idea-of-alive-at-least-until" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="the-idea-of-alive-at-least-until"><span class="header-section-number">17.2</span> The Idea of “Alive at Least Until”</h2>
+<p>Here are five patients. Two of them died. Three left the study alive, because they moved away or because the study ended.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">died      =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>),</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt       =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>)),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex       =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage     =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili  =</span> <span class="fu">log</span>(bili),</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_proto =</span> <span class="fu">log</span>(protime)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This chunk produces no printed output, but it does important work. Run <code>nrow(pbc)</code> afterwards: you should get <strong>312</strong>, not 418. The <code>filter(!is.na(trt))</code> step removes 106 patients who were enrolled in an observational follow-up registry without a randomised treatment assignment. Every analysis below (KM curves, log-rank test, Cox models) uses this 312-patient trial subset.</p>
-<p>Note also how the event is defined: <code>died = 1</code> for death (<code>status == 2</code>). Patients who received a <strong>liver transplant</strong> (<code>status == 1</code>) are treated as <em>censored</em> at the time of transplant. For the Cox model this is a reasonable choice. It estimates the <em>cause-specific</em> hazard of death without transplant. But transplant is really a competing event, so “1 − KM survival” slightly overstates the probability of death (see “Competing risks” in What Can Go Wrong below).</p>
-</div>
-</div>
-</section>
-<section id="kaplan-meier-survival-curves" class="level3" data-number="17.5.2">
-<h3 data-number="17.5.2" class="anchored" data-anchor-id="kaplan-meier-survival-curves"><span class="header-section-number">17.5.2</span> Kaplan-Meier Survival Curves</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>km_trt <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt, <span class="at">data =</span> pbc)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(km_trt, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">365</span>, <span class="dv">730</span>, <span class="dv">1460</span>, <span class="dv">2920</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Call: survfit(formula = Surv(time, died) ~ trt, data = pbc)
-
-                trt=D-penicillamine 
- time n.risk n.event survival std.err lower 95% CI upper 95% CI
-  365    149       9    0.943  0.0184        0.908        0.980
-  730    143       5    0.911  0.0226        0.868        0.957
- 1460    101      22    0.764  0.0346        0.699        0.834
- 2920     34      22    0.542  0.0482        0.455        0.645
-
-                trt=Placebo 
- time n.risk n.event survival std.err lower 95% CI upper 95% CI
-  365    141      13    0.916  0.0224        0.873        0.961
-  730    135       6    0.877  0.0265        0.826        0.930
- 1460     93      20    0.740  0.0360        0.672        0.814
- 2920     33      11    0.605  0.0486        0.517        0.709</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see survival estimates at four follow-up times (1, 2, 4, and 8 years):</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Time (days)</th>
-<th>D-penicillamine</th>
-<th>Placebo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>365</td>
-<td>0.943 (0.908–0.980)</td>
-<td>0.916 (0.873–0.961)</td>
-</tr>
-<tr class="even">
-<td>730</td>
-<td>0.911 (0.868–0.957)</td>
-<td>0.877 (0.826–0.930)</td>
-</tr>
-<tr class="odd">
-<td>1460</td>
-<td>0.764 (0.699–0.834)</td>
-<td>0.740 (0.672–0.814)</td>
-</tr>
-<tr class="even">
-<td>2920</td>
-<td>0.542 (0.455–0.645)</td>
-<td>0.605 (0.517–0.709)</td>
-</tr>
-</tbody>
-</table>
-<p>At every time point the two groups’ confidence intervals overlap substantially – a first hint that treatment makes little difference, before you even see the plot or the test.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>km_trt <span class="sc">%&gt;%</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsurvfit</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_confidence_interval</span>() <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_risktable</span>() <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Kaplan-Meier survival curves by treatment"</span>,</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Time (days)"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>five <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">patient =</span> <span class="fu">paste</span>(<span class="st">"Patient"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">years   =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">died    =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(five, <span class="fu">aes</span>(<span class="at">x =</span> years, <span class="at">y =</span> <span class="fu">fct_rev</span>(patient))) <span class="sc">+</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> years, <span class="at">yend =</span> patient), <span class="at">linewidth =</span> <span class="fl">1.2</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> <span class="fu">factor</span>(died), <span class="at">shape =</span> <span class="fu">factor</span>(died)), <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Left alive"</span>, <span class="st">"Died"</span>)) <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">19</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Left alive"</span>, <span class="st">"Died"</span>)) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years in the study"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="survival-and-time-to-event_files/figure-html/km-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="survival-and-time-to-event_files/figure-html/five-patients-1.png" class="img-fluid figure-img" alt="Five patients shown as lines of different length. Patient 1 died after 1 year and patient 3 after 3 years. Patients 2, 4 and 5 left the study alive after 2, 4 and 5 years" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The two step curves should sit almost on top of each other for the full follow-up period, with heavily overlapping shaded confidence bands. The risk table below the plot shows both groups starting at a similar size (158 vs 154) and losing patients to events at a similar pace (e.g., by day 2920, 58 of 158 D-penicillamine patients and 50 of 154 placebo patients have had the event). Visually, this is what “no treatment effect” looks like.</p>
-</div>
-</div>
-</section>
-<section id="log-rank-test" class="level3" data-number="17.5.3">
-<h3 data-number="17.5.3" class="anchored" data-anchor-id="log-rank-test"><span class="header-section-number">17.5.3</span> Log-Rank Test</h3>
-<p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt, <span class="at">data =</span> pbc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Call:
-survdiff(formula = Surv(time, died) ~ trt, data = pbc)
-
-                      N Observed Expected (O-E)^2/E (O-E)^2/V
-trt=D-penicillamine 158       65     63.2    0.0502     0.102
-trt=Placebo         154       60     61.8    0.0513     0.102
-
- Chisq= 0.1  on 1 degrees of freedom, p= 0.7 </code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should get <strong>Chisq = 0.1 on 1 df, p = 0.7</strong>. With 65 observed deaths in the D-penicillamine group against 63.2 expected, and 60 observed against 61.8 expected in the placebo group, the data are entirely consistent with no difference between groups. This matches the original PBC trial finding: D-penicillamine showed no survival benefit over placebo.</p>
-</div>
-</div>
-<p>The log-rank test compares survival curves between groups. A significant p-value means survival differs at some point over follow-up; it does not tell you where or by how much.</p>
-</section>
-<section id="estimating-median-survival" class="level3" data-number="17.5.4">
-<h3 data-number="17.5.4" class="anchored" data-anchor-id="estimating-median-survival"><span class="header-section-number">17.5.4</span> Estimating Median Survival</h3>
-<p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>km_trt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Call: survfit(formula = Surv(time, died) ~ trt, data = pbc)
-
-                      n events median 0.95LCL 0.95UCL
-trt=D-penicillamine 158     65   3282    2583      NA
-trt=Placebo         154     60   3428    3090      NA</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see median survival of <strong>3282 days</strong> (95% CI: 2583–NA) for D-penicillamine and <strong>3428 days</strong> (95% CI: 3090–NA) for Placebo – about 9 years in both groups, with overlapping confidence intervals (consistent with the log-rank result above). The upper CI limit is <code>NA</code> for both groups. It is the time at which the <em>upper</em> confidence band of the survival curve drops below 0.5, and within the follow-up period that never happens. Not every quantity you might want is estimable from the available data.</p>
-</div>
-</div>
-<p>The median survival is the time at which <span class="math inline">\(S(t) = 0.5\)</span>. If the curve does not drop below 0.5, the median is not reached within the study period.</p>
-</section>
-<section id="cox-proportional-hazards-model" class="level3" data-number="17.5.5">
-<h3 data-number="17.5.5" class="anchored" data-anchor-id="cox-proportional-hazards-model"><span class="header-section-number">17.5.5</span> Cox Proportional Hazards Model</h3>
-<section id="univariable-cox-models" class="level4" data-number="17.5.5.1">
-<h4 data-number="17.5.5.1" class="anchored" data-anchor-id="univariable-cox-models"><span class="header-section-number">17.5.5.1</span> Univariable Cox Models</h4>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cox1 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt,      <span class="at">data =</span> pbc)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cox2 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> log_bili, <span class="at">data =</span> pbc)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cox3 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> albumin,  <span class="at">data =</span> pbc)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(cox1, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(cox2, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(cox3, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 5
-  term       estimate conf.low conf.high  p.value
-  &lt;chr&gt;         &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-1 trtPlacebo    0.944    0.665     1.34  7.49e- 1
-2 log_bili      2.96     2.47      3.55  2.99e-31
-3 albumin       0.166    0.110     0.250 9.85e-18</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should get a 3-row tibble:</p>
+<p>What share of patients is still alive after 3 years? Try to answer before you read on. What do you do with patient 2, who left after 2 years?</p>
+<p>You can’t say that patient 2 died. You can’t say that they were alive after 3 years either. But you know something. They were alive <strong>for at least 2 years</strong>. This is called <strong>censoring</strong>, and the patient is censored after 2 years.</p>
+<section id="do-it-by-hand" class="level3" data-number="17.2.1">
+<h3 data-number="17.2.1" class="anchored" data-anchor-id="do-it-by-hand"><span class="header-section-number">17.2.1</span> Do It by Hand</h3>
+<p>The trick is to look only at the moments when somebody dies. Each time, ask two questions. How many patients were still there? How many of them survived this moment?</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 17%">
+<col style="width: 12%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>term</th>
-<th>HR</th>
-<th>95% CI</th>
-<th>p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>trtPlacebo</td>
-<td>0.944</td>
-<td>0.665–1.34</td>
-<td>0.749</td>
-</tr>
-<tr class="even">
-<td>log_bili</td>
-<td>2.96</td>
-<td>2.47–3.55</td>
-<td>2.99e-31</td>
-</tr>
-<tr class="odd">
-<td>albumin</td>
-<td>0.166</td>
-<td>0.110–0.250</td>
-<td>9.85e-18</td>
-</tr>
-</tbody>
-</table>
-<p><code>trtPlacebo</code>’s HR is close to 1 with a non-significant CI – the Cox model agrees with the log-rank test that there is no evidence of a treatment effect. Note that the CI (0.67 to 1.34) is still compatible with a moderate benefit or harm in either direction, so “no evidence of an effect” is the accurate phrase, not “no effect”. <code>log_bili</code> and <code>albumin</code>, by contrast, have astronomically small p-values: each is, on its own, a very strong predictor of mortality. This is expected – bilirubin and albumin are direct markers of liver function.</p>
-</div>
-</div>
-</section>
-<section id="multivariable-cox-model" class="level4" data-number="17.5.5.2">
-<h4 data-number="17.5.5.2" class="anchored" data-anchor-id="multivariable-cox-model"><span class="header-section-number">17.5.5.2</span> Multivariable Cox Model</h4>
-<p><em>Estimated time: ~15 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>cox_full <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt <span class="sc">+</span> log_bili <span class="sc">+</span> albumin <span class="sc">+</span> log_proto <span class="sc">+</span> stage,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pbc</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_full, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">ifelse</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt;0.001"</span>, <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, p.value))) <span class="sc">%&gt;%</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 × 5
-  term         estimate conf.low conf.high p.value
-  &lt;chr&gt;           &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;  
-1 trtPlacebo      0.994    0.696     1.42  0.975  
-2 log_bili        2.30     1.88      2.82  &lt;0.001 
-3 albumin         0.365    0.23      0.581 &lt;0.001 
-4 log_proto      48.6      5.27    448.    &lt;0.001 
-5 stageStage 2    4.34     0.559    33.7   0.160  
-6 stageStage 3    5.49     0.739    40.8   0.096  
-7 stageStage 4    7.03     0.947    52.1   0.057  </code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(cox_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 18
-      n nevent statistic.log p.value.log statistic.sc p.value.sc statistic.wald
-  &lt;int&gt;  &lt;dbl&gt;         &lt;dbl&gt;       &lt;dbl&gt;        &lt;dbl&gt;      &lt;dbl&gt;          &lt;dbl&gt;
-1   312    125          186.    1.04e-36         222.   2.56e-44            176
-# ℹ 11 more variables: p.value.wald &lt;dbl&gt;, statistic.robust &lt;dbl&gt;,
-#   p.value.robust &lt;dbl&gt;, r.squared &lt;dbl&gt;, r.squared.max &lt;dbl&gt;,
-#   concordance &lt;dbl&gt;, std.error.concordance &lt;dbl&gt;, logLik &lt;dbl&gt;, AIC &lt;dbl&gt;,
-#   BIC &lt;dbl&gt;, nobs &lt;dbl&gt;</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The <code>cox_full</code> table should have 7 rows:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>term</th>
-<th>HR</th>
-<th>95% CI</th>
-<th>p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>trtPlacebo</td>
-<td>0.994</td>
-<td>0.696–1.42</td>
-<td>0.975</td>
-</tr>
-<tr class="even">
-<td>log_bili</td>
-<td>2.30</td>
-<td>1.88–2.82</td>
-<td>&lt;0.001</td>
-</tr>
-<tr class="odd">
-<td>albumin</td>
-<td>0.365</td>
-<td>0.23–0.581</td>
-<td>&lt;0.001</td>
-</tr>
-<tr class="even">
-<td>log_proto</td>
-<td>48.6</td>
-<td>5.27–448</td>
-<td>&lt;0.001</td>
-</tr>
-<tr class="odd">
-<td>stageStage 2</td>
-<td>4.34</td>
-<td>0.559–33.7</td>
-<td>0.16</td>
-</tr>
-<tr class="even">
-<td>stageStage 3</td>
-<td>5.49</td>
-<td>0.739–40.8</td>
-<td>0.096</td>
-</tr>
-<tr class="odd">
-<td>stageStage 4</td>
-<td>7.03</td>
-<td>0.947–52.1</td>
-<td>0.057</td>
-</tr>
-</tbody>
-</table>
-<p><code>glance(cox_full)</code> should report <strong>n = 312, nevent = 125, concordance ≈ 0.837, AIC ≈ 1108</strong>. A concordance of 0.84 means the model ranks pairs of patients by predicted risk correctly about 84% of the time – a strong model by clinical standards.</p>
-</div>
-</div>
-<p><strong>Interpreting hazard ratios:</strong></p>
-<ul>
-<li><strong>trt:</strong> <code>trtPlacebo</code> has HR = 0.994 (95% CI 0.696–1.42, p = 0.975) – still indistinguishable from 1 once bilirubin, albumin, prothrombin time, and stage are accounted for. Treatment assignment adds nothing once disease severity is in the model, consistent with the log-rank test and univariable models above.</li>
-<li><strong>log_bili:</strong> HR = 2.30 (95% CI 1.88–2.82, p &lt; 0.001). Each one-unit increase in log(bilirubin) – a roughly 2.7-fold increase in bilirubin on the original scale – multiplies the hazard of death by about 2.3, i.e.&nbsp;a 130% higher hazard, after adjusting for the other predictors.</li>
-<li><strong>albumin:</strong> HR = 0.365 (95% CI 0.23–0.581, p &lt; 0.001). Each 1 g/dL increase in albumin is associated with a 63.5% <em>lower</em> hazard (HR &lt; 1, protective), after adjustment.</li>
-<li><strong>log_proto:</strong> HR = 48.6 (95% CI 5.27–448, p &lt; 0.001). This HR looks enormous, but <code>protime</code> (prothrombin time) varies over a very narrow range in this data, so a full one-unit change in <code>log_proto</code> represents a large relative change in clotting time. Large HRs for log-transformed lab values with a narrow range are common – always check the range of the original variable before reacting to the size of the HR. Rescaled to a realistic change, a 10% longer prothrombin time, the HR is <span class="math inline">\(1.1^{\ln 48.6} \approx 1.45\)</span> (95% CI about 1.17 to 1.79): a strong, sensible effect (see the same issue in <a href="../sessions/logistic-regression.html">Logistic Regression</a>).</li>
-<li><strong>stageStage 4:</strong> HR = 7.03 (95% CI 0.947–52.1, p = 0.057). The point estimate suggests roughly 7 times the hazard of Stage 1 patients after adjustment, but the confidence interval includes 1 and the p-value sits just above the conventional 0.05 threshold. With only 16 Stage 1 patients (and just 1 death among them), this comparison is imprecise – “not quite significant” here reflects limited data for Stage 1 as much as a weak effect.</li>
-</ul>
-<p>Note that the HR is <strong>not</strong> the same as an odds ratio or a relative risk. See the <a href="../sessions/logistic-regression.html">Logistic Regression</a> session for the OR comparison.</p>
-</section>
-</section>
-<section id="checking-the-proportional-hazards-assumption" class="level3" data-number="17.5.6">
-<h3 data-number="17.5.6" class="anchored" data-anchor-id="checking-the-proportional-hazards-assumption"><span class="header-section-number">17.5.6</span> Checking the Proportional Hazards Assumption</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ph_test <span class="ot">&lt;-</span> <span class="fu">cox.zph</span>(cox_full)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ph_test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>           chisq df     p
-trt        1.598  1 0.206
-log_bili   0.657  1 0.417
-albumin    2.588  1 0.108
-log_proto  5.504  1 0.019
-stage      8.276  3 0.041
-GLOBAL    14.413  7 0.044</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># These plots use base R since there is no standard ggplot equivalent</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># for Schoenfeld residual plots without additional packages</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ph_test)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="survival-and-time-to-event_files/figure-html/ph-plot-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>term</th>
-<th>chisq</th>
-<th>df</th>
-<th>p</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>trt</td>
-<td>1.598</td>
-<td>1</td>
-<td>0.206</td>
-</tr>
-<tr class="even">
-<td>log_bili</td>
-<td>0.657</td>
-<td>1</td>
-<td>0.417</td>
-</tr>
-<tr class="odd">
-<td>albumin</td>
-<td>2.588</td>
-<td>1</td>
-<td>0.108</td>
-</tr>
-<tr class="even">
-<td>log_proto</td>
-<td>5.504</td>
-<td>1</td>
-<td>0.019</td>
-</tr>
-<tr class="odd">
-<td>stage</td>
-<td>8.276</td>
-<td>3</td>
-<td>0.041</td>
-</tr>
-<tr class="even">
-<td>GLOBAL</td>
-<td>14.413</td>
-<td>7</td>
-<td>0.044</td>
-</tr>
-</tbody>
-</table>
-<p>The GLOBAL test is significant (p = 0.044): the proportional hazards assumption does <strong>not</strong> hold perfectly for <code>cox_full</code>. <code>log_proto</code> (p = 0.019) and <code>stage</code> (p = 0.041) are the terms driving this. In the Schoenfeld residual plots, the <code>log_proto</code> panel shows a downward-sloping smooth line (its effect on the hazard weakens at later follow-up times), and the <code>stage</code> panel similarly slopes down, with one large outlier point. The other three terms (<code>trt</code>, <code>log_bili</code>, <code>albumin</code>) have roughly flat smooths and non-significant tests – their hazard ratios are reasonably constant over time.</p>
-</div>
-</div>
-<p>A significant p-value for a term indicates the hazard ratio for that variable changes over time (non-proportional hazards). Here, the global test and the <code>log_proto</code> and <code>stage</code> terms suggest the model would benefit from one of the following:</p>
-<ul>
-<li><strong>Stratification:</strong> <code>coxph(... + strata(stage), ...)</code>: allows separate baseline hazards by stage, not estimating a stage HR</li>
-<li><strong>Time-varying coefficients:</strong> <code>tt()</code> in <code>coxph</code>, for example <code>coxph(... + log_proto + tt(log_proto), tt = function(x, t, ...) x * log(t))</code>. Do not write <code>log_proto:log(time)</code> in the formula instead: that treats each patient’s own follow-up time as if it were known at baseline, and gives wrong results</li>
-<li><strong>Restricted mean survival time</strong> as an alternative summary measure</li>
-</ul>
-<p>In practice, one or two terms with modest evidence of non-proportionality are not unusual in a 5-predictor model with over a decade of follow-up, and many analysts would still report <code>cox_full</code> while noting this limitation – but you should always report whether you checked, and what you found.</p>
-</section>
-<section id="fix-1-stratify-by-the-problem-variable" class="level3" data-number="17.5.7">
-<h3 data-number="17.5.7" class="anchored" data-anchor-id="fix-1-stratify-by-the-problem-variable"><span class="header-section-number">17.5.7</span> Fix 1: Stratify by the Problem Variable</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<p>A stratified Cox model lets each disease stage have its own baseline hazard, with its own shape over time. The other hazard ratios are assumed to be the same in every stage. Use this when the problem variable is something you want to adjust for, not something you want to estimate.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>cox_strat <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt <span class="sc">+</span> log_bili <span class="sc">+</span> albumin <span class="sc">+</span> log_proto <span class="sc">+</span> <span class="fu">strata</span>(stage),</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pbc</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_strat, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p.value =</span> <span class="fu">ifelse</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.001</span>, <span class="st">"&lt;0.001"</span>, <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, p.value))) <span class="sc">%&gt;%</span></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 5
-  term       estimate conf.low conf.high p.value
-  &lt;chr&gt;         &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;  
-1 trtPlacebo    1.07     0.743      1.54 0.720  
-2 log_bili      2.28     1.85       2.81 &lt;0.001 
-3 albumin       0.398    0.251      0.63 &lt;0.001 
-4 log_proto    46.3      5.00     428.   &lt;0.001 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cox.zph</span>(cox_strat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>          chisq df    p
-trt       0.968  1 0.33
-log_bili  1.526  1 0.22
-albumin   0.178  1 0.67
-log_proto 2.644  1 0.10
-GLOBAL    6.235  4 0.18</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The table has no rows for <code>stage</code>: that is the price of stratifying. The model adjusts for stage but does not give you a hazard ratio for it. The other results barely change. For example, <code>log_bili</code> has HR 2.28 (95% CI 1.85 to 2.81), compared with 2.30 before.</p>
-<p>The proportional hazards test is now fine: GLOBAL p = 0.18, and <code>log_proto</code> has p = 0.10. When the main results are the same before and after the fix, as here, you can say in your paper that they do not depend on the assumption for stage.</p>
-<p>Do not compare <code>cox_strat</code> and <code>cox_full</code> by AIC. Stratifying changes how the likelihood is calculated, so the two values are not on the same scale.</p>
-</div>
-</div>
-</section>
-<section id="fix-2-let-the-effect-change-over-time" class="level3" data-number="17.5.8">
-<h3 data-number="17.5.8" class="anchored" data-anchor-id="fix-2-let-the-effect-change-over-time"><span class="header-section-number">17.5.8</span> Fix 2: Let the Effect Change Over Time</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<p>If you <em>do</em> want to know how an effect changes, model the change. The <code>tt()</code> function (“time transform”) adds a term that depends on follow-up time. Here the effect of prothrombin time is allowed to change with log(time):</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>cox_tt <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt <span class="sc">+</span> log_bili <span class="sc">+</span> albumin <span class="sc">+</span> stage <span class="sc">+</span> log_proto <span class="sc">+</span> <span class="fu">tt</span>(log_proto),</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pbc,</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">tt   =</span> <span class="cf">function</span>(x, t, ...) x <span class="sc">*</span> <span class="fu">log</span>(t)</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>terms_pt <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"log_proto"</span>, <span class="st">"tt(log_proto)"</span>)</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(cox_tt)<span class="sc">$</span>coefficients[terms_pt, <span class="fu">c</span>(<span class="st">"coef"</span>, <span class="st">"se(coef)"</span>, <span class="st">"Pr(&gt;|z|)"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>                  coef  se(coef)     Pr(&gt;|z|)
-log_proto     20.28695 6.1332662 0.0009406838
-tt(log_proto) -2.46756 0.9156134 0.0070392875</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hazard ratio for a 10% longer prothrombin time, at chosen follow-up times</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>hr_at <span class="ot">&lt;-</span> <span class="cf">function</span>(years) {</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  w   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fu">log</span>(years <span class="sc">*</span> <span class="fl">365.25</span>)) <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">1.1</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  est <span class="ot">&lt;-</span> <span class="fu">sum</span>(w <span class="sc">*</span> <span class="fu">coef</span>(cox_tt)[terms_pt])</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  se  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">drop</span>(<span class="fu">t</span>(w) <span class="sc">%*%</span> <span class="fu">vcov</span>(cox_tt)[terms_pt, terms_pt] <span class="sc">%*%</span> w))</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(<span class="at">years =</span> years, <span class="at">HR =</span> <span class="fu">exp</span>(est),</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">conf.low =</span> <span class="fu">exp</span>(est <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se), <span class="at">conf.high =</span> <span class="fu">exp</span>(est <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se))</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>), hr_at)) <span class="sc">%&gt;%</span></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 4 × 4
-  years    HR conf.low conf.high
-  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1     1  1.73     1.36      2.2 
-2     2  1.47     1.19      1.81
-3     5  1.18     0.91      1.54
-4     8  1.06     0.77      1.46</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The <code>tt(log_proto)</code> coefficient is −2.47 (p = 0.007). The negative sign means the effect of prothrombin time gets weaker as follow-up continues. The second table makes this readable. For a 10% longer prothrombin time at baseline, the hazard ratio is:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Follow-up time</th>
-<th>HR</th>
-<th>95% CI</th>
+<th>Time</th>
+<th>Still there</th>
+<th>Died</th>
+<th>Survived this moment</th>
+<th>Still alive in total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1 year</td>
-<td>1.73</td>
-<td>1.36 to 2.20</td>
+<td>5</td>
+<td>1</td>
+<td>4 of 5 = 80%</td>
+<td>80%</td>
 </tr>
 <tr class="even">
-<td>2 years</td>
-<td>1.47</td>
-<td>1.19 to 1.81</td>
-</tr>
-<tr class="odd">
-<td>5 years</td>
-<td>1.18</td>
-<td>0.91 to 1.54</td>
-</tr>
-<tr class="even">
-<td>8 years</td>
-<td>1.06</td>
-<td>0.77 to 1.46</td>
+<td>3 years</td>
+<td>3</td>
+<td>1</td>
+<td>2 of 3 = 67%</td>
+<td>80% × 67% = 53%</td>
 </tr>
 </tbody>
 </table>
-<p>This makes clinical sense. A blood test tells you a lot about the next year or two, and much less about what happens many years later. The ordinary model gives a single HR of 1.45 for the whole period, which is too low early on and too high later.</p>
-<p>These values depend on our choice of log(time) as the shape of the change. Another choice would give somewhat different numbers.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Which fix should I use?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Situation</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>The problem variable is only there for adjustment</td>
-<td><code>strata()</code></td>
-</tr>
-<tr class="even">
-<td>You want to know <em>how</em> the effect changes over time</td>
-<td><code>tt()</code></td>
-</tr>
-<tr class="odd">
-<td>You want one simple summary of a treatment effect</td>
-<td>Restricted mean survival time</td>
-</tr>
-<tr class="even">
-<td>The hazard ratio changes only slightly, and your conclusions stay the same</td>
-<td>Keep the simple model, and report the check</td>
-</tr>
-</tbody>
-</table>
-<p>A <strong>time-varying effect</strong> (a fixed baseline value whose <em>effect</em> changes) is not the same as a <strong>time-varying covariate</strong> (a value that itself changes, such as bilirubin measured at every visit). For the second, you need a dataset with several rows per patient; see <code>?tmerge</code> in the <code>survival</code> package.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="example-2-melanoma-data" class="level2" data-number="17.6">
-<h2 data-number="17.6" class="anchored" data-anchor-id="example-2-melanoma-data"><span class="header-section-number">17.6</span> Example 2: Melanoma Data</h2>
-<p><em>Estimated time: ~20 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Ulceration of a melanoma – the surface of the tumour breaking down – is a well-established marker of aggressive disease. Before running <code>mel-survival</code>, ask learners to predict roughly how different the two KM curves will look, and whether the difference will be larger or smaller than the treatment-effect (non-)difference seen in Example 1. (It is much larger: this is a real prognostic factor, not a null result.)</p>
-</div>
-</div>
-</div>
+<p>After 3 years 53% are still alive. Patient 2 counted during the first 2 years and then quietly left the table. Nobody was thrown away, and nothing was made up. This is the <strong>Kaplan-Meier</strong> method, and R does exactly the same.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>mel <span class="ot">&lt;-</span> boot<span class="sc">::</span>melanoma <span class="sc">%&gt;%</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">died_mel   =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ulceration =</span> <span class="fu">factor</span>(ulcer, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)),</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex        =</span> <span class="fu">factor</span>(sex,   <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_thick  =</span> <span class="fu">log</span>(thickness)</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>km_ulc <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(time, died_mel) <span class="sc">~</span> ulceration, <span class="at">data =</span> mel)</span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>km_ulc <span class="sc">%&gt;%</span></span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsurvfit</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_confidence_interval</span>() <span class="sc">+</span></span>
-<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_risktable</span>() <span class="sc">+</span></span>
-<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Melanoma survival by ulceration status"</span>,</span>
-<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Time (days)"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>) <span class="sc">+</span></span>
-<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">survfit2</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> five))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call: survfit(formula = Surv(years, died) ~ 1, data = five)
+
+ time n.risk n.event survival std.err lower 95% CI upper 95% CI
+    1      5       1    0.800   0.179        0.516            1
+    3      3       1    0.533   0.248        0.214            1</code></pre>
+</div>
+</div>
+<p>Find 0.800 and 0.533 in the column <code>survival</code>.</p>
+</section>
+</section>
+<section id="example-1-did-the-drug-help" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="example-1-did-the-drug-help"><span class="header-section-number">17.3</span> Example 1: Did the Drug Help?</h2>
+<p>You have met the patients with the liver disease many times. They were part of a trial. By chance, some got the drug D-penicillamine and others got a placebo. Now we can finally ask the question of that trial. Did the drug help them to live longer?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)) <span class="sc">%&gt;%</span>                      <span class="co"># only the patients in the trial</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">years     =</span> time <span class="sc">/</span> <span class="fl">365.25</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">died      =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>),       <span class="co"># 1 = died, 0 = censored</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt       =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"D-penicillamine"</span>)),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage     =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">log2_bili =</span> <span class="fu">log2</span>(bili),</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">age10     =</span> age <span class="sc">/</span> <span class="dv">10</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">count</span>(trt, died)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  trt              died     n
+  &lt;fct&gt;           &lt;int&gt; &lt;int&gt;
+1 Placebo             0    94
+2 Placebo             1    60
+3 D-penicillamine     0    93
+4 D-penicillamine     1    65</code></pre>
+</div>
+</div>
+<p>There are 312 patients, and 125 of them died. The other 187 are censored.</p>
+<section id="draw-the-curves" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="draw-the-curves"><span class="header-section-number">17.3.1</span> Draw the Curves</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>km_trt <span class="ot">&lt;-</span> <span class="fu">survfit2</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> trt, <span class="at">data =</span> pbc)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>km_trt <span class="sc">%&gt;%</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsurvfit</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_confidence_interval</span>() <span class="sc">+</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_risktable</span>(<span class="at">risktable_stats =</span> <span class="st">"n.risk"</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_ggsurvfit</span>(<span class="at">x_scales =</span> <span class="fu">list</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="dv">2</span>))) <span class="sc">+</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years"</span>, <span class="at">y =</span> <span class="st">"Alive"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="survival-and-time-to-event_files/figure-html/mel-survival-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="survival-and-time-to-event_files/figure-html/km-plot-1.png" class="img-fluid figure-img" alt="Two survival curves over 12 years, one for placebo and one for D-penicillamine. They lie nearly on top of each other and cross. A table below shows how many patients are still in the study" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The two curves should now separate clearly, unlike Example 1. The <code>ulceration = No</code> group (115 patients) stays near 1.0 for the first ~800 days, then declines gently to about <strong>0.81</strong> by the end of follow-up (16 events). The <code>ulceration = Yes</code> group (90 patients) starts declining almost immediately and drops to about <strong>0.43</strong> (41 events) – a much steeper curve with a wider confidence band, reflecting both the higher event rate and the smaller group size. This is what a real prognostic effect looks like next to the null result from Example 1.</p>
-</div>
-</div>
+<p>How do you read this? Every curve starts at 100%. Each small step down is a death. The numbers below tell you how many patients are still in the study. After 10 years there are only 16 in each group, so the right side of the curves is uncertain.</p>
+<p>Now the real question. Does it look as if the drug helped?</p>
+<p>The curves are nearly on top of each other, and they even cross. So no, it doesn’t look like it.</p>
+</section>
+<section id="put-numbers-on-it" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="put-numbers-on-it"><span class="header-section-number">17.3.2</span> Put Numbers on It</h3>
+<p>Two numbers are easy to understand. One is the share who are alive after some years, and the other is the <strong>median survival</strong>, the time when half of the patients have died.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>cox_mel <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died_mel) <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration <span class="sc">+</span> sex, <span class="at">data =</span> mel)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_mel, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(km_trt, <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 5
-  term          estimate conf.low conf.high p.value
-  &lt;chr&gt;            &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
-1 log_thick         1.78    1.25       2.53 0.00133
-2 ulcerationYes     2.56    1.35       4.83 0.00379
-3 sexMale           1.46    0.862      2.49 0.159  </code></pre>
+<pre><code>Call: survfit(formula = Surv(years, died) ~ trt, data = pbc)
+
+                trt=Placebo 
+ time n.risk n.event survival std.err lower 95% CI upper 95% CI
+    1    141      13    0.916  0.0224        0.873        0.961
+    5     77      29    0.715  0.0376        0.645        0.792
+   10     16      15    0.457  0.0612        0.352        0.595
+
+                trt=D-penicillamine 
+ time n.risk n.event survival std.err lower 95% CI upper 95% CI
+    1    149       9    0.943  0.0184        0.908        0.980
+    5     82      34    0.708  0.0379        0.637        0.786
+   10     16      20    0.425  0.0603        0.322        0.561</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>km_trt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call: survfit(formula = Surv(years, died) ~ trt, data = pbc)
+
+                      n events median 0.95LCL 0.95UCL
+trt=Placebo         154     60   9.39    8.46      NA
+trt=D-penicillamine 158     65   8.99    7.07      NA</code></pre>
+</div>
+</div>
+<p>After 5 years, 71.5% were alive with placebo (95% CI 64.5% to 79.2%) and 70.8% with the drug (95% CI 63.7% to 78.6%). The median survival was 9.4 and 9.0 years.</p>
+<p>Why does the upper limit say <code>NA</code>? To know it, we would have to follow the patients longer. Sometimes the median itself is <code>NA</code>, because fewer than half of the patients have died. That is good news for the patients.</p>
+</section>
+<section id="the-log-rank-test" class="level3" data-number="17.3.3">
+<h3 data-number="17.3.3" class="anchored" data-anchor-id="the-log-rank-test"><span class="header-section-number">17.3.3</span> The Log-Rank Test</h3>
+<p>The log-rank test compares the whole curves. At each death it asks how many deaths you would expect in each group if the drug made no difference.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> trt, <span class="at">data =</span> pbc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call:
+survdiff(formula = Surv(years, died) ~ trt, data = pbc)
+
+                      N Observed Expected (O-E)^2/E (O-E)^2/V
+trt=Placebo         154       60     61.8    0.0513     0.102
+trt=D-penicillamine 158       65     63.2    0.0502     0.102
+
+ Chisq= 0.1  on 1 degrees of freedom, p= 0.7 </code></pre>
+</div>
+</div>
+<p>With the drug, 65 patients died and we expected 63.2. That is nearly the same, and p is 0.7. So the trial gives no sign that the drug helps.</p>
+<blockquote class="blockquote">
+<p>Median survival was 9.0 years with D-penicillamine and 9.4 years with placebo (log-rank p = 0.7, 125 deaths in 312 patients).</p>
+</blockquote>
+<p>This is a good place for a break.</p>
+</section>
+</section>
+<section id="example-2-what-affects-how-long-patients-live" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="example-2-what-affects-how-long-patients-live"><span class="header-section-number">17.4</span> Example 2: What Affects How Long Patients Live?</h2>
+<p>The log-rank test compares groups. But what about a number, such as bilirubin or age? And what if you want to adjust for other variables? For that you need a <strong>Cox model</strong>.</p>
+<section id="the-idea-of-a-hazard" class="level3" data-number="17.4.1">
+<h3 data-number="17.4.1" class="anchored" data-anchor-id="the-idea-of-a-hazard"><span class="header-section-number">17.4.1</span> The Idea of a Hazard</h3>
+<p>Think of the hazard as a <strong>speed</strong>. It tells you how fast patients are dying at this moment, among those who are still alive.</p>
+<p>The <strong>hazard ratio</strong> compares two speeds. If it is 2, patients in the first group die twice as fast as those in the second group, at every moment.</p>
+<ul>
+<li>A hazard ratio above 1 means that patients die faster.</li>
+<li>A hazard ratio of 1 means no difference.</li>
+<li>A hazard ratio below 1 means that patients die more slowly.</li>
+</ul>
+<p>We start with the drug again. What hazard ratio do you expect?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>cox_trt <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> trt, <span class="at">data =</span> pbc)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_trt, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+  term               estimate conf.low conf.high p.value
+  &lt;chr&gt;                 &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
+1 trtD-penicillamine     1.06    0.745      1.50   0.749</code></pre>
+</div>
+</div>
+<p>It is 1.06, close to 1. But look at the interval, from 0.75 to 1.50. The data also fit with a drug that helps a little, and with one that does harm. So write “we found no evidence that it helps”, and not “it has no effect”.</p>
+</section>
+<section id="several-variables" class="level3" data-number="17.4.2">
+<h3 data-number="17.4.2" class="anchored" data-anchor-id="several-variables"><span class="header-section-number">17.4.2</span> Several Variables</h3>
+<p>Now a model with four variables, measured when the patients entered the study. We use <code>log2()</code> for bilirubin, so one step is a doubling. For age, one step is 10 years. Which variable do you think is the strongest?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>cox_full <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> log2_bili <span class="sc">+</span> albumin <span class="sc">+</span> protime <span class="sc">+</span> age10, <span class="at">data =</span> pbc)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_full, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 5
+  term      estimate conf.low conf.high  p.value
+  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
+1 log2_bili    1.90     1.66      2.16  1.72e-21
+2 albumin      0.329    0.213     0.509 5.60e- 7
+3 protime      1.33     1.14      1.56  2.71e- 4
+4 age10        1.39     1.18      1.65  1.02e- 4</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>You should get a 3-row tibble:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>term</th>
-<th>HR</th>
-<th>95% CI</th>
-<th>p-value</th>
+<th>Row</th>
+<th>What it means, when the other variables are the same</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>log_thick</td>
-<td>1.78</td>
-<td>1.25–2.53</td>
-<td>0.00133</td>
+<td><code>log2_bili</code> 1.90</td>
+<td>With twice as much bilirubin, patients die 1.9 times as fast.</td>
 </tr>
 <tr class="even">
-<td>ulcerationYes</td>
-<td>2.56</td>
-<td>1.35–4.83</td>
-<td>0.00379</td>
+<td><code>albumin</code> 0.33</td>
+<td>With 1 g/dL more albumin, they die at a third of the speed.</td>
 </tr>
 <tr class="odd">
-<td>sexMale</td>
-<td>1.46</td>
-<td>0.862–2.49</td>
-<td>0.159</td>
+<td><code>protime</code> 1.33</td>
+<td>For each extra second of clotting time, they die 1.33 times as fast.</td>
+</tr>
+<tr class="even">
+<td><code>age10</code> 1.39</td>
+<td>For each 10 years of age, they die 1.4 times as fast.</td>
 </tr>
 </tbody>
 </table>
-<p>Both <code>log_thick</code> (each unit increase in log(tumour thickness), i.e.&nbsp;a 2.7-fold thicker tumour, multiplies the hazard by 1.78) and <code>ulcerationYes</code> (an ulcerated tumour roughly 2.6 times the hazard of a non-ulcerated one of the same thickness and sex) are significant after mutual adjustment. <code>sexMale</code> has HR &gt; 1 (men have higher point-estimate risk) but the CI crosses 1 – not significant here, though sex differences in melanoma outcomes are reported elsewhere in the literature with larger samples.</p>
+<p>You can’t say which one is the strongest by comparing these numbers, because the steps are different.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+</div>
+<blockquote class="blockquote">
+<p>Adjusted for albumin, clotting time and age, the hazard of death was 1.90 times as high for each doubling of bilirubin (95% CI 1.66 to 2.16, 125 deaths in 312 patients).</p>
+</blockquote>
+</section>
+<section id="does-the-effect-stay-the-same" class="level3" data-number="17.4.3">
+<h3 data-number="17.4.3" class="anchored" data-anchor-id="does-the-effect-stay-the-same"><span class="header-section-number">17.4.3</span> Does the Effect Stay the Same?</h3>
+<p>A Cox model gives you <strong>one</strong> hazard ratio for the whole time. So it believes that bilirubin is just as important in year 8 as in year 1. This is called <strong>proportional hazards</strong>. Is it true here?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ph <span class="ot">&lt;-</span> <span class="fu">cox.zph</span>(cox_full)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>ph</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>          chisq df     p
+log2_bili 0.871  1 0.351
+albumin   1.102  1 0.294
+protime   5.523  1 0.019
+age10     0.755  1 0.385
+GLOBAL    8.288  4 0.082</code></pre>
+</div>
+</div>
+<p>A small p-value means that the effect changes over time. Three variables are fine, but <code>protime</code> has p = 0.019. The plot shows us how it changes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ph[<span class="st">"protime"</span>], <span class="at">ylab =</span> <span class="st">"Effect of the clotting time"</span>, <span class="at">xlab =</span> <span class="st">"Years"</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"tomato"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="survival-and-time-to-event_files/figure-html/ph-plot-1.png" class="img-fluid figure-img" alt="The effect of the clotting time over the years. The line starts high and falls to about zero after a few years" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>If the effect stayed the same, the line would be flat. What do you see?</p>
+<p>It starts high and falls. After a few years it is close to 0, the dashed line. Does this make sense? Yes. A blood test tells you a lot about the next year or two, and not so much about what happens in ten years.</p>
+</section>
+<section id="one-hazard-ratio-for-each-period" class="level3" data-number="17.4.4">
+<h3 data-number="17.4.4" class="anchored" data-anchor-id="one-hazard-ratio-for-each-period"><span class="header-section-number">17.4.4</span> One Hazard Ratio for Each Period</h3>
+<p>The easiest way to show this is to split the time. We make one hazard ratio for the first 2 years, and one for the time after that.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pbc_split <span class="ot">&lt;-</span> <span class="fu">survSplit</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> ., <span class="at">data =</span> pbc, <span class="at">cut =</span> <span class="dv">2</span>, <span class="at">episode =</span> <span class="st">"period"</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>cox_split <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">Surv</span>(tstart, years, died) <span class="sc">~</span> log2_bili <span class="sc">+</span> albumin <span class="sc">+</span> age10 <span class="sc">+</span> protime<span class="sc">:</span><span class="fu">strata</span>(period),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pbc_split</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_split, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 4
+  term                           estimate conf.low conf.high
+  &lt;chr&gt;                             &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 log2_bili                         1.88     1.65      2.15 
+2 albumin                           0.312    0.200     0.487
+3 age10                             1.42     1.20      1.68 
+4 protime:strata(period)period=1    1.91     1.51      2.41 
+5 protime:strata(period)period=2    1.10     0.886     1.36 </code></pre>
+</div>
+</div>
+<p>Look at the last two rows. In the first 2 years, the hazard is 1.91 times as high for each extra second (95% CI 1.51 to 2.41). After that it is only 1.10 (95% CI 0.89 to 1.36). The number 1.33 from before was a mix of the two, and it wasn’t right for any of them.</p>
+<p>We chose 2 years after we had looked at the plot. So tell the reader about it, and don’t take the exact numbers too seriously.</p>
+<p>What else can you do when the effect changes?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your situation</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>You only want to adjust for the variable, for example the stage</td>
+<td>Use <code>strata(stage)</code>. Each stage then gets its own curve, but no hazard ratio.</td>
+</tr>
+<tr class="even">
+<td>You want to show how the effect changes</td>
+<td>Split the time, as we did here.</td>
+</tr>
+<tr class="odd">
+<td>The effect changes only a little, and your conclusion is the same</td>
+<td>Keep the simple model and write that you checked it.</td>
+</tr>
+<tr class="even">
+<td>You want one simple number without this problem</td>
+<td>Compare the mean time alive in the first 10 years. It is called the restricted mean survival time.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
+<span class="screen-reader-only">Tip</span>What about the patients who got a new liver? Click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong><code>survival::pbc</code>:</strong> 418 PBC patients with time-to-transplant/death, multiple clinical covariates, the primary teaching dataset for this session.</p>
-<p><strong><code>survival::lung</code>:</strong> Lung cancer patients with ECOG performance scores, commonly used for Cox model examples.</p>
-<p><strong><code>boot::melanoma</code>:</strong> 205 melanoma patients with thickness, ulceration, and survival time.</p>
-<p><strong><code>survival::ovarian</code>, <code>survival::veteran</code>:</strong> Further classic teaching datasets in the <code>survival</code> package.</p>
+<p>In the trial, 19 patients got a new liver. We counted them as censored on that day. But then the Kaplan-Meier curve acts as if they could still die of the old liver, and that isn’t true. A new liver is a <strong>competing event</strong>.</p>
+<p>The risk of death from the Kaplan-Meier curve is then a little too high. This code allows for the new livers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>events <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(years, <span class="fu">factor</span>(status)) <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> pbc)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(events, <span class="at">times =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call: survfit(formula = Surv(years, factor(status)) ~ 1, data = pbc)
+
+ time n.risk n.event Pr((s0))  Pr(1) Pr(2)
+   10     32     139     0.39 0.0792  0.53</code></pre>
+</div>
+</div>
+<p>The last column is the risk of death. After 10 years it is 53%. The Kaplan-Meier curve would say 56%. Here the difference is small, but it can be large when many patients have a competing event. Older patients who die of something else are a typical example.</p>
+</div>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -1445,73 +924,90 @@ tt(log_proto) -2.46756 0.9156134 0.0070392875</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>What Can Go Wrong
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>Estimated time: ~10 minutes (Reading)</em></p>
-<p><strong>Ignoring censoring (using logistic or linear regression).</strong> Using a binary “died/alive” outcome discards timing information and biases estimates when follow-up lengths differ. Always use time-to-event methods when censoring is present.</p>
-<p><strong>Assuming proportional hazards without checking.</strong> Cox models assume constant hazard ratios over time. If treatment benefit wanes or emerges late, HRs averaged over the whole follow-up are misleading. Always run <code>cox.zph()</code>.</p>
-<p><strong>Immortal time bias.</strong> If covariates are recorded after study entry (e.g., “did the patient receive surgery?”), misclassifying the period before surgery as exposed creates an artificial survival advantage. Use landmark analysis or time-varying covariates to address this.</p>
-<p><strong>Competing risks.</strong> If patients can die from liver disease <em>or</em> be transplanted, transplant is a competing risk for death. If you treat transplant as censoring, the Kaplan-Meier “1 − survival” curve overestimates the probability of death, because it implicitly assumes transplanted patients could still die later as if never transplanted. For the <em>probability</em> of an event in the presence of competing events, estimate cumulative incidence functions (<code>tidycmprsk::cuminc()</code>). For <em>aetiological</em> questions about risk factors, a cause-specific Cox model (treating the competing event as censoring) remains valid. For prediction of absolute risk, use the Fine-Gray model.</p>
+<ul>
+<li><strong>Leaving out the patients who didn’t die.</strong> They lived longest, so your result becomes much too dark.</li>
+<li><strong>Counting censored patients as survivors.</strong> Somebody who left after a month didn’t survive for ten years.</li>
+<li><strong>Reading a hazard ratio as a risk.</strong> Say that 80% are alive after 5 years, and the hazard ratio is 2. Then 64% are alive in the other group, because <span class="math inline">\(0.8 \times 0.8 = 0.64\)</span>. The risk goes from 20% to 36%, and that isn’t twice as much.</li>
+<li><strong>Saying “they live half as long”.</strong> A hazard ratio is about the speed of dying, and not about the years.</li>
+<li><strong>Using something that happened later.</strong> Do Nobel Prize winners live longer than other people? Of course they do, because to win it you must first live long enough! In the same way, “patients who finished the treatment” had to be alive to finish it. This is called <strong>immortal time bias</strong>. Only use what you knew on day 1.</li>
+<li><strong>Not checking if the effect changes.</strong> Run <code>cox.zph()</code> each time, and write in the paper that you did.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="17.7">
-<h2 data-number="17.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before Exercise 1, ask learners to predict: with 312 patients split across 4 disease stages (16 / 67 / 120 / 109), and stage being a strong predictor in <code>cox_full</code>, will the log-rank test across all 4 stages be significant – and if so, how significant compared to the trt comparison (p = 0.7)? (It is dramatically more significant: p ≈ 1e-11.) Exercise 2 also revisits the proportional-hazards theme from Example 1 – another model, another borderline PH violation.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-km-curves-by-disease-stage" class="level3" data-number="17.7.1">
-<h3 data-number="17.7.1" class="anchored" data-anchor-id="exercise-1-guided-km-curves-by-disease-stage"><span class="header-section-number">17.7.1</span> Exercise 1 (Guided): KM Curves by Disease Stage</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
-<p>Using <code>pbc</code>, plot Kaplan-Meier survival curves separately for each disease stage. Use <code>add_risktable()</code>. Then run the log-rank test.</p>
+</section>
+<section id="exercises" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.5</span> Exercises</h2>
+<section id="exercise-1-the-four-stages" class="level3" data-number="17.5.1">
+<h3 data-number="17.5.1" class="anchored" data-anchor-id="exercise-1-the-four-stages"><span class="header-section-number">17.5.1</span> Exercise 1: The Four Stages</h3>
+<ol type="1">
+<li>Plot one survival curve for each stage of the disease. Do they come in the order you expect?</li>
+<li>How many patients in each stage are alive after 5 years?</li>
+<li>Run the log-rank test.</li>
+</ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>km_stage <span class="ot">&lt;-</span> <span class="fu">survfit</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> stage, <span class="at">data =</span> pbc)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>km_stage <span class="sc">%&gt;%</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsurvfit</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_confidence_interval</span>(<span class="at">alpha =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_risktable</span>() <span class="sc">+</span></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Survival by disease stage"</span>,</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Time (days)"</span>, <span class="at">y =</span> <span class="st">"Survival probability"</span>) <span class="sc">+</span></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>km_stage <span class="ot">&lt;-</span> <span class="fu">survfit2</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> stage, <span class="at">data =</span> pbc)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>km_stage <span class="sc">%&gt;%</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsurvfit</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_ggsurvfit</span>() <span class="sc">+</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_viridis_d</span>(<span class="at">end =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years"</span>, <span class="at">y =</span> <span class="st">"Alive"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="survival-and-time-to-event_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="survival-and-time-to-event_files/figure-html/ex1-stage-1.png" class="img-fluid figure-img" alt="Four survival curves. Stage 1 stays near the top and Stage 4 falls fastest, with Stage 2 and 3 in between" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(time, died) <span class="sc">~</span> stage, <span class="at">data =</span> pbc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(km_stage, <span class="at">times =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call: survfit(formula = Surv(years, died) ~ stage, data = pbc)
+
+                stage=Stage 1 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+           5           13            0            1            0            1 
+upper 95% CI 
+           1 
+
+                stage=Stage 2 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+      5.0000      46.0000       6.0000       0.9024       0.0381       0.8306 
+upper 95% CI 
+      0.9803 
+
+                stage=Stage 3 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+      5.0000      67.0000      25.0000       0.7741       0.0402       0.6992 
+upper 95% CI 
+      0.8570 
+
+                stage=Stage 4 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+      5.0000      33.0000      54.0000       0.4783       0.0503       0.3892 
+upper 95% CI 
+      0.5879 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">survdiff</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> stage, <span class="at">data =</span> pbc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:
-survdiff(formula = Surv(time, died) ~ stage, data = pbc)
+survdiff(formula = Surv(years, died) ~ stage, data = pbc)
 
                 N Observed Expected (O-E)^2/E (O-E)^2/V
 stage=Stage 1  16        1      9.9      8.00      8.78
@@ -1522,159 +1018,200 @@ stage=Stage 4 109       65     31.6     35.17     47.84
  Chisq= 53.8  on 3 degrees of freedom, p= 1e-11 </code></pre>
 </div>
 </div>
-<p>The four curves should fan out clearly, with Stage 1 staying near 1.0 throughout and Stage 4 dropping to around 0.2 by the end of follow-up. The log-rank test gives <strong>Chisq = 53.8 on 3 df, p = 1e-11</strong> – overwhelmingly significant, in sharp contrast to the trt comparison (Chisq = 0.1, p = 0.7). The per-stage observed-vs-expected counts show why: Stage 1 had only 1 death against 9.9 expected, while Stage 4 had 65 against 31.6 expected. Disease stage, unlike treatment, is a real and large driver of survival differences.</p>
+<p><strong>1.</strong> Yes. The curve for Stage 1 stays high, and Stage 4 falls fastest.</p>
+<p><strong>2.</strong> After 5 years, 100%, 90%, 77% and 48% are alive. In Stage 1 there are only 16 patients, so don’t trust the 100% too much.</p>
+<p><strong>3.</strong> The p-value is very small (p &lt; 0.001). In Stage 4 we expected 31.6 deaths if the stage made no difference, but 65 patients died.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-adjusted-cox-model-for-melanoma" class="level3" data-number="17.7.2">
-<h3 data-number="17.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-adjusted-cox-model-for-melanoma"><span class="header-section-number">17.7.2</span> Exercise 2 (Semi-guided): Adjusted Cox Model for Melanoma</h3>
-<p><em>Estimated time: ~20 minutes (Practice)</em></p>
-<p>Using <code>boot::melanoma</code>:</p>
+<section id="exercise-2-melanoma" class="level3" data-number="17.5.2">
+<h3 data-number="17.5.2" class="anchored" data-anchor-id="exercise-2-melanoma"><span class="header-section-number">17.5.2</span> Exercise 2: Melanoma</h3>
+<p>In <a href="../sessions/logistic-regression.html">Logistic Regression</a> you asked who died from skin cancer. Now you can use the time as well. Run this first.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>mel <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(boot<span class="sc">::</span>melanoma) <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">years      =</span> time <span class="sc">/</span> <span class="fl">365.25</span>,</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">died       =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">1</span>),      <span class="co"># died from the melanoma</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">ulceration =</span> <span class="fu">factor</span>(ulcer, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>)),</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">log2_thick =</span> <span class="fu">log2</span>(thickness)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ol type="1">
-<li>Fit a univariable Cox model for <code>log_thick</code>.</li>
-<li>Add <code>ulceration</code>. How does the HR for thickness change?</li>
-<li>Add <code>sex</code>. Compare AIC.</li>
-<li>Check proportional hazards with <code>cox.zph()</code>. Is any variable problematic?</li>
+<li>Plot the curves with and without ulceration, an open wound in the tumour. How many patients are alive after 5 years?</li>
+<li>What is the hazard ratio for ulceration?</li>
+<li>Adjust for the thickness. What happens to the hazard ratio, and why?</li>
+<li>Check with <code>cox.zph()</code>. Is there a problem?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died_mel) <span class="sc">~</span> log_thick,              <span class="at">data =</span> mel)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died_mel) <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration, <span class="at">data =</span> mel)</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(time, died_mel) <span class="sc">~</span> log_thick <span class="sc">+</span> ulceration <span class="sc">+</span> sex, <span class="at">data =</span> mel)</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m1, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"1: thickness"</span>),</span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m2, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"2: + ulceration"</span>),</span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m3, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"3: + sex"</span>)</span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"log_thick"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 3
-  model           estimate     p.value
-  &lt;chr&gt;              &lt;dbl&gt;       &lt;dbl&gt;
-1 1: thickness        2.28 0.000000107
-2 2: + ulceration     1.84 0.000520   
-3 3: + sex            1.78 0.00133    </code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>km_mel <span class="ot">&lt;-</span> <span class="fu">survfit2</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> ulceration, <span class="at">data =</span> mel)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>km_mel <span class="sc">%&gt;%</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsurvfit</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_confidence_interval</span>() <span class="sc">+</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_ggsurvfit</span>() <span class="sc">+</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Years"</span>, <span class="at">y =</span> <span class="st">"Alive"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="survival-and-time-to-event_files/figure-html/ex2-melanoma-1.png" class="img-fluid figure-img" alt="Two survival curves for melanoma. Patients without ulceration stay above 80 percent, and those with ulceration fall much lower" width="672"></p>
+</figure>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2, m3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   df      AIC
-m1  1 537.8406
-m2  2 529.7198
-m3  3 529.7398</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cox.zph</span>(m3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(km_mel, <span class="at">times =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Call: survfit(formula = Surv(years, died) ~ ulceration, data = mel)
+
+                ulceration=No 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+      5.0000      78.0000      10.0000       0.9071       0.0281       0.8538 
+upper 95% CI 
+      0.9638 
+
+                ulceration=Yes 
+        time       n.risk      n.event     survival      std.err lower 95% CI 
+      5.0000      44.0000      35.0000       0.5901       0.0534       0.4941 
+upper 95% CI 
+      0.7046 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>cox_1 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> ulceration, <span class="at">data =</span> mel)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>cox_2 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(<span class="fu">Surv</span>(years, died) <span class="sc">~</span> ulceration <span class="sc">+</span> log2_thick, <span class="at">data =</span> mel)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_1, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  term          estimate conf.low conf.high
+  &lt;chr&gt;            &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 ulcerationYes     4.36     2.44      7.77</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cox_2, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  term          estimate conf.low conf.high
+  &lt;chr&gt;            &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 ulcerationYes     2.64     1.41      4.95
+2 log2_thick        1.53     1.20      1.94</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cox.zph</span>(cox_2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           chisq df      p
-log_thick   6.96  1 0.0083
-ulceration  3.65  1 0.0560
-sex         1.20  1 0.2728
-GLOBAL      7.99  3 0.0461</code></pre>
+ulceration  3.73  1 0.0533
+log2_thick  6.76  1 0.0093
+GLOBAL      7.70  2 0.0213</code></pre>
 </div>
 </div>
-<p>The <code>log_thick</code> HR drops from <strong>2.28</strong> (model 1, p ≈ 1.07e-7) to <strong>1.84</strong> (model 2, p = 0.00052) once <code>ulceration</code> is added – thickness and ulceration are correlated (thicker tumours are more likely to be ulcerated), so part of the crude thickness association is shared with ulceration. (Whether that is “confounding” or ulceration lying on the pathway from a growing tumour to death is a causal question that the model cannot answer.) Note that <code>died_mel</code> counts only melanoma deaths; deaths from other causes are censored, which gives cause-specific hazard ratios. Adding <code>sex</code> barely moves it further, to <strong>1.78</strong> (model 3, p = 0.00133).</p>
-<p><code>AIC(m1, m2, m3)</code> gives <strong>537.84, 529.72, 529.74</strong> for models 1–3: adding <code>ulceration</code> improves the model by about 8 AIC points, but adding <code>sex</code> on top makes essentially no difference (529.72 vs 529.74) – model 2 is the most parsimonious adequate model.</p>
-<p><code>cox.zph(m3)</code> gives <code>log_thick</code> chisq = 6.96, p = 0.0083; <code>ulceration</code> p = 0.056; <code>sex</code> p = 0.273; GLOBAL p = 0.046. Just as with <code>cox_full</code> in Example 1, the proportional hazards assumption is not perfectly satisfied here either – <code>log_thick</code>’s effect appears to weaken at later times. This is a second example of the same realistic pattern: significant predictors whose hazard ratios are not perfectly constant over a long follow-up.</p>
+<p><strong>1.</strong> After 5 years it is 91% without ulceration and 59% with it.</p>
+<p><strong>2.</strong> It is 4.36 (95% CI 2.44 to 7.77).</p>
+<p><strong>3.</strong> It falls to 2.64 (95% CI 1.41 to 4.95). Thick tumours have an open wound more often. So a part of the first number came from the thickness.</p>
+<p><strong>4.</strong> Yes, for the thickness (p = 0.009). So its effect changes over time, and you should look at the plot and tell the reader.</p>
+<p>One more thing. In this study 14 patients died of something else, and we counted them as censored. So these are hazard ratios for death <strong>from melanoma</strong>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="17.7.3">
-<h3 data-number="17.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">17.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes (Practice)</em></p>
-<p>Using <code>survival::lung</code>, fit a multivariable Cox model predicting death from ECOG performance score, age, sex, and weight loss. Check proportional hazards. Write a Results paragraph reporting HRs with 95% CIs for each predictor, as you would in a clinical paper. Include a KM plot stratified by ECOG category.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="17.5.3">
+<h3 data-number="17.5.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">17.5.3</span> Exercise 3: Your Own Data</h3>
+<p>What is the event in your study? When does the clock start, and is it the same for everybody? Who is censored, and why? Draw the curve for your most important groups and write two sentences about it.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="17.8">
-<h2 data-number="17.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">17.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (Self-test)</em></p>
-<ol type="1">
-<li>A patient is censored at 800 days with <code>died = 0</code>. What does this mean, and how does the Cox model use this data point?</li>
-<li>You compare two KM curves with the log-rank test and get p = 0.04. What exactly is being tested?</li>
-<li>In <code>cox_full</code>, the HR for log_bili is 2.30 (95% CI 1.88–2.82). Interpret this in plain language.</li>
-<li>In <code>cox_full</code>, <code>cox.zph()</code> gives p = 0.041 for stage (and a GLOBAL p = 0.044). What is the problem, and what are your options?</li>
-<li>Your study has 200 patients, of whom 120 were transplanted before dying. Why is treating transplant as censoring a problem?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">17.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>A censored patient was alive for at least this long. Keep them in the analysis.</li>
+<li>A Kaplan-Meier curve shows the share of patients who are still alive.</li>
+<li>The log-rank test compares whole curves.</li>
+<li>A hazard ratio compares how fast patients die.</li>
+<li>Check if the hazard ratio stays the same over time.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>A patient is alive when the study ends after 3 years. What do you write in the column <code>died</code>? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;0&quot;]"></p>
+<p>There are 10 patients. One dies after 1 year. Then 4 leave the study alive. Then one more dies. How many percent are still alive in the Kaplan-Meier curve? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;72&quot;]"></p>
+<p>The hazard ratio for a new treatment is 0.5. What does it tell you? <select class="webex-select"><option value="blank"></option><option value="">Patients live twice as long</option><option value="answer">Patients die half as fast</option><option value="">Half of the patients are cured</option></select></p>
+<p>True or false? If the median survival is <code>NA</code>, you made a mistake in the code. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>Patients who came to all ten visits lived longer than the others. Why should you be careful? <select class="webex-select"><option value="blank"></option><option value="">The log-rank test needs more visits</option><option value="answer">They had to stay alive to come to ten visits</option><option value="">Visits are always good for you</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>The patient was alive at 800 days when observation ended, whether by end of study, loss to follow-up, or administrative censoring. The Cox model uses this as a partial likelihood contribution: the patient was in the risk set at all times up to 800 days and did not have the event. Their data provides information about who was at risk but does not contribute a completed failure time.</li>
-<li>The log-rank test evaluates the null hypothesis that the two survival curves are identical over the entire follow-up period: expected and observed numbers of deaths are equal across all time points. p = 0.04 means the evidence against identical survival curves reaches conventional significance. It does not specify where the curves diverge or by how much.</li>
-<li>Each 2.72-fold increase in bilirubin (one unit on the log scale) is associated with a 2.30-times higher instantaneous rate of dying (hazard), after adjustment for the other variables in the model (treatment, albumin, prothrombin time, and disease stage). Patients with bilirubin 2.72 times higher are estimated to die at roughly 2.3 times the rate of otherwise similar patients – this is the actual <code>cox_full</code> result computed earlier in this session.</li>
-<li>The proportional hazards assumption is violated for stage (and, with a GLOBAL p = 0.044, for the model overall); the hazard ratio between stages is not constant over time. Options: (1) stratify by stage using <code>strata(stage)</code>, which allows separate baseline hazards per stage but does not estimate a stage HR; (2) let the effect of stage change over time with a <code>tt()</code> term in <code>coxph()</code> (a literal <code>stage:log(time)</code> term in the formula gives wrong results); (3) use restricted mean survival time (RMST) as an alternative summary that does not assume proportionality.</li>
-<li>Transplant is a <strong>competing risk</strong> for death from liver disease; a patient who receives a transplant can no longer die from the disease. Treating transplant as censoring falsely assumes these patients had the same underlying risk as uncensored patients, which overestimates the cumulative incidence of disease-specific death. The correct analysis uses cumulative incidence functions and the Fine-Gray or cause-specific Cox model.</li>
+<li>The event didn’t happen, so it is 0. The time is 3 years.</li>
+<li>First <span class="math inline">\(9/10 = 90\%\)</span>. When the second one dies, only 5 are left, so <span class="math inline">\(4/5 = 80\%\)</span>. Together <span class="math inline">\(0.9 \times 0.8 = 0.72\)</span>.</li>
+<li>It is about the speed. It doesn’t tell you how many years they gain.</li>
+<li>Fewer than half of the patients died, so there is no median yet.</li>
+<li>This is immortal time bias. Use only what you knew when the clock started.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="17.9">
-<h2 data-number="17.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">17.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">17.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Reporting a Survival Analysis
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “Time-to-event data were analysed using the Kaplan-Meier estimator and log-rank test to compare survival between groups. Cox proportional hazards regression was used to estimate hazard ratios adjusted for [covariates]. The proportional hazards assumption was assessed using Schoenfeld residuals. Where it did not hold, we stratified by [variable] / allowed the effect of [variable] to change with log(time).”</p>
-<p><strong>In results (Kaplan-Meier):</strong> “Median survival was X months (95% CI [L, U]) in [group A] and Y months (95% CI [L, U]) in [group B] (log-rank p = Z). The 1-year survival probability was X% (95% CI [L, U]) in [group A].”</p>
-<p><strong>In results (Cox model):</strong> “[Predictor] was significantly associated with mortality after adjustment for [covariates] (HR = X, 95% CI [L, U], p = Y).”</p>
-<p><strong>Always include:</strong></p>
+<p><strong>In the methods section</strong></p>
+<blockquote class="blockquote">
+<p>“Time was counted from [start] to [event]. Patients without the event were censored on the day of their last visit. We used Kaplan-Meier curves and the log-rank test, and a Cox model adjusted for [variables]. We checked the proportional hazards assumption with Schoenfeld residuals.”</p>
+</blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“[N events] of [N] patients [had the event]. After 5 years, XX% (95% CI L to U) were alive in [group A] and XX% (95% CI L to U) in [group B]. The adjusted hazard ratio was X.XX (95% CI L to U, p = 0.XXX).”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Median survival with 95% CI for each group</li>
-<li>Number of events and total observations (e.g., “87 deaths in 312 patients, median follow-up 4.2 years”)</li>
-<li>Hazard ratio with 95% CI (not odds ratio)</li>
-<li>Confirmation that the proportional hazards assumption was assessed</li>
+<li>when the clock starts, what the event is, and who was censored</li>
+<li>the number of events, and not only the number of patients</li>
+<li>a curve with the number of patients at risk below it</li>
+<li>the share alive after a time that makes sense, and not only the hazard ratio</li>
+<li>one sentence about how you checked if the effect changes</li>
 </ul>
-<p><strong>HR ≠ RR:</strong> The hazard ratio approximates the relative risk only when events are rare and follow-up is short. Never describe an HR as a “relative risk” in a survival context.</p>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="17.10">
-<h2 data-number="17.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">17.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">17.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Therneau-2000">Therneau and Grambsch (<a href="#ref-Therneau-2000" role="doc-biblioref">2000</a>)</span>: <em>Modeling Survival Data: Extending the Cox Model</em></li>
-<li><code>vignette("survival", package = "survival")</code>: comprehensive package vignette</li>
-<li><code>ggsurvfit</code> package documentation for publication-quality KM plots</li>
-<li><span class="citation" data-cites="Royston-2011">Royston and Lambert (<a href="#ref-Royston-2011" role="doc-biblioref">2011</a>)</span>: <em>Restricted mean survival time: an alternative to the hazard ratio</em> (Statistics in Medicine)</li>
+<li><ol class="example" type="1">
+<li>The book by the person who made the <code>survival</code> package.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>Explains the mean survival time as another way to compare groups.</li>
+</ol></li>
+<li><a href="https://www.danieldsjoberg.com/ggsurvfit/">The ggsurvfit website</a>. Shows many ways to make your curves look good.</li>
 </ul>
+<p><strong>What’s next.</strong> The drug didn’t work, and we could trust this answer because chance decided who got it. But what if nobody drew lots? When can you still say that one thing <strong>causes</strong> another? That is the question in <a href="../sessions/causal-inference.html">Causal Inference</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Royston-2011" class="csl-entry" role="listitem">
-Royston, Patrick, and Paul C. Lambert. 2011. <em>Flexible Parametric Survival Analysis Using Stata: Beyond the Cox Model</em>. Stata Press.
-</div>
-<div id="ref-Therneau-2000" class="csl-entry" role="listitem">
-Therneau, Terry M., and Patricia M. Grambsch. 2000. <em>Modeling Survival Data: Extending the Cox Model</em>. Springer.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

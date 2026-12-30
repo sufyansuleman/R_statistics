@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -136,35 +117,6 @@ div.csl-indent {
 <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../includes/webex.css">
 </head>
@@ -402,30 +354,29 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-causal-inference" id="toc-sec-causal-inference" class="nav-link active" data-scroll-target="#sec-causal-inference"><span class="header-section-number">18.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">18.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" id="toc-the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" class="nav-link" data-scroll-target="#the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral"><span class="header-section-number">18.3</span> The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral</a></li>
-  <li><a href="#background-why-associations-are-not-causes" id="toc-background-why-associations-are-not-causes" class="nav-link" data-scroll-target="#background-why-associations-are-not-causes"><span class="header-section-number">18.4</span> Background: Why Associations Are Not Causes</a>
+  <li><a href="#the-idea-of-a-fair-comparison" id="toc-the-idea-of-a-fair-comparison" class="nav-link" data-scroll-target="#the-idea-of-a-fair-comparison"><span class="header-section-number">18.2</span> The Idea of a Fair Comparison</a></li>
+  <li><a href="#three-kinds-of-third-variables" id="toc-three-kinds-of-third-variables" class="nav-link" data-scroll-target="#three-kinds-of-third-variables"><span class="header-section-number">18.3</span> Three Kinds of Third Variables</a>
   <ul class="collapse">
-  <li><a href="#potential-outcomes-framework" id="toc-potential-outcomes-framework" class="nav-link" data-scroll-target="#potential-outcomes-framework"><span class="header-section-number">18.4.1</span> Potential Outcomes Framework</a></li>
-  <li><a href="#directed-acyclic-graphs-dags" id="toc-directed-acyclic-graphs-dags" class="nav-link" data-scroll-target="#directed-acyclic-graphs-dags"><span class="header-section-number">18.4.2</span> Directed Acyclic Graphs (DAGs)</a></li>
+  <li><a href="#a-confounder-adjust" id="toc-a-confounder-adjust" class="nav-link" data-scroll-target="#a-confounder-adjust"><span class="header-section-number">18.3.1</span> A Confounder: Adjust</a></li>
+  <li><a href="#a-mediator-leave-it-alone" id="toc-a-mediator-leave-it-alone" class="nav-link" data-scroll-target="#a-mediator-leave-it-alone"><span class="header-section-number">18.3.2</span> A Mediator: Leave It Alone</a></li>
+  <li><a href="#a-collider-never-touch-it" id="toc-a-collider-never-touch-it" class="nav-link" data-scroll-target="#a-collider-never-touch-it"><span class="header-section-number">18.3.3</span> A Collider: Never Touch It</a></li>
   </ul></li>
-  <li><a href="#example-1-drawing-a-dag-for-pbc" id="toc-example-1-drawing-a-dag-for-pbc" class="nav-link" data-scroll-target="#example-1-drawing-a-dag-for-pbc"><span class="header-section-number">18.5</span> Example 1: Drawing a DAG for PBC</a>
+  <li><a href="#example-1-smoking-and-birth-weight" id="toc-example-1-smoking-and-birth-weight" class="nav-link" data-scroll-target="#example-1-smoking-and-birth-weight"><span class="header-section-number">18.4</span> Example 1: Smoking and Birth Weight</a>
   <ul class="collapse">
-  <li><a href="#the-research-question" id="toc-the-research-question" class="nav-link" data-scroll-target="#the-research-question"><span class="header-section-number">18.5.1</span> The Research Question</a></li>
-  <li><a href="#identifying-the-adjustment-set" id="toc-identifying-the-adjustment-set" class="nav-link" data-scroll-target="#identifying-the-adjustment-set"><span class="header-section-number">18.5.2</span> Identifying the Adjustment Set</a></li>
-  <li><a href="#what-if-we-adjust-for-a-mediator" id="toc-what-if-we-adjust-for-a-mediator" class="nav-link" data-scroll-target="#what-if-we-adjust-for-a-mediator"><span class="header-section-number">18.5.3</span> What If We Adjust for a Mediator?</a></li>
-  <li><a href="#collider-bias-a-demonstration" id="toc-collider-bias-a-demonstration" class="nav-link" data-scroll-target="#collider-bias-a-demonstration"><span class="header-section-number">18.5.4</span> Collider Bias: A Demonstration</a></li>
+  <li><a href="#first-the-picture" id="toc-first-the-picture" class="nav-link" data-scroll-target="#first-the-picture"><span class="header-section-number">18.4.1</span> First the Picture</a></li>
+  <li><a href="#then-the-numbers" id="toc-then-the-numbers" class="nav-link" data-scroll-target="#then-the-numbers"><span class="header-section-number">18.4.2</span> Then the Numbers</a></li>
+  <li><a href="#is-this-the-true-effect" id="toc-is-this-the-true-effect" class="nav-link" data-scroll-target="#is-this-the-true-effect"><span class="header-section-number">18.4.3</span> Is This the True Effect?</a></li>
   </ul></li>
-  <li><a href="#example-2-propensity-score-analysis" id="toc-example-2-propensity-score-analysis" class="nav-link" data-scroll-target="#example-2-propensity-score-analysis"><span class="header-section-number">18.6</span> Example 2: Propensity Score Analysis</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.7</span> Exercises</a>
+  <li><a href="#example-2-make-the-groups-alike" id="toc-example-2-make-the-groups-alike" class="nav-link" data-scroll-target="#example-2-make-the-groups-alike"><span class="header-section-number">18.5</span> Example 2: Make the Groups Alike</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">18.6</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-draw-and-query-a-dag" id="toc-exercise-1-guided-draw-and-query-a-dag" class="nav-link" data-scroll-target="#exercise-1-guided-draw-and-query-a-dag"><span class="header-section-number">18.7.1</span> Exercise 1 (Guided): Draw and Query a DAG</a></li>
-  <li><a href="#exercise-2-semi-guided-propensity-score-balance-check" id="toc-exercise-2-semi-guided-propensity-score-balance-check" class="nav-link" data-scroll-target="#exercise-2-semi-guided-propensity-score-balance-check"><span class="header-section-number">18.7.2</span> Exercise 2 (Semi-guided): Propensity Score Balance Check</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">18.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-which-kind-is-it" id="toc-exercise-1-which-kind-is-it" class="nav-link" data-scroll-target="#exercise-1-which-kind-is-it"><span class="header-section-number">18.6.1</span> Exercise 1: Which Kind Is It?</a></li>
+  <li><a href="#exercise-2-is-smoking-good-for-small-babies" id="toc-exercise-2-is-smoking-good-for-small-babies" class="nav-link" data-scroll-target="#exercise-2-is-smoking-good-for-small-babies"><span class="header-section-number">18.6.2</span> Exercise 2: Is Smoking Good for Small Babies?</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">18.6.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">18.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">18.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">18.10</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">18.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">18.8</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">18.9</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -451,734 +402,585 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Explain why chance is so useful in a trial.</li>
+<li>Draw what you believe about your study as a simple picture with arrows.</li>
+<li>Know which variables to adjust for, and which ones to leave alone.</li>
+<li>Notice when the choice of patients creates a false result.</li>
+<li>Write about cause and effect in an honest way.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/multiple-regression.html">Multiple Regression</a>.</p>
+<p><strong>Self-paced tip.</strong> Take a pen and paper. The most important tool in this session is a drawing, and not R.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: ~155 minutes</strong> (about 2.5 hours). A natural break point is after Example 1 (drawing and querying DAGs)—cover Example 2 (propensity scores) and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 70%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>The Key Idea: Correlation Is Not Causation</td>
-<td>~10 min</td>
-<td>Concept</td>
+<td><code>dagitty()</code></td>
+<td>Reads a picture with arrows that you write as text</td>
 </tr>
 <tr class="even">
-<td>Background: Why Associations Are Not Causes</td>
-<td>~15 min</td>
-<td>Concept</td>
+<td><code>ggdag()</code></td>
+<td>Draws the picture</td>
 </tr>
 <tr class="odd">
-<td>Example 1: Drawing a DAG for PBC</td>
-<td>~35 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="even">
-<td>Example 2: Propensity Score Analysis</td>
-<td>~25 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="odd">
-<td>What Can Go Wrong</td>
-<td>~10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercise 1 (Guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Exercise 2 (Semi-guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Exercise 3 (Open-ended)</td>
-<td>15–30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>~10 min</td>
-<td>Self-test</td>
+<td><code>adjustmentSets()</code></td>
+<td>Tells you what to adjust for, if your picture is right</td>
 </tr>
 </tbody>
 </table>
-<p>If you are short on time, the collider-bias demonstration in Example 1 (the <code>collider-demo</code> chunk) is the single most counterintuitive and memorable result in this session: a correlation of essentially zero becomes a strong spurious correlation just by restricting the sample on a shared outcome.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dagitty)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggdag)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-causal-inference" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="sec-causal-inference"><span class="header-section-number">18.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You have found a statistical association between an exposure and an outcome, but associations can arise from confounding, reverse causation, or selection bias rather than a true causal effect. Causal inference provides the framework for deciding whether an observed association reflects a genuine causal relationship, what “adjusting for confounders” really means, and why adjusting for the <em>wrong</em> variables can make things worse rather than better. For example: patients who take aspirin have lower bilirubin, but does aspirin reduce bilirubin, or do healthier patients simply take aspirin more often?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Ask learners: when building a regression model, is it ever a bad idea to add <em>more</em> covariates “just to be safe”? Most will say no – more adjustment feels more careful, more conservative. This session’s central goal is to overturn that intuition: whether adjusting for a variable helps or hurts depends entirely on its causal role (confounder, mediator, or collider), which a regression model cannot tell you on its own. Keep this question in mind through the collider-bias demonstration and Exercise 1.</p>
-</div>
-</div>
-</div>
+<p>Does smoking during pregnancy make babies smaller? Does a new drug help patients to live longer? Most questions in medicine are about <strong>cause and effect</strong>. We want to know what happens if we change something.</p>
+<p>But a regression only tells you what goes together. In <a href="../sessions/multiple-regression.html">Multiple Regression</a> you saw that people with a lighter get lung cancer more often, and that you must adjust for smoking. So should you simply adjust for everything you have, to be safe?</p>
+<p>Many people do this. What do you think? Can it ever be wrong to adjust for one more variable? Keep your answer in mind.</p>
 </section>
-<section id="learning-objectives" class="level2" data-number="18.2">
-<h2 data-number="18.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">18.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Distinguish association from causation and explain why regression alone cannot establish causation</li>
-<li>Draw and interpret a directed acyclic graph (DAG) for a research question</li>
-<li>Identify confounders, mediators, and colliders from a DAG</li>
-<li>Apply the backdoor criterion to select a valid adjustment set</li>
-<li>Recognise and avoid collider bias and mediation bias</li>
-</ul>
+<section id="the-idea-of-a-fair-comparison" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="the-idea-of-a-fair-comparison"><span class="header-section-number">18.2</span> The Idea of a Fair Comparison</h2>
+<p>You take a pill and your headache goes away. Did the pill do it? Perhaps the headache would have stopped anyway. To be sure, you would need a second you, with the same headache at the same moment and <strong>without</strong> the pill.</p>
+<p>You can never see both. So we compare groups of people. But this only works if the groups are alike in everything else.</p>
+<p>This is why <strong>chance</strong> is so useful. In a trial we toss a coin for each patient. The coin doesn’t care if somebody is old, rich or very ill.&nbsp;So the two groups become alike, also in things that nobody has measured. If the groups end up different, it is the drug or it is luck, and for luck we have p-values and confidence intervals.</p>
+<p>But you can’t toss a coin to decide which mothers smoke. Then you need the next best thing, which is to think carefully about what causes what.</p>
 </section>
-<section id="the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral" class="level2" data-number="18.3">
-<h2 data-number="18.3" class="anchored" data-anchor-id="the-key-idea-correlation-is-not-causation-and-adjustment-is-not-neutral"><span class="header-section-number">18.3</span> The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral</h2>
-<p><em>Estimated time: ~10 minutes (Concept)</em></p>
-<p>You have heard “correlation is not causation” a thousand times. But causal inference makes this concrete: it gives you a framework for knowing <em>when</em> a correlation reflects causation, and <em>when</em> adjusting for a variable helps versus hurts.</p>
-<p>The central insight: whether to adjust for a variable depends entirely on its causal role. A confounder must be adjusted for. A mediator must NOT be adjusted for (if you want the total effect). A collider must NEVER be adjusted for. Without a causal diagram, you cannot tell these apart, and getting it wrong can introduce more bias than it removes.</p>
-</section>
-<section id="background-why-associations-are-not-causes" class="level2" data-number="18.4">
-<h2 data-number="18.4" class="anchored" data-anchor-id="background-why-associations-are-not-causes"><span class="header-section-number">18.4</span> Background: Why Associations Are Not Causes</h2>
-<p><em>Estimated time: ~15 minutes (Concept)</em></p>
-<section id="potential-outcomes-framework" class="level3" data-number="18.4.1">
-<h3 data-number="18.4.1" class="anchored" data-anchor-id="potential-outcomes-framework"><span class="header-section-number">18.4.1</span> Potential Outcomes Framework</h3>
-<p>For each individual <span class="math inline">\(i\)</span>, define: - <span class="math inline">\(Y_i(1)\)</span>: the outcome if they receive treatment - <span class="math inline">\(Y_i(0)\)</span>: the outcome if they do not</p>
-<p>The <strong>individual causal effect</strong> is <span class="math inline">\(Y_i(1) - Y_i(0)\)</span>, but we can only ever observe one of these (the <strong>fundamental problem of causal inference</strong>). We estimate the <strong>average treatment effect (ATE)</strong>:</p>
-<p><span class="math display">\[ATE = E[Y(1) - Y(0)]\]</span></p>
-<p>In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders <em>in expectation</em> (any single trial has chance imbalances), so the observed difference in means is an unbiased estimate of the ATE. In observational data, we must adjust for confounders, but we need to know <em>which</em> variables to adjust for.</p>
-</section>
-<section id="directed-acyclic-graphs-dags" class="level3" data-number="18.4.2">
-<h3 data-number="18.4.2" class="anchored" data-anchor-id="directed-acyclic-graphs-dags"><span class="header-section-number">18.4.2</span> Directed Acyclic Graphs (DAGs)</h3>
-<p>A DAG encodes the investigator’s causal assumptions as a graph where arrows represent direct causal effects and the absence of an arrow represents the assumption of no direct effect.</p>
-<p><strong>Three key structures:</strong></p>
+<section id="three-kinds-of-third-variables" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="three-kinds-of-third-variables"><span class="header-section-number">18.3</span> Three Kinds of Third Variables</h2>
+<p>You study if A causes B, and there is a third variable. There are three ways it can fit in. Two of them are traps.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 42%">
-<col style="width: 34%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 43%">
 <col style="width: 23%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Structure</th>
-<th>Diagram</th>
-<th>Rule</th>
+<th>Name</th>
+<th>Picture</th>
+<th>Example</th>
+<th>Adjust for it?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Fork (confounder)</strong></td>
-<td><span class="math inline">\(X \leftarrow C \rightarrow Y\)</span></td>
-<td>Adjust for <span class="math inline">\(C\)</span> to block the backdoor path</td>
+<td><strong>Confounder</strong></td>
+<td>A ← C → B</td>
+<td>Smoking makes people carry a lighter, and it causes cancer.</td>
+<td><strong>Yes</strong></td>
 </tr>
 <tr class="even">
-<td><strong>Chain (mediator)</strong></td>
-<td><span class="math inline">\(X \rightarrow M \rightarrow Y\)</span></td>
-<td>Do <em>not</em> adjust for <span class="math inline">\(M\)</span> if estimating total effect</td>
+<td><strong>Mediator</strong></td>
+<td>A → C → B</td>
+<td>Exercise lowers your weight, and the lower weight lowers your blood pressure.</td>
+<td><strong>No</strong>, not if you want the whole effect</td>
 </tr>
 <tr class="odd">
 <td><strong>Collider</strong></td>
-<td><span class="math inline">\(X \rightarrow C \leftarrow Y\)</span></td>
-<td>Do <em>not</em> adjust for <span class="math inline">\(C\)</span> - this <em>opens</em> a path and introduces bias</td>
+<td>A → C ← B</td>
+<td>Diabetes brings people to the hospital, and so does a broken leg.</td>
+<td><strong>No</strong>, never</td>
 </tr>
 </tbody>
 </table>
+<p>The numbers in your data look the same for all three. Only the arrows are different, and R can’t see arrows. We make our own data for each one, so that we know the truth.</p>
+<section id="a-confounder-adjust" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="a-confounder-adjust"><span class="header-section-number">18.3.1</span> A Confounder: Adjust</h3>
+<p>In these data, smokers drink more coffee. Smoking harms the lungs and coffee does <strong>nothing</strong>. What will you see if you forget about the smoking?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">smoker =</span> <span class="fu">rbinom</span>(<span class="dv">5000</span>, <span class="dv">1</span>, <span class="fl">0.3</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">coffee =</span> <span class="fu">rpois</span>(<span class="dv">5000</span>, <span class="at">lambda =</span> <span class="fu">ifelse</span>(smoker <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>)),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">lung   =</span> <span class="dv">100</span> <span class="sc">-</span> <span class="dv">12</span> <span class="sc">*</span> smoker <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="at">sd =</span> <span class="dv">10</span>)      <span class="co"># coffee is not here</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(lung <span class="sc">~</span> coffee, <span class="at">data =</span> people))[<span class="st">"coffee"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   coffee 
+-1.589803 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(lung <span class="sc">~</span> coffee <span class="sc">+</span> smoker, <span class="at">data =</span> people))[<span class="st">"coffee"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    coffee 
+-0.1287578 </code></pre>
+</div>
+</div>
+<p>Without the smoking, each cup of coffee seems to cost you 1.6 points of lung function. When you adjust, it is close to 0, and that is the truth.</p>
 </section>
+<section id="a-mediator-leave-it-alone" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="a-mediator-leave-it-alone"><span class="header-section-number">18.3.2</span> A Mediator: Leave It Alone</h3>
+<p>Here exercise really helps. It lowers the weight, and the lower weight lowers the blood pressure. For each hour of exercise the blood pressure falls by 1.6 mmHg. What happens if you adjust for the weight, “to be safe”?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>runners <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">hours  =</span> <span class="fu">runif</span>(<span class="dv">5000</span>, <span class="dv">0</span>, <span class="dv">6</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="dv">90</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> hours <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="at">sd =</span> <span class="dv">6</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bp     =</span> <span class="dv">70</span> <span class="sc">+</span> <span class="fl">0.8</span> <span class="sc">*</span> weight <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">5000</span>, <span class="at">sd =</span> <span class="dv">8</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(bp <span class="sc">~</span> hours, <span class="at">data =</span> runners))[<span class="st">"hours"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    hours 
+-1.613677 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(bp <span class="sc">~</span> hours <span class="sc">+</span> weight, <span class="at">data =</span> runners))[<span class="st">"hours"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     hours 
+0.01243005 </code></pre>
+</div>
+</div>
+<p>The effect is gone! You compared people with the <strong>same weight</strong>. But the lower weight is exactly how the exercise works. So you would tell people that exercise is useless, and it would be your model that is wrong.</p>
 </section>
-<section id="example-1-drawing-a-dag-for-pbc" class="level2" data-number="18.5">
-<h2 data-number="18.5" class="anchored" data-anchor-id="example-1-drawing-a-dag-for-pbc"><span class="header-section-number">18.5</span> Example 1: Drawing a DAG for PBC</h2>
-<p><em>Estimated time: ~35 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<section id="a-collider-never-touch-it" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="a-collider-never-touch-it"><span class="header-section-number">18.3.3</span> A Collider: Never Touch It</h3>
+<p>In this city 1 of 10 people has diabetes, and about 2 of 100 have a broken leg. The two have nothing to do with each other.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>city <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">diabetes   =</span> <span class="fu">runif</span>(<span class="dv">20000</span>) <span class="sc">&lt;</span> <span class="fl">0.10</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">broken_leg =</span> <span class="fu">runif</span>(<span class="dv">20000</span>) <span class="sc">&lt;</span> <span class="fl">0.02</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">hospital   =</span> <span class="fu">runif</span>(<span class="dv">20000</span>) <span class="sc">&lt;</span> <span class="fu">case_when</span>(broken_leg <span class="sc">~</span> <span class="fl">0.60</span>, diabetes <span class="sc">~</span> <span class="fl">0.20</span>, <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fl">0.01</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>city <span class="sc">%&gt;%</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(diabetes) <span class="sc">%&gt;%</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">people =</span> <span class="fu">n</span>(), <span class="at">broken_leg =</span> <span class="fu">mean</span>(broken_leg))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  diabetes people broken_leg
+  &lt;lgl&gt;     &lt;int&gt;      &lt;dbl&gt;
+1 FALSE     17975     0.0206
+2 TRUE       2025     0.0222</code></pre>
+</div>
+</div>
+<p>About 2% have a broken leg, with and without diabetes. But you work in a hospital, so you only study the patients who are there. What will you find?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>city <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(hospital) <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(diabetes) <span class="sc">%&gt;%</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">people =</span> <span class="fu">n</span>(), <span class="at">broken_leg =</span> <span class="fu">mean</span>(broken_leg))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  diabetes people broken_leg
+  &lt;lgl&gt;     &lt;int&gt;      &lt;dbl&gt;
+1 FALSE       393     0.567 
+2 TRUE        424     0.0425</code></pre>
+</div>
+</div>
+<p>In the hospital, 57% of the patients without diabetes have a broken leg. With diabetes it is only 4%. Does diabetes protect your bones?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This example has several natural stopping points for prediction:</p>
+<p>No.&nbsp;Everybody in the hospital has a <strong>reason</strong> to be there. If it isn’t diabetes, it must be something else, and that is often a broken leg. So the two look like opposites, but only inside the hospital.</p>
+<p>Both diabetes and a broken leg lead to the hospital, so “being in the hospital” is a collider. You didn’t even adjust for it in a model. You did it when you <strong>chose your patients</strong>.</p>
+</div>
+</div>
+</div>
+<p>So now you know the answer to the question from the beginning. Yes, it can be wrong to adjust for one more variable, and very wrong.</p>
+</section>
+</section>
+<section id="example-1-smoking-and-birth-weight" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="example-1-smoking-and-birth-weight"><span class="header-section-number">18.4</span> Example 1: Smoking and Birth Weight</h2>
+<p>Now real data. In 1986 a hospital in the USA collected data on 189 births. Do babies weigh less when the mother smokes?</p>
+<section id="first-the-picture" class="level3" data-number="18.4.1">
+<h3 data-number="18.4.1" class="anchored" data-anchor-id="first-the-picture"><span class="header-section-number">18.4.1</span> First the Picture</h3>
+<p>Before you look at the data, draw what you believe. Each arrow says “this causes that”. Such a picture is called a <strong>DAG</strong>. Take your pen and draw one with these variables.</p>
 <ul>
-<li>Before running <code>dag-pbc</code>: sketch on paper (or whiteboard) a DAG for “does bilirubin cause low albumin in PBC, or is this confounded by disease stage?” Then compare with the DAG drawn in code.</li>
-<li>Before running <code>adjustment-set</code>: ask learners to predict, from the DAG alone, what <code>dagitty::adjustmentSets()</code> will return for the effect of <code>bili</code> on <code>albumin</code>.</li>
-<li>Before running <code>collider-demo</code>: ask learners to predict what will happen to the correlation between <code>exercise</code> and <code>diet</code> (currently ~0) once the sample is restricted to people with low BMI. Most learners predict “nothing changes” - the surprising result is the point.</li>
+<li><code>smoke</code>, whether the mother smoked</li>
+<li><code>bwt</code>, the birth weight</li>
+<li><code>age</code>, the age of the mother</li>
+<li><code>race</code>, the race of the mother as it was written down in the study</li>
+<li><code>weeks</code>, how long the pregnancy lasted</li>
 </ul>
-</div>
-</div>
-</div>
-<section id="the-research-question" class="level3" data-number="18.5.1">
-<h3 data-number="18.5.1" class="anchored" data-anchor-id="the-research-question"><span class="header-section-number">18.5.1</span> The Research Question</h3>
-<p>Does bilirubin causally affect albumin in PBC patients, or is the association confounded by disease severity (stage)?</p>
+<p>Then compare it with mine.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; albumin</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; bili</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; albumin</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; protime</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">  protime -&gt; albumin</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>dagitty<span class="sc">::</span><span class="fu">coordinates</span>(dag) <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="at">bili =</span> <span class="dv">0</span>, <span class="at">albumin =</span> <span class="dv">2</span>, <span class="at">stage =</span> <span class="dv">1</span>, <span class="at">protime =</span> <span class="dv">1</span>),</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="at">bili =</span> <span class="dv">1</span>, <span class="at">albumin =</span> <span class="dv">1</span>, <span class="at">stage =</span> <span class="dv">2</span>, <span class="at">protime =</span> <span class="dv">0</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ggdag<span class="sc">::</span><span class="fu">ggdag</span>(dag, <span class="at">layout =</span> <span class="st">"auto"</span>) <span class="sc">+</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_dag</span>() <span class="sc">+</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"DAG: Bilirubin - Albumin in PBC"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>dag <span class="ot">&lt;-</span> <span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="st">  race  -&gt; smoke</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="st">  race  -&gt; bwt</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="st">  age   -&gt; smoke</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="st">  age   -&gt; bwt</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="st">  smoke -&gt; weeks</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="st">  weeks -&gt; bwt</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="st">  smoke -&gt; bwt</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Where each word stands in the picture</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="fu">coordinates</span>(dag) <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="at">race =</span> <span class="dv">1</span>, <span class="at">age =</span> <span class="dv">3</span>, <span class="at">smoke =</span> <span class="dv">1</span>, <span class="at">weeks =</span> <span class="dv">2</span>, <span class="at">bwt =</span> <span class="dv">3</span>),</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">c</span>(<span class="at">race =</span> <span class="dv">2</span>, <span class="at">age =</span> <span class="dv">2</span>, <span class="at">smoke =</span> <span class="dv">1</span>, <span class="at">weeks =</span> <span class="fl">0.4</span>, <span class="at">bwt =</span> <span class="dv">1</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggdag</span>(dag, <span class="at">node_size =</span> <span class="dv">20</span>, <span class="at">text_size =</span> <span class="dv">4</span>) <span class="sc">+</span> <span class="fu">theme_dag</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="causal-inference_files/figure-html/dag-pbc-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="causal-inference_files/figure-html/dag-1.png" class="img-fluid figure-img" alt="A picture with arrows. Race and age point to both smoking and birth weight. Smoking points to birth weight, and also to the weeks of pregnancy, which point to birth weight" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The plot shows a diamond shape: <code>stage</code> sits at the top with three arrows leading out to <code>bili</code>, <code>albumin</code>, and <code>protime</code>; <code>bili</code> has its own arrow into <code>albumin</code>; and <code>protime</code> also has an arrow into <code>albumin</code>. Visually, <code>stage</code> is a common cause of <code>bili</code>, <code>albumin</code>, and <code>protime</code> - a classic confounder structure - while <code>protime</code> sits between <code>stage</code> and <code>albumin</code> as well as receiving its own arrow from <code>stage</code>.</p>
-<p>Before moving on: which node(s) in this DAG do you think need to be in the adjustment set if you want the causal effect of <code>bili</code> on <code>albumin</code>? Write down your answer, then check it against the next chunk.</p>
-</div>
-</div>
-</section>
-<section id="identifying-the-adjustment-set" class="level3" data-number="18.5.2">
-<h3 data-number="18.5.2" class="anchored" data-anchor-id="identifying-the-adjustment-set"><span class="header-section-number">18.5.2</span> Identifying the Adjustment Set</h3>
-<p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
+<p>One word about <code>race</code>. It isn’t a cause in the body. In this study it stands for things that nobody wrote down, such as income, food and health care. These things can affect both smoking and the birth weight.</p>
+<p>Now sort the variables. Which ones are confounders? And what is <code>weeks</code>?</p>
+<p>Race and age have arrows to both smoking and birth weight, so they are confounders. But <code>weeks</code> comes <strong>after</strong> smoking. Smoking can make a pregnancy shorter, and babies who are born early are small. So it is a mediator. You can let R check your thinking.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What must we adjust for to estimate the causal effect of bili on albumin?</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>dagitty<span class="sc">::</span><span class="fu">adjustmentSets</span>(dag, <span class="at">exposure =</span> <span class="st">"bili"</span>, <span class="at">outcome =</span> <span class="st">"albumin"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">adjustmentSets</span>(dag, <span class="at">exposure =</span> <span class="st">"smoke"</span>, <span class="at">outcome =</span> <span class="st">"bwt"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{ stage }</code></pre>
+<pre><code>{ age, race }</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see:</p>
-<pre><code>{ stage }</code></pre>
-<p><code>dagitty</code> agrees with the visual reasoning: <code>stage</code> is the only variable you need to adjust for. <code>protime</code> does not need to be in the adjustment set. It lies on one backdoor path, <code>bili ← stage → protime → albumin</code>, but adjusting for <code>stage</code> already blocks that path. So in <em>this</em> DAG adjusting for <code>protime</code> as well is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if <code>protime</code> were a <em>mediator</em> of the bilirubin effect, as in the next section.</p>
-<p>A caveat on the example itself: this DAG is a teaching device. Biologically, bilirubin and albumin are both <em>markers</em> of liver damage, and bilirubin does not plausibly cause albumin to fall. A more realistic DAG would have an unmeasured “liver dysfunction” node causing both. Drawing that DAG would show immediately that no adjustment set can identify a causal effect of <code>bili</code> on <code>albumin</code>, because there probably is none to identify. Drawing the DAG honestly is often the most valuable step.</p>
-</div>
-</div>
-<p>The backdoor criterion says: block all non-causal paths from <code>bili</code> to <code>albumin</code>. In this DAG, <code>stage</code> is a common cause (confounder). It opens two backdoor paths: <code>bili ← stage → albumin</code> and <code>bili ← stage → protime → albumin</code>. Adjusting for <code>stage</code> closes both.</p>
+<p>It says age and race, and not <code>weeks</code>. But remember that R only knows what you drew. If your picture is wrong, the answer is wrong too.</p>
 </section>
-<section id="what-if-we-adjust-for-a-mediator" class="level3" data-number="18.5.3">
-<h3 data-number="18.5.3" class="anchored" data-anchor-id="what-if-we-adjust-for-a-mediator"><span class="header-section-number">18.5.3</span> What If We Adjust for a Mediator?</h3>
+<section id="then-the-numbers" class="level3" data-number="18.4.2">
+<h3 data-number="18.4.2" class="anchored" data-anchor-id="then-the-numbers"><span class="header-section-number">18.4.2</span> Then the Numbers</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>dag2 <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; protime</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="st">  protime -&gt; albumin</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; albumin</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>dagitty<span class="sc">::</span><span class="fu">adjustmentSets</span>(dag2, <span class="at">exposure =</span> <span class="st">"bili"</span>, <span class="at">outcome =</span> <span class="st">"albumin"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>                         <span class="at">effect =</span> <span class="st">"total"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>babies <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(MASS<span class="sc">::</span>birthwt) <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">race  =</span> <span class="fu">factor</span>(race, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"White"</span>, <span class="st">"Black"</span>, <span class="st">"Other"</span>)),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">smoke =</span> <span class="fu">factor</span>(smoke, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"No"</span>, <span class="st">"Yes"</span>))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>fit_raw <span class="ot">&lt;-</span> <span class="fu">lm</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> babies)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>fit_adj <span class="ot">&lt;-</span> <span class="fu">lm</span>(bwt <span class="sc">~</span> smoke <span class="sc">+</span> race <span class="sc">+</span> age, <span class="at">data =</span> babies)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_raw, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Not adjusted"</span>),</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_adj, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Adjusted for race and age"</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"smokeYes"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> {}</code></pre>
+<pre><code># A tibble: 2 × 4
+  model                     estimate conf.low conf.high
+  &lt;chr&gt;                        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 Not adjusted                 -284.    -495.     -72.8
+2 Adjusted for race and age    -426.    -643.    -209. </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p>Without adjustment, the babies of smokers weigh 284 g less. After adjustment it is 426 g. The effect got <strong>larger</strong>! Did you expect that? Let’s see why.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>babies <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(race) <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mothers =</span> <span class="fu">n</span>(), <span class="at">smokers =</span> <span class="fu">mean</span>(smoke <span class="sc">==</span> <span class="st">"Yes"</span>), <span class="at">birth_weight =</span> <span class="fu">mean</span>(bwt))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  race  mothers smokers birth_weight
+  &lt;fct&gt;   &lt;int&gt;   &lt;dbl&gt;        &lt;dbl&gt;
+1 White      96   0.542        3103.
+2 Black      26   0.385        2720.
+3 Other      67   0.179        2805.</code></pre>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
 </div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see:</p>
-<pre><code>{}</code></pre>
-<p>An empty set - <code>dagitty</code> says you should adjust for <em>nothing</em>. In this DAG, <code>protime</code> lies entirely on the causal path from <code>bili</code> to <code>albumin</code> (a mediator), so it is not part of any backdoor path. If you adjusted for <code>protime</code> here, you would block part of the very effect you are trying to estimate, biasing your estimate of the <em>total</em> effect of <code>bili</code> on <code>albumin</code> toward zero.</p>
-</div>
-</div>
-<p>If <code>protime</code> is on the causal pathway from bilirubin to albumin (a mediator), adjusting for it blocks part of the effect of bilirubin. We would then estimate only the <em>direct</em> effect, not the total effect. Be explicit about whether you want total or direct effects.</p>
+<p>In this study, white mothers smoked most often (54%), and their babies were also the heaviest. So the group of smokers had an advantage from the start, and this hid a part of the harm. Adjusting took the advantage away.</p>
+<blockquote class="blockquote">
+<p>Babies of mothers who smoked weighed 426 g less, adjusted for the race and age of the mother (95% CI 209 to 643 g less, n = 189).</p>
+</blockquote>
 </section>
-<section id="collider-bias-a-demonstration" class="level3" data-number="18.5.4">
-<h3 data-number="18.5.4" class="anchored" data-anchor-id="collider-bias-a-demonstration"><span class="header-section-number">18.5.4</span> Collider Bias: A Demonstration</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate: exercise and diet both independently affect BMI</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># But exercise and diet are NOT associated in the population</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">exercise =</span> <span class="fu">rnorm</span>(n),</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">diet     =</span> <span class="fu">rnorm</span>(n),</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">bmi      =</span> <span class="sc">-</span><span class="fl">0.5</span> <span class="sc">*</span> exercise <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> diet <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Unadjusted: no correlation between exercise and diet</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"r(exercise, diet) ="</span>, <span class="fu">round</span>(<span class="fu">cor</span>(df<span class="sc">$</span>exercise, df<span class="sc">$</span>diet), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>r(exercise, diet) = -0.014 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Conditional on BMI (a collider): spurious negative correlation</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"r(exercise, diet | BMI quintile 1) ="</span>,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="fu">cor</span>(df<span class="sc">$</span>exercise[df<span class="sc">$</span>bmi <span class="sc">&lt;</span> <span class="fu">quantile</span>(df<span class="sc">$</span>bmi, <span class="fl">0.2</span>)],</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>              df<span class="sc">$</span>diet[df<span class="sc">$</span>bmi <span class="sc">&lt;</span> <span class="fu">quantile</span>(df<span class="sc">$</span>bmi, <span class="fl">0.2</span>)]), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>r(exercise, diet | BMI quintile 1) = -0.384 </code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see:</p>
-<pre><code>r(exercise, diet) = -0.014
-r(exercise, diet | BMI quintile 1) = -0.384</code></pre>
-<p>In the full simulated sample, <code>exercise</code> and <code>diet</code> are essentially uncorrelated (r = -0.014), exactly as we built them: independent random draws. But once we restrict to the lowest BMI quintile - conditioning on <code>bmi</code>, which is <em>caused by both</em> <code>exercise</code> and <code>diet</code> - a strong negative correlation (r = -0.384) appears out of nowhere.</p>
-<p>Why? Among people with very low BMI, low exercise must be “compensated for” by a stricter diet (and vice versa) to end up in that low-BMI group. The collider has manufactured a relationship between two variables that were never related in the first place. No causal link between <code>exercise</code> and <code>diet</code> was created by this restriction - the association is entirely an artefact of <em>how the sample was selected</em>.</p>
-</div>
-</div>
-<p>Restricting to low BMI (conditioning on the collider) creates a spurious negative correlation between exercise and diet. This is <strong>collider bias</strong> - conditioning on a common <em>effect</em> of two variables induces an association between them.</p>
-<p><strong>Practical example:</strong> Admission to hospital can be caused by the exposure you are studying <em>and</em> by other diseases. Restricting a study to hospitalised patients conditions on that common effect. It can create spurious associations, for example making the exposure appear to protect against other diseases. This is Berkson’s paradox.</p>
+<section id="is-this-the-true-effect" class="level3" data-number="18.4.3">
+<h3 data-number="18.4.3" class="anchored" data-anchor-id="is-this-the-true-effect"><span class="header-section-number">18.4.3</span> Is This the True Effect?</h3>
+<p>It is our best answer <strong>if</strong> the picture is right. And there are things we didn’t measure. Perhaps mothers who smoke also eat differently or have more stress. So be open about it. Write down your picture, and say what could be missing.</p>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-2-propensity-score-analysis" class="level2" data-number="18.6">
-<h2 data-number="18.6" class="anchored" data-anchor-id="example-2-propensity-score-analysis"><span class="header-section-number">18.6</span> Example 2: Propensity Score Analysis</h2>
-<p><em>Estimated time: ~25 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The <code>survival::pbc</code> data come from a randomised trial, so treatment assignment should already be close to balanced on measured covariates. (In a real RCT the propensity score is <em>known</em>, 0.5, so estimating it is purely a teaching exercise here.) Ask learners to predict, before running <code>iptw</code>: do they expect the IPTW-weighted hazard ratio for <code>trt_d</code> to differ much from the unweighted one? And how might this connect to the log-rank test result from the <a href="../sessions/survival-and-time-to-event.html">Survival and Time-to-Event</a> session, which found no significant difference in survival between treatment arms (p = 0.7)?</p>
-</div>
-</div>
-</div>
-<p>When randomisation is not possible, propensity score methods attempt to balance confounders between treatment groups.</p>
+<section id="example-2-make-the-groups-alike" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="example-2-make-the-groups-alike"><span class="header-section-number">18.5</span> Example 2: Make the Groups Alike</h2>
+<p>There is another way to adjust. Instead of putting race and age in the model, we make the two groups of mothers look the same. How alike are they now?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(stage)) <span class="sc">%&gt;%</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt_d     =</span> <span class="fu">as.integer</span>(trt <span class="sc">==</span> <span class="dv">1</span>),</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili  =</span> <span class="fu">log</span>(bili),</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_proto =</span> <span class="fu">log</span>(protime),</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage     =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>))</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate propensity scores</span></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>ps_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(trt_d <span class="sc">~</span> log_bili <span class="sc">+</span> albumin <span class="sc">+</span> log_proto <span class="sc">+</span> stage <span class="sc">+</span> age <span class="sc">+</span> sex,</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>                <span class="at">data =</span> pbc, <span class="at">family =</span> binomial)</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>pbc<span class="sc">$</span>ps <span class="ot">&lt;-</span> <span class="fu">predict</span>(ps_model, <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">trt_label =</span> <span class="fu">if_else</span>(trt_d <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ps, <span class="at">fill =</span> trt_label)) <span class="sc">+</span></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">position =</span> <span class="st">"identity"</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">bins =</span> <span class="dv">30</span>) <span class="sc">+</span></span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Propensity score overlap by treatment group"</span>,</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Propensity score (P(treatment))"</span>, <span class="at">y =</span> <span class="st">"Count"</span>, <span class="at">fill =</span> <span class="st">"Treatment"</span>) <span class="sc">+</span></span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="causal-inference_files/figure-html/pscore-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The two distributions overlap substantially across the 0.3-0.7 range, which is reassuring. However, look closely at the upper tail: the D-penicillamine group (steelblue) has additional mass out to propensity scores of 0.6-0.85, where the Placebo group (tomato) has little or no presence. This is a mild positivity concern - for patients whose covariates put them at the high end of this range, we have few or no observed Placebo patients to compare against, so any IPTW estimate in that region relies more heavily on extrapolation (and those patients will receive large weights if they are in the Placebo group).</p>
-</div>
-</div>
-<p>Good overlap (positivity) is required for propensity score methods to work. If the groups are completely separated on the propensity score, there is no common support; the causal question cannot be answered from these data alone.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inverse probability of treatment weighting (IPTW)</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">ipw =</span> <span class="fu">case_when</span>(</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>      trt_d <span class="sc">==</span> <span class="dv">1</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">/</span> ps,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>      trt_d <span class="sc">==</span> <span class="dv">0</span> <span class="sc">~</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> ps)</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pbc<span class="sc">$</span>ipw)   <span class="co"># check for extreme weights</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>babies <span class="sc">%&gt;%</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoke) <span class="sc">%&gt;%</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">white =</span> <span class="fu">mean</span>(race <span class="sc">==</span> <span class="st">"White"</span>), <span class="at">age =</span> <span class="fu">mean</span>(age))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-  1.193   1.685   1.931   1.995   2.219   3.636 </code></pre>
+<pre><code># A tibble: 2 × 3
+  smoke white   age
+  &lt;fct&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 No    0.383  23.4
+2 Yes   0.703  22.9</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Outcome: death during follow-up (status == 2), analysed as time-to-event.</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note: the outcome must be measured AFTER treatment. Albumin, bilirubin</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># etc. in pbc are baseline values, so they are covariates, not outcomes.</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">died =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>))</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>cox_unw  <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(survival<span class="sc">::</span><span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt_d, <span class="at">data =</span> pbc)</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>cox_iptw <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">coxph</span>(survival<span class="sc">::</span><span class="fu">Surv</span>(time, died) <span class="sc">~</span> trt_d, <span class="at">data =</span> pbc,</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>                            <span class="at">weights =</span> ipw, <span class="at">robust =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(cox_unw,  <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Unweighted"</span>),</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(cox_iptw, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"IPTW (robust SE)"</span>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Among the smokers 70% are white, and among the others only 38%. That isn’t a fair comparison.</p>
+<p>First we calculate the chance that a mother smokes, from her race and age. This is called the <strong>propensity score</strong>. Then we give each mother a <strong>weight</strong>. A smoker of a kind that rarely smokes gets a large weight, because there are few like her. In this way both groups become a picture of <strong>all</strong> the mothers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>score_model <span class="ot">&lt;-</span> <span class="fu">glm</span>(smoke <span class="sc">~</span> race <span class="sc">+</span> age, <span class="at">data =</span> babies, <span class="at">family =</span> binomial)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>babies <span class="ot">&lt;-</span> babies <span class="sc">%&gt;%</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">score  =</span> <span class="fu">predict</span>(score_model, <span class="at">type =</span> <span class="st">"response"</span>),</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">weight =</span> <span class="fu">ifelse</span>(smoke <span class="sc">==</span> <span class="st">"Yes"</span>, <span class="dv">1</span> <span class="sc">/</span> score, <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> score))</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>babies <span class="sc">%&gt;%</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(smoke) <span class="sc">%&gt;%</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">white  =</span> <span class="fu">weighted.mean</span>(race <span class="sc">==</span> <span class="st">"White"</span>, weight),</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">age    =</span> <span class="fu">weighted.mean</span>(age, weight),</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">lowest =</span> <span class="fu">min</span>(score), <span class="at">highest =</span> <span class="fu">max</span>(score))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
-  model            estimate conf.low conf.high p.value
-  &lt;chr&gt;               &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;
-1 Unweighted           1.06    0.745      1.50   0.749
-2 IPTW (robust SE)     1.10    0.766      1.57   0.616</code></pre>
+  smoke white   age lowest highest
+  &lt;fct&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+1 No    0.500  23.4  0.118   0.653
+2 Yes   0.490  23.6  0.127   0.633</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p>Now it is 49% and 50%, so the groups are alike. It is almost as if we had tossed a coin, but only for race and age.</p>
+<p>Look at the last two columns too. In both groups the scores go from about 0.12 to 0.65. This is important. For each kind of mother there must be some who smoke and some who don’t. Otherwise there is nobody to compare her with.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fit_weighted <span class="ot">&lt;-</span> <span class="fu">lm</span>(bwt <span class="sc">~</span> smoke, <span class="at">data =</span> babies, <span class="at">weights =</span> weight)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">Confint</span>(fit_weighted, <span class="at">vcov. =</span> car<span class="sc">::</span>hccm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Standard errors computed by car::hccm </code></pre>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You should see weights ranging from about 1.2 to 3.6 (no extreme values), and (rounded):</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>model</th>
-<th>HR (D-pen vs placebo)</th>
-<th>95% CI</th>
-<th>p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Unweighted</td>
-<td>1.06</td>
-<td>0.75–1.50</td>
-<td>0.75</td>
-</tr>
-<tr class="even">
-<td>IPTW (robust SE)</td>
-<td>1.10</td>
-<td>0.77–1.57</td>
-<td>0.62</td>
-</tr>
-</tbody>
-</table>
-<p>Weighting barely moves the estimate. This matches the prediction from the Teacher Note: <code>pbc</code> comes from a randomised trial, so the arms were already balanced in expectation, and there was little confounding for the weights to remove. Both analyses agree with the log-rank test in <a href="../sessions/survival-and-time-to-event.html">Survival and Time-to-Event</a> (p = 0.7): no evidence that D-penicillamine affects survival, with a CI compatible with anything from a modest benefit to a moderate harm.</p>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Estimate     2.5 %    97.5 %
+(Intercept) 3120.5070 2979.2014 3261.8125
+smokeYes    -375.7862 -633.8863 -117.6861</code></pre>
 </div>
 </div>
-<p>IPTW creates a pseudo-population in which treatment assignment is independent of the <em>measured</em> confounders. The weighted comparison then estimates the ATE, provided there is no unmeasured confounding and positivity holds. Two technical points. First, use <strong>robust (sandwich) standard errors</strong> with IPTW (<code>robust = TRUE</code> here, or the <code>survey</code> / <code>WeightIt</code> packages). Ordinary model SEs treat the weights as fixed and are wrong. Second, the outcome must occur <em>after</em> treatment. A baseline variable can never be an outcome of a treatment given later, and a variable used to build the propensity score cannot also be the outcome.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong><code>survival::pbc</code>:</strong> Real RCT data: bilirubin, albumin, stage, prothrombin time, ideal for DAG-based confounding analysis.</p>
-<p><strong><code>dagitty.net</code>:</strong> Free online DAG tool: draw, encode, and query adjustment sets without R.</p>
-<p><strong><code>ggdag</code> and <code>dagitty</code> R packages:</strong> Programmatic DAG construction, visualisation, and adjustment set identification.</p>
-</div>
-</div>
+<p>The difference is now 376 g (95% CI 118 to 634 g). That is close to the 426 g from the regression, and both tell the same story. (With weights, the usual confidence interval is wrong. That is why we use <code>hccm</code>, which you know from <a href="../sessions/model-building-and-diagnostics.html">Model Building</a>.)</p>
+<p>Which one is better? Neither can repair what you didn’t measure. But with weights you can <strong>show</strong> the reader that the groups are alike, and many people find that easier to believe.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>What Can Go Wrong
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>Estimated time: ~10 minutes (Reading)</em></p>
-<p><strong>Adjusting for everything.</strong> Adding all available variables to a regression model is not “conservative”: it can introduce collider bias if any of those variables is a collider. Always draw a DAG before deciding what to adjust for.</p>
-<p><strong>Over-adjusting for mediators.</strong> If you adjust for a mediator, you estimate the direct effect of exposure on outcome. This is only correct if your research question specifically asks about the direct effect. For most aetiological questions, you want the total effect, which means <em>not</em> adjusting for mediators.</p>
-<p><strong>Confusing statistical control with causal identification.</strong> A regression coefficient “adjusted for X” does not automatically equal the causal effect. The causal interpretation requires the DAG-based assumptions to hold: no unmeasured confounders, positivity (every type of patient could have received either level of exposure), correct functional form, and no important measurement error in confounders.</p>
-<p><strong>Positivity violations in propensity score methods.</strong> If some patient subgroups always or never receive treatment, inverse probability weights become extreme or undefined. Trim weights or restrict the analysis to the region of common support.</p>
+<ul>
+<li><strong>Adjusting for everything.</strong> You may remove the effect you are looking for, or create one that doesn’t exist.</li>
+<li><strong>Letting p-values choose the confounders.</strong> A p-value can’t tell a confounder from a collider.</li>
+<li><strong>Adjusting for something that happened later.</strong> If it comes after the treatment, the treatment may have changed it.</li>
+<li><strong>Studying only the patients who came, survived or answered.</strong> Ask who is missing, and why.</li>
+<li><strong>Reading every row as an effect.</strong> Our model was built for smoking. The rows for race and age in the same table don’t tell you what race or age does.</li>
+<li><strong>Saying “caused” too quickly.</strong> You also need the right picture, and no important variable can be missing.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="18.7">
-<h2 data-number="18.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Exercise 1 mirrors the mediator example from earlier in this session (<code>dag-mediator</code>), but applied to a new question: the effect of <code>stage</code> on <code>died</code>, with <code>albumin</code> and <code>bili</code> as intermediate variables. Before learners run the solution code, ask them to predict whether the adjustment set will be empty, contain <code>albumin</code>, or contain something else - and to articulate <em>why</em> based on the causal roles (confounder vs.&nbsp;mediator) of each variable.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-draw-and-query-a-dag" class="level3" data-number="18.7.1">
-<h3 data-number="18.7.1" class="anchored" data-anchor-id="exercise-1-guided-draw-and-query-a-dag"><span class="header-section-number">18.7.1</span> Exercise 1 (Guided): Draw and Query a DAG</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
-<p>Consider this question: “Does albumin mediate the effect of disease stage on mortality in PBC?”</p>
+<section id="exercises" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">18.6</span> Exercises</h2>
+<section id="exercise-1-which-kind-is-it" class="level3" data-number="18.6.1">
+<h3 data-number="18.6.1" class="anchored" data-anchor-id="exercise-1-which-kind-is-it"><span class="header-section-number">18.6.1</span> Exercise 1: Which Kind Is It?</h3>
+<p>No code this time. Is the third variable a confounder, a mediator or a collider? Would you adjust for it?</p>
 <ol type="1">
-<li>Draw a DAG with nodes: <code>stage</code>, <code>albumin</code>, <code>bili</code>, <code>died</code>. Include arrows based on your biological knowledge.</li>
-<li>Use <code>dagitty::adjustmentSets()</code> to find what to adjust for when estimating the effect of <code>stage</code> on <code>died</code> (total effect).</li>
-<li>Is <code>albumin</code> a mediator, confounder, or collider in this DAG?</li>
+<li>Does a statin prevent heart attacks? The third variable is the <strong>age</strong> of the patient.</li>
+<li>Does a statin prevent heart attacks? The third variable is the <strong>cholesterol one year later</strong>.</li>
+<li>Do students who sleep more get better marks? The third variable is <strong>how awake they were in the exam</strong>.</li>
+<li>Is talent linked to good looks? You only study <strong>famous actors</strong>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>dag_ex <span class="ot">&lt;-</span> dagitty<span class="sc">::</span><span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; albumin</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; bili</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="st">  stage   -&gt; died</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="st">  albumin -&gt; died</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; albumin</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="st">  bili    -&gt; died</span></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>dagitty<span class="sc">::</span><span class="fu">adjustmentSets</span>(dag_ex, <span class="at">exposure =</span> <span class="st">"stage"</span>, <span class="at">outcome =</span> <span class="st">"died"</span>,</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>                         <span class="at">effect =</span> <span class="st">"total"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> {}</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># albumin is a mediator (stage -&gt; albumin -&gt; died)</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># adjusting for albumin would block part of the total effect</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>adjustmentSets()</code> returns <code>{}</code> - an empty set, meaning you should adjust for nothing to estimate the total effect of <code>stage</code> on <code>died</code>. <code>albumin</code> is a <strong>mediator</strong>: it lies on the causal pathway <code>stage -&gt; albumin -&gt; died</code>. Adjusting for it would block part of the very effect we want to measure, biasing the total-effect estimate toward zero. <code>bili</code> is also a mediator here (<code>stage -&gt; bili -&gt; albumin -&gt; died</code> and <code>stage -&gt; bili -&gt; died</code>), so it too should be left out of the adjustment set for a total-effect analysis.</p>
+<p><strong>1.</strong> A confounder. Older patients get statins more often, and they have more heart attacks. Adjust for it.</p>
+<p><strong>2.</strong> A mediator. Lower cholesterol is how the statin works. Don’t adjust for it.</p>
+<p><strong>3.</strong> A mediator. Sleep makes you awake, and being awake helps you in the exam. Don’t adjust for it.</p>
+<p><strong>4.</strong> A collider. You can get famous because of your talent or because of your looks. So a famous actor without good looks must have a lot of talent. Among actors it seems that talented people look worse, but outside the film world it isn’t true.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-propensity-score-balance-check" class="level3" data-number="18.7.2">
-<h3 data-number="18.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-propensity-score-balance-check"><span class="header-section-number">18.7.2</span> Exercise 2 (Semi-guided): Propensity Score Balance Check</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
-<p>Using the <code>pbc</code> dataset and the propensity score model fitted above:</p>
+<section id="exercise-2-is-smoking-good-for-small-babies" class="level3" data-number="18.6.2">
+<h3 data-number="18.6.2" class="anchored" data-anchor-id="exercise-2-is-smoking-good-for-small-babies"><span class="header-section-number">18.6.2</span> Exercise 2: Is Smoking Good for Small Babies?</h3>
+<p>This is a true story. Some researchers looked only at babies who were born very small. In this group, the babies of <strong>smokers</strong> died less often. Does smoking protect small babies?</p>
 <ol type="1">
-<li>Check covariate balance before and after weighting: compare mean <code>log_bili</code>, <code>albumin</code>, <code>log_proto</code> between treatment groups in the raw data and in the IPTW-weighted data.</li>
-<li>Is balance achieved? What is the standardised mean difference for <code>log_bili</code> before and after weighting?</li>
+<li>A baby can be small because the mother smoked, or because of a serious birth defect. Draw a picture with <code>smoke</code>, <code>defect</code>, <code>small</code> and <code>death</code>. Then write it in R with <code>dagitty()</code>, as in Example 1, and call it <code>baby_dag</code>.</li>
+<li>What kind of variable is <code>small</code>?</li>
+<li>Ask R if smoking and birth defects are connected, first for all babies and then only for the small ones. Use the code below.</li>
 </ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dseparated</span>(baby_dag, <span class="st">"smoke"</span>, <span class="st">"defect"</span>, <span class="fu">list</span>())    <span class="co"># all babies</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dseparated</span>(baby_dag, <span class="st">"smoke"</span>, <span class="st">"defect"</span>, <span class="st">"small"</span>)   <span class="co"># only small babies</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The answer <code>TRUE</code> means “not connected”.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw SMD</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>smd <span class="ot">&lt;-</span> <span class="cf">function</span>(x, treat) {</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> <span class="fu">mean</span>(x[treat <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">-</span> <span class="fu">mean</span>(x[treat <span class="sc">==</span> <span class="dv">0</span>])</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((<span class="fu">var</span>(x[treat <span class="sc">==</span> <span class="dv">1</span>]) <span class="sc">+</span> <span class="fu">var</span>(x[treat <span class="sc">==</span> <span class="dv">0</span>])) <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  d <span class="sc">/</span> s</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Raw SMD log_bili:"</span>, <span class="fu">round</span>(<span class="fu">smd</span>(pbc<span class="sc">$</span>log_bili, pbc<span class="sc">$</span>trt_d), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>baby_dag <span class="ot">&lt;-</span> <span class="fu">dagitty</span>(<span class="st">'dag {</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="st">  smoke  -&gt; small</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="st">  smoke  -&gt; death</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="st">  defect -&gt; small</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="st">  defect -&gt; death</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="st">  small  -&gt; death</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="st">}'</span>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="fu">dseparated</span>(baby_dag, <span class="st">"smoke"</span>, <span class="st">"defect"</span>, <span class="fu">list</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Raw SMD log_bili: -0.074 </code></pre>
+<pre><code>[1] TRUE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Weighted SMD (using IPTW)</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>wt_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x, w) <span class="fu">sum</span>(x <span class="sc">*</span> w) <span class="sc">/</span> <span class="fu">sum</span>(w)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>w1 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>ipw[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">1</span>]; x1 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>log_bili[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">1</span>]</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>w0 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>ipw[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">0</span>]; x0 <span class="ot">&lt;-</span> pbc<span class="sc">$</span>log_bili[pbc<span class="sc">$</span>trt_d <span class="sc">==</span> <span class="dv">0</span>]</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Weighted SMD log_bili:"</span>, <span class="fu">round</span>((<span class="fu">wt_mean</span>(x1, w1) <span class="sc">-</span> <span class="fu">wt_mean</span>(x0, w0)) <span class="sc">/</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sqrt</span>((<span class="fu">var</span>(x1) <span class="sc">+</span> <span class="fu">var</span>(x0)) <span class="sc">/</span> <span class="dv">2</span>), <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dseparated</span>(baby_dag, <span class="st">"smoke"</span>, <span class="st">"defect"</span>, <span class="st">"small"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Weighted SMD log_bili: -0.011 </code></pre>
+<pre><code>[1] FALSE</code></pre>
 </div>
 </div>
-<p>You should see:</p>
-<pre><code>Raw SMD log_bili: -0.074
-Weighted SMD log_bili: -0.011</code></pre>
-<p>Both values are small (well under the common rule-of-thumb threshold of 0.1), so <code>log_bili</code> is reasonably balanced between treatment groups even before weighting - as expected in a randomised trial. IPTW weighting reduces the imbalance further, from -0.074 to -0.011. This illustrates two things: (1) even RCT data has small non-zero raw imbalances on individual covariates due to sampling variation, and (2) IPTW can improve balance on <em>measured</em> covariates, but - as in this example - it has little left to do when the data are already well balanced.</p>
+<p><strong>2.</strong> It is a collider. Both smoking and a birth defect lead to a small baby.</p>
+<p><strong>3.</strong> Among all babies, smoking and defects aren’t connected. But they are when you look only at small babies. If a small baby has a mother who doesn’t smoke, there must be another reason, and it can be a serious defect. So the babies of non-smokers in this group are often very ill.</p>
+<p>Smoking doesn’t protect anybody. Among <strong>all</strong> babies, those of smokers died more often. You can read the whole story in <a href="https://doi.org/10.1093/aje/kwj275">Hernández-Díaz and others (2006)</a>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="18.7.3">
-<h3 data-number="18.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">18.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes (Practice)</em></p>
-<p>For your own observational research question: 1. Draw a DAG encoding your assumptions about the data-generating process. 2. Use <code>dagitty::adjustmentSets()</code> to identify the minimal sufficient adjustment set. 3. Check whether any of your standard covariates might be colliders or mediators. 4. Write a Causal Assumptions section for your Methods, describing the DAG and justifying each arrow.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="18.6.3">
+<h3 data-number="18.6.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">18.6.3</span> Exercise 3: Your Own Data</h3>
+<p>Draw the picture for your own project. Put in your exposure, your outcome, and everything that could cause them, also the things you <strong>haven’t</strong> measured. Then use <code>adjustmentSets()</code>, or draw it on <a href="https://www.dagitty.net">dagitty.net</a> without any code. Show the picture to a colleague. Which arrow do you disagree about?</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="18.8">
-<h2 data-number="18.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">18.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (Self-test)</em></p>
-<ol type="1">
-<li>You adjust for 15 variables in a regression “to be safe.” Why might this make your causal estimate <em>worse</em>?</li>
-<li>You restrict your analysis to hospitalised patients to reduce confounding by severity. A colleague says this introduces collider bias. Explain why.</li>
-<li>You want the <em>total</em> effect of bilirubin on mortality. Should you adjust for albumin if albumin is on the causal pathway? Why?</li>
-<li>Propensity scores are estimated from a logistic model. You get an AUC of 0.95. Is this good for IPTW?</li>
-<li>The treatment effect from an RCT is -0.3 g/dL for albumin. Your observational IPTW estimate is -0.05 g/dL. What might explain the discrepancy?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">18.7</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>A coin makes groups alike, also in things you didn’t measure.</li>
+<li>Without a coin, draw a picture of what causes what.</li>
+<li>Adjust for confounders. Leave mediators and colliders alone.</li>
+<li>Choosing only some patients can create a result that isn’t there.</li>
+<li>The answer is only as good as the picture. Show it to the reader.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>A drug lowers the blood pressure, and this prevents strokes. You want the whole effect of the drug on strokes. Do you adjust for the blood pressure after the treatment? <select class="webex-select"><option value="blank"></option><option value="">Yes, to be safe</option><option value="answer">No, it is a mediator</option><option value="">Only if p is below 0.05</option></select></p>
+<p>What does a coin give you that regression can’t? <select class="webex-select"><option value="blank"></option><option value="">A larger study</option><option value="answer">Groups that are alike also in things you didn’t measure</option><option value="">A smaller p-value</option></select></p>
+<p>In a hospital, patients with disease A have disease B less often. What should you think of first? <select class="webex-select"><option value="blank"></option><option value="">A protects against B</option><option value="answer">Both diseases bring people to the hospital</option><option value="">The sample is too small</option></select></p>
+<p>True or false? R can find out from the data which variables are confounders. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>Your effect gets larger when you adjust. What does it mean? <select class="webex-select"><option value="blank"></option><option value="">You made a mistake</option><option value="answer">The confounder was hiding a part of the effect</option><option value="">You adjusted for a collider</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Adjusting for a collider opens a backdoor path that was previously closed, inducing a spurious association. Adjusting for a mediator removes part of the causal effect, biasing toward the null. Without a DAG, you cannot know whether your covariates are confounders, mediators, or colliders; adding all of them can introduce more bias than it removes.</li>
-<li>Hospitalisation is a common effect of the exposure (e.g., bilirubin) and other causes. Restricting to hospitalised patients conditions on a collider, creating a spurious association between bilirubin and those other causes within the hospitalised sample. This is Berkson’s paradox.</li>
-<li>No; if albumin is a mediator on the causal pathway from bilirubin to mortality, adjusting for it blocks that pathway and estimates only the <em>direct</em> effect of bilirubin not mediated through albumin. To estimate the total causal effect of bilirubin (including the pathway through albumin), you should not adjust for albumin.</li>
-<li>A high AUC (0.95) for the propensity score model means treatment and control groups are almost perfectly separable based on covariates. This is actually problematic for IPTW: patients near the boundary of the score distribution will have extreme weights (very high or very low), causing instability and high variance. Good overlap is signalled by a moderate AUC (0.6–0.8). With AUC = 0.95 you should check for positivity violations and consider weight trimming.</li>
-<li>Several explanations: (1) Unmeasured confounding: IPTW only adjusts for measured covariates; if key confounders are unmeasured, the observational estimate is biased. (2) Selection bias - the RCT may have enrolled a different population. (3) Non-adherence in the RCT - the -0.3 is an intention-to-treat estimate, potentially diluted by non-compliance. (4) Positivity violations in the IPTW analysis leading to biased estimation. Comparing RCT and observational estimates is a useful internal validity check.</li>
+<li>The lower blood pressure is how the drug works. If you adjust for it, you remove the effect.</li>
+<li>Regression can only adjust for what you have in your data.</li>
+<li>This is a collider. The two look like opposites because everybody in the hospital has a reason to be there.</li>
+<li>The three kinds look the same in the data. You have to know the subject.</li>
+<li>It happened with smoking and birth weight. Adjusting can move an effect in both directions.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="18.9">
-<h2 data-number="18.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">18.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="18.8">
+<h2 data-number="18.8" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">18.8</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reporting a Causal Analysis
+<span class="screen-reader-only">Note</span>Reporting a Causal Question
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a Methods section:</strong></p>
+<p><strong>In the methods section</strong></p>
 <blockquote class="blockquote">
-<p>“We used a directed acyclic graph (DAG) to identify confounders and determine the minimal sufficient adjustment set for estimating the effect of [exposure] on [outcome]. The DAG was constructed using <code>dagitty</code> (Textor et al., 2016). Confounders identified from the DAG were included as covariates in a multivariable [regression model type], yielding an adjusted [odds ratio / hazard ratio / coefficient] for [exposure].”</p>
+<p>“We drew a diagram of what we believe causes what (Figure S1), based on [papers or knowledge]. From this we adjusted for [variables]. We didn’t adjust for [variable], because it comes after [exposure].”</p>
 </blockquote>
-<p><strong>In a Results section:</strong></p>
+<p><strong>In the results section</strong></p>
 <blockquote class="blockquote">
-<p>“After adjustment for [list covariates from DAG], the association between [exposure] and [outcome] was [direction and magnitude]: adjusted OR = X.XX (95% CI: L.LL-U.UU, p = .YYY). The unadjusted association was OR = X.XX, suggesting [direction] confounding by [confounder(s)].”</p>
+<p>“[Exposure] was associated with X.X [unit] lower [outcome] (adjusted, 95% CI L to U, n = N). Without adjustment it was X.X (95% CI L to U).”</p>
 </blockquote>
-<p><strong>Always report:</strong> - What confounders were adjusted for, and how they were identified (ideally via a DAG) - Both unadjusted and adjusted estimates (so readers can see the direction of confounding) - That mediators and colliders were <em>not</em> adjusted for (if relevant)</p>
-<p><strong>Common reporting errors:</strong> - Adjusting for all available covariates regardless of causal structure: this can introduce collider bias - Adjusting for mediators on the causal path: this blocks the effect you are trying to estimate - Describing an observational result as “causal” without stating the assumptions this requires (no unmeasured confounding, positivity, correct model) and discussing how plausible they are</p>
+<p><strong>In the discussion</strong></p>
+<blockquote class="blockquote">
+<p>“We couldn’t measure [variable]. If it matters, the true effect is probably smaller [or: larger].”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
+<ul>
+<li>the picture, at least in the supplement</li>
+<li>the reason for each variable you adjusted for</li>
+<li>the result with and without adjustment</li>
+<li>an honest sentence about what you didn’t measure</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="18.10">
-<h2 data-number="18.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">18.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="18.9">
+<h2 data-number="18.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">18.9</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Hernan-2023">Hernan and Robins (<a href="#ref-Hernan-2023" role="doc-biblioref">2023</a>)</span>: <em>Causal Inference: What If</em> (free PDF: causalinferencebook.net)</li>
-<li><span class="citation" data-cites="Pearl-2009">Pearl (<a href="#ref-Pearl-2009" role="doc-biblioref">2009</a>)</span>: <em>Causality: Models, Reasoning, and Inference</em></li>
-<li><code>dagitty</code> package and website (dagitty.net) for interactive DAG construction</li>
-<li><span class="citation" data-cites="VanderWeele-2015">VanderWeele (<a href="#ref-VanderWeele-2015" role="doc-biblioref">2015</a>)</span>: <em>Explanation in Causal Inference</em> - mediation analysis</li>
+<li><ol class="example" type="1">
+<li>The best book on this subject, and it is <a href="https://miguelhernan.org/whatifbook">free online</a>.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>The book behind the pictures with arrows. It is difficult, so read it later.</li>
+</ol></li>
+<li><ol start="3" class="example" type="1">
+<li>For when you really want to know how much goes through a mediator.</li>
+</ol></li>
 </ul>
+<p><strong>What’s next.</strong> A coin solves so many problems. What if nature had tossed one for you? It has, on the day you were conceived. In <a href="../sessions/mendelian-randomization.html">Mendelian Randomisation</a> you will use it.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Hernan-2023" class="csl-entry" role="listitem">
-Hernan, Miguel A., and James M. Robins. 2023. <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC. <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/</a>.
-</div>
-<div id="ref-Pearl-2009" class="csl-entry" role="listitem">
-Pearl, Judea. 2009. <em>Causality: Models, Reasoning and Inference</em>. 2nd ed. Cambridge University Press.
-</div>
-<div id="ref-VanderWeele-2015" class="csl-entry" role="listitem">
-VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Mediation and Interaction</em>. Oxford University Press.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

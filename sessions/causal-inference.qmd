@@ -11,498 +11,419 @@ library(survival)
 library(broom)
 library(dagitty)
 library(ggdag)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: ~155 minutes** (about 2.5 hours). A natural break point is after Example 1 (drawing and querying DAGs)---cover Example 2 (propensity scores) and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---------|------|------|
-| The Key Idea: Correlation Is Not Causation | ~10 min | Concept |
-| Background: Why Associations Are Not Causes | ~15 min | Concept |
-| Example 1: Drawing a DAG for PBC | ~35 min | Walkthrough |
-| Example 2: Propensity Score Analysis | ~25 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~15 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
+**By the end of this session you'll be able to**
 
-If you are short on time, the collider-bias demonstration in Example 1 (the `collider-demo` chunk) is the single most counterintuitive and memorable result in this session: a correlation of essentially zero becomes a strong spurious correlation just by restricting the sample on a shared outcome.
+-   Explain why chance is so useful in a trial.
+-   Draw what you believe about your study as a simple picture with arrows.
+-   Know which variables to adjust for, and which ones to leave alone.
+-   Notice when the choice of patients creates a false result.
+-   Write about cause and effect in an honest way.
+
+**Before you start.** Complete [Multiple Regression](multiple-regression.qmd).
+
+**Self-paced tip.** Take a pen and paper. The most important tool in this session is a drawing, and not R.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `dagitty()` | Reads a picture with arrows that you write as text |
+| `ggdag()` | Draws the picture |
+| `adjustmentSets()` | Tells you what to adjust for, if your picture is right |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[30,70]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(broom)
+library(dagitty)
+library(ggdag)
+```
 
 ## When Do You Use This? {#sec-causal-inference}
 
-::: {.callout-tip}
-You have found a statistical association between an exposure and an outcome, but associations can arise from confounding, reverse causation, or selection bias rather than a true causal effect. Causal inference provides the framework for deciding whether an observed association reflects a genuine causal relationship, what "adjusting for confounders" really means, and why adjusting for the *wrong* variables can make things worse rather than better. For example: patients who take aspirin have lower bilirubin, but does aspirin reduce bilirubin, or do healthier patients simply take aspirin more often?
-:::
+Does smoking during pregnancy make babies smaller? Does a new drug help patients to live longer? Most questions in medicine are about **cause and effect**. We want to know what happens if we change something.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+But a regression only tells you what goes together. In [Multiple Regression](multiple-regression.qmd) you saw that people with a lighter get lung cancer more often, and that you must adjust for smoking. So should you simply adjust for everything you have, to be safe?
 
-Ask learners: when building a regression model, is it ever a bad idea to add *more* covariates "just to be safe"? Most will say no -- more adjustment feels more careful, more conservative. This session's central goal is to overturn that intuition: whether adjusting for a variable helps or hurts depends entirely on its causal role (confounder, mediator, or collider), which a regression model cannot tell you on its own. Keep this question in mind through the collider-bias demonstration and Exercise 1.
-:::
+Many people do this. What do you think? Can it ever be wrong to adjust for one more variable? Keep your answer in mind.
 
-## Learning Objectives
+## The Idea of a Fair Comparison
 
-After completing this session you will be able to:
+You take a pill and your headache goes away. Did the pill do it? Perhaps the headache would have stopped anyway. To be sure, you would need a second you, with the same headache at the same moment and **without** the pill.
 
-- Distinguish association from causation and explain why regression alone cannot establish causation
-- Draw and interpret a directed acyclic graph (DAG) for a research question
-- Identify confounders, mediators, and colliders from a DAG
-- Apply the backdoor criterion to select a valid adjustment set
-- Recognise and avoid collider bias and mediation bias
+You can never see both. So we compare groups of people. But this only works if the groups are alike in everything else.
 
+This is why **chance** is so useful. In a trial we toss a coin for each patient. The coin doesn't care if somebody is old, rich or very ill. So the two groups become alike, also in things that nobody has measured. If the groups end up different, it is the drug or it is luck, and for luck we
+have p-values and confidence intervals.
 
-## The Key Idea: Correlation Is Not Causation, and Adjustment Is Not Neutral
+But you can't toss a coin to decide which mothers smoke. Then you need the next best thing, which is to think carefully about what causes what.
 
-*Estimated time: ~10 minutes (Concept)*
+## Three Kinds of Third Variables
 
-You have heard "correlation is not causation" a thousand times. But causal inference makes this concrete: it gives you a framework for knowing *when* a correlation reflects causation, and *when* adjusting for a variable helps versus hurts.
+You study if A causes B, and there is a third variable. There are three ways it can fit in. Two of them are traps.
 
-The central insight: whether to adjust for a variable depends entirely on its causal role. A confounder must be adjusted for. A mediator must NOT be adjusted for (if you want the total effect). A collider must NEVER be adjusted for. Without a causal diagram, you cannot tell these apart, and getting it wrong can introduce more bias than it removes.
+| Name | Picture | Example | Adjust for it? |
+|---|---|---|---|
+| **Confounder** | A ← C → B | Smoking makes people carry a lighter, and it causes cancer. | **Yes** |
+| **Mediator** | A → C → B | Exercise lowers your weight, and the lower weight lowers your blood pressure. | **No**, not if you want the whole effect |
+| **Collider** | A → C ← B | Diabetes brings people to the hospital, and so does a broken leg. | **No**, never |
 
-## Background: Why Associations Are Not Causes
+: {tbl-colwidths="[17,17,43,23]"}
 
-*Estimated time: ~15 minutes (Concept)*
+The numbers in your data look the same for all three. Only the arrows are different, and R can't see arrows. We make our own data for each one, so that we know the truth.
 
-### Potential Outcomes Framework
+### A Confounder: Adjust
 
-For each individual $i$, define:
-- $Y_i(1)$: the outcome if they receive treatment
-- $Y_i(0)$: the outcome if they do not
+In these data, smokers drink more coffee. Smoking harms the lungs and coffee does **nothing**. What will you see if you forget about the smoking?
 
-The **individual causal effect** is $Y_i(1) - Y_i(0)$, but we can only ever observe one of these (the **fundamental problem of causal inference**). We estimate the **average treatment effect (ATE)**:
-
-$$ATE = E[Y(1) - Y(0)]$$
-
-In an RCT, randomisation ensures that the treated and untreated groups have the same distribution of potential confounders *in expectation* (any single trial has chance imbalances), so the observed difference in means is an unbiased estimate of the ATE. In observational data, we must adjust for confounders, but we need to know *which* variables to adjust for.
-
-### Directed Acyclic Graphs (DAGs)
-
-A DAG encodes the investigator's causal assumptions as a graph where arrows represent direct causal effects and the absence of an arrow represents the assumption of no direct effect.
-
-**Three key structures:**
-
-| Structure | Diagram | Rule |
-|-----------|---------|------|
-| **Fork (confounder)** | $X \leftarrow C \rightarrow Y$ | Adjust for $C$ to block the backdoor path |
-| **Chain (mediator)** | $X \rightarrow M \rightarrow Y$ | Do *not* adjust for $M$ if estimating total effect |
-| **Collider** | $X \rightarrow C \leftarrow Y$ | Do *not* adjust for $C$ - this *opens* a path and introduces bias |
-
-
-## Example 1: Drawing a DAG for PBC
-
-*Estimated time: ~35 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example has several natural stopping points for prediction:
-
-- Before running `dag-pbc`: sketch on paper (or whiteboard) a DAG for "does bilirubin cause low albumin in PBC, or is this confounded by disease stage?" Then compare with the DAG drawn in code.
-- Before running `adjustment-set`: ask learners to predict, from the DAG alone, what `dagitty::adjustmentSets()` will return for the effect of `bili` on `albumin`.
-- Before running `collider-demo`: ask learners to predict what will happen to the correlation between `exercise` and `diet` (currently ~0) once the sample is restricted to people with low BMI. Most learners predict "nothing changes" - the surprising result is the point.
-:::
-
-### The Research Question
-
-Does bilirubin causally affect albumin in PBC patients, or is the association confounded by disease severity (stage)?
-
-```{r dag-pbc}
-dag <- dagitty::dagitty('dag {
-  bili    -> albumin
-  stage   -> bili
-  stage   -> albumin
-  stage   -> protime
-  protime -> albumin
-}')
-
-dagitty::coordinates(dag) <- list(
-  x = c(bili = 0, albumin = 2, stage = 1, protime = 1),
-  y = c(bili = 1, albumin = 1, stage = 2, protime = 0)
+```{r confounder}
+set.seed(1)
+people <- tibble(
+  smoker = rbinom(5000, 1, 0.3),
+  coffee = rpois(5000, lambda = ifelse(smoker == 1, 4, 2)),
+  lung   = 100 - 12 * smoker + rnorm(5000, sd = 10)      # coffee is not here
 )
 
-ggdag::ggdag(dag, layout = "auto") +
-  theme_dag() +
-  labs(title = "DAG: Bilirubin - Albumin in PBC")
+coef(lm(lung ~ coffee, data = people))["coffee"]
+coef(lm(lung ~ coffee + smoker, data = people))["coffee"]
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Without the smoking, each cup of coffee seems to cost you 1.6 points of lung function. When you adjust, it is close to 0, and that is the truth.
 
-The plot shows a diamond shape: `stage` sits at the top with three arrows leading out to `bili`, `albumin`, and `protime`; `bili` has its own arrow into `albumin`; and `protime` also has an arrow into `albumin`. Visually, `stage` is a common cause of `bili`, `albumin`, and `protime` - a classic confounder structure - while `protime` sits between `stage` and `albumin` as well as receiving its own arrow from `stage`.
+### A Mediator: Leave It Alone
 
-Before moving on: which node(s) in this DAG do you think need to be in the adjustment set if you want the causal effect of `bili` on `albumin`? Write down your answer, then check it against the next chunk.
+Here exercise really helps. It lowers the weight, and the lower weight lowers the blood pressure. For each hour of exercise the blood pressure falls by 1.6 mmHg. What happens if you adjust for the weight, "to be safe"?
+
+```{r mediator}
+set.seed(2)
+runners <- tibble(
+  hours  = runif(5000, 0, 6),
+  weight = 90 - 2 * hours + rnorm(5000, sd = 6),
+  bp     = 70 + 0.8 * weight + rnorm(5000, sd = 8)
+)
+
+coef(lm(bp ~ hours, data = runners))["hours"]
+coef(lm(bp ~ hours + weight, data = runners))["hours"]
+```
+
+The effect is gone! You compared people with the **same weight**. But the lower weight is exactly how the exercise works. So you would tell people that exercise is useless, and it would be your model that is wrong.
+
+### A Collider: Never Touch It
+
+In this city 1 of 10 people has diabetes, and about 2 of 100 have a broken leg. The two have nothing to do with each other.
+
+```{r collider-city}
+set.seed(3)
+city <- tibble(
+  diabetes   = runif(20000) < 0.10,
+  broken_leg = runif(20000) < 0.02,
+  hospital   = runif(20000) < case_when(broken_leg ~ 0.60, diabetes ~ 0.20, TRUE ~ 0.01)
+)
+
+city %>%
+  group_by(diabetes) %>%
+  summarise(people = n(), broken_leg = mean(broken_leg))
+```
+
+About 2% have a broken leg, with and without diabetes. But you work in a hospital, so you only study the patients who are there. What will you find?
+
+```{r collider-hospital}
+city %>%
+  filter(hospital) %>%
+  group_by(diabetes) %>%
+  summarise(people = n(), broken_leg = mean(broken_leg))
+```
+
+In the hospital, 57% of the patients without diabetes have a broken leg. With diabetes it is only 4%. Does diabetes protect your bones?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+No. Everybody in the hospital has a **reason** to be there. If it isn't diabetes, it must be something else, and that is often a broken leg. So the two look like opposites, but only inside the hospital.
+
+Both diabetes and a broken leg lead to the hospital, so "being in the hospital" is a collider. You didn't even adjust for it in a model. You did it when you **chose your patients**.
 :::
 
-### Identifying the Adjustment Set
+So now you know the answer to the question from the beginning. Yes, it can be wrong to adjust for one more variable, and very wrong.
 
-*Estimated time: ~5 minutes (Walkthrough)*
+## Example 1: Smoking and Birth Weight
+
+Now real data. In 1986 a hospital in the USA collected data on 189 births. Do babies weigh less when the mother smokes?
+
+### First the Picture
+
+Before you look at the data, draw what you believe. Each arrow says "this causes that". Such a picture is called a **DAG**. Take your pen and draw one with these variables.
+
+-   `smoke`, whether the mother smoked
+-   `bwt`, the birth weight
+-   `age`, the age of the mother
+-   `race`, the race of the mother as it was written down in the study
+-   `weeks`, how long the pregnancy lasted
+
+Then compare it with mine.
+
+```{r dag}
+#| fig-alt: "A picture with arrows. Race and age point to both smoking and birth weight. Smoking points to birth weight, and also to the weeks of pregnancy, which point to birth weight"
+#| fig-height: 4.2
+dag <- dagitty('dag {
+  race  -> smoke
+  race  -> bwt
+  age   -> smoke
+  age   -> bwt
+  smoke -> weeks
+  weeks -> bwt
+  smoke -> bwt
+}')
+
+# Where each word stands in the picture
+coordinates(dag) <- list(
+  x = c(race = 1, age = 3, smoke = 1, weeks = 2, bwt = 3),
+  y = c(race = 2, age = 2, smoke = 1, weeks = 0.4, bwt = 1)
+)
+
+ggdag(dag, node_size = 20, text_size = 4) + theme_dag()
+```
+
+One word about `race`. It isn't a cause in the body. In this study it stands for things that nobody wrote down, such as income, food and health care. These things can affect both smoking and the birth weight.
+
+Now sort the variables. Which ones are confounders? And what is `weeks`?
+
+Race and age have arrows to both smoking and birth weight, so they are confounders. But `weeks` comes **after** smoking. Smoking can make a pregnancy shorter, and babies who are born early are small. So it is a mediator. You can let R check your thinking.
 
 ```{r adjustment-set}
-# What must we adjust for to estimate the causal effect of bili on albumin?
-dagitty::adjustmentSets(dag, exposure = "bili", outcome = "albumin")
+adjustmentSets(dag, exposure = "smoke", outcome = "bwt")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It says age and race, and not `weeks`. But remember that R only knows what you drew. If your picture is wrong, the answer is wrong too.
 
-You should see:
+### Then the Numbers
 
-```
-{ stage }
-```
-
-`dagitty` agrees with the visual reasoning: `stage` is the only variable you need to adjust for. `protime` does not need to be in the adjustment set. It lies on one backdoor path, `bili ← stage → protime → albumin`, but adjusting for `stage` already blocks that path. So in *this* DAG adjusting for `protime` as well is unnecessary but harmless (it may even improve precision, since it predicts the outcome). It would become harmful if `protime` were a *mediator* of the bilirubin effect, as in the next section.
-
-A caveat on the example itself: this DAG is a teaching device. Biologically, bilirubin and albumin are both *markers* of liver damage, and bilirubin does not plausibly cause albumin to fall. A more realistic DAG would have an unmeasured "liver dysfunction" node causing both. Drawing that DAG would show immediately that no adjustment set can identify a causal effect of `bili` on `albumin`, because there probably is none to identify. Drawing the DAG honestly is often the most valuable step.
-:::
-
-The backdoor criterion says: block all non-causal paths from `bili` to `albumin`. In this DAG, `stage` is a common cause (confounder). It opens two backdoor paths: `bili ← stage → albumin` and `bili ← stage → protime → albumin`. Adjusting for `stage` closes both.
-
-### What If We Adjust for a Mediator?
-
-```{r dag-mediator}
-dag2 <- dagitty::dagitty('dag {
-  bili    -> protime
-  protime -> albumin
-  bili    -> albumin
-}')
-
-dagitty::adjustmentSets(dag2, exposure = "bili", outcome = "albumin",
-                         effect = "total")
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-You should see:
-
-```
-{}
-```
-
-An empty set - `dagitty` says you should adjust for *nothing*. In this DAG, `protime` lies entirely on the causal path from `bili` to `albumin` (a mediator), so it is not part of any backdoor path. If you adjusted for `protime` here, you would block part of the very effect you are trying to estimate, biasing your estimate of the *total* effect of `bili` on `albumin` toward zero.
-:::
-
-If `protime` is on the causal pathway from bilirubin to albumin (a mediator), adjusting for it blocks part of the effect of bilirubin. We would then estimate only the *direct* effect, not the total effect. Be explicit about whether you want total or direct effects.
-
-### Collider Bias: A Demonstration
-
-*Estimated time: ~10 minutes (Walkthrough)*
-
-```{r collider-demo}
-set.seed(2024)
-n <- 1000
-
-# Simulate: exercise and diet both independently affect BMI
-# But exercise and diet are NOT associated in the population
-df <- tibble(
-  exercise = rnorm(n),
-  diet     = rnorm(n),
-  bmi      = -0.5 * exercise - 0.5 * diet + rnorm(n, 0, 0.5)
-)
-
-# Unadjusted: no correlation between exercise and diet
-cat("r(exercise, diet) =", round(cor(df$exercise, df$diet), 3), "\n")
-
-# Conditional on BMI (a collider): spurious negative correlation
-cat("r(exercise, diet | BMI quintile 1) =",
-    round(cor(df$exercise[df$bmi < quantile(df$bmi, 0.2)],
-              df$diet[df$bmi < quantile(df$bmi, 0.2)]), 3), "\n")
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-You should see:
-
-```
-r(exercise, diet) = -0.014
-r(exercise, diet | BMI quintile 1) = -0.384
-```
-
-In the full simulated sample, `exercise` and `diet` are essentially uncorrelated (r = -0.014), exactly as we built them: independent random draws. But once we restrict to the lowest BMI quintile - conditioning on `bmi`, which is *caused by both* `exercise` and `diet` - a strong negative correlation (r = -0.384) appears out of nowhere.
-
-Why? Among people with very low BMI, low exercise must be "compensated for" by a stricter diet (and vice versa) to end up in that low-BMI group. The collider has manufactured a relationship between two variables that were never related in the first place. No causal link between `exercise` and `diet` was created by this restriction - the association is entirely an artefact of *how the sample was selected*.
-:::
-
-Restricting to low BMI (conditioning on the collider) creates a spurious negative correlation between exercise and diet. This is **collider bias** - conditioning on a common *effect* of two variables induces an association between them.
-
-**Practical example:** Admission to hospital can be caused by the exposure you are studying *and* by other diseases. Restricting a study to hospitalised patients conditions on that common effect. It can create spurious associations, for example making the exposure appear to protect against other diseases. This is Berkson's paradox.
-
-
-## Example 2: Propensity Score Analysis
-
-*Estimated time: ~25 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The `survival::pbc` data come from a randomised trial, so treatment assignment should already be close to balanced on measured covariates. (In a real RCT the propensity score is *known*, 0.5, so estimating it is purely a teaching exercise here.) Ask learners to predict, before running `iptw`: do they expect the IPTW-weighted hazard ratio for `trt_d` to differ much from the unweighted one? And how might this connect to the log-rank test result from the [Survival and Time-to-Event](survival-and-time-to-event.qmd) session, which found no significant difference in survival between treatment arms (p = 0.7)?
-:::
-
-When randomisation is not possible, propensity score methods attempt to balance confounders between treatment groups.
-
-```{r pscore}
-pbc <- survival::pbc %>%
-  as_tibble() %>%
-  clean_names() %>%
-  filter(!is.na(trt), !is.na(bili), !is.na(albumin), !is.na(protime), !is.na(stage)) %>%
+```{r birthweight}
+babies <- as_tibble(MASS::birthwt) %>%
   mutate(
-    trt_d     = as.integer(trt == 1),
-    log_bili  = log(bili),
-    log_proto = log(protime),
-    stage     = factor(stage, levels = 1:4, labels = paste("Stage", 1:4))
+    race  = factor(race, levels = 1:3, labels = c("White", "Black", "Other")),
+    smoke = factor(smoke, levels = 0:1, labels = c("No", "Yes"))
   )
 
-# Estimate propensity scores
-ps_model <- glm(trt_d ~ log_bili + albumin + log_proto + stage + age + sex,
-                data = pbc, family = binomial)
-pbc$ps <- predict(ps_model, type = "response")
-
-pbc %>%
-  mutate(trt_label = if_else(trt_d == 1, "D-penicillamine", "Placebo")) %>%
-  ggplot(aes(x = ps, fill = trt_label)) +
-  geom_histogram(position = "identity", alpha = 0.5, bins = 30) +
-  scale_fill_manual(values = c("steelblue", "tomato")) +
-  labs(title = "Propensity score overlap by treatment group",
-       x = "Propensity score (P(treatment))", y = "Count", fill = "Treatment") +
-  theme_bw()
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-The two distributions overlap substantially across the 0.3-0.7 range, which is reassuring. However, look closely at the upper tail: the D-penicillamine group (steelblue) has additional mass out to propensity scores of 0.6-0.85, where the Placebo group (tomato) has little or no presence. This is a mild positivity concern - for patients whose covariates put them at the high end of this range, we have few or no observed Placebo patients to compare against, so any IPTW estimate in that region relies more heavily on extrapolation (and those patients will receive large weights if they are in the Placebo group).
-:::
-
-Good overlap (positivity) is required for propensity score methods to work. If the groups are completely separated on the propensity score, there is no common support; the causal question cannot be answered from these data alone.
-
-```{r iptw}
-# Inverse probability of treatment weighting (IPTW)
-pbc <- pbc %>%
-  mutate(
-    ipw = case_when(
-      trt_d == 1 ~ 1 / ps,
-      trt_d == 0 ~ 1 / (1 - ps)
-    )
-  )
-
-summary(pbc$ipw)   # check for extreme weights
-
-# Outcome: death during follow-up (status == 2), analysed as time-to-event.
-# Note: the outcome must be measured AFTER treatment. Albumin, bilirubin
-# etc. in pbc are baseline values, so they are covariates, not outcomes.
-pbc <- pbc %>% mutate(died = as.integer(status == 2))
-
-cox_unw  <- survival::coxph(survival::Surv(time, died) ~ trt_d, data = pbc)
-cox_iptw <- survival::coxph(survival::Surv(time, died) ~ trt_d, data = pbc,
-                            weights = ipw, robust = TRUE)
+fit_raw <- lm(bwt ~ smoke, data = babies)
+fit_adj <- lm(bwt ~ smoke + race + age, data = babies)
 
 bind_rows(
-  broom::tidy(cox_unw,  exponentiate = TRUE, conf.int = TRUE) %>% mutate(model = "Unweighted"),
-  broom::tidy(cox_iptw, exponentiate = TRUE, conf.int = TRUE) %>% mutate(model = "IPTW (robust SE)")
+  tidy(fit_raw, conf.int = TRUE) %>% mutate(model = "Not adjusted"),
+  tidy(fit_adj, conf.int = TRUE) %>% mutate(model = "Adjusted for race and age")
 ) %>%
-  select(model, estimate, conf.low, conf.high, p.value)
+  filter(term == "smokeYes") %>%
+  select(model, estimate, conf.low, conf.high)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Without adjustment, the babies of smokers weigh 284 g less. After adjustment it is 426 g. The effect got **larger**! Did you expect that? Let's see why.
 
-You should see weights ranging from about 1.2 to 3.6 (no extreme values), and (rounded):
+```{r why-larger}
+babies %>%
+  group_by(race) %>%
+  summarise(mothers = n(), smokers = mean(smoke == "Yes"), birth_weight = mean(bwt))
+```
 
-| model | HR (D-pen vs placebo) | 95% CI | p-value |
-|------|----------|-----------|---------|
-| Unweighted | 1.06 | 0.75--1.50 | 0.75 |
-| IPTW (robust SE) | 1.10 | 0.77--1.57 | 0.62 |
+In this study, white mothers smoked most often (54%), and their babies were also the heaviest. So the group of smokers had an advantage from the start, and this hid a part of the harm. Adjusting took the advantage away.
 
-Weighting barely moves the estimate. This matches the prediction from the Teacher Note: `pbc` comes from a randomised trial, so the arms were already balanced in expectation, and there was little confounding for the weights to remove. Both analyses agree with the log-rank test in [Survival and Time-to-Event](survival-and-time-to-event.qmd) (p = 0.7): no evidence that D-penicillamine affects survival, with a CI compatible with anything from a modest benefit to a moderate harm.
+> Babies of mothers who smoked weighed 426 g less, adjusted for the race and age of the mother (95% CI 209 to 643 g less, n = 189).
+
+### Is This the True Effect?
+
+It is our best answer **if** the picture is right. And there are things we didn't measure. Perhaps mothers who smoke also eat differently or have more stress. So be open about it. Write down your picture, and say what could be missing.
+
+This is a good place for a break.
+
+## Example 2: Make the Groups Alike
+
+There is another way to adjust. Instead of putting race and age in the model, we make the two groups of mothers look the same. How alike are they now?
+
+```{r balance-before}
+babies %>%
+  group_by(smoke) %>%
+  summarise(white = mean(race == "White"), age = mean(age))
+```
+
+Among the smokers 70% are white, and among the others only 38%. That isn't a fair comparison.
+
+First we calculate the chance that a mother smokes, from her race and age. This is called the **propensity score**. Then we give each mother a **weight**. A smoker of a kind that rarely smokes gets a large weight, because there are few like her. In this way both groups become a picture of **all**
+the mothers.
+
+```{r weights}
+score_model <- glm(smoke ~ race + age, data = babies, family = binomial)
+
+babies <- babies %>%
+  mutate(
+    score  = predict(score_model, type = "response"),
+    weight = ifelse(smoke == "Yes", 1 / score, 1 / (1 - score))
+  )
+
+babies %>%
+  group_by(smoke) %>%
+  summarise(white  = weighted.mean(race == "White", weight),
+            age    = weighted.mean(age, weight),
+            lowest = min(score), highest = max(score))
+```
+
+Now it is 49% and 50%, so the groups are alike. It is almost as if we had tossed a coin, but only for race and age.
+
+Look at the last two columns too. In both groups the scores go from about 0.12 to 0.65. This is important. For each kind of mother there must be some who smoke and some who don't. Otherwise there is nobody to compare her with.
+
+```{r weighted-effect}
+fit_weighted <- lm(bwt ~ smoke, data = babies, weights = weight)
+
+car::Confint(fit_weighted, vcov. = car::hccm)
+```
+
+The difference is now 376 g (95% CI 118 to 634 g). That is close to the 426 g from the regression, and both tell the same story. (With weights, the usual confidence interval is wrong. That is why we use `hccm`, which you know from [Model Building](model-building-and-diagnostics.qmd).)
+
+Which one is better? Neither can repair what you didn't measure. But with weights you can **show** the reader that the groups are alike, and many people find that easier to believe.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Adjusting for everything.** You may remove the effect you are looking for, or create one that doesn't exist.
+-   **Letting p-values choose the confounders.** A p-value can't tell a confounder from a collider.
+-   **Adjusting for something that happened later.** If it comes after the treatment, the treatment may have changed it.
+-   **Studying only the patients who came, survived or answered.** Ask who is missing, and why.
+-   **Reading every row as an effect.** Our model was built for smoking. The rows for race and age in the same table don't tell you what race or age does.
+-   **Saying "caused" too quickly.** You also need the right picture, and no important variable can be missing.
 :::
-
-IPTW creates a pseudo-population in which treatment assignment is independent of the *measured* confounders. The weighted comparison then estimates the ATE, provided there is no unmeasured confounding and positivity holds. Two technical points. First, use **robust (sandwich) standard errors** with IPTW (`robust = TRUE` here, or the `survey` / `WeightIt` packages). Ordinary model SEs treat the weights as fixed and are wrong. Second, the outcome must occur *after* treatment. A baseline variable can never be an outcome of a treatment given later, and a variable used to build the propensity score cannot also be the outcome.
-
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**`survival::pbc`:** Real RCT data: bilirubin, albumin, stage, prothrombin time, ideal for DAG-based confounding analysis.
-
-**`dagitty.net`:** Free online DAG tool: draw, encode, and query adjustment sets without R.
-
-**`ggdag` and `dagitty` R packages:** Programmatic DAG construction, visualisation, and adjustment set identification.
-:::
-
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (Reading)*
-
-**Adjusting for everything.**
-Adding all available variables to a regression model is not "conservative": it can introduce collider bias if any of those variables is a collider. Always draw a DAG before deciding what to adjust for.
-
-**Over-adjusting for mediators.**
-If you adjust for a mediator, you estimate the direct effect of exposure on outcome. This is only correct if your research question specifically asks about the direct effect. For most aetiological questions, you want the total effect, which means *not* adjusting for mediators.
-
-**Confusing statistical control with causal identification.**
-A regression coefficient "adjusted for X" does not automatically equal the causal effect. The causal interpretation requires the DAG-based assumptions to hold: no unmeasured confounders, positivity (every type of patient could have received either level of exposure), correct functional form, and no important measurement error in confounders.
-
-**Positivity violations in propensity score methods.**
-If some patient subgroups always or never receive treatment, inverse probability weights become extreme or undefined. Trim weights or restrict the analysis to the region of common support.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Which Kind Is It?
 
-Exercise 1 mirrors the mediator example from earlier in this session (`dag-mediator`), but applied to a new question: the effect of `stage` on `died`, with `albumin` and `bili` as intermediate variables. Before learners run the solution code, ask them to predict whether the adjustment set will be empty, contain `albumin`, or contain something else - and to articulate *why* based on the causal roles (confounder vs. mediator) of each variable.
+No code this time. Is the third variable a confounder, a mediator or a collider? Would you adjust for it?
+
+1.  Does a statin prevent heart attacks? The third variable is the **age** of the patient.
+2.  Does a statin prevent heart attacks? The third variable is the **cholesterol one year later**.
+3.  Do students who sleep more get better marks? The third variable is **how awake they were in the exam**.
+4.  Is talent linked to good looks? You only study **famous actors**.
+
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+**1.** A confounder. Older patients get statins more often, and they have more heart attacks. Adjust for it.
+
+**2.** A mediator. Lower cholesterol is how the statin works. Don't adjust for it.
+
+**3.** A mediator. Sleep makes you awake, and being awake helps you in the exam. Don't adjust for it.
+
+**4.** A collider. You can get famous because of your talent or because of your looks. So a famous actor without good looks must have a lot of talent. Among actors it seems that talented people look worse, but outside the film world it isn't true.
 :::
 
-### Exercise 1 (Guided): Draw and Query a DAG
+### Exercise 2: Is Smoking Good for Small Babies?
 
-*Estimated time: ~15 minutes (Practice)*
+This is a true story. Some researchers looked only at babies who were born very small. In this group, the babies of **smokers** died less often. Does smoking protect small babies?
 
-Consider this question: "Does albumin mediate the effect of disease stage on mortality in PBC?"
+1.  A baby can be small because the mother smoked, or because of a serious birth defect. Draw a picture with `smoke`, `defect`, `small` and `death`. Then write it in R with `dagitty()`, as in Example 1, and call it `baby_dag`.
+2.  What kind of variable is `small`?
+3.  Ask R if smoking and birth defects are connected, first for all babies and then only for the small ones. Use the code below.
 
-1. Draw a DAG with nodes: `stage`, `albumin`, `bili`, `died`. Include arrows based on your biological knowledge.
-2. Use `dagitty::adjustmentSets()` to find what to adjust for when estimating the effect of `stage` on `died` (total effect).
-3. Is `albumin` a mediator, confounder, or collider in this DAG?
+```r
+dseparated(baby_dag, "smoke", "defect", list())    # all babies
+dseparated(baby_dag, "smoke", "defect", "small")   # only small babies
+```
 
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
+The answer `TRUE` means "not connected".
 
-```{r}
-dag_ex <- dagitty::dagitty('dag {
-  stage   -> albumin
-  stage   -> bili
-  stage   -> died
-  albumin -> died
-  bili    -> albumin
-  bili    -> died
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-small}
+baby_dag <- dagitty('dag {
+  smoke  -> small
+  smoke  -> death
+  defect -> small
+  defect -> death
+  small  -> death
 }')
 
-dagitty::adjustmentSets(dag_ex, exposure = "stage", outcome = "died",
-                         effect = "total")
-
-# albumin is a mediator (stage -> albumin -> died)
-# adjusting for albumin would block part of the total effect
+dseparated(baby_dag, "smoke", "defect", list())
+dseparated(baby_dag, "smoke", "defect", "small")
 ```
 
-`adjustmentSets()` returns `{}` - an empty set, meaning you should adjust for nothing to estimate the total effect of `stage` on `died`. `albumin` is a **mediator**: it lies on the causal pathway `stage -> albumin -> died`. Adjusting for it would block part of the very effect we want to measure, biasing the total-effect estimate toward zero. `bili` is also a mediator here (`stage -> bili -> albumin -> died` and `stage -> bili -> died`), so it too should be left out of the adjustment set for a total-effect analysis.
+**2.** It is a collider. Both smoking and a birth defect lead to a small baby.
+
+**3.** Among all babies, smoking and defects aren't connected. But they are when you look only at small babies. If a small baby has a mother who doesn't smoke, there must be another reason, and it can be a serious defect. So the babies of non-smokers in this group are often very ill.
+
+Smoking doesn't protect anybody. Among **all** babies, those of smokers died more often. You can read the whole story in [Hernández-Díaz and others (2006)](https://doi.org/10.1093/aje/kwj275).
 :::
 
-### Exercise 2 (Semi-guided): Propensity Score Balance Check
+### Exercise 3: Your Own Data
 
-*Estimated time: ~15 minutes (Practice)*
+Draw the picture for your own project. Put in your exposure, your outcome, and everything that could cause them, also the things you **haven't** measured. Then use `adjustmentSets()`, or draw it on [dagitty.net](https://www.dagitty.net) without any code. Show the picture to a colleague. Which arrow do you disagree
+about?
 
-Using the `pbc` dataset and the propensity score model fitted above:
+## Summary & Self-Check
 
-1. Check covariate balance before and after weighting: compare mean `log_bili`, `albumin`, `log_proto` between treatment groups in the raw data and in the IPTW-weighted data.
-2. Is balance achieved? What is the standardised mean difference for `log_bili` before and after weighting?
+**Main points**
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
+-   A coin makes groups alike, also in things you didn't measure.
+-   Without a coin, draw a picture of what causes what.
+-   Adjust for confounders. Leave mediators and colliders alone.
+-   Choosing only some patients can create a result that isn't there.
+-   The answer is only as good as the picture. Show it to the reader.
 
-```{r}
-# Raw SMD
-smd <- function(x, treat) {
-  d <- mean(x[treat == 1]) - mean(x[treat == 0])
-  s <- sqrt((var(x[treat == 1]) + var(x[treat == 0])) / 2)
-  d / s
-}
+**Check your understanding**
 
-cat("Raw SMD log_bili:", round(smd(pbc$log_bili, pbc$trt_d), 3), "\n")
+A drug lowers the blood pressure, and this prevents strokes. You want the whole effect of the drug on strokes. Do you adjust for the blood pressure after the treatment?
+`r mcq(c("Yes, to be safe", answer = "No, it is a mediator", "Only if p is below 0.05"))`
 
-# Weighted SMD (using IPTW)
-wt_mean <- function(x, w) sum(x * w) / sum(w)
-w1 <- pbc$ipw[pbc$trt_d == 1]; x1 <- pbc$log_bili[pbc$trt_d == 1]
-w0 <- pbc$ipw[pbc$trt_d == 0]; x0 <- pbc$log_bili[pbc$trt_d == 0]
-cat("Weighted SMD log_bili:", round((wt_mean(x1, w1) - wt_mean(x0, w0)) /
-  sqrt((var(x1) + var(x0)) / 2), 3), "\n")
-```
+What does a coin give you that regression can't?
+`r mcq(c("A larger study", answer = "Groups that are alike also in things you didn't measure", "A smaller p-value"))`
 
-You should see:
+In a hospital, patients with disease A have disease B less often. What should you think of first?
+`r mcq(c("A protects against B", answer = "Both diseases bring people to the hospital", "The sample is too small"))`
 
-```
-Raw SMD log_bili: -0.074
-Weighted SMD log_bili: -0.011
-```
+True or false? R can find out from the data which variables are confounders. `r torf(FALSE)`
 
-Both values are small (well under the common rule-of-thumb threshold of 0.1), so `log_bili` is reasonably balanced between treatment groups even before weighting - as expected in a randomised trial. IPTW weighting reduces the imbalance further, from -0.074 to -0.011. This illustrates two things: (1) even RCT data has small non-zero raw imbalances on individual covariates due to sampling variation, and (2) IPTW can improve balance on *measured* covariates, but - as in this example - it has little left to do when the data are already well balanced.
-:::
+Your effect gets larger when you adjust. What does it mean?
+`r mcq(c("You made a mistake", answer = "The confounder was hiding a part of the effect", "You adjusted for a collider"))`
 
-### Exercise 3 (Open-ended)
-
-*Estimated time: 15--30 minutes (Practice)*
-
-For your own observational research question:
-1. Draw a DAG encoding your assumptions about the data-generating process.
-2. Use `dagitty::adjustmentSets()` to identify the minimal sufficient adjustment set.
-3. Check whether any of your standard covariates might be colliders or mediators.
-4. Write a Causal Assumptions section for your Methods, describing the DAG and justifying each arrow.
-
-
-## Comprehension Check
-
-*Estimated time: ~10 minutes (Self-test)*
-
-1. You adjust for 15 variables in a regression "to be safe." Why might this make your causal estimate *worse*?
-2. You restrict your analysis to hospitalised patients to reduce confounding by severity. A colleague says this introduces collider bias. Explain why.
-3. You want the *total* effect of bilirubin on mortality. Should you adjust for albumin if albumin is on the causal pathway? Why?
-4. Propensity scores are estimated from a logistic model. You get an AUC of 0.95. Is this good for IPTW?
-5. The treatment effect from an RCT is -0.3 g/dL for albumin. Your observational IPTW estimate is -0.05 g/dL. What might explain the discrepancy?
-
-::: {.callout-note collapse="true"}
-### Answers
-1. Adjusting for a collider opens a backdoor path that was previously closed, inducing a spurious association. Adjusting for a mediator removes part of the causal effect, biasing toward the null. Without a DAG, you cannot know whether your covariates are confounders, mediators, or colliders; adding all of them can introduce more bias than it removes.
-2. Hospitalisation is a common effect of the exposure (e.g., bilirubin) and other causes. Restricting to hospitalised patients conditions on a collider, creating a spurious association between bilirubin and those other causes within the hospitalised sample. This is Berkson's paradox.
-3. No; if albumin is a mediator on the causal pathway from bilirubin to mortality, adjusting for it blocks that pathway and estimates only the *direct* effect of bilirubin not mediated through albumin. To estimate the total causal effect of bilirubin (including the pathway through albumin), you should not adjust for albumin.
-4. A high AUC (0.95) for the propensity score model means treatment and control groups are almost perfectly separable based on covariates. This is actually problematic for IPTW: patients near the boundary of the score distribution will have extreme weights (very high or very low), causing instability and high variance. Good overlap is signalled by a moderate AUC (0.6--0.8). With AUC = 0.95 you should check for positivity violations and consider weight trimming.
-5. Several explanations: (1) Unmeasured confounding: IPTW only adjusts for measured covariates; if key confounders are unmeasured, the observational estimate is biased. (2) Selection bias - the RCT may have enrolled a different population. (3) Non-adherence in the RCT - the -0.3 is an intention-to-treat estimate, potentially diluted by non-compliance. (4) Positivity violations in the IPTW analysis leading to biased estimation. Comparing RCT and observational estimates is a useful internal validity check.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The lower blood pressure is how the drug works. If you adjust for it, you remove the effect.
+2.  Regression can only adjust for what you have in your data.
+3.  This is a collider. The two look like opposites because everybody in the hospital has a reason to be there.
+4.  The three kinds look the same in the data. You have to know the subject.
+5.  It happened with smoking and birth weight. Adjusting can move an effect in both directions.
 :::
 
 ## How to Report
 
 ::: {.callout-note}
-### Reporting a Causal Analysis
+### Reporting a Causal Question
 
-**In a Methods section:**
+**In the methods section**
 
-> "We used a directed acyclic graph (DAG) to identify confounders and determine the minimal sufficient adjustment set for estimating the effect of [exposure] on [outcome]. The DAG was constructed using `dagitty` (Textor et al., 2016). Confounders identified from the DAG were included as covariates in a multivariable [regression model type], yielding an adjusted [odds ratio / hazard ratio / coefficient] for [exposure]."
+> "We drew a diagram of what we believe causes what (Figure S1), based on [papers or knowledge]. From this we adjusted for [variables]. We didn't adjust for [variable], because it comes after [exposure]."
 
-**In a Results section:**
+**In the results section**
 
-> "After adjustment for [list covariates from DAG], the association between [exposure] and [outcome] was [direction and magnitude]: adjusted OR = X.XX (95% CI: L.LL-U.UU, p = .YYY). The unadjusted association was OR = X.XX, suggesting [direction] confounding by [confounder(s)]."
+> "[Exposure] was associated with X.X [unit] lower [outcome] (adjusted, 95% CI L to U, n = N). Without adjustment it was X.X (95% CI L to U)."
 
-**Always report:**
-- What confounders were adjusted for, and how they were identified (ideally via a DAG)
-- Both unadjusted and adjusted estimates (so readers can see the direction of confounding)
-- That mediators and colliders were *not* adjusted for (if relevant)
+**In the discussion**
 
-**Common reporting errors:**
-- Adjusting for all available covariates regardless of causal structure: this can introduce collider bias
-- Adjusting for mediators on the causal path: this blocks the effect you are trying to estimate
-- Describing an observational result as "causal" without stating the assumptions this requires (no unmeasured confounding, positivity, correct model) and discussing how plausible they are
+> "We couldn't measure [variable]. If it matters, the true effect is probably smaller [or: larger]."
+
+**Before you send it, check that you have**
+
+-   the picture, at least in the supplement
+-   the reason for each variable you adjusted for
+-   the result with and without adjustment
+-   an honest sentence about what you didn't measure
 :::
 
 ## Further Reading
 
-- @Hernan-2023: *Causal Inference: What If* (free PDF: causalinferencebook.net)
-- @Pearl-2009: *Causality: Models, Reasoning, and Inference*
-- `dagitty` package and website (dagitty.net) for interactive DAG construction
-- @VanderWeele-2015: *Explanation in Causal Inference* - mediation analysis
+-   @Hernan-2023. The best book on this subject, and it is [free online](https://miguelhernan.org/whatifbook).
+-   @Pearl-2009. The book behind the pictures with arrows. It is difficult, so read it later.
+-   @VanderWeele-2015. For when you really want to know how much goes through a mediator.
+
+**What's next.** A coin solves so many problems. What if nature had tossed one for you? It has, on the day you were conceived. In [Mendelian Randomisation](mendelian-randomization.qmd) you will use it.
