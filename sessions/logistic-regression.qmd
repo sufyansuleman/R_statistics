@@ -11,113 +11,96 @@ library(survival)
 library(broom)
 library(boot)
 library(pROC)
+library(webexercises)
 ```
 
-::: {.callout-important}
-## Before You Start
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-Logistic regression shares the same structure as linear regression but models a binary outcome. If you have not done so yet, complete the [Linear Regression](linear-regression.qmd) and [Multiple Regression](multiple-regression.qmd) sessions first.
+**Estimated time.** About 2.5 hours. A good place to stop for the day is after Example 2.
+
+**By the end of this session you'll be able to**
+
+-   Explain why a straight line doesn't work for "yes" and "no".
+-   Fit a logistic regression and read the odds ratios.
+-   Turn the result into a risk that a patient can understand.
+-   Check if a model can tell high risk from low risk.
+-   Check if the risks it gives are right.
+
+**Before you start.** Complete [Multiple Regression](multiple-regression.qmd). You also need the odds ratio from [Categorical Data and Chi-Square
+Tests](categorical-data-and-chi-square.qmd).
+
+**Self-paced tip.** This is one of the longer sessions, so take it in two parts. The first part is about the effect of a variable. The second part is about predicting
+the risk of a patient.
 :::
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `glm(y ~ x, data = df, family = binomial)` | Fits a logistic regression |
+| `tidy(fit, exponentiate = TRUE, conf.int = TRUE)` | Shows the odds ratios with confidence intervals |
+| `predict(fit, type = "response")` | Gives the risk for each patient |
+| `roc()`, `auc()` | Show how well the model separates the patients. They are in the `pROC` package. |
 
-**Total core time: ~170 minutes** (plus extra time for Exercise 3, which is open-ended).
-
-| Section | Time | Type |
-|---|---|---|
-| The Key Idea: Why Not Just Use Linear Regression? | ~10 min | Concept |
-| Background: The Logistic Model | ~15 min | Concept |
-| Example 1: Clinical Data (PBC) | ~65 min | Walkthrough |
-| Example 2: Melanoma Data | ~15 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~15 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
-
-If you are working through this self-paced and have limited time, the
-Example 1 walkthrough (PBC data) is the core of this session -- it covers
-everything from fitting a model to checking discrimination (ROC curve)
-and calibration. Example 2 (melanoma) repeats the same steps on a smaller dataset
-and can be skimmed or done as homework. Exercise 3 is open-ended: budget
-extra time if you want to apply this to your own data.
+: {tbl-colwidths="[50,50]"}
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
+```r
+library(tidyverse)
+library(janitor)
+library(survival)
+library(broom)
+library(pROC)
+```
 
 ## When Do You Use This? {#sec-logistic-regression}
 
-::: {.callout-tip}
-Your outcome is binary (yes/no, alive/dead, event/no event) and you want to model how one or more predictors change the probability of that outcome. Logistic regression gives you odds ratios with confidence intervals and lets you adjust for confounders. For example: predicting whether a patient died from liver disease, or whether a tumour responded to treatment.
-:::
+Did the patient die? Did the infection come back? Did the treatment work? The answer is "yes" or "no", and you want to know what makes "yes" more likely.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+With a chi-square test you can compare two groups. But what if the reason is a number, such as age or bilirubin? And what if you want to adjust for other things? Then you
+use **logistic regression**.
 
-If learners have just finished [Multiple Regression](multiple-regression.qmd), remind them that `glm()` uses the same model-fitting syntax as `lm()` -- the difference is `family = binomial` and the fact that the coefficients live on the log-odds scale until you exponentiate them. Ask learners to predict: in earlier sessions, higher bilirubin was associated with *lower* albumin. Would you expect higher bilirubin to be associated with *higher* or *lower* odds of death in PBC patients, and why?
-:::
+Do you have a "yes or no" outcome in your own work? What could make it more likely?
 
-## Learning Objectives
+## Why Not a Straight Line?
 
-After completing this session you will be able to:
+Write "died" as 1 and "survived" as 0. Now you have numbers. So why not just use `lm()`?
 
-- Explain the logistic model and why ordinary linear regression is not appropriate for binary outcomes
-- Fit a logistic regression with `glm(..., family = binomial)` in R
-- Interpret odds ratios and convert them to probabilities
-- Assess model discrimination with ROC curves and the C-statistic
-- Check calibration: do the predicted risks match what actually happened?
-- Build a multivariable logistic model and adjust for confounders
+Let's try it with our liver patients and bilirubin. For the patient with the lowest bilirubin, the straight line gives a risk of -3%. For the one with the highest, it gives
+102%. Do you see the problem?
 
-## The Key Idea: Why Not Just Use Linear Regression?
+A risk must be between 0% and 100%. So we need a curve that never goes outside. It looks like a long S, flat at the bottom, steep in the middle and flat at the top.
 
-*Estimated time: ~10 minutes (concept)*
+### Risk and Odds
 
-Consider predicting whether a patient dies (0 or 1) from their bilirubin level. If you fit a straight line, nothing stops it from predicting a probability of −0.2 or 1.7, which makes no sense. Probabilities must stay between 0 and 1.
+To make this curve, logistic regression uses the **odds** and not the risk. Say that 1 of 5 patients dies.
 
-Logistic regression solves this by modelling the **log-odds** (logit) of the outcome instead of the probability directly. The log-odds can range freely from −∞ to +∞, and when you transform it back, the probability is always between 0 and 1.
+-   The **risk** is 1 out of 5, which is 20%.
+-   The **odds** are 1 to 4, which is 0.25. One dies for every four who survive.
 
-The trade-off: coefficients are now on the log-odds scale, which is hard to read directly. We exponentiate them to get **odds ratios (OR)**, and those are what you report in a paper.
+What are the odds when the risk is 50%? And when it is 80%?
 
-## Background: The Logistic Model
+| Risk | Odds |
+|---|---|
+| 10% | 0.11 |
+| 20% | 0.25 |
+| 50% | 1 |
+| 80% | 4 |
+| 90% | 9 |
 
-*Estimated time: ~15 minutes (concept)*
+: {tbl-colwidths="[50,50]"}
 
-A binary outcome $Y \in \{0, 1\}$ is modelled as:
+A risk stops at 100%, but the odds can be as large as you like. Logistic regression draws a straight line for the **logarithm of the odds**, and then it turns the line back into a
+risk. You don't have to do this yourself. You only have to know that the result comes as an **odds ratio**.
 
-$$\log\left(\frac{P(Y=1)}{1-P(Y=1)}\right) = \beta_0 + \beta_1 X_1 + \cdots + \beta_p X_p$$
+-   An odds ratio above 1 means that "yes" gets more likely.
+-   An odds ratio of 1 means that nothing changes.
+-   An odds ratio below 1 means that "yes" gets less likely.
 
-Exponentiating the coefficients gives **odds ratios**:
-
-$$OR = e^{\beta_j}$$
-
-An OR > 1 means the odds of the event increase with $X_j$; OR < 1 means they decrease.
-
-The **predicted probability** for a patient is:
-
-$$\hat{P} = \frac{1}{1 + e^{-(\hat{\beta}_0 + \hat{\beta}_1 X_1 + \cdots)}}$$
-
-**Key distinction:** The OR is *not* the relative risk (RR). For rare outcomes (< 10%), they are approximately equal. For common outcomes, the OR exaggerates the association. Always specify which measure you are reporting.
-
-
-## Example 1: Clinical Data (PBC)
-
-*Estimated time: ~65 minutes (walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example has seven natural stopping points: (1) fit `fit_log` and read the `summary()` output, (2) extract odds ratios with `tidy()`, (3) compute predicted probabilities, (4) fit the multivariable model `fit_multi`, (5) assess discrimination with the ROC curve and C-statistic, (6) check `glance()` output, and (7) check calibration. For a self-paced learner with limited time, stops 1, 2, and 5 give the core story (single-predictor model, odds ratio, discrimination); stops 3, 4, and 6 can be done as homework or skimmed. Stop 7 is essential for anyone who wants to use a model to predict risk for patients.
-:::
-
-### Predict Mortality from Bilirubin
+## Example 1: Bilirubin and Death
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -134,29 +117,15 @@ pbc <- survival::pbc %>%
   filter(!is.na(bili), !is.na(protime), !is.na(albumin), !is.na(stage))
 ```
 
-> **Think before you run:** Among the 410 PBC patients in this dataset, about 38% (156 patients) died during follow-up (`status == 2`, death from any cause). Do you expect higher bilirubin to be associated with higher mortality? What direction would you predict for the OR?
+We have 410 patients with all the values we need, and 156 of them died. Do you think the patients with a high bilirubin died more often?
 
-::: {.callout-warning}
-### A simplification to be aware of
-
-PBC patients were followed for very different lengths of time, from
-months to over 12 years. Some received a liver transplant (`status == 1`),
-which we count here as "did not die". Treating "died during follow-up"
-as a simple yes/no outcome ignores both facts. A patient who survived 1
-year and one who survived 12 years both count as "0". We use it here
-because it is a convenient binary outcome for learning logistic
-regression mechanics. For a real analysis of mortality in these data,
-**survival analysis** (Cox regression, [Survival
-Analysis](survival-and-time-to-event.qmd)) is the appropriate method,
-because it uses the time to each event and handles censoring.
-Logistic regression is the right tool when every patient is observed
-for the same fixed period (e.g., 30-day mortality) or when time is
-irrelevant to the outcome.
+::: callout-note
+We make one thing simpler than it is. Some patients were followed for a few months and others for more than 12 years. Here we only ask "did they die while we watched?" The 25 patients who got a new liver also count as "no". That is fine
+when you learn logistic regression. In a real study of these patients, you would use [Survival Analysis](survival-and-time-to-event.qmd).
 :::
 
-Always visualise first:
-
 ```{r pbc-plot}
+#| fig-alt: "Points for patients who died at the top and patients who survived at the bottom, against log bilirubin. An S-shaped curve goes up from the lower left to the upper right"
 pbc %>%
   ggplot(aes(x = log_bili, y = died)) +
   geom_jitter(height = 0.05, alpha = 0.3, size = 1.5) +
@@ -167,83 +136,37 @@ pbc %>%
   theme_bw()
 ```
 
+Each point is one patient. The ones at the top died, and the ones at the bottom survived. The curve is the risk. Follow it from left to right. Where is it steepest?
+
 ```{r glm-fit}
 fit_log <- glm(died ~ log_bili, data = pbc, family = binomial)
 summary(fit_log)
 ```
 
-::: {.callout-note}
-### Reading the `summary()` Output for Logistic Regression
-
-Logistic regression output looks similar to linear regression but the numbers mean different things.
-
-**`Coefficients:` table**
-```
-              Estimate Std. Error z value Pr(>|z|)
-(Intercept)  -1.22      0.15     -8.41    <2e-16 ***
-log_bili      1.14      0.13      8.74    <2e-16 ***
-```
-
-| Column | What it means |
-|---|---|
-| **Estimate** | The log-odds coefficient. Not directly interpretable: exponentiate to get an odds ratio. |
-| **Std. Error** | Uncertainty in the estimate. |
-| **z value** | Estimate / Std. Error (note: z, not t; logistic regression uses a normal approximation). |
-| **Pr(>\|z\|)** | p-value: same interpretation as in linear regression. |
-
-**`Null deviance: 544.73 on 409 degrees of freedom`**
-The deviance of a model with *no predictors* (intercept only). This is the baseline.
-
-**`Residual deviance: 442.71 on 408 degrees of freedom`**
-The deviance of *your* model. A large drop from null to residual deviance (here: about 102 units, for the cost of a single predictor) means `log_bili` explains a lot.
-
-**`AIC: 446.71`**
-Lower AIC = better fit (penalised for complexity). Use AIC to compare models, not to interpret a single model in isolation.
-
-::: {.callout-tip}
-### What Does This Actually Tell Us?
-
-The coefficient for `log_bili` is 1.14 on the log-odds scale. To interpret it:
-
-1. **Exponentiate** to get an odds ratio: $e^{1.14} \approx 3.13$
-2. **Translate:** Each one-unit increase in log(bilirubin) (roughly a 2.7-fold increase in bilirubin) multiplies the odds of death by about **3.1**.
-3. **Write it up:** *"Higher bilirubin is strongly associated with mortality in PBC patients. Each 2.7-fold increase in bilirubin is associated with about 3.1 times higher odds of death (OR = 3.13, 95% CI: 2.45--4.09, p < 0.001)."*
-
-Remember: odds ratios are **not** the same as relative risk. An OR of 3.13 does not mean the risk triples. For rare outcomes (< 10%), OR ≈ RR; for common outcomes (like death here, at 38%), OR exaggerates the association.
-:::
-:::
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the `glm-fit` chunk above and check your `summary(fit_log)` output
-against the table above: `(Intercept)` ≈ −1.22 and `log_bili` ≈ 1.14
-(both with `p < 2e-16`), residual deviance ≈ 442.71 on 408 df, and
-AIC ≈ 446.71. **Predict before you check:** since `log_bili` has a
-positive coefficient, do you expect the odds ratio (once you
-exponentiate it) to be greater than 1 or less than 1?
-:::
-
-### Extracting Odds Ratios
+The table looks like the one from `lm()`. But the estimates are on the log scale of the odds, and nobody can picture that. So we ask for the odds ratio.
 
 ```{r or-table}
 tidy(fit_log, conf.int = TRUE, exponentiate = TRUE) %>%
   select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The odds ratio for `log_bili` is 3.13 for one step on the log scale. As before, a doubling is easier to understand.
 
-Run the chunk above. You should get `log_bili` with `estimate` ≈ 3.13
-(95% CI: 2.45--4.09, `p.value` ≈ 2.41e-18) and `(Intercept)` ≈ 0.295
-(95% CI: 0.220--0.389). The intercept's "odds ratio" here is just the
-baseline odds of death when `log_bili = 0` (i.e. bilirubin = 1
-mg/dL) -- it is not usually reported on its own. **Check:** does the
-95% CI for `log_bili` include 1? What does that tell you about
-statistical significance?
-:::
+```{r or-doubling}
+#| message: false
+exp(coef(fit_log)["log_bili"] * log(2))
+exp(confint(fit_log)["log_bili", ] * log(2))
+```
 
-### Predicted Probabilities
+So when bilirubin is twice as high, the **odds** of death are 2.2 times as high.
+
+> The odds of death were 2.2 times as high for each doubling of bilirubin (OR 2.21, 95% CI 1.86 to 2.65, p < 0.001, 156 deaths in 410 patients).
+
+### Say It as a Risk
+
+Can you tell a patient "your risk is 2.2 times as high"? No, that is only the odds. When many patients die, as they do here, the odds ratio is much larger than the change in risk.
+
+It is better to show the risk itself. We ask the model about five patients.
 
 ```{r predicted-probs}
 new_d <- tibble(log_bili = log(c(1, 2, 5, 10, 20)))
@@ -251,21 +174,19 @@ new_d %>%
   mutate(pred_prob = predict(fit_log, newdata = new_d, type = "response"))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The first column is the logarithm of 1, 2, 5, 10 and 20 mg/dL. With a bilirubin of 1 mg/dL the risk is 23%. With 2 it is 40%. With 20 it is 90%.
 
-Run the chunk above. For bilirubin = 1, 2, 5, 10, and 20 mg/dL, the
-predicted probability of death is approximately 0.228, 0.395, 0.650,
-0.804, and 0.900. Notice how the probability rises steeply but then
-levels off as it approaches 1 -- this is the S-shaped logistic curve
-from the "Key Idea" section, not a straight line. **Check:** does the
-*difference* in predicted probability between bilirubin = 1 and
-bilirubin = 2 (about 0.17) equal the difference between bilirubin = 10
-and bilirubin = 20 (about 0.10)? Why not, if the odds ratio per
-log-unit is constant?
+Now compare two steps. From 1 to 2, the risk goes up by 17 percentage points. From 10 to 20 it only goes up by 10. Both are a doubling, and the odds ratio is the same. Why is the
+change in risk different?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+It is the shape of the curve. In the middle it is steep, and near the top it is flat. A patient with a risk of 80% can't go up by much more. So always give some risks and not only the
+odds ratio.
 :::
 
-### Multivariable Logistic Model
+## Example 2: Adjust for Other Variables
+
+You add variables in the same way as in multiple regression. Will the odds ratio for bilirubin get larger or smaller?
 
 ```{r multi-logistic}
 fit_multi <- glm(died ~ log_bili + log_proto + albumin + stage,
@@ -277,40 +198,43 @@ tidy(fit_multi, conf.int = TRUE, exponentiate = TRUE) %>%
   mutate(across(where(is.numeric), \(x) round(x, 3)))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It went from 3.13 to 2.53. For a doubling of bilirubin it is now 1.90 (95% CI 1.58 to 2.32). So some of the first number was shared with the other variables. We now compare patients with the
+same clotting time, albumin and stage.
 
-Run the chunk above. `log_bili` now has OR ≈ 2.53 (95% CI: 1.93--3.36,
-p < 0.001) -- still significant, though attenuated from 3.13 once we
-adjust for prothrombin time, albumin, and stage. `albumin` has
-OR ≈ 0.755 (95% CI: 0.399--1.42, p = 0.383, not significant), and only
-`stageStage 4` reaches significance versus Stage 1 (OR ≈ 6.52, 95% CI:
-1.42--50.2, p = 0.033).
+### An Odds Ratio of 1523?
 
-Look closely at `log_proto`: OR ≈ 1523 with a 95% CI of roughly
-67.6--43432. **This is a units problem, not an unstable estimate.**
-The OR is "per one-unit increase in log(protime)", i.e. per 2.7-fold
-increase in prothrombin time. But protime in this dataset ranges only
-from about 9 to 18 seconds, so a 2.7-fold change never happens. The
-underlying coefficient (log OR ≈ 7.3) is reasonably precise. The
-exponential function simply turns it into an absurd-looking number.
+Look at `log_proto`. The odds ratio is 1523! Is the clotting time the most dangerous thing in the world?
 
-Rescale to a clinically meaningful change instead. For a 10% longer
-prothrombin time, the OR is $1.1^{7.33} \approx 2.0$ (95% CI about 1.5
-to 2.8). That is a strong, well-estimated association. Prothrombin time
-is in fact a key component of the Mayo PBC risk score. You can get this
-directly with `log_proto10 = log(protime) / log(1.1)`, so that one unit
-= a 10% increase. (Genuine instability, as from separation, shows up as
-a huge standard error on the *log-odds* scale, not merely as a big
-OR.) Always check the *range* of a predictor before reporting an OR for
-"a one-unit increase."
-:::
+Think about what one step means here. It means that the clotting time is 2.7 times as long. In our patients it goes from 9 to 18 seconds, so not even the two most extreme patients are that far apart. The number is
+right, but the step is silly. Let's use a clotting time that is 10% longer.
 
-### Model Discrimination: ROC Curve and C-statistic
+```{r protime-ten}
+#| message: false
+exp(coef(fit_multi)["log_proto"] * log(1.1))
+exp(confint(fit_multi)["log_proto", ] * log(1.1))
+```
 
-The **C-statistic** (area under the ROC curve) measures how well the model separates cases from non-cases. C = 0.5 is random; C = 1.0 is perfect discrimination.
+Now the odds ratio is 2.0 (95% CI 1.5 to 2.8). That is still a strong effect, and people can understand it. So when you see a very large or a very small odds ratio, check the step first.
+
+Now look at the stages. For Stage 4 the odds ratio is 6.5, but the interval goes from 1.4 to 50. Why is it so wide? Only 20 patients are in Stage 1, the reference, and only 2 of them died. We know that
+the risk is higher in Stage 4, but not by how much.
+
+This is a good place for a break.
+
+## Example 3: Can You Trust the Risks?
+
+Now we change the question. We don't ask what bilirubin does. We ask if a doctor could use the model to tell a patient their risk. For that, the model must be good at two different things.
+
+1.  It must **rank** the patients. Those who die should get a higher risk than those who survive.
+2.  The **numbers** must be right. If it says 30%, about 30 of 100 such patients should die.
+
+### Can It Rank the Patients?
+
+Take one patient who died and one who survived. How often does the model give the higher risk to the one who died? This is called the **C-statistic**, or the area under the **ROC curve**. If the model only
+guesses, it is 0.5. If it is always right, it is 1.
 
 ```{r roc}
+#| fig-alt: "ROC curve that rises steeply on the left and stays well above the diagonal line. The area under the curve is 0.825"
 pred_prob <- predict(fit_multi, type = "response")
 roc_obj   <- roc(pbc$died, pred_prob, quiet = TRUE)
 
@@ -323,30 +247,11 @@ ggroc(roc_obj, legacy.axes = TRUE, colour = "steelblue", linewidth = 1) +
   theme_bw()
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It is 0.825. So in about 83 of 100 such pairs, the model is right.
 
-Run the chunk above. You should get a C-statistic of about 0.825,
-meaning the model assigns a higher predicted probability of death to
-the patient who died, versus the patient who survived, in about 83% of
-all possible (died, survived) pairs. **Check:** is 0.825 closer to the
-0.75 considered "moderate" or the 0.90+ considered "excellent"
-discrimination in the Comprehension Check question below? Remember
-that this C-statistic still says nothing about *calibration*. It is
-also *optimistic*: it was computed on the same patients used to fit the
-model. A real prediction model needs internal validation (bootstrap or
-cross-validation; see @sec-validation)
-or, better, testing on new patients.
-:::
+### Where Do You Draw the Line?
 
-### Diagnostic Accuracy: Sensitivity, Specificity, and Predictive Values
-
-The ROC curve summarises the model across *all* thresholds. In practice you
-often have to pick **one** threshold and turn each predicted probability into a
-yes/no call -- "flag this patient as high-risk" or not. Once you do, the model
-behaves like a **diagnostic test**, and the same 2x2 table clinicians use to
-judge any test applies. Here we classify a patient as predicted-to-die when the
-model's predicted probability is at least 0.5.
+Sometimes you must decide. Does this patient need extra care or not? Let's say yes when the risk is 50% or more.
 
 ```{r diagnostic-accuracy}
 # Turn predicted probabilities into a yes/no classification at a 0.5 cutoff
@@ -370,67 +275,31 @@ round(c(
 ), 3)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Look at the small table. Of the 156 patients who died, how many did the model find? It found 92 and missed 64. These are the names you will meet.
 
-Run the chunk above. At the 0.5 cutoff the model flags 126 patients as
-high-risk (92 of whom died) and clears 284 (220 of whom survived). That gives:
+| Name | The question it answers | Here |
+|---|---|---|
+| **Sensitivity** | Of those who died, how many did we find? | 59% |
+| **Specificity** | Of those who survived, how many did we leave alone? | 87% |
+| **PPV**, positive predictive value | Of those we warned, how many died? | 73% |
+| **NPV**, negative predictive value | Of those we didn't warn, how many survived? | 78% |
 
-- **Sensitivity 0.59** -- of the 156 patients who died, the model flagged 59%.
-  Four in ten deaths are *missed* at this cutoff.
-- **Specificity 0.87** -- of the 254 survivors, 87% were correctly cleared.
-- **PPV 0.73** -- of those flagged high-risk, 73% actually died.
-- **NPV 0.78** -- of those cleared, 78% actually survived.
-- **LR+ 4.4** -- a positive call multiplies the *odds* of death by about
-  4.4 (from pre-test odds 0.61, i.e. 38%, to post-test odds 2.7, i.e. 73%,
-  which is the PPV); **LR- 0.47** -- a negative call roughly halves the
-  odds of death.
+: {tbl-colwidths="[30,50,20]"}
 
-Two lessons clinicians never forget. First, **sensitivity and specificity trade
-off against the threshold**: lower the 0.5 cutoff and you catch more deaths
-(higher sensitivity) at the cost of more false alarms (lower specificity) -- the
-ROC curve above is simply every such trade-off plotted at once. Second,
-**PPV and NPV depend on prevalence**. Here 38% of patients died, which is part
-of why the PPV is so high; apply the same model where only 5% die and the PPV
-falls sharply even though sensitivity and specificity are unchanged. That is why
-a test that looks excellent in a sick cohort can flood a healthy population with
-false positives.
-:::
+We miss 4 of 10 deaths. What if we draw the line at 20% and not at 50%? Then we find 89% of the deaths. But the specificity falls to 52%, so we also warn about half of those who survive. You can't have both. Which is
+worse in your field, to miss a patient or to warn one too many?
 
-### Goodness of Fit
+One more question. Would the PPV be the same in a group where only 5% die? No, it would fall from 73% to about 19%. The test is the same, but now nearly everybody is healthy, so most of the warnings are false. This is why a test
+that works in a hospital can fail when you use it on everybody.
 
-```{r hosmer}
-glance(fit_multi)
-```
+### Are the Numbers Right? {#sec-calibration}
 
-::: {.callout-tip}
-### Run It Yourself
+The ROC curve only looks at the order of the patients. It doesn't check the numbers. For that we need **calibration**.
 
-Run the chunk above. You should see `null.deviance` ≈ 545 (409 df),
-`deviance` ≈ 402 (403 df), `AIC` ≈ 416, and `nobs` = 410. Compare this
-AIC to the single-predictor `fit_log` model's AIC of 446.71: the
-multivariable model is about 31 AIC points lower, indicating a
-meaningfully better fit despite adding three more predictors --
-consistent with the higher C-statistic (0.825 vs the discrimination
-you would get from `log_bili` alone).
-:::
-
-A large drop from null to residual deviance means the predictors explain a substantial part of the variation in the outcome. That is *not* the same as good fit. A model can explain a lot and still be badly calibrated, or miss a non-linear effect. To check fit, look at a calibration plot (next section) and check that continuous predictors enter the model with the right functional form. Use AIC to compare candidate models fitted to the same data.
-
-
-### Calibration: Are the Predicted Risks Right? {#sec-calibration}
-
-The C-statistic asks: does the model give *higher* risks to the patients
-who die? Calibration asks a different question: are the risks themselves
-*correct*? If the model says "30% risk" for a group of patients, did
-about 30% of them die? When a doctor tells a patient their risk,
-calibration is what makes that number true.
-
-A **calibration plot** checks this. Sort the patients by predicted risk,
-divide them into 10 equal groups, and compare the average predicted risk
-in each group with the proportion who actually died.
+We sort the patients by their risk and make ten groups of 41. In each group we compare the mean risk from the model with the share who really died.
 
 ```{r calibration-plot}
+#| fig-alt: "Ten points close to the diagonal line, with wide error bars. The predicted risk and the share who died agree"
 calibration_table <- function(risk, died) {
   tibble(risk = risk, died = died) %>%
     mutate(group = ntile(risk, 10)) %>%
@@ -458,27 +327,15 @@ ggplot(cal, aes(x = predicted, y = observed)) +
   theme_bw()
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+If the model is right, the points are on the dashed line. Are they? Yes, all of them are close to it. In the lowest group the model says 6%, and 7% died. In the highest it says 91%, and 93% died.
 
-Run the chunk above. You should see 10 groups of 41 patients. In the
-lowest-risk group the model predicts 6% on average and 7% died. In the
-highest-risk group it predicts 91% and 93% died. All points lie close to
-the dashed line, and every CI crosses it. Points *below* the line would
-mean the model predicts too much risk; points *above* it, too little.
+### Good Order, Wrong Numbers
 
-Notice how wide the CIs are: with 41 patients per group, each observed
-proportion is uncertain.
-:::
-
-### Good Ranking, Wrong Risks
-
-Can a model have a good C-statistic and still be wrong? Yes, easily. Here
-we take our model and make it overconfident on purpose, by doubling every
-prediction on the log-odds scale. High risks become higher and low risks
-become lower, but the *order* of the patients does not change.
+Can a model rank the patients well and still give the wrong numbers? Let's make one. We take our own model and make it too sure of itself. High risks get higher and low risks get lower, but the order stays the same. What
+happens to the C-statistic?
 
 ```{r miscalibration}
+#| fig-alt: "Two calibration plots. For our model the points are on the diagonal line. For the overconfident version the low risks are too low and the high risks are too high"
 pred_over <- plogis(2 * qlogis(pred_prob))   # same order, too extreme
 
 tibble(
@@ -504,313 +361,166 @@ bind_rows(
   theme_bw()
 ```
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. Both versions have a C-statistic of 0.825, but the
-overconfident one is badly calibrated. For example, in its fourth group
-it predicts a 6% risk, while 24% of those patients died. A doctor using
-that model would falsely reassure them. The ROC curve would never show
+The C-statistic is 0.825 for both! But look at the plot on the right. In the fourth group this model says 6%, and 24% really died. A doctor would tell these patients that they are safe. The ROC curve would never show you
 the problem.
 
-The **calibration slope** puts one number on this. The ideal is 1. The
-overconfident version has a slope of 0.5: its predictions are twice as
-extreme as they should be, on the log-odds scale.
+The **calibration slope** puts a number on it. It should be 1. For the model that is too sure of itself, it is 0.5.
+
+::: callout-note
+Our own model has a slope of exactly 1. Is it perfect? No. A logistic model always gets a slope of 1 on the patients it was made from. It has already seen the answers. The real test is new patients. You will learn how to do it in
+@sec-validation.
 :::
 
-::: {.callout-important}
-### Good calibration in your own data proves little
-
-Look at the slope for our model: it is exactly 1. That is not an
-achievement. A logistic model *always* has a calibration slope of 1 in
-the data used to fit it. A calibration plot in the same data can still
-reveal a wrong functional form, but it cannot show overfitting. For that
-you need new patients, or a bootstrap correction. In @sec-validation we
-validate this same model and get a corrected slope of about 0.92.
+::: {.callout-warning title="Common Mistakes"}
+-   **Reading an odds ratio as a risk.** An odds ratio of 2.2 doesn't mean "2.2 times as likely to die". The two are only close when the outcome is rare.
+-   **Reporting an odds ratio for a silly step.** Choose a step that can happen, such as 10 years, a doubling or 10% more.
+-   **Using too many variables.** Count the patients with the **rarer** outcome, and not all the patients. With 30 deaths, a model with 8 variables is far too large. Many people use at least 10 to 20 deaths for each variable.
+-   **Looking only at the C-statistic.** The order can be right when the numbers are wrong. Make a calibration plot too.
+-   **Ignoring huge numbers in the output.** If a standard error is 1000, one variable probably separates the two groups completely. An example is a stage where nobody died. The function `logistf()` from the `logistf` package can help
+    you.
 :::
 
+## Exercises
 
-## Example 2: Melanoma Data
+### Exercise 1: Albumin and Death
 
-*Estimated time: ~15 minutes (walkthrough)*
+Albumin is lower when the liver is ill. Use the `pbc` data from Example 1.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+1.  Do you expect an odds ratio above or below 1 for albumin? Fit the model and check.
+2.  What is the risk for a patient with an albumin of 2.5? And with 3.5 and 4.5?
+3.  Write one sentence for a paper, and one for a patient.
 
-This example repeats the same steps as Example 1 on a smaller dataset
-with a different multivariable model -- use it to check whether
-learners can apply the workflow independently. Before running the
-chunk below, ask: which of `log_thick`, `ulceration`, and `sex` do you
-expect to be the strongest predictor of melanoma death, and in which
-direction?
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+```{r ex1-albumin}
+fit_alb <- glm(died ~ albumin, data = pbc, family = binomial)
+
+tidy(fit_alb, conf.int = TRUE, exponentiate = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+
+new_alb <- tibble(albumin = c(2.5, 3.5, 4.5))
+new_alb %>%
+  mutate(risk = predict(fit_alb, newdata = new_alb, type = "response"))
+```
+
+**1.** Below 1, because more albumin is a good sign. It is 0.26 for each extra g/dL.
+
+**2.** The risk is 70%, 37% and 13%.
+
+**3.** For a paper, "The odds of death were lower in patients with higher albumin (OR 0.26 for each g/dL, 95% CI 0.15 to 0.43, p < 0.001, 156 deaths in 410 patients)."
+
+For a patient, "Of 100 people with your albumin of 3.5, about 37 died during the study."
+
+Which of the two is easier to understand?
 :::
 
-We predict melanoma mortality from tumour thickness and ulceration.
+### Exercise 2: Which Melanoma Patients Are at Risk?
 
-```{r mel-setup}
+The `melanoma` data have 205 patients with skin cancer, and 57 of them died from it. Run this first.
+
+```{r mel-data}
 mel <- boot::melanoma %>%
   as_tibble() %>%
   mutate(
     died       = as.integer(status == 1),
     ulceration = factor(ulcer, levels = c(0, 1), labels = c("No", "Yes")),
     sex        = factor(sex, levels = c(0, 1), labels = c("Female", "Male")),
-    log_thick  = log(thickness)
+    log2_thick = log2(thickness)
   )
-
-fit_mel <- glm(died ~ log_thick + ulceration + sex,
-               data = mel, family = binomial)
-
-tidy(fit_mel, conf.int = TRUE, exponentiate = TRUE) %>%
-  select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+We used `log2()` this time. Then one step is a doubling of the thickness, so you can read the odds ratio directly.
 
-Run the chunk above. You should get `log_thick` with OR ≈ 1.84 (95% CI:
-1.21--2.89, p ≈ 0.006) and `ulcerationYes` with OR ≈ 2.85 (95% CI:
-1.34--6.21, p ≈ 0.007) -- both significant, with ulceration nearly
-tripling the odds of death on top of tumour thickness. (As with PBC,
-this ignores the varying follow-up time, and here `died` counts only
-melanoma deaths, with deaths from other causes coded as 0. A survival
-analysis would handle both properly.) `sexMale` has
-OR ≈ 1.43 (95% CI: 0.713--2.84, p ≈ 0.31), not statistically
-significant once thickness and ulceration are accounted for.
-**Check:** does the direction of the `log_thick` and `ulceration`
-effects match what you predicted in the Teacher Note above?
-:::
+1.  Fit a model with `log2_thick` alone.
+2.  Add `ulceration`, which tells you if the tumour has an open wound. What happens to the odds ratio for the thickness?
+3.  Add `sex` too. Is the model better now? Compare the three with `AIC()`.
 
-```{r mel-plot}
-mel %>%
-  ggplot(aes(x = log_thick, y = died, colour = ulceration)) +
-  geom_jitter(height = 0.05, alpha = 0.4, size = 1.5) +
-  geom_smooth(method = "glm", method.args = list(family = "binomial"), se = TRUE) +
-  scale_colour_manual(values = c("steelblue", "tomato")) +
-  labs(title = "Melanoma mortality by tumour thickness and ulceration",
-       x = "log(Thickness)", y = "Died from melanoma (0/1)") +
-  theme_bw()
-```
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**PBC dataset:** `survival::pbc`: binary mortality outcome with multiple continuous and categorical predictors.
-
-**boot::melanoma:** Binary mortality with tumour characteristics; good for a smaller example.
-
-**MASS::birthwt:** Low birth weight (binary) with maternal predictors, commonly used in logistic regression teaching.
-
-**medicaldata package:** Multiple clean clinical trial datasets with binary outcomes.
-:::
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-warning}
-**Separation (complete or quasi-complete).**
-If a predictor perfectly separates the outcome, the algorithm fails to converge and produces extreme coefficients with huge SEs. Check with a contingency table or histogram. Use Firth's penalised logistic regression (`logistf` package) as a remedy.
-
-**Interpreting ORs as relative risks for common outcomes.**
-When the outcome prevalence is > 15--20%, OR > RR substantially. If you report ORs, state them clearly and note that they do not equal relative risks.
-
-**Events per variable (EPV) rule of thumb.**
-Logistic models require approximately 10--20 events per predictor variable for stable estimates. Our `fit_multi` model above has 156 deaths and 6 predictors (`log_bili`, `log_proto`, `albumin`, and three stage dummies), giving EPV ≈ 26 -- comfortably above the rule of thumb. If you had a dataset with, say, 50 events and 6 predictors, EPV ≈ 8 would be borderline, and you would want to reduce predictors or use penalised methods. (Note that the huge `log_proto` OR we saw earlier was not an EPV problem either -- it was a units problem: a "one-unit" change in log(protime) is far outside the observed range.)
-
-**Not checking calibration.**
-A high C-statistic does not guarantee good calibration (that predicted probabilities match observed proportions). Always make a calibration plot (see @sec-calibration) for a clinical prediction model, and check it with a bootstrap or in new patients. (`val.prob()` in the `rms` package gives a more detailed version of the plot.)
-:::
-
-::: {.callout-warning}
-### Common Misinterpretations
-
-**"OR = 3.13 means the risk is 3.13 times higher."**
-An odds ratio of 3.13 means the *odds* increased about 3-fold, not the risk. When the outcome is common (> 15% -- and death occurs in 38% of this PBC sample), the OR substantially overestimates the relative risk. If you want relative risk, use a Poisson model with robust standard errors or a log-binomial model.
-
-**"C-statistic = 0.80 means my model is good."**
-The C-statistic measures discrimination: can the model rank a case above a non-case? It says nothing about calibration: are predicted probabilities accurate? A model can discriminate well but be badly miscalibrated. Always check both.
-
-**"My predictor has OR = 1.02, so it has no effect."**
-On the odds ratio scale, even small ORs can be meaningful for very common exposures. Conversely, a large OR for a rare predictor may have little population impact. Report the OR alongside the absolute risk change at clinically relevant predictor values.
-
-**"I adjusted for many variables so my result is unconfounded."**
-Adjusting for more variables does not automatically remove confounding. You can only adjust for confounders you *measured*. Unmeasured confounders remain a threat in all observational studies.
-
-**"Quasi-complete separation means my predictor is too good."**
-Separation causes coefficient inflation and numerical instability. It usually means you have too few events. Use Firth's penalised logistic regression (`logistf::logistf()`).
-:::
-
-::: {.callout-note collapse="true"}
-### Teacher Note: True or False?
-
-Pose these statements to learners (true/false, with justification):
-
-1. "An OR of 3.13 means patients with higher bilirubin are 3.13 times more likely to die." (**False** -- this confuses odds with probability/risk.)
-2. "A C-statistic of 0.825 means the model's predicted probabilities are well calibrated." (**False** -- C-statistic measures discrimination, not calibration.)
-3. "Because `log_proto` had OR ≈ 1523 in `fit_multi`, prothrombin time is the most important predictor of death." (**False** -- the size of an OR depends on the units of the predictor. Per 10% increase in protime the OR is about 2.0. That is a strong effect, but you cannot rank predictors measured in different units by their raw ORs.)
-4. "Adding `stage` to the model means we have fully adjusted for disease severity." (**False** -- we have adjusted for *measured* severity as captured by histologic stage; unmeasured aspects of severity could still confound.)
-:::
-
-## Exercises
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before learners run Exercise 1, ask them to predict: of `log_bili`,
-`albumin`, `log_proto`, and `stage`, which single predictor do they
-expect to have the strongest association with death (largest OR away
-from 1, smallest p-value)? After they run it, discuss why `log_proto`'s
-huge OR is misleading (the same units issue as in `fit_multi` above),
-and why neither the raw OR nor the p-value is a good way to rank
-predictors measured on different scales.
-:::
-
-### Exercise 1 (Guided): Univariable Predictors of Mortality
-
-*Estimated time: ~15 minutes (practice)*
-
-Using `pbc`:
-
-1. Fit separate logistic regressions for each of: `log_bili`, `albumin`, `log_proto`, `stage`.
-2. Report OR (95% CI) and p-value for each.
-3. Which single predictor has the largest OR?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
-```{r}
-predictors <- c("log_bili", "albumin", "log_proto")
-
-results <- map_dfr(predictors, function(pred) {
-  f <- as.formula(paste("died ~", pred))
-  m <- glm(f, data = pbc, family = binomial)
-  tidy(m, conf.int = TRUE, exponentiate = TRUE) %>%
-    filter(term != "(Intercept)") %>%
-    mutate(predictor = pred)
-})
-
-results %>%
-  select(predictor, estimate, conf.low, conf.high, p.value) %>%
-  arrange(p.value)
-
-fit_s <- glm(died ~ stage, data = pbc, family = binomial)
-tidy(fit_s, conf.int = TRUE, exponentiate = TRUE)
-```
-
-Sorted by p-value, the univariable results are: `log_bili`
-(OR ≈ 3.13, 95% CI: 2.45--4.09, p ≈ 2.4e-18), `log_proto`
-(OR ≈ 43331, 95% CI: 2392--986265, p ≈ 3.4e-12), and `albumin`
-(OR ≈ 0.258 per g/dL, 95% CI: 0.151--0.430, p ≈ 3.6e-7 -- higher
-albumin is associated with lower odds of death). `log_proto`'s
-astronomically large OR is the same units issue flagged earlier: per
-10% increase in prothrombin time it corresponds to an OR of about 2.8.
-That is a strong association, but not a "uniquely powerful" one. ORs
-for predictors in different units cannot be compared directly.
-Rescale them to comparable, clinically meaningful changes (e.g., per
-SD, or per realistic clinical increment) before comparing.
-
-For `fit_s` (`died ~ stage`), only `stageStage 4` is significant versus
-Stage 1 (OR ≈ 12.4, 95% CI: 3.42--80.2, p ≈ 0.001); `stageStage 2`
-(OR ≈ 3.00, p ≈ 0.16) and `stageStage 3` (OR ≈ 4.04, p ≈ 0.07) are not.
-This mirrors what we saw for `stage` inside `fit_multi`.
-:::
-
-### Exercise 2 (Semi-guided): Multivariable Melanoma Model
-
-*Estimated time: ~15 minutes (practice)*
-
-Using `boot::melanoma`:
-
-1. Fit a univariable model: `died ~ log_thick`.
-2. Add `ulceration`. How does the OR for thickness change?
-3. Add `sex`. Is it a significant predictor?
-4. Compare all three models by AIC.
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
-```{r}
-m1 <- glm(died ~ log_thick,               data = mel, family = binomial)
-m2 <- glm(died ~ log_thick + ulceration,  data = mel, family = binomial)
-m3 <- glm(died ~ log_thick + ulceration + sex, data = mel, family = binomial)
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-melanoma}
+mel_1 <- glm(died ~ log2_thick, data = mel, family = binomial)
+mel_2 <- glm(died ~ log2_thick + ulceration, data = mel, family = binomial)
+mel_3 <- glm(died ~ log2_thick + ulceration + sex, data = mel, family = binomial)
 
 bind_rows(
-  tidy(m1, exponentiate = TRUE) %>% mutate(model = "1: thickness"),
-  tidy(m2, exponentiate = TRUE) %>% mutate(model = "2: + ulceration"),
-  tidy(m3, exponentiate = TRUE) %>% mutate(model = "3: + sex")
+  tidy(mel_1, conf.int = TRUE, exponentiate = TRUE) %>% mutate(model = "1"),
+  tidy(mel_2, conf.int = TRUE, exponentiate = TRUE) %>% mutate(model = "2"),
+  tidy(mel_3, conf.int = TRUE, exponentiate = TRUE) %>% mutate(model = "3")
 ) %>%
-  filter(term == "log_thick") %>%
-  select(model, estimate, p.value)
+  filter(term != "(Intercept)") %>%
+  select(model, term, estimate, conf.low, conf.high)
 
-AIC(m1, m2, m3)
+AIC(mel_1, mel_2, mel_3)
 ```
 
-The OR for `log_thick` shrinks each time a new predictor is added:
-about 2.53 (model 1, p ≈ 3.4e-6) → about 1.91 (model 2, after adding
-`ulceration`, p ≈ 0.003) → about 1.84 (model 3, after adding `sex`,
-p ≈ 0.006). Thickness remains a significant predictor throughout, but
-part of its univariable association is shared with ulceration --
-thicker tumours are more likely to be ulcerated. Comparing AIC: model 1
-≈ 219.3, model 2 ≈ 213.4, model 3 ≈ 214.3. Adding `ulceration` improves
-the model (AIC drops by about 6), but adding `sex` on top makes AIC
-slightly *worse* (it rises by about 1), consistent with `sexMale` not
-being a significant predictor in `fit_mel` above (p ≈ 0.31). Model 2 is
-the best fit by AIC.
+**1.** For a tumour that is twice as thick, the odds of death are 1.90 times as high (95% CI 1.47 to 2.53).
+
+**2.** It falls to 1.56 (95% CI 1.17 to 2.13). Thick tumours more often have an open wound, so the two variables share a part of the story. The odds ratio for ulceration is 2.93 (95% CI 1.39 to 6.35).
+
+**3.** No. The AIC is 219.3, 213.4 and 214.3. Model 2 has the lowest, so sex doesn't add much here.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes (practice)*
+Choose a "yes or no" outcome from your own work. Fit a model with one variable, and then adjust for the most important confounder. Write the odds ratio with its interval, and also the risk for two typical patients.
 
-Using your own data, identify a binary outcome and at least two predictors. Fit a multivariable logistic regression. Report: ORs with 95% CIs, C-statistic, and a calibration check. Write a one-paragraph Methods section and a one-paragraph Results section as you would for a clinical paper.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   Logistic regression is for "yes" and "no".
+-   The result is an odds ratio. Above 1 means more likely, below 1 means less likely.
+-   An odds ratio isn't a risk. Use `predict()` to give the risk too.
+-   Choose a step that makes sense before you report an odds ratio.
+-   A model that predicts must rank the patients well **and** give the right numbers.
 
-*Estimated time: ~10 minutes (self-test)*
+**Check your understanding**
 
-1. You fit logistic regression and get a coefficient of 0.8 for log_bili. What is the odds ratio, and what does it mean?
-2. Your outcome occurs in 40% of the study sample. A colleague reports OR = 2.5 as "roughly a doubling of risk." Is this correct?
-3. You have 30 events and want to include 8 predictors. What is the concern?
-4. C-statistic = 0.75. Is this a good model? What additional checks should you do?
-5. Your model fails to converge. The output shows a coefficient of 25 with SE = 1000 for one predictor. What is likely happening?
+3 of 4 patients get better. What are the odds of getting better? `r fitb(3)`
 
-::: {.callout-note collapse="true"}
-### Answers
+An odds ratio is 0.5 for a new drug, and the outcome is an infection. What does it tell you?
+`r mcq(c("The infection is more likely with the drug", answer = "The odds of an infection are half as high with the drug", "Half of the patients get an infection"))`
 
-1. OR = exp(0.8) = 2.23. Each one-unit increase in log(bilirubin) is associated with 2.23 times higher odds of the event (e.g., death), holding other predictors constant.
-2. No. When the outcome is common (40%), OR ≠ RR. OR = 2.5 for a 40% baseline corresponds to a RR considerably less than 2.5. The colleague is conflating the odds ratio with the risk ratio. Use the formula $RR = OR / (1 - P_0 + P_0 \times OR)$ to convert.
-3. With EPV = 30/8 = 3.75, the model is severely underpowered. Coefficients will be unstable and confidence intervals very wide. Reduce the number of predictors to at most 2--3, or use Firth's penalised logistic regression.
-4. C = 0.75 indicates moderate discrimination. However, a high C-statistic does not guarantee good calibration. Also produce a calibration plot (observed vs predicted proportions across deciles of risk) to confirm the model gives accurate probabilities.
-5. This is (quasi-)complete separation: the predictor almost perfectly predicts the outcome, so the algorithm tries to push the coefficient to ±∞ and fails. Check by tabulating the predictor against the outcome. Remedy: use Firth's penalised logistic regression (`logistf::logistf()`).
+True or false? 40% of the patients have the outcome and the odds ratio is 2.5. So the risk is 2.5 times as high. `r torf(FALSE)`
+
+You have 1,000 patients, and 20 of them had a stroke. About how many variables can you put in the model?
+`r mcq(c(answer = "1 or 2", "About 10", "About 50"))`
+
+A model has a C-statistic of 0.90. What do you know?
+`r mcq(c("The risks it gives are right", answer = "It is good at ranking the patients", "It is right for 90% of the patients"))`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  Three get better for each one who doesn't, so the odds are 3 to 1.
+2.  Below 1 means less likely. It is the odds that are half as high, and not exactly the risk.
+3.  The outcome is common, so the odds ratio is much larger than the change in risk. If the risk is 40% without the exposure, it is about 1.6 times as high with it.
+4.  Count the 20 strokes and not the 1,000 patients. With 10 to 20 events for each variable, you have room for one or two.
+5.  The C-statistic is only about the order. Check the numbers with a calibration plot.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "Logistic regression was used to examine the association between [predictor] and [binary outcome]. Results are expressed as odds ratios (OR) with 95% confidence intervals. [Confounders] were included as covariates."
+### Reporting a Logistic Regression
 
-**In results:** "Patients with [predictor level] had X-fold higher odds of [outcome] compared with [reference] (OR = X, 95% CI [L, U], p = Y)."
+**In the methods section**
 
-**Always include:**
+> "We used logistic regression to study [outcome] and [variable], adjusted for [variables]. Results are odds ratios with 95% confidence intervals."
 
-- Odds ratio (OR): not the log-odds coefficient
-- 95% CI for the OR
-- Reference category (e.g., "compared with Stage 1")
-- Number of events and total sample size (e.g., "87 deaths among 312 patients")
+**In the results section**
 
-**AUC/ROC:** If you report a ROC curve, include AUC with 95% CI. Do not report only p-values without ORs and CIs.
+> "[N events] of [N] patients had [outcome]. The odds were X.X times as high for each [step] of [variable] (adjusted OR X.XX, 95% CI L to U, p = 0.XXX). The predicted risk was XX% for [value 1] and XX% for [value 2]."
 
-**If the model is used to predict risk:** report discrimination *and* calibration, both corrected for optimism, and show a calibration plot. The TRIPOD+AI guideline lists what a prediction model paper should contain.
+**Before you send it, check that you have**
+
+-   the number of events, and not only the number of patients
+-   the step for each number, and the reference for each group
+-   some risks, so that the reader can picture the effect
+-   the C-statistic **and** a calibration plot, if the model is made for predictions. The TRIPOD guideline has a list of what you need.
 :::
 
 ## Further Reading
 
-- @Hosmer-2013: *Applied Logistic Regression*, the standard reference
-- @Bland-2015: Logistic regression in *An Introduction to Medical Statistics*
-- @VanCalster-2019: *Calibration: the Achilles heel of predictive analytics* (free online)
-- @Harrell-2015: *Regression Modeling Strategies*, on validation and calibration
-- `?glm` in R: full documentation for generalised linear models
-- `pROC` package vignette for ROC analysis
-- `logistf` package for Firth's penalised logistic regression
+-   @Hosmer-2013. The book that most people use for logistic regression.
+-   @VanCalster-2019. A short and free article about why calibration matters so much.
+-   @Bland-2015. A friendly start, with examples from medicine.
+
+**What's next.** You can build a model now. But which variables should be in it, and will it work for new patients? That is the subject of [Model Building and
+Diagnostics](model-building-and-diagnostics.qmd).

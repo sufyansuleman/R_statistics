@@ -15,128 +15,80 @@ if (!requireNamespace("glmnet", quietly = TRUE)) {
 } else {
   library(glmnet)
 }
+library(palmerpenguins)
+library(webexercises)
 ```
 
-::: {.callout-important}
-## Before You Start
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-This session covers model selection and diagnostics for regression models. Complete the [Linear Regression](linear-regression.qmd), [Multiple Regression](multiple-regression.qmd), and [Logistic Regression](logistic-regression.qmd) sessions before starting here.
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 2.
+
+**By the end of this session you'll be able to**
+
+-   Check if a model fits your data.
+-   Find the patients who pull on the result, and decide what to do with them.
+-   Choose the variables for a model in an honest way.
+-   Explain why a model looks better than it is.
+-   Test how well a model would work for new patients.
+
+**Before you start.** Complete [Multiple Regression](multiple-regression.qmd) and [Logistic Regression](logistic-regression.qmd). We
+use the models from there.
+
+**Self-paced tip.** The code in Example 3 is longer than usual. You don't have to write it yourself. Run it, and use your time on what the numbers mean.
 :::
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `augment()` | Adds the residuals and Cook's distance to your data |
+| `ncvTest()` | Tests if the spread of the residuals is the same everywhere |
+| `Confint(fit, vcov. = hccm)` | Gives confidence intervals that allow for an uneven spread |
+| `AIC()` | Compares models for the same patients |
+| `cv.glmnet()` | Fits a lasso, which can throw out useless variables |
 
-**Total core time: ~200 minutes** (plus extra time for Exercise 3, which is open-ended).
-
-| Section | Time | Type |
-|---|---|---|
-| The Key Idea: Fit a Model, Then Check It | ~10 min | Concept |
-| Background: A Model-Building Framework | ~15 min | Concept |
-| Example 1: Linear Regression Diagnostics (PBC) | ~40 min | Walkthrough |
-| Example 2: Logistic Regression Diagnostics (PBC Mortality) | ~25 min | Walkthrough |
-| Example 3: Penalised Regression (Lasso) | ~15 min | Walkthrough |
-| Example 4: Validation | ~30 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~15 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
-
-If you are working through this self-paced and have limited time,
-Example 1 (linear regression diagnostics) is the core of this session
--- it introduces residual plots, Cook's distance, VIF, and the
-Breusch-Pagan test, all of which reappear in Example 2. Example 3
-(lasso) can be skimmed or done as homework if the `glmnet` package is
-not available. Example 4 (validation) is essential if you want to use a
-model for *prediction*. Exercise 3 is open-ended: budget extra time if you want
-to apply this to your own data.
+: {tbl-colwidths="[45,55]"}
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
+```r
+library(tidyverse)
+library(janitor)
+library(survival)
+library(broom)
+library(car)
+library(glmnet)
+library(palmerpenguins)
+```
+
+The code in Example 3 also needs the `pROC` package from the last session.
 
 ## When Do You Use This? {#sec-model-building}
 
-::: {.callout-tip}
-You have fitted a regression model, but before trusting its conclusions you need to verify that the model is appropriate: are the assumptions met? Are there influential outliers? Is the model overfitted? Model building and diagnostics are the quality-control steps between fitting a model and reporting it.
-:::
+Your model is finished and the p-value is small. Can you write the paper now?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Not yet. R gives you an answer for every model, also for a bad one, and it doesn't warn you. So before you show your result to anyone, ask three questions.
 
-This session reuses the PBC dataset and the `fit_full`-style model from
-[Multiple Regression](multiple-regression.qmd) and the `fit_log`/`fit_multi`
-models from [Logistic Regression](logistic-regression.qmd). If learners
-remember those coefficients, ask them to predict: do they expect the
-residuals from `albumin ~ log_bili + log_proto + stage` to look
-"clean" (a flat band around zero) given that earlier sessions found
-R² ≈ 0.18--0.19 for similar models -- i.e. most of the variance in
-albumin is *not* explained by these predictors?
-:::
+1.  Does the model fit my data?
+2.  Did I choose the variables in an honest way?
+3.  Would it work for new patients?
 
-## Learning Objectives
+Think of the last model you made, or one you read about. Which of the three questions do you have an answer to?
 
-After completing this session you will be able to:
+## The Idea of an Honest Test
 
-- Apply a systematic model-building strategy for linear and logistic regression
-- Diagnose assumption violations using ggplot-based residual plots and leverage diagnostics
-- Detect influential observations with Cook's distance
-- Evaluate model performance: R², AIC, and cross-validation RMSE
-- Validate a prediction model with the bootstrap and report corrected performance
-- Apply penalised regression (lasso) when variable selection is needed
+Say that you give your students the exam questions the day before the exam. They all get top marks. Have they learned the subject?
 
-## The Key Idea: Fit a Model, Then Check It
+You don't know. You only know that they remember these questions. To find out, you must ask them **new** questions.
 
-*Estimated time: ~10 minutes (concept)*
+A model is just like that. You build it from your patients, and then you look at how well it fits the same patients. Of course it looks good. It has already seen the answers. Keep this
+picture in mind, because the whole session is about it.
 
-A common mistake is to fit a model, look at the p-values, and write up the results, without ever checking whether the model is appropriate. If the assumptions are violated, the p-values and confidence intervals are wrong, regardless of how elegant the model looks.
+## Example 1: Does the Model Fit?
 
-Think of diagnostic checks as the peer review step *before* you show anyone your results. Residual plots take a few lines of code. They can save you from a retraction.
-
-## Background: A Model-Building Framework
-
-*Estimated time: ~15 minutes (concept)*
-
-Good regression modelling is a structured process, not a p-value fishing expedition.
-
-**Steps:**
-
-1. **Define the research question**: outcome, predictors, and target population
-2. **Explore the data**: distributions, missingness, correlations
-3. **Pre-specify the model**: driven by domain knowledge, not by initial results
-4. **Fit and assess assumptions**: residuals, influential points
-5. **Compare a small number of pre-specified candidate models**: use AIC/BIC or likelihood ratio tests, not stepwise selection. (Searching through many models by AIC is itself a form of data-driven selection, with the same over-optimism as stepwise.)
-6. **Validate**: internal (cross-validation or bootstrap) and, ideally, external (patients from another place or time)
-7. **Report**: all results, including assumption checks
-
-**The selection problem:** Choosing predictors based on their p-values from the same data you use to estimate coefficients inflates the apparent significance and overfits the model. Pre-specification and penalised methods address this.
-
-
-## Example 1: Linear Regression Diagnostics (PBC)
-
-*Estimated time: ~40 minutes (walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example has four stops: (1) fit the model and produce residual
-plots, (2) check Cook's distance for influential points, (3) check
-VIF for multicollinearity, and (4) test for heteroscedasticity with
-`ncvTest()`. The model is the same `albumin ~ log_bili + log_proto +
-stage` model from [Multiple Regression](multiple-regression.qmd)
-(there called `fit_full`-style), so learners already know its
-R² ≈ 0.18. Use that as a hook: a model that "only" explains 18% of the
-variance can still have well-behaved residuals -- R² and diagnostics
-answer different questions.
-:::
-
-### Fit a Model
+We use the model for albumin that you made in [Multiple Regression](multiple-regression.qmd).
 
 ```{r pbc-fit}
 pbc <- survival::pbc %>%
@@ -152,11 +104,14 @@ pbc <- survival::pbc %>%
 fit <- lm(albumin ~ log_bili + log_proto + stage, data = pbc)
 ```
 
-### Residual Diagnostics
+### Look at the Residuals
 
-We use `broom::augment()` to extract residuals, fitted values, leverage, and Cook's distance, then plot with ggplot.
+You know these two plots already. What do you want to see in the first one?
 
 ```{r residuals}
+#| fig-alt:
+#|   - "Residuals against fitted values. The red line is almost flat and falls a little at both ends"
+#|   - "Q-Q plot of the residuals. The points follow the line and bend a little below it at the lower end"
 diag_df <- augment(fit) %>%
   mutate(.row = row_number())
 
@@ -174,28 +129,37 @@ ggplot(diag_df, aes(sample = .std.resid)) +
   theme_bw()
 ```
 
-**Reading the plots:**
+You want a cloud with no pattern and a flat red line, and that is nearly what we have. The line falls a little at both ends, but there are only a few patients there. The Q-Q plot bends a little at the lower end. A few patients have less albumin than the model expects. With 410 patients that is no
+problem.
 
-- **Residuals vs Fitted:** Should be a horizontal cloud around zero. Any systematic pattern (U-shape, funnel) indicates non-linearity or heteroscedasticity.
-- **Normal Q-Q:** Residuals should follow the diagonal line. Systematic deviation indicates non-normality.
+### Is the Spread the Same Everywhere?
 
-::: {.callout-tip}
-### Run It Yourself
+There is also a test for it. A small p-value means that the spread changes.
 
-Run the chunk above. The Residuals vs Fitted plot shows a roughly flat
-LOESS line hovering near zero across the range of fitted values --
-there is no strong U-shape or funnel, so linearity and (visually)
-constant variance look reasonable. The Normal Q-Q plot tracks the
-diagonal closely through the middle, with mild deviation in both tails
-(a few points below −2 and above 2 sit slightly off the line). **Check:**
-later in this example we will run a formal test for heteroscedasticity
-(`ncvTest()`). Based on this plot alone, would you have predicted that
-test to come back significant or not?
-:::
+```{r ncvtest}
+ncvTest(fit)
+```
 
-### Detecting Influential Observations
+The p-value is 0.014. But in the plot we didn't see a funnel! Who is right?
+
+Both are. With 410 patients, a test can find a very small difference. So don't ask "is it significant?" but "does it change my answer?" You can check that. Here are the usual confidence intervals, and then intervals that
+allow for an uneven spread.
+
+```{r robust}
+Confint(fit)
+Confint(fit, vcov. = hccm)
+```
+
+Compare the rows for `log_bili` and Stage 4. They are nearly the same, so the uneven spread doesn't matter here. If they were different, you would report the second table.
+
+### Who Pulls on the Line?
+
+Imagine five people carrying a heavy table. If one of them is much stronger, the table goes where that person wants. In a model, one unusual patient can do the same.
+
+**Cook's distance** tells you how much the whole model would change if you left out this patient.
 
 ```{r cook-plot}
+#| fig-alt: "Bar plot of Cook's distance for each patient. Most bars are very low and one bar near patient 270 is much higher than the others"
 ggplot(diag_df, aes(x = .row, y = .cooksd)) +
   geom_col(fill = "steelblue", alpha = 0.7) +
   geom_hline(yintercept = 4 / nrow(pbc), linetype = "dashed", colour = "tomato") +
@@ -206,6 +170,8 @@ ggplot(diag_df, aes(x = .row, y = .cooksd)) +
   theme_bw()
 ```
 
+Most patients have almost no influence. The dashed line is a rough guide, and it is good to look at the patients who are far above it. Who is the tall one?
+
 ```{r top-influential}
 diag_df %>%
   arrange(desc(.cooksd)) %>%
@@ -213,82 +179,40 @@ diag_df %>%
   head(10)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It is patient 272. The model expected an albumin of 3.84, but it is only 2.93. This patient is in Stage 1, where there are only 20 patients, so one person has a lot to say.
 
-Run the chunk above. With `n = 410`, the 4/n threshold is about
-0.0098. The most influential observation is row 272 (Cook's distance
-≈ 0.056, about 5.7 times the threshold): a patient with albumin = 2.93
-g/dL and log_bili = −0.693 (bilirubin ≈ 0.5 mg/dL), for whom the model
-predicts albumin ≈ 3.84 -- a residual of about −0.91. Several of the
-top 10 rows have Cook's distance well above 0.0098. **Check:** do these
-look like data-entry errors (e.g. implausible values), or genuinely
-unusual-but-real patients? This is the judgement call the next
-paragraph warns you not to skip.
-:::
+Now what do you do? Would you delete the patient?
 
-Points above the 4/n threshold merit investigation. They may be data errors or genuinely extreme but valid cases. **Do not remove them automatically**: investigate first.
+**Don't.** The values are possible, and unusual patients exist. First look for a mistake, for example a wrong unit or a typing error. If there is no mistake, keep the patient and see what happens without them.
 
-### Checking Multicollinearity
+```{r without-272}
+fit_without <- lm(albumin ~ log_bili + log_proto + stage, data = pbc[-272, ])
 
-```{r vif}
-vif(fit)
+round(cbind(everybody = coef(fit), without_272 = coef(fit_without)), 3)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The number for bilirubin doesn't move. For Stage 4 it goes from -0.32 to -0.37. That is a small change, and the conclusion is the same. So keep the patient, and write one sentence about it in your paper.
 
-Run the chunk above. All three predictors have GVIF^(1/(2*Df)) close to
-1.03--1.09 (GVIF values around 1.18 for `log_bili` and `log_proto`, and
-1.19 for `stage`), all far below the threshold of 5. Multicollinearity
-is not a concern for this model -- consistent with what we found for
-the same predictors in [Multiple Regression](multiple-regression.qmd).
+## Example 2: Which Variables Belong in the Model?
+
+You have 40 blood values and you want to know which ones are important. So you try them all, and keep those with a small p-value. What is wrong with this?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+Say that all 40 are useless. With a limit of 0.05, you still expect about 2 of them to be "significant", just by luck. You would write a paper about luck.
+
+And it gets worse. The ones that you keep are the ones that looked best in **your** patients. So their effects are too large and their p-values are too small.
 :::
 
-### Testing for Heteroscedasticity
+There is a function called `step()` that does this hunting for you. Please don't use it to find out what is important. Choose the variables with your head, before you look at the results.
 
-*Estimated time: ~5 minutes*
+1.  Write down the question.
+2.  Write down what is known to affect the outcome, from papers and from people who know the field.
+3.  Decide which variables you adjust for, and why. You will learn a method for this in [Causal Inference](causal-inference.qmd).
+4.  Fit the model. Then check it, as in Example 1.
 
-```{r ncvtest}
-ncvTest(fit)
-```
+### Compare a Few Models
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get `Chisquare = 6.05`, `Df = 1`,
-`p = 0.014`. This **is** statistically significant (p < 0.05): the
-Breusch-Pagan test detects heteroscedasticity in this model, even
-though the Residuals vs Fitted plot above did not show an obvious
-funnel shape by eye. **Check:** does this change your answer to the
-question in the "Run It Yourself" box above the residual plots? This
-is the same tension you met with Shapiro--Wilk in [Describing
-Data](describing-data.qmd). With n = 410, a formal test can detect
-heteroscedasticity too mild to matter. The test tells you some
-non-constant variance is present. The plot tells you it is small. The
-practical response is cheap: report robust (HC) standard errors
-alongside the usual ones and check that the conclusions do not change.
-:::
-
-A significant p-value from the Breusch-Pagan test (from the `car` package) indicates heteroscedasticity. Consider transforming Y or using heteroscedasticity-consistent (HC) standard errors.
-
-
-## Example 2: Logistic Regression Diagnostics (PBC Mortality)
-
-*Estimated time: ~25 minutes (walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-`fit_log` here uses the same predictors as `fit_multi` from
-[Logistic Regression](logistic-regression.qmd) (`log_bili + log_proto +
-albumin + stage`), so its AIC should match what learners already saw
-there (≈ 416). The deviance-residuals-vs-fitted-probability plot looks
-very different from the linear-regression residual plot: binary
-outcomes produce two curving bands of points (one for each outcome
-value) rather than a flat cloud. Warn learners not to mistake this
-expected pattern for a problem.
-:::
+Sometimes you have two or three good models in mind. Then you can compare them with **AIC**. We use the risk of death, as in [Logistic Regression](logistic-regression.qmd).
 
 ```{r logistic-fit}
 pbc2 <- pbc %>%
@@ -302,53 +226,7 @@ fit_log <- glm(died ~ log_bili + log_proto + albumin + stage,
                data = pbc2, family = binomial)
 ```
 
-### Residual and Influence Diagnostics
-
-```{r logistic-diag}
-diag_log <- augment(fit_log, type.predict = "response") %>%
-  mutate(row = row_number())
-
-ggplot(diag_log, aes(x = .fitted, y = .resid)) +
-  geom_point(alpha = 0.4, size = 1.5) +
-  geom_hline(yintercept = 0, linetype = "dashed") +
-  geom_smooth(se = FALSE, colour = "tomato") +
-  labs(title = "Deviance residuals vs fitted probabilities",
-       x = "Fitted probability", y = "Deviance residual") +
-  theme_bw()
-```
-
-```{r logistic-cook}
-ggplot(diag_log, aes(x = row, y = .cooksd)) +
-  geom_col(fill = "steelblue", alpha = 0.7) +
-  geom_hline(yintercept = 4 / nrow(pbc2), linetype = "dashed", colour = "tomato") +
-  labs(title = "Cook's distance: logistic model",
-       x = "Observation", y = "Cook's distance") +
-  theme_bw()
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run both chunks above. In the deviance-residuals plot, you will see
-**two curving bands** of points -- one trending from a large positive
-residual down to near zero (the patients who died, `died = 1`, moving
-from low to high fitted probability), and one going from near zero down
-to a large negative residual (the patients who survived, `died = 0`).
-The largest residuals are the surprises: deaths the model thought
-unlikely, and survivors it expected to die. This two-band pattern is
-**expected** for binary outcomes and is not, by itself, evidence of a problem; the red LOESS
-line staying close to zero across the range is the reassuring sign.
-
-In the Cook's distance plot, with `n = 410` the 4/n threshold is again
-about 0.0098. A handful of points clearly exceed it, including one
-around Cook's distance ≈ 0.12 -- noticeably larger than anything we saw
-for the linear model. **Check:** would you expect a single PBC patient
-to have more influence on a model predicting their own death (binary)
-than on a model predicting their albumin level (continuous)? Why might
-that be?
-:::
-
-### AIC Comparison: Model Selection Without P-value Fishing
+Each model has one more variable than the one before. Which step do you think helps the most?
 
 ```{r aic-compare}
 m1 <- glm(died ~ log_bili,                              data = pbc2, family = binomial)
@@ -361,116 +239,27 @@ AIC(m1, m2, m3, m4) %>%
   arrange(AIC)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Lower is better. The clotting time helps a lot, because the AIC falls by 28. After that, the steps are small. Two models with a difference of about 2 are nearly equally good. So here AIC doesn't tell you if the stage belongs in the
+model. Your plan does.
 
-Run the chunk above. Sorted by AIC: `m4` (all four predictors,
-AIC ≈ 415.96) is lowest, then `m3` (`log_bili + log_proto + albumin`,
-AIC ≈ 417.94), then `m2` (`log_bili + log_proto`, AIC ≈ 418.57), and
-`m1` (`log_bili` alone, AIC ≈ 446.71) is clearly worst. **Check:** the
-gap between `m4` and `m3` is only about 2 AIC points -- recall from the
-Comprehension Check guidance that models within about 2 AIC units are
-considered roughly equivalent. Does that change which model you would
-report as "the" final model, versus reporting both as comparable and
-letting your pre-specified hypothesis (about `stage`) decide?
-:::
+This is a good place for a break.
 
-Choose the model with the lowest AIC that aligns with your pre-specified hypotheses.
+## Example 3: Will It Work for New Patients? {#sec-validation}
 
+Now we come back to the exam. We need new questions, but we don't have any new patients. What can we do?
 
-## Example 3: Penalised Regression (Lasso)
+We can hide some of our patients from the model. We build it without them, and then we let it guess their values. This is called **cross-validation**.
 
-*Estimated time: ~15 minutes (walkthrough)*
+1.  Put the patients in 10 groups.
+2.  Build the model with 9 of the groups.
+3.  Predict the patients in the last group.
+4.  Do it again until each group has been hidden once.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### A Model Full of Rubbish
 
-This example only has three candidate predictors (`log_bili`,
-`log_proto`, `platelet`), so it is a small-scale demonstration of the
-*mechanism* rather than a realistic variable-selection scenario --
-with so few predictors, lasso may not drop any of them. If `glmnet` is
-not installed, this chunk is skipped automatically (`eval` is
-conditional); tell learners what the output *would* look like using
-the numbers in the "Run It Yourself" box below.
-:::
+We compare three models for albumin. The third one gets 40 extra columns with random numbers. They have nothing to do with albumin. What will happen to R², and what will happen to the predictions?
 
-When you have many candidate predictors and want data-driven selection, lasso (L1 penalisation) shrinks some coefficients to exactly zero.
-
-```{r lasso}
-#| eval: !expr requireNamespace("glmnet", quietly = TRUE)
-
-pbc_mat <- pbc %>%
-  select(albumin, log_bili, log_proto, platelet, bili, protime) %>%
-  drop_na()
-
-X <- model.matrix(albumin ~ log_bili + log_proto + platelet, data = pbc_mat)[, -1]
-y <- pbc_mat$albumin
-
-set.seed(2024)
-cv_lasso <- cv.glmnet(X, y, alpha = 1)
-plot(cv_lasso)
-
-coef(cv_lasso, s = "lambda.min")
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above (it requires the `glmnet` package). At
-`lambda.min`, the coefficients are approximately: intercept ≈ 4.47,
-`log_bili` ≈ −0.122, `log_proto` ≈ −0.441, and `platelet` ≈ 0.00055.
-**None of the three predictors were shrunk to exactly zero** -- with
-only three candidates, lasso has little to "select" here. The
-cross-validation plot shows mean-squared error decreasing as
-`-log(lambda)` increases (less shrinkage), levelling off once all
-three predictors are included. **Check:** try re-running with
-`s = "lambda.1se"` (a more conservative choice, one standard error away
-from the minimum). Does it drop any predictors? This illustrates the
-`lambda.min` vs `lambda.1se` trade-off: `lambda.min` minimises
-cross-validated error, while `lambda.1se` gives a simpler model that is
-still within one SE of the best.
-:::
-
-Lasso selects predictors by shrinking small coefficients to zero. It is useful for exploratory modelling with many candidates, but coefficients are biased (shrunk toward zero) and should not be interpreted as effect estimates without post-selection inference.
-
-
-## Example 4: Validation -- Will the Model Work on New Patients? {#sec-validation}
-
-*Estimated time: ~30 minutes (walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-An analogy that works well: testing a model on the data used to build it
-is like giving students the exam questions the day before. The marks will
-look good, but they do not tell you what the students can do with new
-questions. Before running the `cv-rmse` chunk, ask: "if I add 40 columns
-of random numbers to the model, will R² go up or down?" Many will say
-down. It always goes up, and that surprise is the point of the example.
-:::
-
-A model is always tested on easy terms when you check it on the same
-patients you used to build it. It has already seen the answers. The
-difference between performance on the original patients and performance
-on new patients is called **optimism**. The more predictors you have, and
-the fewer patients, the larger the optimism.
-
-There are two common ways to estimate performance on new patients without
-collecting new data:
-
-| Method | How it works |
-|---|---|
-| **k-fold cross-validation** | Split the patients into k groups. Fit the model on all groups but one, predict the group left out, and repeat until every patient has been predicted once. |
-| **Bootstrap validation** | Draw many new samples from your own data, with replacement. Build the model again in each one, and measure how much worse it does on the original data. |
-
-### Cross-Validation for a Linear Model
-
-For a continuous outcome we measure prediction error with the **RMSE**
-(root mean squared error): roughly, the typical size of a prediction
-error, in the units of the outcome. Lower is better.
-
-We compare three models for albumin. The third adds 40 columns of pure
-random numbers, so it is a bad model by design.
+The code measures the mistakes with the **RMSE**. That is the size of a typical mistake, in g/dL. Lower is better.
 
 ```{r cv-rmse}
 rmse <- function(observed, predicted) sqrt(mean((observed - predicted)^2))
@@ -512,46 +301,51 @@ bind_rows(lapply(names(models), function(m) {
   mutate(across(where(is.numeric), \(x) round(x, 3)))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+First look only at `r_squared` and `rmse_same_data`. Which model looks best?
 
-Run the chunk above. You should see:
+It is the one with the random numbers! It has the highest R² and the smallest mistakes. Now look at the last column, where the model must predict patients it hasn't seen. There it is the **worst** of the three, even worse than bilirubin alone.
 
-| Model | R² | RMSE, same data | RMSE, cross-validated |
-|---|---|---|---|
-| Bilirubin only | 0.124 | 0.395 | 0.397 |
-| Our model | 0.193 | 0.379 | 0.384 |
-| Our model + 40 noise | 0.264 | 0.362 | **0.409** |
+This is called **overfitting**. The model has learned the luck in these patients, and luck doesn't come back in new ones. It is the student who learned the old exam by heart.
 
-Judged on the same data, the noise model looks best: highest R², lowest
-error. Cross-validation shows the truth. It is the *worst* of the three
-on patients it has not seen, worse even than bilirubin alone. This is
-**overfitting**: the model has learned random patterns that do not
-repeat.
+And our own model? Its mistake goes from 0.379 to 0.384. That is almost nothing, because it has few variables and many patients.
 
-For our real model, the two errors are close (0.379 and 0.384 g/dL). It
-has only 5 coefficients plus an intercept and 410 patients, so there is
-little overfitting. **Check:** the SD of albumin is about 0.42 g/dL. How
-much better is our model than simply predicting the average albumin for
-everyone?
-:::
+### Can R Throw Out the Rubbish?
 
-### Bootstrap Validation for a Logistic Model
+Sometimes you really have a lot of variables, for example hundreds of proteins. Then a **lasso** can help. It makes all the effects smaller, and the useless ones become exactly 0. We give it our model and the 40 random columns. How many of the 40 will it
+keep?
 
-For a yes/no outcome we usually report two things: **discrimination**
-(the C-statistic) and **calibration** (are the predicted risks right?).
-Both are explained in [Logistic Regression](logistic-regression.qmd). The
-bootstrap corrects both for optimism, and it uses all patients, so it is
-often preferred over splitting the data into two halves.
+```{r lasso-noise}
+#| eval: !expr requireNamespace("glmnet", quietly = TRUE)
+X <- model.matrix(
+  reformulate(c("log_bili", "log_proto", "stage", names(noise)), response = "albumin"),
+  data = pbc_noise
+)[, -1]
 
-The steps, for our mortality model `fit_log`:
+set.seed(2024)
+lasso <- cv.glmnet(X, pbc_noise$albumin)
 
-1. Draw a bootstrap sample: 410 patients, chosen with replacement.
-2. Fit the model again in that sample.
-3. Measure the C-statistic in the bootstrap sample and in the original
-   data. The difference is the optimism.
-4. Repeat 200 times and average. Subtract the average optimism from the
-   original C-statistic.
+kept <- coef(lasso, s = "lambda.min")[, 1]
+round(kept[kept != 0], 3)
+
+kept_strict <- coef(lasso, s = "lambda.1se")[, 1]
+round(kept_strict[kept_strict != 0], 3)
+```
+
+The first list is from the usual setting. It threw out 39 of the 40 random columns, but `noise10` is still there. The second list is stricter. There all the noise is gone, and only bilirubin and Stage 4 are left.
+
+So a lasso is a good helper, but it isn't perfect. And look at the effect of bilirubin. It was -0.107 before, and now it is -0.086 or -0.055. The lasso makes the effects smaller on purpose, so that the predictions get better. **Use it to predict, and not to say how large an effect
+is.**
+
+### Correct the C-Statistic
+
+Our model for the risk of death had a C-statistic of 0.825. But it was tested on its own patients. How much too good is this number?
+
+Here we use the **bootstrap**, which you know from [Sampling and Estimation](sampling-and-estimation.qmd).
+
+1.  Draw 410 patients, and put each one back after you draw. Some patients come twice and some don't come at all.
+2.  Build the model again with these patients.
+3.  Test it on them, and then test it on the original patients. The difference tells you how much too good it looks.
+4.  Do it 200 times and take the mean.
 
 ```{r bootstrap-validation}
 c_stat <- function(outcome, prediction) {
@@ -584,230 +378,159 @@ boot_results %>%
   mutate(across(everything(), \(x) round(x, 3)))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The model looked 0.012 too good. So the honest C-statistic is 0.814. That is still fine.
 
-Run the chunk above (it takes a few seconds). You should see an apparent
-C-statistic of 0.825, an optimism of 0.012, a corrected C-statistic of
-**0.814**, and a calibration slope of **0.916**.
+The calibration slope is 0.92. You remember it from @sec-calibration, where 1 was perfect. Below 1 means that the model is a little too sure of itself. Here it is close to 1. If it was 0.6, you would have a problem.
 
-- **C-statistic:** the model still separates patients well after the
-  correction. The optimism is small because there are 156 deaths for 6
-  coefficients.
-- **Calibration slope:** the ideal value is 1. A slope below 1 means the
-  predictions are too extreme: high risks are predicted too high and low
-  risks too low. Here 0.92 is close to 1, so only slight overfitting. A
-  value of, say, 0.6 would be a clear warning.
+> The C-statistic was 0.83 in our patients and 0.81 after correction for overfitting. The calibration slope was 0.92 (410 patients, 156 deaths).
 
-Report the corrected values, not only the apparent ones.
+::: callout-note
+If you used the data to choose the variables, you must also do the choosing again in each of the 200 rounds. Otherwise the test is not honest.
+
+And all of this only tells you about new patients who are **like yours**. Will the model work in another country, or in 20 years? You can only find out with patients from there.
 :::
 
-::: {.callout-warning}
-### Three rules for honest validation
-
-**Repeat every step.** If you chose the predictors by looking at the data
-(stepwise, lasso, or "dropping what was not significant"), that choice
-must be repeated inside every fold or bootstrap sample. Validating only
-the final model hides most of the optimism.
-
-**Avoid one random split.** Splitting a small dataset once into
-"training" and "test" halves wastes data, and the result depends heavily
-on which patients land in which half.
-
-**Internal validation is not external validation.** Both methods here
-answer "how would the model do on new patients *like these*?" Whether it
-works in another hospital, country or decade needs data from there.
-:::
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**PBC dataset:** `survival::pbc`: multiple correlated continuous and categorical predictors; good for demonstrating overfitting, VIF, and model selection.
-
-**MASS::Boston (or `BostonHousing2` from `mlbench`):** Housing data with correlated predictors, commonly used for penalised regression examples.
-
-**Any of your prior datasets**: model building and diagnostics are always applied to real data from a research question.
-:::
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-**Stepwise selection.**
-Automated forward/backward stepwise selection based on p-values produces overfit models with inflated effect estimates and incorrect standard errors. Avoid for inference; use only for exploration.
-
-**Ignoring assumption violations.**
-A model that violates assumptions (non-linearity, heteroscedasticity, non-normality of residuals) gives incorrect CIs and p-values. Check diagnostics before reporting.
-
-**Removing outliers without justification.**
-Influential observations may be genuine extreme cases, not errors. Removing them without documenting and justifying the decision is a form of selective reporting.
-
-**Confusing in-sample fit with predictive performance.**
-R² measures how well the model fits the data it was built on. AIC goes a step further: its penalty for extra parameters makes it an estimate of *relative* fit to new data. But it only ranks models fitted to the same data; it does not tell you how accurate the predictions will be. A model that fits the data well may not predict new observations accurately (overfitting). Use cross-validation or the bootstrap to estimate predictive performance (see @sec-validation).
-:::
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Exercise 1 fits the exact same model as Example 1's `fit`, so learners
-should reproduce the VIF and `ncvTest()` numbers seen above (VIF ≈ 1.18
-for `log_bili` and `log_proto`, ≈ 1.19 for `stage`; `ncvTest`
-Chisquare ≈ 6.05, p ≈ 0.014) and the same top-5 Cook's distance rows
-(row 272 highest, ≈ 0.056). If their numbers differ, check they used
-`pbc` (not `pbc2`) and the same predictor set. For Exercise 2, the
-model `a4` is the same as `m4` from Example 2 (AIC ≈ 415.96), so the
-AIC ranking should also match.
+::: {.callout-warning title="Common Mistakes"}
+-   **Deleting unusual patients.** They may be the most interesting ones. Look for a mistake, compare the result with and without them, and tell the reader.
+-   **Checking nothing because p is small.** A small p-value says nothing about whether the model fits.
+-   **Letting `step()` choose the variables.** You get p-values that are too small and effects that are too large.
+-   **Reporting only the numbers from your own patients.** R² and the C-statistic are always too good there.
+-   **Cutting the data in half once.** With 200 patients you lose half of them, and the result depends on who landed where. Cross-validation and the bootstrap use everybody.
+-   **Reading the effects from a lasso as normal effects.** They are too small on purpose.
 :::
 
 ## Exercises
 
-### Exercise 1 (Guided): Full Diagnostic Workflow
+### Exercise 1: Repair the Penguins
 
-*Estimated time: ~15 minutes (practice)*
+In [Simple Linear Regression](linear-regression.qmd) you predicted the body mass from the flippers, and the red line had a clear curve. Then you added the species.
 
-Fit `lm(albumin ~ log_bili + log_proto + stage, data = pbc)` and:
+1.  Fit `body_mass_g ~ flipper_length_mm + species` and plot the residuals. Is the red line better now?
+2.  Now use `flipper_length_mm * species`, so that each species gets its own slope. What changes?
 
-1. Produce ggplot residuals-vs-fitted and QQ-plots using `augment()`.
-2. Identify the top 5 observations by Cook's distance. Are they plausible outliers?
-3. Check VIF. Is multicollinearity a concern?
-4. Run `ncvTest()`. Is heteroscedasticity detected?
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+```{r ex1-penguins}
+#| fig-alt: "Residuals against fitted values for two penguin models. With species the red line still goes up at both ends. With an own slope for each species it is nearly flat"
+#| fig-height: 3.8
+bird <- penguins %>% drop_na(body_mass_g, flipper_length_mm, species)
 
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
+fit_plus  <- lm(body_mass_g ~ flipper_length_mm + species, data = bird)
+fit_slope <- lm(body_mass_g ~ flipper_length_mm * species, data = bird)
 
-```{r}
-fit_ex <- lm(albumin ~ log_bili + log_proto + stage, data = pbc)
-aug_ex <- augment(fit_ex) %>% mutate(.row = row_number())
-
-ggplot(aug_ex, aes(x = .fitted, y = .resid)) +
+bind_rows(
+  augment(fit_plus)  %>% mutate(model = "1. With species"),
+  augment(fit_slope) %>% mutate(model = "2. Own slope for each species")
+) %>%
+  ggplot(aes(x = .fitted, y = .resid)) +
   geom_point(alpha = 0.4) +
-  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_smooth(method = "loess", colour = "tomato", se = FALSE) +
-  labs(x = "Fitted values", y = "Residuals") + theme_bw()
-
-ggplot(aug_ex, aes(sample = .std.resid)) +
-  stat_qq() + stat_qq_line(colour = "tomato") +
-  labs(x = "Theoretical quantiles", y = "Standardised residuals") + theme_bw()
-
-aug_ex %>%
-  arrange(desc(.cooksd)) %>%
-  select(.row, albumin, log_bili, .resid, .cooksd) %>%
-  head(5)
-
-vif(fit_ex)
-ncvTest(fit_ex)
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_smooth(method = "loess", formula = y ~ x, colour = "tomato", se = FALSE) +
+  facet_wrap(~model) +
+  labs(x = "Fitted values", y = "Residuals") +
+  theme_bw()
 ```
 
-`fit_ex` is the same model as `fit` in Example 1, so the results match:
-the residual and Q-Q plots look the same as above; row 272 again has
-the highest Cook's distance (≈ 0.056); all GVIFs are below 1.2, so
-multicollinearity is not a concern; and `ncvTest()` again gives
-Chisquare ≈ 6.05 (p ≈ 0.014), confirming mild but statistically
-significant heteroscedasticity. In a write-up, you would note this and
-either report robust (HC) standard errors or mention it as a
-limitation.
+**1.** It is better than before, but it still goes up at both ends. The lightest and the heaviest penguins are heavier than the model expects.
+
+**2.** Now the line is nearly flat. You saw the reason in [Multiple Regression](multiple-regression.qmd), where the line for Gentoo was steeper than the others. So the plot told you that something was missing in the model.
 :::
 
-### Exercise 2 (Semi-guided): AIC Model Selection for Logistic Regression
+### Exercise 2: The Patient the Model Got Wrong
 
-*Estimated time: ~15 minutes (practice)*
+Now you are a detective. Use `fit_log` and `pbc2` from Example 2.
 
-Using `pbc2`, fit four logistic models predicting mortality, adding one predictor at a time. Choose the best model by AIC. Then check Cook's distance for the chosen model.
+1.  Find the patient with the largest Cook's distance.
+2.  What risk did the model give? What really happened?
+3.  Look at the patient's blood values. Which one is strange?
+4.  Leave out the two patients with a clotting time above 16 seconds. What happens to the odds ratio for a 10% longer clotting time?
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
-```{r}
-a1 <- glm(died ~ log_bili,                               data = pbc2, family = binomial)
-a2 <- glm(died ~ log_bili + albumin,                     data = pbc2, family = binomial)
-a3 <- glm(died ~ log_bili + albumin + log_proto,         data = pbc2, family = binomial)
-a4 <- glm(died ~ log_bili + albumin + log_proto + stage, data = pbc2, family = binomial)
-
-AIC(a1, a2, a3, a4) %>% tibble::rownames_to_column() %>% arrange(AIC)
-
-augment(a4, type.predict = "response") %>%
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-detective}
+suspects <- augment(fit_log, data = pbc2, type.predict = "response") %>%
   arrange(desc(.cooksd)) %>%
-  head(5)
+  select(id, time, died, .fitted, bili, albumin, protime, stage, .cooksd)
+head(suspects, 3)
+
+summary(pbc2$protime)
+
+fit_less <- update(fit_log, data = filter(pbc2, protime < 16))
+exp(coef(fit_log)["log_proto"] * log(1.1))
+exp(coef(fit_less)["log_proto"] * log(1.1))
 ```
 
-Sorted by AIC: `a4` (all four predictors) ≈ 415.96, `a3`
-(`log_bili + albumin + log_proto`) ≈ 417.94, `a2`
-(`log_bili + albumin`) ≈ 443.55, and `a1` (`log_bili` alone) ≈ 446.71.
-`a4` is the same model as `m4` from Example 2, so it has the same AIC,
-as expected. The single largest jump in AIC is between `a2` and `a3`
-(adding `log_proto` drops AIC by about 26), much bigger than the gap
-between `a3` and `a4` (about 2).
+**1 and 2.** It is patient 325. The model gave a risk of 96%, but this patient was still alive after 4,795 days. That is 13 years!
 
-For `a4`, the highest Cook's distance (≈ 0.12) belongs to a patient coded
-**`died = 0`** whose predictors gave a predicted probability of death ≈
-0.96. The model was confidently wrong about this patient, which is
-exactly the kind of case Cook's distance is designed to flag. This
-matches the Cook's distance plot from Example 2.
+**3.** The bilirubin is only 1.8. But the clotting time is 18 seconds, the longest of all. Half of the patients are below 10.6 seconds. Number two on the list is the same story, with 17.1 seconds and also alive.
 
-Before calling this patient an "outlier", check `status` and `time`.
-In PBC, `died = 0` lumps together patients who survived to the end of
-follow-up, patients censored early, and patients who received a liver
-transplant (`status == 1`). A very sick patient who was transplanted,
-or who left the study after a few months, would look exactly like
-this. Investigating an influential point often reveals a problem with
-how the outcome was defined, as here, rather than a strange patient.
+What could it be? Perhaps a typing error. Or perhaps they took a medicine that makes the blood thinner, because that also makes the clotting time longer. We can't know from the data. In your own study you would look in the patient's file.
+
+**4.** It goes from 2.0 to 2.6. So 2 of 410 patients made the effect of the clotting time look clearly smaller. You would tell the reader about both numbers.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes (practice)*
+Take a model from your own work. Plot the residuals and find the three patients with the largest Cook's distance. Is there a mistake in the data? What happens without them? Write three sentences for your methods section.
 
-Take a model from your own research and apply the full diagnostic workflow: residual plots, QQ-plot, influence analysis, VIF. Write a one-paragraph Supplementary Methods section documenting your model-checking process and how you handled any issues found.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   R never tells you that a model is bad. You have to look.
+-   Unusual patients should be checked, and not deleted.
+-   Choose the variables before you see the results.
+-   A model always looks better on its own patients than on new ones.
+-   Use cross-validation or the bootstrap to get honest numbers.
 
-*Estimated time: ~10 minutes (self-test)*
+**Check your understanding**
 
-1. The Residuals vs Fitted plot shows a clear U-shape. What does this indicate, and how should you fix it?
-2. One observation has Cook's distance = 0.8 (the threshold 4/n = 0.01). Should you automatically remove it?
-3. All VIFs are 1.1 except one predictor with VIF = 9.2. What does this mean, and what are your options?
-4. You compare three models with AIC: 312, 308, 307. Which should you prefer?
-5. A lasso model shrinks 14 out of 20 coefficients to zero, leaving 6 non-zero predictors. Can you interpret those 6 coefficients as the "true" effects?
-6. A prediction model has a C-statistic of 0.88 in the data used to build it, and 0.71 after bootstrap correction. The calibration slope is 0.55. What has happened, and what would you do?
+You test 60 useless variables with a limit of 0.05. How many "significant" ones do you expect? `r fitb(3)`
 
-::: {.callout-note collapse="true"}
-### Answers
+A patient has a very large Cook's distance, but you find no mistake. What do you do?
+`r mcq(c("Delete the patient", answer = "Keep the patient, and also show the result without them", "Say nothing about it"))`
 
-1. A U-shape indicates non-linearity; the linear model misses a curved relationship. Check whether X needs to be log-transformed, squared, or modelled with a spline. You can also use a LOESS smoother on the scatter plot to visualise the true shape.
-2. No; influential observations should be investigated, not automatically removed. Check whether the observation is a data entry error (correct it) or a genuinely extreme but valid case (keep it and report sensitivity analyses with and without that observation).
-3. VIF = 9.2 indicates high collinearity with other predictors: that predictor's SE is inflated about 3-fold (√9.2). First ask whether it matters. If the collinear variable is an adjustment covariate and not the exposure of interest, collinearity among covariates does not harm the exposure estimate, and removing a needed confounder would reintroduce bias. If it is the predictor you care about: (1) consider whether it and its correlated partner measure the same thing, and keep one; (2) combine correlated predictors into a composite score; (3) use ridge regression (for prediction rather than inference).
-4. The third model (AIC = 307) is preferred; it has the lowest AIC. However, the difference from model 2 (AIC = 308) is only 1, which is not a meaningful improvement. Models within 2 AIC units of the minimum are considered roughly equivalent.
-5. No. Lasso coefficients are deliberately shrunk toward zero by the penalty. Refitting ordinary regression on the selected variables removes the shrinkage, but it does **not** give valid CIs or p-values. The same data chose the variables, so the refitted estimates are biased away from zero and the CIs are too narrow. Valid inference after selection needs specialised methods (e.g., the `selectiveInference` package) or a separate dataset. In practice, treat lasso as a tool for prediction or exploration, and pre-specify the variables for any confirmatory model.
-6. The model is badly overfitted. An optimism of 0.17 is large, and a slope of 0.55 means the predicted risks are far too extreme. The usual cause is too many predictors for the number of events. Use fewer, pre-specified predictors, or a penalised model, or collect more data, and then validate again. Do not report 0.88 as the model's performance.
+Three models have an AIC of 312, 308 and 307. What do you say?
+`r mcq(c("The third one is clearly the best", answer = "The second and the third are about equally good", "The first one is the best"))`
+
+True or false? A higher R² always means better predictions for new patients. `r torf(FALSE)`
+
+A model has a C-statistic of 0.88. After the bootstrap it is 0.71. What happened?
+`r mcq(c("The bootstrap made a mistake", answer = "The model learned the luck in its own patients", "The model needs more variables"))`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  $60 \times 0.05 = 3$, and all three are only luck.
+2.  Unusual patients are real. The reader should know how much the result depends on one person.
+3.  A difference of about 2 or less is too small to choose a winner. The first model is worse than both.
+4.  R² goes up even when you add random numbers.
+5.  This is overfitting. Use fewer variables or find more patients, and report 0.71.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "Model assumptions were assessed using residual vs. fitted plots (linearity, homoscedasticity), normal QQ-plots (residual normality), and Cook's distance (influential observations; threshold: 4/n). Model selection was guided by AIC, with lower values indicating better relative fit."
+### Reporting How You Checked a Model
 
-**If the model is for prediction, add:** "Internal validation used 200 bootstrap samples, repeating all modelling steps in each. We report optimism-corrected C-statistics and calibration slopes."
+**In the methods section**
 
-**In results:** "The C-statistic was 0.83 in the original data and 0.81 after correction for optimism; the calibration slope was 0.92 (410 patients, 156 deaths)."
+> "We chose the variables before the analysis, based on [papers or knowledge]. We checked the residuals with plots and looked for patients with a large influence using Cook's distance."
 
-**In results:** "Diagnostic plots showed no important departures from model assumptions [or: showed mild heteroscedasticity; robust standard errors gave the same conclusions]. [N] observations with Cook's distance > 4/n were identified; excluding them did not materially change conclusions (β changed from X to Y). The final model had AIC = X vs. AIC = Y for the null model."
+> "We tested the model with 200 bootstrap samples, and report the C-statistic and the calibration slope after correction for overfitting."
 
-**Always include:**
+**In the results section**
 
-- Confirmation that residual diagnostics were performed
-- Any influential observations identified and how they were handled
-- Model comparison metric used (AIC, BIC, or likelihood ratio test)
-- Whether a sensitivity analysis was performed
+> "[N] patients had a large influence. Without them, [the effect] went from X to Y, and the conclusion was the same."
 
-**Avoid:** Reporting only R² without diagnostic checks. A high R² with violated assumptions indicates a mis-specified model, not a good one.
+**Before you send it, check that you have**
+
+-   the reason for each variable in the model
+-   one sentence about the residuals
+-   what you did with unusual patients
+-   the corrected numbers, if the model is made for predictions
 :::
 
 ## Further Reading
 
-- @Harrell-2015: *Regression Modeling Strategies*, the definitive reference for clinical regression
-- @Fox-2019: *An R Companion to Applied Regression*, covering all diagnostics in R
-- `?plot.lm`, `?augment`, `?vif` in R
-- `glmnet` package vignette for penalised regression
+-   @Harrell-2015. The large book about building models and testing them in an honest way.
+-   @Fox-2019. Shows how to check a model in R, with the `car` package that you used here.
+-   `?cv.glmnet` and `?augment` show you all the options in R.
+
+**What's next.** In all these models, R quietly removed the patients who had a missing value. Is that a problem? You will find out in [Missing Data](data-imputation.qmd).

@@ -11,121 +11,148 @@ library(survival)
 library(broom)
 library(palmerpenguins)
 library(car)
+library(webexercises)
 ```
 
-::: {.callout-important}
-## Before You Start
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-This session extends simple linear regression to multiple predictors. If you have not done so yet, complete the [Linear Regression](linear-regression.qmd) session first.
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
+
+**By the end of this session you'll be able to**
+
+-   Put more than one variable in a regression.
+-   Explain what "adjusted for" means, in plain words.
+-   Read the result for a variable with groups, such as disease stage.
+-   Compare two models.
+-   See if the effect of one variable depends on another one.
+
+**Before you start.** Complete [Simple Linear Regression](linear-regression.qmd). We go on with the same penguins and the same
+patients.
+
+**Self-paced tip.** For each model, ask "who is compared with whom?" If you can answer that, you understand the model.
 :::
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `lm(y ~ x1 + x2, data = df)` | Fits a model with two variables |
+| `lm(y ~ x1 * x2, data = df)` | Also lets the effect of `x1` depend on `x2` |
+| `anova(model1, model2)` | Tests if the larger model is better |
+| `vif()` | Shows if your variables are too similar. It is in the `car` package. |
 
-**Total core time: ~135 minutes**, plus exercises.
-
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | ~5 min | reading |
-| The Key Idea: Adjusting for Confounders | ~10 min | reading/discussion |
-| Background: Extending the Linear Model | ~15 min | reading |
-| Example 1: Clinical Data (PBC) | ~40 min | code-along |
-| Example 2: Animal Data (palmerpenguins) | ~15 min | code-along |
-| What Can Go Wrong | ~10 min | reading |
-| Exercises 1 & 2 | ~30 min | guided practice |
-| Comprehension Check | ~10 min | self-test |
-
-Example 1 is the longest section in this session, since it covers model
-building, multicollinearity, model comparison, and interactions in one
-worked example. If you are short on time, you can stop after "Checking for
-Multicollinearity" and treat the LRT and interaction subsections as
-optional. Exercise 3 is open-ended and can be assigned as take-home work.
+: {tbl-colwidths="[40,60]"}
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
+```r
+library(tidyverse)
+library(janitor)
+library(survival)
+library(broom)
+library(palmerpenguins)
+library(car)
+```
 
 ## When Do You Use This? {#sec-multiple-regression}
 
-::: {.callout-tip}
-You have a continuous outcome and multiple predictors, some of which are correlated with each other. Multiple regression estimates each predictor's association with the outcome while holding the others constant. That lets you adjust for confounders, if you have identified them from the causal structure of your question. For example: estimating the effect of bilirubin on albumin after accounting for prothrombin time and disease stage.
-:::
+People who carry a lighter get lung cancer more often. Are lighters dangerous?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+You know the answer. People carry a lighter because they smoke, and it is the smoking that harms them. Smoking is behind both, so it is called a
+**confounder**.
 
-Ask the room to recall the [Linear Regression](linear-regression.qmd)
-session's bilirubin-albumin example (slope ≈ −0.14, R² ≈ 0.12). Ask: "If
-we also adjust for prothrombin time and disease stage, do you expect the
-bilirubin coefficient to get bigger, smaller, or stay about the same?"
-Most learners will guess "smaller" once reminded that bilirubin,
-prothrombin time, and stage are all correlated measures of liver function
--- this sets up the adjustment story in Example 1, and the question of whether "adjustment" here means removing confounding at all.
-:::
+Now think about your own data. You find that patients with a high value of something do worse. But they are also older. Is it the value, or is it the
+age? With **multiple regression** you can have both in the same model.
 
-## Learning Objectives
+Which variable would a reviewer ask you to adjust for in your own project?
 
-After completing this session you will be able to:
+## What Does "Adjusted for" Mean?
 
-- Build a multiple linear regression model with continuous and categorical predictors
-- Interpret coefficients as *partial effects* adjusted for other predictors
-- Detect and handle multicollinearity using VIF
-- Compare nested models using AIC and likelihood ratio tests
-- Interpret and report interaction terms
+Say that you want to compare people with and without a lighter in a fair way. What would you do?
 
-## The Key Idea: Adjusting for Confounders
+You could compare smokers with a lighter to smokers without one. Then you compare non-smokers with a lighter to non-smokers without one. Inside each
+group everybody is alike when it comes to smoking. Now the lighter makes no difference.
 
-*Estimated time: ~10 minutes (reading/discussion)*
+This is what "adjusted for smoking" means. You compare people who have the **same** smoking habits. Multiple regression does this for you, also when the
+other variable is a number, such as age.
 
-Imagine you find that people who carry lighters have higher rates of lung cancer. Does carrying a lighter cause lung cancer? No, both carrying a lighter and lung cancer are caused by a shared variable: smoking. Smoking is a **confounder**.
+$$y = b_0 + b_1 x_1 + b_2 x_2$$
 
-Multiple regression handles this by estimating the effect of each predictor *while holding the others fixed*. The coefficient for "lighter-carrying" in a model that includes smoking status will shrink dramatically, because we have accounted for the shared cause.
+The number $b_1$ tells you how much y changes when $x_1$ goes up by one **and $x_2$ stays the same**.
 
-Every coefficient in a multiple regression model answers the question: "what is the relationship between this predictor and the outcome, *among people who are otherwise comparable on all the other predictors in the model?*"
+## Example 1: Is It the Flippers or the Species?
 
-## Background: Extending the Linear Model
+In the last session, a penguin was 49.7 g heavier for each extra millimetre of flipper. But there were three species in the data. Gentoo penguins have
+long flippers, and they are also heavy. So could a part of the 49.7 g simply be the difference between the species?
 
-*Estimated time: ~15 minutes (reading)*
+Now we compare penguins of the **same** species. Do you think the slope gets larger or smaller?
 
-A multiple regression with $p$ predictors is:
+```{r penguin-multi}
+peng <- penguins %>%
+  drop_na(body_mass_g, flipper_length_mm, bill_length_mm, species)
 
-$$Y_i = \beta_0 + \beta_1 X_{1i} + \beta_2 X_{2i} + \cdots + \beta_p X_{pi} + \varepsilon_i$$
+fit_unadj <- lm(body_mass_g ~ flipper_length_mm, data = peng)
+fit_adj   <- lm(body_mass_g ~ flipper_length_mm + species, data = peng)
 
-Each $\beta_j$ is the **partial effect** of $X_j$ on $Y$, holding all other predictors constant. This is what allows confounding adjustment.
+bind_rows(
+  tidy(fit_unadj, conf.int = TRUE) %>% mutate(model = "unadjusted"),
+  tidy(fit_adj,   conf.int = TRUE) %>% mutate(model = "adjusted for species")
+) %>%
+  filter(term == "flipper_length_mm") %>%
+  select(model, estimate, conf.low, conf.high, p.value)
+```
 
-**Categorical predictors** are included as dummy variables. R creates them automatically from factors: one level becomes the reference, and the other levels get their own coefficient representing the difference from the reference.
+It went from 49.7 to 40.7 g. So about 9 g of the first number was a difference between the species. Both numbers are correct, but they answer two different
+questions.
 
-**Interactions** allow the effect of one predictor to depend on another:
+-   **49.7 g.** I take two penguins, and I know nothing about the species. One has flippers that are 1 mm longer.
+-   **40.7 g.** I take two penguins of the **same species**. One has flippers that are 1 mm longer.
 
-$$Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 (X_1 \times X_2) + \varepsilon$$
+> Body mass was 40.7 g higher for each extra millimetre of flipper length, adjusted for species (95% CI 34.7 to 46.7, p < 0.001, n = 342).
 
-**Multicollinearity:** When predictors are highly correlated, their coefficients become unstable. Variance Inflation Factor (VIF) > 5--10 signals a problem.
+### How Do You Read the Species?
 
+Let's look at the whole model.
 
-## Example 1: Clinical Data (PBC)
+```{r penguin-species}
+tidy(fit_adj, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
 
-*Estimated time: ~40 minutes (code-along)*
+There are three species, but you only see Chinstrap and Gentoo. Where is Adelie?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Adelie is the **reference**. R takes the first group in the alphabet, and compares the others with it. So the row `speciesGentoo` says that a Gentoo penguin is
+267 g heavier than an Adelie penguin **with the same flipper length**. A Chinstrap penguin is 207 g lighter than an Adelie penguin with the same flippers.
 
-This example has several moving parts: model building, coefficient
-interpretation, VIF, a likelihood ratio test, and an interaction. If
-running this live, consider pacing it as four short stops rather than one
-long block: (1) fit and compare the four models, (2) interpret the full
-model's coefficients, (3) VIF + LRT, (4) the interaction. Each stop has its
-own "Run It Yourself" box below.
-:::
+You can choose another reference with `fct_relevel()`. The model stays the same, and only the comparison changes. So always tell the reader what the reference
+is.
 
-### Build a Multivariable Model
+### Are the Lines Parallel?
 
-We predict albumin from bilirubin, prothrombin time, and disease stage.
+Our model draws one line for each species, and all the lines have the same slope. Is that right? Let's draw them freely.
+
+```{r penguin-interaction-plot}
+#| fig-alt: "Flipper length against body mass with one line for each species. The lines for Adelie and Chinstrap are nearly parallel and the line for Gentoo is steeper"
+peng %>%
+  ggplot(aes(x = flipper_length_mm, y = body_mass_g, colour = species)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  scale_colour_manual(values = c("steelblue", "tomato", "seagreen")) +
+  labs(title = "Body mass by flipper length and species",
+       x = "Flipper length (mm)", y = "Body mass (g)") +
+  theme_bw()
+```
+
+Adelie and Chinstrap look nearly parallel. But the line for Gentoo is steeper. Perhaps an extra millimetre means more for a Gentoo penguin. When the effect of one
+variable depends on another one, it is called an **interaction**. You know it from [ANOVA](anova.qmd), and you will test it in Exercise 2.
+
+This is a good place for a break.
+
+## Example 2: Albumin with Three Variables
+
+In the last session you predicted albumin from bilirubin alone. Now we add the clotting time and the disease stage.
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -148,15 +175,34 @@ fit_full <- lm(albumin ~ log_bili + log_proto + stage, data = pbc)
 tidy(fit_full, conf.int = TRUE)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Start with `log_bili`. In the last session it was -0.144, and now it is -0.107. Can you say in words what the new number means?
 
-Run the chunk above. In `fit_full`, `log_bili` has estimate ≈ −0.107 (95%
-CI: −0.146 to −0.067, p < 0.001) and `stageStage 4` has estimate ≈ −0.320
-(95% CI: −0.503 to −0.136, p < 0.001). `stageStage 2` and `stageStage 3`
-are both close to zero and not statistically significant (p ≈ 0.24 and
-0.26). Keep these numbers in mind for the next chunk.
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+We compare patients with the **same clotting time and the same stage**. Among them, albumin is 0.107 g/dL lower for one step on the log scale. If you multiply by
+`log(2)`, it is 0.07 g/dL lower for each doubling of bilirubin (95% CI 0.05 to 0.10).
 :::
+
+Now look at the stages. Stage 1 is the reference. Patients in Stage 4 have 0.32 g/dL less albumin than patients in Stage 1 with the same bilirubin and clotting time
+(95% CI 0.14 to 0.50). For Stage 2 and Stage 3 we can't see a clear difference.
+
+### Which Number Is the "Right" One?
+
+It is tempting to say that -0.144 was wrong and that -0.107 is the true effect. Be careful. With the lighters it was clear, because smoking **causes** the cancer. But
+here?
+
+Bilirubin, albumin, the clotting time and the stage are all signs of the same ill liver. None of them is the reason for the others. So the two numbers simply answer two
+questions, and neither of them is "the effect of bilirubin".
+
+The computer can't tell you which variables to adjust for. You have to think about what causes what, **before** you run the model. This is so important that it has its own
+session, [Causal Inference](causal-inference.qmd).
+
+### Is the Larger Model Better?
+
+R² always goes up when you add a variable, even if you add random numbers. So don't use it to choose. These two are better, because they take away points for each extra
+variable.
+
+-   **Adjusted R².** Higher is better.
+-   **AIC.** Lower is better. The number itself means nothing, and you can only compare models for the same patients.
 
 ```{r glance-compare}
 bind_rows(
@@ -168,313 +214,87 @@ bind_rows(
   select(model, r.squared, adj.r.squared, AIC, BIC)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The full model has the highest adjusted R² and the lowest AIC. But look at the size. All three variables together explain only 19% of the variation.
 
-Run the chunk above. Each single-predictor model explains only a modest
-share of the variance (`log_bili`: R² ≈ 0.12; `log_proto`: R² ≈ 0.05;
-`stage`: R² ≈ 0.12), but the full model with all three predictors reaches
-R² ≈ 0.19 (adjusted R² ≈ 0.18) and has the lowest AIC (≈ 382, vs ≈ 408,
-442, and 412 for the single-predictor models). Lower AIC means a better
-fit-to-complexity trade-off -- the full model is preferred.
-:::
-
-### Interpreting Partial Coefficients
-
-```{r coef-table}
-tidy(fit_full, conf.int = TRUE) %>%
-  select(term, estimate, conf.low, conf.high, p.value) %>%
-  mutate(p.value = ifelse(p.value < 0.001, "<0.001", sprintf("%.3f", p.value))) %>%
-  mutate(across(where(is.numeric), \(x) round(x, 3)))
-```
-
-**Reading the output:**
-
-- **log_bili (−0.107):** After adjusting for prothrombin time and stage, each one-unit increase in log(bilirubin) is associated with 0.11 g/dL lower albumin.
-- **stageStage 2 (−0.111):** Stage 2 patients have 0.11 g/dL lower albumin than Stage 1 patients, after adjusting for bilirubin and prothrombin time -- though with p ≈ 0.24, this difference is not statistically significant.
-
-The coefficients change from the simple models because the predictors are correlated with each other. Whether that change reflects *confounding* is not something the regression output can tell you. It depends on the causal relationships between the variables (see below).
-
-::: {.callout-note}
-### Reading Multiple Regression Output: Key Differences from Simple Regression
-
-**Each coefficient is a *partial* effect.**
-The coefficient for `log_bili` in a multivariable model is the effect of bilirubin *holding prothrombin time and stage constant*. This is not the same as the simple regression slope. If bilirubin and prothrombin time are correlated (they are), both coefficients will change when you add predictors.
-
-**Comparing univariable vs multivariable estimates:**
-
-| Model | log_bili slope | What it means |
-|---|---|---|
-| Simple `lm(albumin ~ log_bili)` | −0.14 | Crude association between bilirubin and albumin |
-| Multiple `lm(albumin ~ log_bili + log_proto + stage)` | −0.11 | Association of bilirubin with albumin among patients with the same prothrombin time and stage |
-
-The coefficient shrank from −0.14 to −0.11: part of the crude association is shared with prothrombin time and stage. Be careful about calling this "confounding" and the adjusted value "the true effect". Bilirubin, prothrombin time, albumin and stage are all *markers of the same underlying disease process*. Bilirubin does not plausibly cause albumin to fall. This is a descriptive question about how markers co-vary, not a causal one. Neither estimate is "purer". They answer different questions. When you *do* have a causal question (an exposure and an outcome), whether to adjust for a variable depends on whether it is a confounder, a mediator or a collider. That is a judgement about causal structure, made before fitting the model (see [Causal Inference](causal-inference.qmd)).
-
-**Reference categories for factors.**
-`stageStage 2` coefficient means: *Stage 2 vs Stage 1 (the reference), after adjusting for other predictors.* Stage 1 is absorbed into the intercept; it is not missing, it is the baseline.
-
-::: {.callout-tip}
-### What Does This Actually Tell Us?
-
-> *"After adjusting for prothrombin time and disease stage, each 2.7-fold increase in bilirubin was associated with 0.11 g/dL lower albumin (95% CI: −0.15 to −0.07, p < 0.001). Disease stage was independently associated with albumin overall (F-test for the three stage terms, p < 0.001): patients in Stage 4 had albumin about 0.32 g/dL lower than Stage 1 patients (95% CI: −0.50 to −0.14, p < 0.001), though Stage 2 and Stage 3 were not significantly different from Stage 1. The full model explained 19% of the variance in albumin (adjusted R² = 0.18)."*
-
-The key phrase is **"after adjusting for"**: this is what separates multiple regression from a simple comparison. Notice also that the *overall* effect of stage can be significant (via the nested-model F-test below) even when not every individual stage contrast reaches significance: stage as a whole adds real explanatory value, concentrated mainly in the Stage 4 vs Stage 1 contrast.
-:::
-:::
-
-### Checking for Multicollinearity
-
-```{r vif}
-vif(fit_full)
-```
-
-VIF values close to 1 indicate no problematic multicollinearity. VIF > 5 is a concern; VIF > 10 is severe.
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. All three GVIF values are close to 1 (around
-1.18--1.19), well below the warning threshold of 5. The predictors are not
-problematically collinear, so collinearity is not inflating the standard
-errors. (A low VIF says nothing about whether the model is otherwise
-correctly specified, or whether the coefficients have a causal meaning.)
-:::
-
-### Comparing Nested Models with an F-test
-
-*Estimated time: ~5 minutes*
+You can also test it. Does the stage add anything when we already know the bilirubin and the clotting time? The stage has three rows in the table, so we need one test for all
+of them.
 
 ```{r lrt}
 fit_reduced <- lm(albumin ~ log_bili + log_proto, data = pbc)
 anova(fit_reduced, fit_full)
 ```
 
-For two nested linear models, `anova()` gives an **F-test**: a significant result means the full model fits significantly better than the reduced model, so stage adds explanatory value beyond bilirubin and prothrombin time. (For `glm()` models such as logistic regression, the equivalent is a likelihood ratio test: `anova(m1, m2, test = "LRT")`.)
+Yes, it does (F(3, 404) = 9.46, p < 0.001). So stage is important as a whole, even if two of its rows weren't significant.
 
-::: {.callout-tip}
-### Run It Yourself
+### Are the Variables Too Similar?
 
-Run the chunk above. You should get `F = 9.456` on 3 and 404 degrees of
-freedom, `p = 4.738e-06`. This is a formal test of the question the
-AIC comparison above only hints at: adding stage to a model that already
-has `log_bili` and `log_proto` significantly improves fit. (It is not the
-"stage only" vs "full model" comparison. The reduced model here contains
-both liver markers.)
-:::
+Say that you put height in centimetres and height in inches in the same model. They tell the same story, so the model can't know which one to give the credit. The estimates
+become very uncertain. You can check it with the **VIF**.
 
-### Including an Interaction
-
-*Estimated time: ~5 minutes*
-
-Does the effect of bilirubin on albumin differ by disease stage?
-
-```{r interaction}
-fit_int <- lm(albumin ~ log_bili * stage, data = pbc)
-tidy(fit_int, conf.int = TRUE) %>%
-  filter(str_starts(term, "log_bili")) %>%
-  select(term, estimate, conf.low, conf.high, p.value)
+```{r vif}
+vif(fit_full)
 ```
 
-The interaction terms `log_bili:stageStage X` represent how much the slope of bilirubin differs in Stage X compared to Stage 1. If the CIs include zero, the slope does not differ significantly across stages.
+Look at the first column. A value close to 1 is fine, and above 5 or 10 you have a problem. Here they are all close to 1.2.
 
-::: {.callout-tip}
-### Run It Yourself
+> Adjusted for clotting time and stage, albumin was 0.07 g/dL lower for each doubling of bilirubin (95% CI 0.05 to 0.10, p < 0.001, n = 410).
 
-Run the chunk above. All four rows have confidence intervals that include
-zero (p-values range from 0.45 to 0.91). There is no evidence that the
-bilirubin-albumin slope differs by disease stage, so the simpler
-main-effects model (`fit_full`, without the interaction) is reasonable.
-Keep in mind that tests of interaction have low power, and Stage 1 has
-only about 20 patients. "No evidence of different slopes" is not proof
-that the slopes are the same. To test all three interaction terms
-together, use `anova(lm(albumin ~ log_bili + stage, data = pbc), fit_int)`.
-:::
-
-
-## Example 2: Animal Data (palmerpenguins)
-
-*Estimated time: ~15 minutes (code-along)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Recall from [Linear Regression](linear-regression.qmd) that the
-unadjusted flipper-length slope was about 49.7 g/mm with R² ≈ 0.76. Ask
-learners to predict whether adjusting for species will make this slope
-*bigger* or *smaller*. Many will guess "smaller" by analogy with Example
-1, which is correct here too -- but the direction is not guaranteed in
-general. The key teaching point is that you cannot know the direction of
-confounding without checking; you can only know that *some* change is
-likely when the added variable is correlated with both the predictor and
-the outcome.
-:::
-
-Flipper length and bill length both predict body mass. Adding species as a covariate adjusts for the confounding we identified in the [correlation session](correlation-and-association.qmd).
-
-```{r penguin-multi}
-peng <- penguins %>%
-  drop_na(body_mass_g, flipper_length_mm, bill_length_mm, species)
-
-fit_unadj <- lm(body_mass_g ~ flipper_length_mm, data = peng)
-fit_adj   <- lm(body_mass_g ~ flipper_length_mm + species, data = peng)
-
-bind_rows(
-  tidy(fit_unadj, conf.int = TRUE) %>% mutate(model = "unadjusted"),
-  tidy(fit_adj,   conf.int = TRUE) %>% mutate(model = "adjusted for species")
-) %>%
-  filter(term == "flipper_length_mm") %>%
-  select(model, estimate, conf.low, conf.high, p.value)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. The unadjusted slope is about 49.7 g/mm (95% CI: 46.7
-to 52.7). After adjusting for species, it drops to about 40.7 g/mm (95%
-CI: 34.7 to 46.7) -- still highly significant (p < 0.001), but noticeably
-smaller. Part of the "raw" flipper-mass relationship was really a
-between-species difference (Gentoo penguins have both longer flippers and
-higher body mass than Adelie or Chinstrap).
-:::
-
-Adding species to the model changes the flipper length coefficient. This is confounding adjustment in action: within each species, the flipper-mass relationship is different from the pooled one.
-
-```{r penguin-interaction-plot}
-peng %>%
-  ggplot(aes(x = flipper_length_mm, y = body_mass_g, colour = species)) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +
-  scale_colour_manual(values = c("steelblue", "tomato", "seagreen")) +
-  labs(title = "Body mass by flipper length and species",
-       x = "Flipper length (mm)", y = "Body mass (g)") +
-  theme_bw()
-```
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**PBC dataset:** `survival::pbc`: multiple correlated clinical predictors with a continuous outcome, ideal for demonstrating confounding and model building.
-
-**palmerpenguins:** `palmerpenguins::penguins`: biological measurements with species as a natural confounder.
-
-**NHANES:** Many continuous health outcomes (blood pressure, cholesterol) with multiple demographic and clinical predictors.
-:::
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-warning}
-**Overfitting.**
-Adding more predictors always increases R². Use adjusted R², AIC, or cross-validation to compare models, not raw R².
-
-**Multicollinearity.**
-Highly correlated predictors produce inflated standard errors and unstable coefficients. Check VIF before interpreting a model with many predictors.
-
-**Including colliders.**
-Adjusting for a variable on the causal pathway between exposure and outcome (a mediator) or a common effect of both (a collider) can introduce bias. See the [Causal Inference](causal-inference.qmd) session for guidance.
-
-**Data-dredging.**
-Selecting predictors based on p-values from exploratory analysis, then reporting the final model as if it were pre-specified, produces overfitted models with inflated associations. Pre-register your model or use a penalised method (ridge, lasso).
-
-**Interpreting coefficients in models with interactions.**
-When an interaction is present, the main effect coefficients are conditional on the other variable being at its reference level, not the marginal effect. Always evaluate interactions at meaningful covariate values.
-:::
-
-::: {.callout-warning}
-### Common Misinterpretations
-
-**"Adding more predictors always improves my model."**
-Raw R² always increases with more predictors, even if they are noise. Use *adjusted* R², AIC, or cross-validation. A model with 20 predictors and 50 patients is almost certainly overfitted.
-
-**"My predictor is not significant so it has no effect."**
-With collinear predictors, both can become non-significant even if together they explain a lot of variance. Check VIF and consider whether the predictors should be modelled together or separately.
-
-**"The adjusted model is always more accurate than the unadjusted one."**
-Adjusting for a *collider* introduces bias that was not there in the unadjusted model. Think carefully about the causal structure before adding covariates. See the [Causal Inference](causal-inference.qmd) session.
-
-**"I can compare R² between models with different outcomes."**
-R² is not comparable across different outcome variables or different datasets. Only compare R² (or AIC) between models fitted to the same data with the same outcome.
-
-**"Stage 2 coefficient = −0.11 means Stage 2 patients have lower albumin."**
-It means Stage 2 patients have 0.11 g/dL lower albumin than Stage 1 patients *after adjusting for other predictors* -- and in our `fit_full` model, this particular difference was not statistically significant (p ≈ 0.24). Change the reference category and the coefficient changes. Always state the reference group when reporting factor coefficients.
-:::
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-A quick true/false check before moving to the exercises:
-
-1. "If a predictor's coefficient is not significant in the full model, it has no effect on the outcome." **False** -- with correlated predictors, an effect can be shared across several variables so that none individually reaches significance, even though jointly they matter (see the F-test for `stage`, p < 0.001).
-2. "Adding more predictors will always increase R²." **True** for raw R² -- but adjusted R², AIC, and BIC penalise added complexity, which is why we compare models on those instead.
-3. "A coefficient that shrinks after adjustment was previously biased by confounding." **Often true, but not certain** -- shrinkage is *consistent* with confounding, but could also reflect chance variation or a collider; the causal interpretation depends on subject-matter knowledge, not the regression output alone.
+::: {.callout-warning title="Common Mistakes"}
+-   **Adding everything you have.** With 50 patients and 20 variables, the model learns the noise. A common rule is at least 10 to 20 patients for each variable.
+-   **Adjusting for something that comes after.** You study if a drug prevents strokes, and the drug works by lowering the blood pressure. If you adjust for the blood pressure
+    after the treatment, you remove the effect you are looking for.
+-   **Keeping only the variables with a small p-value.** Then your p-values are too small and your effects are too large. Decide on the variables before you look.
+-   **Saying that a variable has no effect because p is above 0.05.** Look at the interval. And if two variables are similar, both can look unimportant.
+-   **Forgetting the reference.** "Stage 4 was -0.32" means nothing until you write "compared with Stage 1".
+-   **Believing that "adjusted" means "true".** You can only adjust for what you have measured.
 :::
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: The Bills Again
 
-Pair learners up for Exercise 1 and 2. For Exercise 1, ask them to predict
-the order of the three models by AIC *before* running the code -- most
-will correctly guess that the full model (with stage) has the lowest AIC,
-echoing the F-test result from Example 1. For Exercise 2, ask whether they
-expect the flipper-length-by-species interaction to be significant; the
-answer (yes, driven mainly by Gentoo) reinforces that "adjusting for
-species" (Example 2) and "letting the slope vary by species" (this
-exercise) are related but different questions.
-:::
+In [Correlation and Association](correlation-and-association.qmd) you saw that penguins with longer bills seemed to have thinner bills. Now you can check it with a model.
 
-### Exercise 1 (Guided): Build and Compare Models
+1.  Predict `bill_depth_mm` from `bill_length_mm`. What is the slope?
+2.  Add `species`. What happens to the slope? Guess before you run it.
+3.  Explain the two numbers to a friend, in words.
+4.  Compare the adjusted R² of the two models.
 
-*Estimated time: ~15 minutes*
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+```{r ex1-bills}
+bills <- penguins %>% drop_na(bill_length_mm, bill_depth_mm, species)
 
-Using `pbc`, predict albumin from:
-
-1. Univariable: `log_bili` only
-2. Multivariable: `log_bili + log_proto`
-3. Full: `log_bili + log_proto + stage`
-
-Report adjusted R² and AIC for each model. Which is best? Does adding stage improve fit (use `anova()`)?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
-```{r}
-m1 <- lm(albumin ~ log_bili, data = pbc)
-m2 <- lm(albumin ~ log_bili + log_proto, data = pbc)
-m3 <- lm(albumin ~ log_bili + log_proto + stage, data = pbc)
+bill_1 <- lm(bill_depth_mm ~ bill_length_mm, data = bills)
+bill_2 <- lm(bill_depth_mm ~ bill_length_mm + species, data = bills)
 
 bind_rows(
-  glance(m1) %>% mutate(model = "1: log_bili"),
-  glance(m2) %>% mutate(model = "2: + log_proto"),
-  glance(m3) %>% mutate(model = "3: + stage")
+  tidy(bill_1, conf.int = TRUE) %>% mutate(model = "bill length only"),
+  tidy(bill_2, conf.int = TRUE) %>% mutate(model = "adjusted for species")
 ) %>%
-  select(model, adj.r.squared, AIC)
+  filter(term == "bill_length_mm") %>%
+  select(model, estimate, conf.low, conf.high)
 
-anova(m2, m3)
+glance(bill_1)$adj.r.squared
+glance(bill_2)$adj.r.squared
 ```
 
-Run the chunk above. Adjusted R² rises from about 0.122 (model 1) to 0.132
-(model 2) to 0.183 (model 3), while AIC drops from about 408 to 404 to
-382. By both criteria, model 3 (with stage) is best. `anova(m2, m3)` gives
-`F = 9.456`, `p = 4.738e-06`: adding stage significantly improves the fit
-beyond `log_bili + log_proto` alone.
+**1 and 2.** The slope goes from -0.085 to +0.200. It changes direction!
+
+**3.** If you compare any two penguins, the one with the longer bill often has the thinner one, because it is probably a Gentoo. If you compare two penguins of the same
+species, the one with the longer bill also has the deeper one.
+
+**4.** It goes from 0.05 to 0.77. When you know the species, you know a lot about the bill.
 :::
 
-### Exercise 2 (Semi-guided): Penguin Model with Interaction
+### Exercise 2: Does the Slope Depend on the Species?
 
-*Estimated time: ~15 minutes*
+In Example 1 the line for Gentoo looked steeper. Is that real, or is it luck?
 
-Using `palmerpenguins::penguins`, fit a model predicting body mass from flipper length, species, and their interaction.
+1.  Fit one model with `flipper_length_mm + species` and one with `flipper_length_mm * species`.
+2.  Compare them with `anova()`.
+3.  What is the slope for Adelie? And for Gentoo?
 
-1. Fit `lm(body_mass_g ~ flipper_length_mm * species, data = penguins)`.
-2. Is the interaction significant? Check using `anova()`.
-3. Interpret: does the slope of flipper length differ between species?
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r}
 peng3  <- penguins %>% drop_na()
 fit_i  <- lm(body_mass_g ~ flipper_length_mm * species, data = peng3)
@@ -487,70 +307,77 @@ tidy(fit_i, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-Run the chunk above. `anova(fit_no, fit_i)` gives `F = 5.346`, `p = 0.0052`:
-the interaction is statistically significant overall. Looking at the
-coefficients, the flipper-length slope for Adelie (the reference species)
-is about 32.7 g/mm. The interaction term for Chinstrap is small and not
-significant (≈ 1.9, p = 0.81), but for Gentoo it is about 21.5 (95% CI:
-7.8 to 35.2, p = 0.002) -- meaning Gentoo's flipper-mass slope (≈ 32.7 +
-21.5 ≈ 54.2 g/mm) is significantly steeper than Adelie's. (The interaction
-terms compare each species with the reference, Adelie. Gentoo vs
-Chinstrap is not directly tested here. Relevel the factor or use
-`emmeans::emtrends()` for that comparison.)
-The interaction is "significant" mainly because Gentoo behaves
-differently, not because all three species differ from each other.
+**2.** F(2, 327) = 5.35 and p = 0.005. So the lines aren't all parallel.
+
+**3.** For Adelie, the reference, the slope is 32.7 g for each millimetre. For Gentoo you add 21.5, so it is 54.2 g. For Chinstrap you add only 1.9, and that isn't significant.
+
+When there is an interaction, one slope for all the penguins isn't enough. Report one for each species. (Here we used only the penguins without any missing values, so n is 333.)
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes*
+Take the question from your own project. Before you open R, draw the variables on paper and make an arrow from each cause to what it causes. Which ones are behind both your
+variable and your outcome? Adjust for those. Then compare the slope with and without them.
 
-In your own research, identify a continuous outcome with at least two potential predictors. Before fitting anything, sketch which variables could be confounders, mediators or colliders for your question. Then fit univariable and multivariable models and compare the coefficients: do they change after adjustment? Use your sketch, not the size of the change, to decide whether a change reflects confounding. Write a Methods section justifying your final model.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   "Adjusted for" means that you compare people who are alike in that variable.
+-   A slope can get smaller, larger or even change direction when you adjust.
+-   Groups are compared with a reference. Always say which one.
+-   Use adjusted R² or AIC to compare models, and not R².
+-   Think about what causes what before you choose the variables.
 
-*Estimated time: ~10 minutes (self-test)*
+**Check your understanding**
 
-1. You fit a simple regression and get slope = −0.5 for log_bili. In the multivariable model with protime and stage, the slope is −0.2. What happened, and what does this tell you?
-2. VIF for two of your predictors is 12 and 11. What is the problem, and what are your options?
-3. You compare two models with `anova()` and get p = 0.0003. What does this mean?
-4. A colleague says "AIC is lower for Model B, so Model B is definitely correct." Is this right?
-5. An interaction term has estimate = 0.15, 95% CI (−0.02, 0.32), p = 0.08. Should you include it in the final model?
+The slope for coffee is 2.0. When you adjust for smoking, it is 0.1. What is the best explanation?
+`r mcq(c("Coffee protects against smoking", answer = "Most of the first number came from smoking", "The model is wrong"))`
 
-::: {.callout-note collapse="true"}
-### Answers
+A model has the row `stageStage 3` with -0.10. Stage 1 is the reference. What does it mean?
+`r mcq(c("Stage 3 is 0.10 lower than Stage 2", answer = "Stage 3 is 0.10 lower than Stage 1, when the other variables are the same", "Albumin is -0.10 in Stage 3"))`
 
-1. Much of the crude association between bilirubin and the outcome is shared with prothrombin time and stage: bilirubin was acting partly as a proxy for them. The adjusted slope (−0.2) is bilirubin's association *among patients with the same protime and stage*. Whether the crude slope was "confounded" depends on the causal structure. If protime and stage are common causes of bilirubin and the outcome, it was confounded. If they lie on the pathway, or are all markers of the same disease process (as here), the adjusted slope is simply a different, conditional quantity, not a corrected one.
-2. VIF > 10 indicates severe multicollinearity. The two predictors are so highly correlated that their individual coefficients are unreliable (large SEs, may flip sign). Options: (1) remove one of the correlated predictors; (2) combine them into a composite score; (3) use ridge regression, which handles multicollinearity by regularisation.
-3. The F-test comparing the two models is highly significant; the larger model fits significantly better than the smaller model. At least one of the additional predictors contributes meaningfully.
-4. No. AIC is a relative measure of model quality penalised for complexity. Lower AIC means a better fit-to-complexity balance among the models compared, but it does not guarantee the model is "correct" in an absolute sense.
-5. The evidence is weak and the CI includes zero. Whether to include it depends on context: if it was pre-specified with a plausible biological rationale, you might retain it and acknowledge the marginal evidence. If it was data-driven, it is safer to use the main-effects model.
+You add a column with random numbers to a model. What happens to R²?
+`r mcq(c(answer = "It goes up a little", "It goes down", "Nothing"))`
+
+A variable has four groups. How many rows does it get in the table? `r fitb(3)`
+
+True or false? If you adjust for enough variables, you always get the true effect. `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  People who drink a lot of coffee also smoke more. Among people with the same smoking habits, coffee makes almost no difference.
+2.  Each group is compared with the reference, and all the other variables stay the same.
+3.  A new variable can only help the model to fit the data it has already seen. That is why we use adjusted R² or AIC.
+4.  One group is the reference, so the other three get a row.
+5.  You can't adjust for what you didn't measure. And some variables make the answer worse when you adjust for them.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "A multiple linear regression model was built with [outcome] as the dependent variable. Candidate predictors included [list]. Covariates were selected a priori based on [causal diagram / biological rationale (cite)]. Variance inflation factors (VIF) were examined to assess multicollinearity."
+### Reporting a Multiple Regression
 
-Avoid p-value-based stepwise selection: it biases coefficients away from zero and makes CIs and p-values too optimistic. See [Model Building](model-building-and-diagnostics.qmd).
+**In the methods section**
 
-**In results:** "After adjustment for [covariates], [predictor] remained independently associated with [outcome] (β = X, 95% CI [L, U], p = Y). The full model explained X% of the variance in [outcome] (adjusted R² = X)."
+> "We used multiple linear regression to study [outcome] and [variable]. We adjusted for [variables], because they can affect both. We chose them before the analysis."
 
-**Always include:**
+**In the results section**
 
-- Coefficients (β) with 95% CI for each predictor
-- Overall model fit (adjusted R²)
-- n and number of predictors (flag if n/predictor ratio < 10)
-- Variable selection method used
+> "Adjusted for [variables], [outcome] was X.X [unit] higher for each [step] of [variable] (95% CI L to U, p = 0.XXX, n = N). Without adjustment it was X.X (95% CI L to U)."
 
-**Never report unadjusted and adjusted estimates in the same sentence** without clearly labelling which is which.
+**Before you send it, check that you have**
+
+-   the adjusted and the unadjusted result, with clear labels
+-   the reference for each variable with groups
+-   the number of patients in the model, and how many you lost because of missing values
+-   the reason for each variable you adjusted for
 :::
 
 ## Further Reading
 
-- @Dalgaard-2008: Multiple regression chapter in *Introductory Statistics with R*
-- @Bland-2015: Multivariable regression in *An Introduction to Medical Statistics*
-- `?lm`, `?vif` (from `car`), `?anova.lm` in R
-- @Harrell-2015: *Regression Modeling Strategies*, a comprehensive reference for clinical regression
+-   @Dalgaard-2008. Shows multiple regression in R step by step.
+-   @Bland-2015. The chapter about regression has many examples from medicine.
+-   @Harrell-2015. A large and detailed book. Use it when you build models often.
+
+**What's next.** Here the outcome was a number. But what if it is "died" or "survived"? Then a straight line doesn't work, and you need [Logistic
+Regression](logistic-regression.qmd).

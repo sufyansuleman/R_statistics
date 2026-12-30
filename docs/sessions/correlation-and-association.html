@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -402,34 +383,30 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-correlation" id="toc-sec-correlation" class="nav-link active" data-scroll-target="#sec-correlation"><span class="header-section-number">10.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">10.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-what-does-r-actually-tell-you" id="toc-the-key-idea-what-does-r-actually-tell-you" class="nav-link" data-scroll-target="#the-key-idea-what-does-r-actually-tell-you"><span class="header-section-number">10.3</span> The Key Idea: What Does r Actually Tell You?</a></li>
-  <li><a href="#background-measuring-linear-association" id="toc-background-measuring-linear-association" class="nav-link" data-scroll-target="#background-measuring-linear-association"><span class="header-section-number">10.4</span> Background: Measuring Linear Association</a></li>
-  <li><a href="#example-1-ecology-data-palmerpenguins" id="toc-example-1-ecology-data-palmerpenguins" class="nav-link" data-scroll-target="#example-1-ecology-data-palmerpenguins"><span class="header-section-number">10.5</span> Example 1: Ecology Data (palmerpenguins)</a>
+  <li><a href="#the-idea-of-a-correlation" id="toc-the-idea-of-a-correlation" class="nav-link" data-scroll-target="#the-idea-of-a-correlation"><span class="header-section-number">10.2</span> The Idea of a Correlation</a>
   <ul class="collapse">
-  <li><a href="#pearson-correlation-bill-length-vs-body-mass" id="toc-pearson-correlation-bill-length-vs-body-mass" class="nav-link" data-scroll-target="#pearson-correlation-bill-length-vs-body-mass"><span class="header-section-number">10.5.1</span> Pearson Correlation: Bill Length vs Body Mass</a></li>
-  <li><a href="#correlation-matrix" id="toc-correlation-matrix" class="nav-link" data-scroll-target="#correlation-matrix"><span class="header-section-number">10.5.2</span> Correlation Matrix</a></li>
-  <li><a href="#simpsons-paradox-bill-dimensions" id="toc-simpsons-paradox-bill-dimensions" class="nav-link" data-scroll-target="#simpsons-paradox-bill-dimensions"><span class="header-section-number">10.5.3</span> Simpson’s Paradox: Bill Dimensions</a></li>
+  <li><a href="#plot-first-always" id="toc-plot-first-always" class="nav-link" data-scroll-target="#plot-first-always"><span class="header-section-number">10.2.1</span> Plot First, Always</a></li>
+  <li><a href="#one-point-can-fool-you" id="toc-one-point-can-fool-you" class="nav-link" data-scroll-target="#one-point-can-fool-you"><span class="header-section-number">10.2.2</span> One Point Can Fool You</a></li>
   </ul></li>
-  <li><a href="#example-2-clinical-data-pbc" id="toc-example-2-clinical-data-pbc" class="nav-link" data-scroll-target="#example-2-clinical-data-pbc"><span class="header-section-number">10.6</span> Example 2: Clinical Data (PBC)</a>
+  <li><a href="#example-1-penguins" id="toc-example-1-penguins" class="nav-link" data-scroll-target="#example-1-penguins"><span class="header-section-number">10.3</span> Example 1: Penguins</a>
   <ul class="collapse">
-  <li><a href="#pearson-vs-spearman-albumin-and-bilirubin" id="toc-pearson-vs-spearman-albumin-and-bilirubin" class="nav-link" data-scroll-target="#pearson-vs-spearman-albumin-and-bilirubin"><span class="header-section-number">10.6.1</span> Pearson vs Spearman: Albumin and Bilirubin</a></li>
-  <li><a href="#clinical-correlation-matrix" id="toc-clinical-correlation-matrix" class="nav-link" data-scroll-target="#clinical-correlation-matrix"><span class="header-section-number">10.6.2</span> Clinical Correlation Matrix</a></li>
-  <li><a href="#multiple-correlations-with-adjustment" id="toc-multiple-correlations-with-adjustment" class="nav-link" data-scroll-target="#multiple-correlations-with-adjustment"><span class="header-section-number">10.6.3</span> Multiple Correlations with Adjustment</a></li>
+  <li><a href="#many-variables-at-once" id="toc-many-variables-at-once" class="nav-link" data-scroll-target="#many-variables-at-once"><span class="header-section-number">10.3.1</span> Many Variables at Once</a></li>
+  <li><a href="#the-third-variable" id="toc-the-third-variable" class="nav-link" data-scroll-target="#the-third-variable"><span class="header-section-number">10.3.2</span> The Third Variable</a></li>
   </ul></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">10.7</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">10.8</span> Exercises</a>
+  <li><a href="#example-2-two-blood-values" id="toc-example-2-two-blood-values" class="nav-link" data-scroll-target="#example-2-two-blood-values"><span class="header-section-number">10.4</span> Example 2: Two Blood Values</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-flipper-length-vs-body-mass-penguins" id="toc-exercise-1-guided-flipper-length-vs-body-mass-penguins" class="nav-link" data-scroll-target="#exercise-1-guided-flipper-length-vs-body-mass-penguins"><span class="header-section-number">10.8.1</span> Exercise 1 (Guided): Flipper Length vs Body Mass (penguins)</a></li>
-  <li><a href="#exercise-2-semi-guided-albumin-and-prothrombin-time-pbc" id="toc-exercise-2-semi-guided-albumin-and-prothrombin-time-pbc" class="nav-link" data-scroll-target="#exercise-2-semi-guided-albumin-and-prothrombin-time-pbc"><span class="header-section-number">10.8.2</span> Exercise 2 (Semi-guided): Albumin and Prothrombin Time (PBC)</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">10.8.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#when-you-test-many-correlations" id="toc-when-you-test-many-correlations" class="nav-link" data-scroll-target="#when-you-test-many-correlations"><span class="header-section-number">10.4.1</span> When You Test Many Correlations</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">10.9</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">10.10</span> How to Report</a>
+  <li><a href="#does-one-cause-the-other" id="toc-does-one-cause-the-other" class="nav-link" data-scroll-target="#does-one-cause-the-other"><span class="header-section-number">10.5</span> Does One Cause the Other?</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">10.6</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#reporting-correlation-coefficients" id="toc-reporting-correlation-coefficients" class="nav-link" data-scroll-target="#reporting-correlation-coefficients"><span class="header-section-number">10.10.1</span> Reporting Correlation Coefficients</a></li>
+  <li><a href="#exercise-1-flippers-and-body-mass" id="toc-exercise-1-flippers-and-body-mass" class="nav-link" data-scroll-target="#exercise-1-flippers-and-body-mass"><span class="header-section-number">10.6.1</span> Exercise 1: Flippers and Body Mass</a></li>
+  <li><a href="#exercise-2-albumin-and-the-clotting-time" id="toc-exercise-2-albumin-and-the-clotting-time" class="nav-link" data-scroll-target="#exercise-2-albumin-and-the-clotting-time"><span class="header-section-number">10.6.2</span> Exercise 2: Albumin and the Clotting Time</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">10.6.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">10.11</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">10.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">10.8</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">10.9</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -455,218 +432,228 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Note</span>Session Overview
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 130 minutes (a little over 2 hours).</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>The Key Idea: What Does r Actually Tell You?</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Background: Measuring Linear Association</td>
-<td>15 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Example 1: Ecology Data (palmerpenguins)</td>
-<td>30 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="odd">
-<td>Example 2: Clinical Data (PBC)</td>
-<td>20 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="even">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Exercises 1 &amp; 2</td>
-<td>30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
-</tr>
-</tbody>
-</table>
-<p>In a taught course, this session fits one teaching block. For self-paced study, split it into two sittings, e.g.&nbsp;the Key Idea, Background, and Example 1 first, Example 2 onward later. Exercise 3 is open-ended and works best as a follow-up using a dataset from your own field.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
-<section id="sec-correlation" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="sec-correlation"><span class="header-section-number">10.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Before fitting a regression model, you want to understand the pairwise relationships between continuous variables: which variables move together, how strong those associations are, and in what direction. Correlation gives you a standardised measure of association that is independent of the units of measurement. Does albumin decline as bilirubin rises? Is platelet count associated with prothrombin time? Start here.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Ask the room for a pair of continuous variables from their own work that they expect to be related (e.g.&nbsp;dose and response, age and a lab value). Keep this pair in mind through the session – after Example 1 and Example 2, ask whether they’d use Pearson or Spearman for their pair, and why.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">10.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
+<p><strong>Estimated time.</strong> About 1.5 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Distinguish Pearson, Spearman, and Kendall correlation coefficients and choose appropriately</li>
-<li>Calculate correlations and test their significance in R</li>
-<li>Visualise correlation matrices with <code>GGally::ggpairs()</code></li>
-<li>Explain why correlation does not imply causation</li>
-<li>Recognise spurious correlation from confounding</li>
+<li>Describe how two numbers move together.</li>
+<li>Choose between Pearson and Spearman.</li>
+<li>Read a table with many correlations.</li>
+<li>Notice when a third variable is fooling you.</li>
+<li>Report a correlation in the right way.</li>
 </ul>
-</section>
-<section id="the-key-idea-what-does-r-actually-tell-you" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="the-key-idea-what-does-r-actually-tell-you"><span class="header-section-number">10.3</span> The Key Idea: What Does r Actually Tell You?</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<p>Correlation answers a simple question: “when X is above average, does Y tend to be above average too?” If yes, r is positive. If higher X goes with lower Y, r is negative. If there is no pattern, r is near zero.</p>
-<p>But r has an important limitation: it only captures <em>linear</em> relationships. You can have a perfect, symmetric U-shaped (or inverted-U) relationship and get r = 0. <strong>Always plot your data first.</strong> A scatter plot takes 10 seconds and can save you from a completely wrong interpretation.</p>
-<p>One more thing before the formulas: r = 0.6 does not mean “60% association.” The variance explained by the relationship is r², not r. With r = 0.6, the two variables share r² = 0.36, or 36%, of their variance. Keep that in mind when someone tells you “there’s a moderate correlation.”</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<p><strong>Before you start.</strong> Complete Part 1, at least <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>. You need to know what a p-value and a confidence interval are.</p>
+<p><strong>Self-paced tip.</strong> Look at each plot first and guess the correlation. After a few plots you will be surprisingly good at it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Draw a quick U-shape on the board (e.g.&nbsp;Y high at both small and large X, low in the middle). Ask: “if I compute Pearson’s r for these points, roughly what value do I get?” Most people guess a moderate positive or negative number; the answer is close to zero, because r only measures <em>linear</em> trend. This motivates “always plot first.”</p>
-</div>
-</div>
-</div>
-</section>
-<section id="background-measuring-linear-association" class="level2" data-number="10.4">
-<h2 data-number="10.4" class="anchored" data-anchor-id="background-measuring-linear-association"><span class="header-section-number">10.4</span> Background: Measuring Linear Association</h2>
-<p><em>Estimated time: ~15 minutes (reading)</em></p>
-<p><strong>Pearson’s r</strong> measures the strength and direction of a <em>linear</em> relationship between two continuous variables:</p>
-<p><span class="math display">\[r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}\]</span></p>
-<p><span class="math inline">\(r\)</span> ranges from -1 (perfect negative) to +1 (perfect positive). <span class="math inline">\(r = 0\)</span> means no <em>linear</em> association.</p>
-<p><strong>When not to use Pearson’s r:</strong> - One or both variables are heavily skewed or contain outliers - The relationship is clearly non-linear (e.g., exponential) - Data are ordinal (ranked categories)</p>
-<p><strong>Spearman’s <span class="math inline">\(\rho\)</span></strong> and <strong>Kendall’s <span class="math inline">\(\tau\)</span></strong> work on the <em>ranks</em> of the data. They detect any monotonic relationship (not just linear) and are robust to outliers.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 35%">
+<col style="width: 65%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Coefficient</th>
-<th>Assumes</th>
-<th>Best for</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Pearson <span class="math inline">\(r\)</span></td>
-<td>Linearity, approximately bivariate normal</td>
-<td>Continuous, symmetric variables</td>
+<td><code>cor()</code></td>
+<td>Calculates the correlation</td>
 </tr>
 <tr class="even">
-<td>Spearman <span class="math inline">\(\rho\)</span></td>
-<td>Monotonic relationship</td>
-<td>Skewed data, small n, ordinal</td>
+<td><code>cor.test()</code></td>
+<td>Gives the correlation with a p-value and a confidence interval</td>
 </tr>
 <tr class="odd">
-<td>Kendall <span class="math inline">\(\tau\)</span></td>
-<td>Monotonic relationship</td>
-<td>Small n, many ties</td>
+<td><code>ggpairs()</code></td>
+<td>Plots many variables against each other. It is in the <code>GGally</code> package.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="sec-correlation" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-correlation"><span class="header-section-number">10.1</span> When Do You Use This?</h2>
+<p>In Part 1 you compared groups. But often you don’t have groups. You have two numbers for each patient, such as age and blood pressure, or the dose and the response. Do they go together? And how closely?</p>
+<p>This is the question for a <strong>correlation</strong>. It is also a good first look at new data, before you build a model.</p>
+<p>Think of two numbers from your own work that you expect to go together. Do you think both go up at the same time, or does one go down when the other goes up?</p>
+</section>
+<section id="the-idea-of-a-correlation" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="the-idea-of-a-correlation"><span class="header-section-number">10.2</span> The Idea of a Correlation</h2>
+<p>Tall people usually weigh more than short people. But not always. You probably know a tall person who is lighter than a short one. So there is a pattern, and it isn’t perfect.</p>
+<p>The <strong>correlation</strong>, called <strong>r</strong>, tells you how close the pattern is to a straight line. It is always a number from -1 to 1.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>r</th>
+<th>What you see in the plot</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>All the points are on a line that goes up.</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>A cloud that goes up.</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>No straight pattern.</td>
+</tr>
+<tr class="even">
+<td>-0.5</td>
+<td>A cloud that goes down.</td>
+</tr>
+<tr class="odd">
+<td>-1</td>
+<td>All the points are on a line that goes down.</td>
+</tr>
+</tbody>
+</table>
+<p>So the sign gives you the direction, and the size tells you how close the points are to a line. What do you think r is for the height and weight of adults? It is often around 0.5.</p>
+<section id="plot-first-always" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="plot-first-always"><span class="header-section-number">10.2.1</span> Plot First, Always</h3>
+<p>Look at these 61 points. They follow a perfect pattern. What do you think r is?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="fl">0.1</span>), <span class="at">y =</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(u, <span class="fu">aes</span>(x, y)) <span class="sc">+</span> <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="correlation-and-association_files/figure-html/u-shape-1.png" class="img-fluid figure-img" alt="Points on a perfect U shape. The values are high at both ends and low in the middle" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cor</span>(u<span class="sc">$</span>x, u<span class="sc">$</span>y), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>It is 0! If you only looked at the number, you would say that x and y have nothing to do with each other. But r only sees <strong>straight</strong> patterns. So always make a plot.</p>
+</section>
+<section id="one-point-can-fool-you" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="one-point-can-fool-you"><span class="header-section-number">10.2.2</span> One Point Can Fool You</h3>
+<p>Here are 20 pairs of random numbers, so there is nothing to find. Then we add one extreme point.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>random <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">20</span>), <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">20</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>with_outlier <span class="ot">&lt;-</span> <span class="fu">add_row</span>(random, <span class="at">x =</span> <span class="dv">8</span>, <span class="at">y =</span> <span class="dv">8</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> <span class="fu">c</span>(<span class="st">"20 random points"</span>, <span class="st">"With one extreme point"</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">pearson  =</span> <span class="fu">c</span>(<span class="fu">cor</span>(random<span class="sc">$</span>x, random<span class="sc">$</span>y), <span class="fu">cor</span>(with_outlier<span class="sc">$</span>x, with_outlier<span class="sc">$</span>y)),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">spearman =</span> <span class="fu">c</span>(<span class="fu">cor</span>(random<span class="sc">$</span>x, random<span class="sc">$</span>y, <span class="at">method =</span> <span class="st">"spearman"</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>               <span class="fu">cor</span>(with_outlier<span class="sc">$</span>x, with_outlier<span class="sc">$</span>y, <span class="at">method =</span> <span class="st">"spearman"</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 3
+  data                   pearson spearman
+  &lt;chr&gt;                    &lt;dbl&gt;    &lt;dbl&gt;
+1 20 random points        -0.145  -0.126 
+2 With one extreme point   0.797   0.0273</code></pre>
+</div>
+</div>
+<p>One point changed r from about -0.1 to 0.8. Now look at the last column. <strong>Spearman’s</strong> correlation hardly moved. Why? It uses the ranks and not the values, just like the tests in <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>. For the ranks, 8 is only “the largest”.</p>
+<p>The usual r is called <strong>Pearson’s</strong> correlation. This is how you choose.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 65%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your data</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two numbers, and the points follow a straight line</td>
+<td>Pearson</td>
+</tr>
+<tr class="even">
+<td>Skewed data, or extreme values that are real</td>
+<td>Spearman</td>
+</tr>
+<tr class="odd">
+<td>A curve that always goes up, or always goes down</td>
+<td>Spearman</td>
+</tr>
+<tr class="even">
+<td>A score, such as pain from 0 to 10</td>
+<td>Spearman</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="example-1-ecology-data-palmerpenguins" class="level2" data-number="10.5">
-<h2 data-number="10.5" class="anchored" data-anchor-id="example-1-ecology-data-palmerpenguins"><span class="header-section-number">10.5</span> Example 1: Ecology Data (palmerpenguins)</h2>
-<p><em>Estimated time: ~30 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before running the first <code>cor.test()</code>, ask students to predict the sign and rough size of the correlation between bill length and body mass: positive or negative, and small/medium/large? Then check the real result together. Later, the Simpson’s Paradox subsection is a good moment to slow down – make sure everyone sees both the overall (negative) and within-species (positive) correlations before moving on.</p>
-</div>
-</div>
-</div>
-<p>Penguin body measurements are intuitive: does a longer bill go with a deeper bill? Does body mass predict flipper length? The <code>palmerpenguins</code> dataset is ideal for introducing correlation because the biology makes sense and it contains a famous cautionary tale about confounding.</p>
+</section>
+<section id="example-1-penguins" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="example-1-penguins"><span class="header-section-number">10.3</span> Example 1: Penguins</h2>
+<p>The <code>palmerpenguins</code> data have measurements of penguins from three species. They are easy to picture, so they are good for practice.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(bill_length_mm, bill_depth_mm, body_mass_g, flipper_length_mm, species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(bill_length_mm, bill_depth_mm, body_mass_g, flipper_length_mm, species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="pearson-correlation-bill-length-vs-body-mass" class="level3" data-number="10.5.1">
-<h3 data-number="10.5.1" class="anchored" data-anchor-id="pearson-correlation-bill-length-vs-body-mass"><span class="header-section-number">10.5.1</span> Pearson Correlation: Bill Length vs Body Mass</h3>
+<p>Do heavy penguins have longer bills? Look at the plot. The dashed line is for all the penguins together. Guess r before you go on.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(penguins_clean<span class="sc">$</span>bill_length_mm, penguins_clean<span class="sc">$</span>body_mass_g, <span class="at">method =</span> <span class="st">"pearson"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="sc">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"grey30"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>, <span class="st">"seagreen"</span>)) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bill length vs body mass (all species combined)"</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="correlation-and-association_files/figure-html/penguin-scatter-1.png" class="img-fluid figure-img" alt="Bill length against body mass for three penguin species, with one dashed line that goes up. Chinstrap penguins are below the line" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(penguins_clean<span class="sc">$</span>bill_length_mm, penguins_clean<span class="sc">$</span>body_mass_g, <span class="at">method =</span> <span class="st">"pearson"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Pearson's product-moment correlation
@@ -681,24 +668,22 @@ sample estimates:
 0.5951098 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the <code>cor.test()</code> Output Line by Line
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<pre><code>Pearson's product-moment correlation
-t = 13.65, df = 340, p-value &lt; 2.2e-16
-95 percent confidence interval:  0.52  0.66
-sample estimates: cor = 0.60</code></pre>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 30%">
+<col style="width: 70%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -708,71 +693,37 @@ sample estimates: cor = 0.60</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>t = 13.65</strong></td>
-<td>Test statistic for H0: r = 0. Calculated as r x sqrt(n-2) / sqrt(1-r^2). Large absolute value = strong evidence r != 0.</td>
+<td><code>cor</code> 0.595</td>
+<td>The correlation. Longer bills go with heavier penguins.</td>
 </tr>
 <tr class="even">
-<td><strong>df = 340</strong></td>
-<td>Degrees of freedom = n - 2</td>
+<td><code>0.522 0.660</code></td>
+<td>The 95% confidence interval.</td>
 </tr>
 <tr class="odd">
-<td><strong>p &lt; 2.2e-16</strong></td>
-<td>If true r were zero, we would almost never see this by chance</td>
+<td><code>p-value &lt; 2.2e-16</code></td>
+<td>If there was no straight pattern at all, we would almost never see an r like this.</td>
 </tr>
 <tr class="even">
-<td><strong>95% CI: 0.52 to 0.66</strong></td>
-<td>Plausible range for the true population correlation. CI excludes zero.</td>
-</tr>
-<tr class="odd">
-<td><strong>r = 0.60</strong></td>
-<td>Medium-to-large positive association. Longer bills go with heavier birds.</td>
+<td><code>df = 340</code></td>
+<td>The number of penguins minus 2.</td>
 </tr>
 </tbody>
 </table>
-<p>r^2 ≈ 0.35: bill length explains about 35% of variance in body mass. Effect size benchmarks (Cohen, 1988): |r| = 0.10 small / 0.30 medium / 0.50 large.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>t = 13.65, df = 340, p-value &lt; 2.2e-16</code>, a 95% CI of about (0.52, 0.66), and <code>cor = 0.60</code>. Does the sign and rough size match what you predicted in the Teacher Note above?</p>
-</div>
-</div>
+<p>So r is 0.60. If you multiply it by itself you get <span class="math inline">\(r^2 = 0.35\)</span>. This means that the two variables share about 35% of their variation. It is a good number to know, because an r of 0.60 sounds stronger than it is.</p>
+<blockquote class="blockquote">
+<p>Penguins with longer bills were heavier (r = 0.60, 95% CI 0.52 to 0.66, p &lt; 0.001, n = 342).</p>
+</blockquote>
+<section id="many-variables-at-once" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="many-variables-at-once"><span class="header-section-number">10.3.1</span> Many Variables at Once</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="sc">%&gt;%</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> body_mass_g, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"grey30"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>, <span class="st">"seagreen"</span>)) <span class="sc">+</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bill length vs body mass (all species combined)"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>) <span class="sc">+</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/penguin-scatter-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="correlation-matrix" class="level3" data-number="10.5.2">
-<h3 data-number="10.5.2" class="anchored" data-anchor-id="correlation-matrix"><span class="header-section-number">10.5.2</span> Correlation Matrix</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>peng_num <span class="ot">&lt;-</span> penguins_clean <span class="sc">%&gt;%</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(peng_num, <span class="at">method =</span> <span class="st">"pearson"</span>) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>peng_num <span class="ot">&lt;-</span> penguins_clean <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(bill_length_mm, bill_depth_mm, flipper_length_mm, body_mass_g)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(peng_num, <span class="at">method =</span> <span class="st">"pearson"</span>) <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                  bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
 bill_length_mm              1.00         -0.24              0.66        0.60
@@ -781,38 +732,40 @@ flipper_length_mm           0.66         -0.58              1.00        0.87
 body_mass_g                 0.60         -0.47              0.87        1.00</code></pre>
 </div>
 </div>
+<p>Each number is the correlation between the row and the column. Which pair is the strongest?</p>
+<p>It is flipper length and body mass, with 0.87. Now find bill length and bill depth. There r is -0.24. So penguins with longer bills have <strong>thinner</strong> bills? Does that sound right to you?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggpairs</span>(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  peng_num,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">lower =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"points"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">0.8</span>)),</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">upper =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"cor"</span>, <span class="at">method =</span> <span class="st">"pearson"</span>)),</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">diag  =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"densityDiag"</span>))</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggpairs</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  peng_num,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">lower =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"points"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">0.8</span>)),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">upper =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"cor"</span>, <span class="at">method =</span> <span class="st">"pearson"</span>)),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">diag  =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"densityDiag"</span>))</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/penguin-ggpairs-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="correlation-and-association_files/figure-html/penguin-ggpairs-1.png" class="img-fluid figure-img" alt="A grid with a scatter plot for each pair of the four penguin measurements, and the correlation for each pair" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><code>GGally::ggpairs()</code> shows scatterplots (lower), Pearson correlations (upper), and density plots (diagonal) in one call. Flipper length and body mass are strongly correlated (r ~ 0.87).</p>
+<p><code>ggpairs()</code> shows you all the plots at once. Look at the plots with bill depth. The points don’t make one cloud. They make two. Something is going on here.</p>
 </section>
-<section id="simpsons-paradox-bill-dimensions" class="level3" data-number="10.5.3">
-<h3 data-number="10.5.3" class="anchored" data-anchor-id="simpsons-paradox-bill-dimensions"><span class="header-section-number">10.5.3</span> Simpson’s Paradox: Bill Dimensions</h3>
-<p>The overall correlation between bill length and bill depth is <strong>negative</strong> (-0.24, see the correlation matrix above). Within each species it is <strong>positive</strong>. This is Simpson’s Paradox – always check for a grouping variable before reporting an unexpected correlation.</p>
+<section id="the-third-variable" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="the-third-variable"><span class="header-section-number">10.3.2</span> The Third Variable</h3>
+<p>We give each species its own colour.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="sc">%&gt;%</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>, <span class="st">"seagreen"</span>)) <span class="sc">+</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Simpson's Paradox: bill dimensions in penguins"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Dashed = overall (negative); coloured = within-species (positive)"</span>,</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Bill depth (mm)"</span>) <span class="sc">+</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="sc">%&gt;%</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm, <span class="at">colour =</span> species)) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> <span class="dv">1</span>), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>, <span class="st">"seagreen"</span>)) <span class="sc">+</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Simpson's Paradox: bill dimensions in penguins"</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Dashed = overall (negative); coloured = within-species (positive)"</span>,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Bill length (mm)"</span>, <span class="at">y =</span> <span class="st">"Bill depth (mm)"</span>) <span class="sc">+</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'
 `geom_smooth()` using formula = 'y ~ x'</code></pre>
@@ -820,14 +773,14 @@ body_mass_g                 0.60         -0.47              0.87        1.00</co
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/simpsons-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="correlation-and-association_files/figure-html/simpsons-1.png" class="img-fluid figure-img" alt="Bill length against bill depth. The line for all penguins goes down, but the lines for each of the three species go up" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Within-species correlations</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="sc">%&gt;%</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">r =</span> <span class="fu">round</span>(<span class="fu">cor</span>(bill_length_mm, bill_depth_mm, <span class="at">method =</span> <span class="st">"pearson"</span>), <span class="dv">2</span>), <span class="at">n =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Within-species correlations</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>penguins_clean <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">r =</span> <span class="fu">round</span>(<span class="fu">cor</span>(bill_length_mm, bill_depth_mm, <span class="at">method =</span> <span class="st">"pearson"</span>), <span class="dv">2</span>), <span class="at">n =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 3
   species       r     n
@@ -837,80 +790,53 @@ body_mass_g                 0.60         -0.47              0.87        1.00</co
 3 Gentoo     0.64   123</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get within-species correlations of Adelie r = 0.39, Chinstrap r = 0.65, Gentoo r = 0.64 – all <strong>positive</strong>, even though the overall correlation (ignoring species) is <strong>negative</strong> (-0.24). Species is a confounder here: each species has its own characteristic bill shape, and those between-species differences dominate the overall correlation.</p>
-</div>
-</div>
+<p>What do you see now? In each species the line goes <strong>up</strong>. In all three, longer bills are also deeper. But the dashed line for all the penguins goes <strong>down</strong>.</p>
+<p>How can this happen? Gentoo penguins have long and thin bills, and Adelie penguins have short and thick ones. When you mix them, you mostly see the difference between the species.</p>
+<p>This is called <strong>Simpson’s paradox</strong>. It is not only about penguins. It can happen when you mix patients from two hospitals, women and men, or two batches from the lab. So ask yourself each time “is there a group in my data that I should look at first?”</p>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-2-clinical-data-pbc" class="level2" data-number="10.6">
-<h2 data-number="10.6" class="anchored" data-anchor-id="example-2-clinical-data-pbc"><span class="header-section-number">10.6</span> Example 2: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~20 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example reuses the PBC dataset from earlier sessions, now focused on whether albumin and bilirubin move together. Ask students to predict the sign before running the code: as bilirubin rises (liver dysfunction), do they expect albumin to rise or fall?</p>
-</div>
-</div>
-</div>
-<p>Clinical biomarkers are often skewed and require a careful choice between Pearson and Spearman correlation. This example shows how to make that decision and how to build a clinical correlation matrix for exploratory analysis.</p>
+<section id="example-2-two-blood-values" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="example-2-two-blood-values"><span class="header-section-number">10.4</span> Example 2: Two Blood Values</h2>
+<p>Back to the patients with the liver disease. When the liver is ill, bilirubin goes up. What do you expect to happen to albumin, which the liver makes?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(platelet))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(platelet))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="pearson-vs-spearman-albumin-and-bilirubin" class="level3" data-number="10.6.1">
-<h3 data-number="10.6.1" class="anchored" data-anchor-id="pearson-vs-spearman-albumin-and-bilirubin"><span class="header-section-number">10.6.1</span> Pearson vs Spearman: Albumin and Bilirubin</h3>
-<p>Bilirubin is heavily right-skewed. Always plot first to decide which correlation to use.</p>
+<p>Bilirubin is very skewed, as you saw in <a href="../sessions/describing-data.html">Describing Data</a>. So we plot it on a log scale.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log</span>(bili), <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin vs log(bilirubin) in PBC"</span>,</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log</span>(bili), <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin vs log(bilirubin) in PBC"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/pbc-scatter-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="correlation-and-association_files/figure-html/pbc-scatter-1.png" class="img-fluid figure-img" alt="Albumin against log bilirubin. The points are widely spread and the line goes down a little" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>There are two good ways to go on. We can use Pearson with the logarithm, or Spearman with the values as they are. Will they agree?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pearson on log-transformed bilirubin</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, <span class="fu">log</span>(pbc<span class="sc">$</span>bili), <span class="at">method =</span> <span class="st">"pearson"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pearson on log-transformed bilirubin</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, <span class="fu">log</span>(pbc<span class="sc">$</span>bili), <span class="at">method =</span> <span class="st">"pearson"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 8
   estimate statistic  p.value parameter conf.low conf.high method    alternative
      &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;int&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;      
 1   -0.338     -7.21 2.79e-12       403   -0.422    -0.249 Pearson'… two.sided  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Spearman on raw bilirubin (robust to skew)</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, pbc<span class="sc">$</span>bili, <span class="at">method =</span> <span class="st">"spearman"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Spearman on raw bilirubin (robust to skew)</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, pbc<span class="sc">$</span>bili, <span class="at">method =</span> <span class="st">"spearman"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in cor.test.default(pbc$albumin, pbc$bili, method = "spearman"): Cannot
 compute exact p-value with ties</code></pre>
@@ -922,244 +848,116 @@ compute exact p-value with ties</code></pre>
 1   -0.329 14718822. 1.05e-11 Spearman's rank correlation rho two.sided  </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Pearson on log(bilirubin) gives an estimate of about -0.34 (t ≈ -7.21, df = 403, p ≈ 2.8e-12, 95% CI -0.42 to -0.25). Spearman on the raw bilirubin gives <code>rho ≈ -0.33</code> (p ≈ 1.0e-11; R warns that it cannot compute an exact p-value because of ties – expected with real clinical data). The two estimates are close (-0.34 vs -0.33), even though one is computed on log-transformed values and the other on ranks of the raw values.</p>
-</div>
-</div>
-<p>Both methods point in the same direction (negative association). Report Spearman when data are skewed; use log-Pearson when you want a linear model interpretation.</p>
-</section>
-<section id="clinical-correlation-matrix" class="level3" data-number="10.6.2">
-<h3 data-number="10.6.2" class="anchored" data-anchor-id="clinical-correlation-matrix"><span class="header-section-number">10.6.2</span> Clinical Correlation Matrix</h3>
+<p>They do, with -0.34 and -0.33. R gives a warning about ties, because some patients have exactly the same value. You can ignore it here.</p>
+<p>So albumin is lower when bilirubin is higher. Is it a strong pattern? Look at the plot again. The points are far from the line, and <span class="math inline">\(r^2\)</span> is only 0.11. The p-value is tiny, but that is because we have 405 patients. <strong>A small p-value doesn’t mean a strong correlation.</strong></p>
+<blockquote class="blockquote">
+<p>Albumin was lower in patients with higher bilirubin (r = -0.34 with log-bilirubin, 95% CI -0.42 to -0.25, p &lt; 0.001, n = 405).</p>
+</blockquote>
+<section id="when-you-test-many-correlations" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="when-you-test-many-correlations"><span class="header-section-number">10.4.1</span> When You Test Many Correlations</h3>
+<p>Say that you compare albumin with three blood values. That makes three tests, so we correct the p-values, as in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pbc_num <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili)) <span class="sc">%&gt;%</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, log_bili, protime, platelet)</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggpairs</span>(</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  pbc_num,</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">lower =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"points"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">0.8</span>)),</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">upper =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"cor"</span>, <span class="at">method =</span> <span class="st">"spearman"</span>)),</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">diag  =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">"densityDiag"</span>))</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in cor.test.default(x, y, method = method, use = use): Cannot compute
-exact p-value with ties
-Warning in cor.test.default(x, y, method = method, use = use): Cannot compute
-exact p-value with ties
-Warning in cor.test.default(x, y, method = method, use = use): Cannot compute
-exact p-value with ties
-Warning in cor.test.default(x, y, method = method, use = use): Cannot compute
-exact p-value with ties
-Warning in cor.test.default(x, y, method = method, use = use): Cannot compute
-exact p-value with ties
-Warning in cor.test.default(x, y, method = method, use = use): Cannot compute
-exact p-value with ties</code></pre>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/pbc-matrix-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="multiple-correlations-with-adjustment" class="level3" data-number="10.6.3">
-<h3 data-number="10.6.3" class="anchored" data-anchor-id="multiple-correlations-with-adjustment"><span class="header-section-number">10.6.3</span> Multiple Correlations with Adjustment</h3>
-<p>When testing many correlations at once, adjust the p-values. Here we use Holm’s method, which controls the family-wise error rate. Use <code>method = "BH"</code> instead if you want to control the false discovery rate across a large exploratory matrix:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pbc_num <span class="sc">%&gt;%</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>albumin, <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">r =</span> <span class="fu">cor</span>(albumin, value, <span class="at">use =</span> <span class="st">"complete.obs"</span>, <span class="at">method =</span> <span class="st">"spearman"</span>),</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tidy</span>(<span class="fu">cor.test</span>(albumin, value, <span class="at">method =</span> <span class="st">"spearman"</span>))</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(variable, r, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p_adj =</span> <span class="fu">p.adjust</span>(p.value, <span class="at">method =</span> <span class="st">"holm"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: There were 3 warnings in `summarise()`.
-The first warning was:
-ℹ In argument: `tidy(cor.test(albumin, value, method = "spearman"))`.
-ℹ In group 1: `variable = "log_bili"`.
-Caused by warning in `cor.test.default()`:
-! Cannot compute exact p-value with ties
-ℹ Run `dplyr::last_dplyr_warnings()` to see the 2 remaining warnings.</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, bili, protime, platelet) <span class="sc">%&gt;%</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>albumin, <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">tidy</span>(<span class="fu">cor.test</span>(albumin, value, <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(variable, estimate, p.value) <span class="sc">%&gt;%</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p_holm =</span> <span class="fu">p.adjust</span>(p.value, <span class="at">method =</span> <span class="st">"holm"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 4
-  variable      r  p.value    p_adj
-  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1 log_bili -0.329 1.05e-11 3.15e-11
-2 platelet  0.191 1.09e- 4 2.18e- 4
-3 protime  -0.183 2.14e- 4 2.18e- 4</code></pre>
+  variable estimate  p.value   p_holm
+  &lt;chr&gt;       &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+1 bili       -0.329 1.05e-11 3.15e-11
+2 platelet    0.191 1.09e- 4 2.18e- 4
+3 protime    -0.183 2.14e- 4 2.18e- 4</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get three correlations with albumin: <code>log_bili r ≈ -0.33</code> (p_adj ≈ 3.2e-11), <code>platelet r ≈ 0.19</code> (p_adj ≈ 2.2e-4), and <code>protime r ≈ -0.18</code> (p_adj ≈ 2.2e-4). Even after the Holm adjustment for testing three correlations at once, all three remain well below 0.05 – but notice how much smaller the platelet and protime correlations are than the bilirubin one.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong><code>palmerpenguins</code></strong> (used in Example 1): Four continuous body measurements with a species grouping variable. Perfect for teaching Pearson correlation and Simpson’s Paradox.</p>
-<p><strong><code>survival::pbc</code></strong> (used in Example 2): Multiple skewed clinical biomarkers (albumin, bilirubin, protime, platelet). Real-world case for choosing Spearman over Pearson.</p>
-<p><strong>NHANES:</strong> <code>NHANES</code> or <code>nhanesA</code> package: population-level continuous variables (blood pressure, cholesterol, BMI, age).</p>
-</div>
-</div>
+<p>All three are still significant. But look at the estimates. Two of them are close to 0.2, and that is a weak pattern. Always look at this column first.</p>
 </section>
 </section>
-<section id="what-can-go-wrong" class="level2" data-number="10.7">
-<h2 data-number="10.7" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">10.7</span> What Can Go Wrong</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Correlation ≠ causation.</strong> Two variables can correlate strongly because they share a common cause, not because one causes the other. Always think mechanistically before interpreting a correlation.</p>
-<p><strong>Using Pearson’s r with skewed data or outliers.</strong> A single extreme outlier can drive a large r. Always plot your data before computing a correlation. Use Spearman’s ρ for robustness when data are skewed.</p>
-<p><strong>Multiple comparisons in correlation matrices.</strong> Testing all <span class="math inline">\(p(p-1)/2\)</span> pairs from a correlation matrix inflates the Type I error rate. Adjust p-values with <code>p.adjust()</code> when reporting multiple correlations.</p>
-<p><strong>Range restriction.</strong> If you select subjects based on one of the variables (e.g., only patients with bilirubin &gt; 5), the correlation in that subset will differ from the population correlation, usually attenuated.</p>
-<p><strong>Ecological correlation.</strong> Correlations computed on group averages (e.g., countries, hospitals) are typically stronger than individual-level correlations. Do not interpret ecological correlations as individual-level associations.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Common Misinterpretations
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>“r = 0.37 means 37% of variance is explained.”</strong> No.&nbsp;The variance explained is r², not r. With r = 0.37, r² = 0.14, so only 14% of the variance is shared. For albumin and log(bilirubin) above (r ≈ −0.34), r² ≈ 0.12: log(bilirubin) accounts for about 12% of the variance in albumin. Always report r² alongside r.</p>
-<p><strong>“A statistically significant correlation is a strong correlation.”</strong> With n = 400 patients, even r = 0.10 will be statistically significant (p &lt; 0.05). Statistical significance tells you that r ≠ 0; it does not tell you the association is clinically important. Report the r value and confidence interval, not just “p &lt; 0.05”.</p>
-<p><strong>“Spearman ρ means the same as Pearson r.”</strong> Both range from −1 to +1, but they measure different things. Pearson measures linear association between raw values. Spearman measures monotonic association using ranked values. They are not interchangeable; do not compare Pearson r from one study to Spearman ρ from another.</p>
-<p><strong>“A high correlation means I should include that predictor in regression.”</strong> High zero-order correlations can be misleading. After adjusting for other predictors, the partial effect may be much smaller. Use correlation matrices for exploration, not for selecting predictors. For that, see the <a href="../sessions/multiple-regression.html">multiple regression session</a>.</p>
-<p><strong>“A negative correlation means the variables are inversely proportional.”</strong> A negative r means higher X tends to go with lower Y; that is all. It says nothing about proportionality or causation.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Quick true/false check, drawing on the points above:</p>
+<section id="does-one-cause-the-other" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="does-one-cause-the-other"><span class="header-section-number">10.5</span> Does One Cause the Other?</h2>
+<p>In summer people eat more ice cream, and more people drown. The correlation is real. Should we forbid ice cream?</p>
+<p>Of course not. Warm weather makes people buy ice cream, and it makes them swim. In your own data the third variable is often harder to see. So when A and B go together, there are always several explanations.</p>
 <ul>
-<li>“A correlation of r = 0.37 means 37% of the variance is explained.” (<strong>False</strong> – it’s r² = 0.14, or 14%.)</li>
-<li>“With a large enough sample, even a clinically trivial correlation can be statistically significant.” (<strong>True</strong> – significance tells you r != 0, not that it’s important.)</li>
-<li>“A high zero-order correlation between a predictor and an outcome means that predictor will have a strong effect in a multiple regression model.” (<strong>False</strong> – the partial effect can shrink once other predictors are included; see <a href="../sessions/multiple-regression.html">Multiple Regression</a>.)</li>
+<li>A causes B.</li>
+<li>B causes A.</li>
+<li>Something else causes both.</li>
+<li>It is only luck.</li>
+</ul>
+<p>A correlation can’t tell you which one it is. In <a href="../sessions/causal-inference.html">Causal Inference</a> you will learn how to think about this.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common Mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Not making a plot.</strong> A curve, an extreme point or a hidden group can give you a completely wrong r.</li>
+<li><strong>Saying that r = 0.6 means 60%.</strong> The variables share <span class="math inline">\(r^2\)</span> of their variation, and that is 36%.</li>
+<li><strong>Thinking that a small p-value means a strong correlation.</strong> With 400 patients, even r = 0.10 is significant. Report r and its confidence interval.</li>
+<li><strong>Using it to compare two methods.</strong> If a new scale always shows 5 kg too much, the correlation with the old one is still perfect. But the scales don’t agree. Look at the differences instead.</li>
+<li><strong>Believing that averages behave like people.</strong> The correlation between 20 countries can be much stronger than the correlation between the people who live in them.</li>
+<li><strong>Saying that A causes B.</strong> You need more than a correlation for that.</li>
 </ul>
 </div>
 </div>
-</div>
 </section>
-<section id="exercises" class="level2" data-number="10.8">
-<h2 data-number="10.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">10.8</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Pair students up for these exercises. Exercise 1 revisits the penguins data with a new variable pair (flipper length and body mass) – before running the solution, ask pairs to predict whether the overall and within-species correlations will point in the same direction this time, or show another Simpson’s Paradox reversal like bill length vs bill depth. Exercise 2 returns to PBC with a new variable pair (albumin and prothrombin time).</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-flipper-length-vs-body-mass-penguins" class="level3" data-number="10.8.1">
-<h3 data-number="10.8.1" class="anchored" data-anchor-id="exercise-1-guided-flipper-length-vs-body-mass-penguins"><span class="header-section-number">10.8.1</span> Exercise 1 (Guided): Flipper Length vs Body Mass (penguins)</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
+<section id="exercises" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">10.6</span> Exercises</h2>
+<section id="exercise-1-flippers-and-body-mass" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="exercise-1-flippers-and-body-mass"><span class="header-section-number">10.6.1</span> Exercise 1: Flippers and Body Mass</h3>
 <ol type="1">
-<li>Plot flipper length vs body mass in <code>penguins_clean</code>. Does the relationship look linear?</li>
-<li>Compute Pearson and Spearman correlations. Do they agree?</li>
-<li>Now add <code>colour = species</code> to the plot. Does the relationship look consistent across species?</li>
-<li>Compute within-species correlations. Report r, 95% CI, and p-value for one species.</li>
+<li>Plot <code>flipper_length_mm</code> against <code>body_mass_g</code>. Guess r.</li>
+<li>Calculate Pearson and Spearman. Do they agree?</li>
+<li>Now do it for each species. Does the direction change, as it did for the bills?</li>
+<li>Report the result for one species.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(flipper_length_mm, body_mass_g, species)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Plot</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>pg <span class="sc">%&gt;%</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Flipper length (mm)"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(flipper_length_mm, body_mass_g, species)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Plot</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>pg <span class="sc">%&gt;%</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Flipper length (mm)"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="correlation-and-association_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Flipper length against body mass. The points follow a line that goes up" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Both correlations</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pg<span class="sc">$</span>flipper_length_mm, pg<span class="sc">$</span>body_mass_g, <span class="at">method =</span> <span class="st">"pearson"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Both correlations</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pg<span class="sc">$</span>flipper_length_mm, pg<span class="sc">$</span>body_mass_g, <span class="at">method =</span> <span class="st">"pearson"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 8
   estimate statistic   p.value parameter conf.low conf.high method   alternative
      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;int&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;      
 1    0.871      32.7 4.37e-107       340    0.843     0.895 Pearson… two.sided  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pg<span class="sc">$</span>flipper_length_mm, pg<span class="sc">$</span>body_mass_g, <span class="at">method =</span> <span class="st">"spearman"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pg<span class="sc">$</span>flipper_length_mm, pg<span class="sc">$</span>body_mass_g, <span class="at">method =</span> <span class="st">"spearman"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Warning in cor.test.default(pg$flipper_length_mm, pg$body_mass_g, method =
 "spearman"): Cannot compute exact p-value with ties</code></pre>
@@ -1170,13 +968,13 @@ Warning
      &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;                           &lt;chr&gt;      
 1    0.840  1066875. 2.76e-92 Spearman's rank correlation rho two.sided  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3-4. Within-species</span></span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>pg <span class="sc">%&gt;%</span></span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">r =</span> <span class="fu">round</span>(<span class="fu">cor</span>(flipper_length_mm, body_mass_g, <span class="at">method =</span> <span class="st">"pearson"</span>), <span class="dv">2</span>),</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>()</span>
-<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3-4. Within-species</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>pg <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">r =</span> <span class="fu">round</span>(<span class="fu">cor</span>(flipper_length_mm, body_mass_g, <span class="at">method =</span> <span class="st">"pearson"</span>), <span class="dv">2</span>),</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>()</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 3
   species       r     n
@@ -1185,12 +983,12 @@ Warning
 2 Chinstrap  0.64    68
 3 Gentoo     0.7    123</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full cor.test for Adelie</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  pg<span class="sc">$</span>flipper_length_mm[pg<span class="sc">$</span>species <span class="sc">==</span> <span class="st">"Adelie"</span>],</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  pg<span class="sc">$</span>body_mass_g[pg<span class="sc">$</span>species <span class="sc">==</span> <span class="st">"Adelie"</span>],</span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"pearson"</span></span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Full cor.test for Adelie</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  pg<span class="sc">$</span>flipper_length_mm[pg<span class="sc">$</span>species <span class="sc">==</span> <span class="st">"Adelie"</span>],</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  pg<span class="sc">$</span>body_mass_g[pg<span class="sc">$</span>species <span class="sc">==</span> <span class="st">"Adelie"</span>],</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"pearson"</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 8
   estimate statistic     p.value parameter conf.low conf.high method alternative
@@ -1198,220 +996,150 @@ Warning
 1    0.468      6.47     1.34e-9       149    0.333     0.584 Pears… two.sided  </code></pre>
 </div>
 </div>
+<p><strong>2.</strong> Pearson is 0.87 and Spearman is 0.84, so they agree well.</p>
+<p><strong>3.</strong> No, this time r is positive in all the species, with 0.47, 0.64 and 0.70. But all three are lower than 0.87. Why? When you mix the species, the large Gentoo penguins stretch the cloud, and that makes r higher.</p>
+<p><strong>4.</strong> “In Adelie penguins, longer flippers went with a higher body mass (r = 0.47, 95% CI 0.33 to 0.58, p &lt; 0.001, n = 151).”</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-albumin-and-prothrombin-time-pbc" class="level3" data-number="10.8.2">
-<h3 data-number="10.8.2" class="anchored" data-anchor-id="exercise-2-semi-guided-albumin-and-prothrombin-time-pbc"><span class="header-section-number">10.8.2</span> Exercise 2 (Semi-guided): Albumin and Prothrombin Time (PBC)</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Using <code>survival::pbc</code>, explore the association between albumin and prothrombin time.</p>
+<section id="exercise-2-albumin-and-the-clotting-time" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="exercise-2-albumin-and-the-clotting-time"><span class="header-section-number">10.6.2</span> Exercise 2: Albumin and the Clotting Time</h3>
+<p>The variable <code>protime</code> tells you how many seconds the blood needs to clot. It gets longer when the liver is ill.</p>
 <ol type="1">
-<li>Plot albumin vs prothrombin time. Does the relationship look linear? Try a log transform.</li>
-<li>Compute both Pearson (on log-transformed protime) and Spearman correlations.</li>
-<li>Build a Spearman correlation matrix for albumin, log(bili), protime, and platelet.</li>
-<li>Adjust p-values for multiple comparisons using Holm’s method.</li>
+<li>What do you expect for albumin and <code>protime</code>? Make a plot.</li>
+<li>Which correlation fits these data, and why?</li>
+<li>Write one sentence for a paper.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(platelet))</span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Plot</span></span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> protime, <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
-<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Prothrombin time (s)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">x =</span> protime, <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Prothrombin time (seconds)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="correlation-and-association_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="correlation-and-association_files/figure-html/ex2-protime-1.png" class="img-fluid figure-img" alt="Clotting time against albumin. Most patients are between 9 and 12 seconds, and a few are far to the right" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Both correlations</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, <span class="fu">log</span>(pbc<span class="sc">$</span>protime), <span class="at">method =</span> <span class="st">"pearson"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, pbc<span class="sc">$</span>protime, <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 8
-  estimate statistic   p.value parameter conf.low conf.high method   alternative
-     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;int&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;      
-1   -0.203     -4.17 0.0000370       403   -0.295    -0.108 Pearson… two.sided  </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">cor.test</span>(pbc<span class="sc">$</span>albumin, pbc<span class="sc">$</span>protime, <span class="at">method =</span> <span class="st">"spearman"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in cor.test.default(pbc$albumin, pbc$protime, method = "spearman"):
-Cannot compute exact p-value with ties</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 5
-  estimate statistic  p.value method                          alternative
-     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt;                           &lt;chr&gt;      
-1   -0.183 13097381. 0.000214 Spearman's rank correlation rho two.sided  </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3-4. Matrix with p-adjustment</span></span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>pbc_num <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili)) <span class="sc">%&gt;%</span></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, log_bili, protime, platelet)</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>pbc_num <span class="sc">%&gt;%</span></span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>albumin, <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">%&gt;%</span></span>
-<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">r =</span> <span class="fu">cor</span>(albumin, value, <span class="at">use =</span> <span class="st">"complete.obs"</span>, <span class="at">method =</span> <span class="st">"spearman"</span>),</span>
-<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tidy</span>(<span class="fu">cor.test</span>(albumin, value, <span class="at">method =</span> <span class="st">"spearman"</span>))</span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(variable, r, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p_adj =</span> <span class="fu">p.adjust</span>(p.value, <span class="at">method =</span> <span class="st">"holm"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: There were 3 warnings in `summarise()`.
-The first warning was:
-ℹ In argument: `tidy(cor.test(albumin, value, method = "spearman"))`.
-ℹ In group 1: `variable = "log_bili"`.
-Caused by warning in `cor.test.default()`:
-! Cannot compute exact p-value with ties
-ℹ Run `dplyr::last_dplyr_warnings()` to see the 2 remaining warnings.</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 4
-  variable      r  p.value    p_adj
-  &lt;chr&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1 log_bili -0.329 1.05e-11 3.15e-11
-2 platelet  0.191 1.09e- 4 2.18e- 4
-3 protime  -0.183 2.14e- 4 2.18e- 4</code></pre>
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  pbc$albumin and pbc$protime
+S = 13097381, p-value = 0.0002138
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.1829688 </code></pre>
 </div>
 </div>
+<p><strong>1 and 2.</strong> Most patients are between 9 and 12 seconds, and a few are far to the right. So Spearman is a good choice.</p>
+<p><strong>3.</strong> “Albumin was slightly lower in patients with a longer clotting time (Spearman’s correlation -0.18, p &lt; 0.001, n = 405).” The word “slightly” is important here. This is a weak pattern.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="10.8.3">
-<h3 data-number="10.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">10.8.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes</em></p>
-<p>Using your own data, identify two continuous variables you expect to be related. Plot them, compute the appropriate correlation, and test the significance. Write a two-sentence result. Now think of a third variable that might confound the relationship - how would you check for it?</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="10.6.3">
+<h3 data-number="10.6.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">10.6.3</span> Exercise 3: Your Own Data</h3>
+<p>Choose two numbers from your own project. Make a plot, choose the right correlation and write one sentence. Then think of a third variable that could explain the pattern. How could you check it?</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="10.9">
-<h2 data-number="10.9" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">10.9</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (self-test)</em></p>
-<ol type="1">
-<li>When should you use Spearman’s ρ instead of Pearson’s r?</li>
-<li>You compute r = 0.85, p &lt; 0.001 between two blood biomarkers. Can you conclude one biomarker causes changes in the other?</li>
-<li>A correlation matrix of 10 variables has 45 pairwise tests. Three are significant at p &lt; 0.05. Is this noteworthy?</li>
-<li>You observe a weak negative correlation (r = −0.24) between bill length and bill depth across all penguins, but a positive correlation within each species. What is this called, and what causes it?</li>
-<li>You want to correlate a Likert-scale pain score (1–10) with serum CRP. Which coefficient should you use?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">10.7</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>r goes from -1 to 1 and tells you how close the points are to a straight line.</li>
+<li>Make a plot before you calculate anything.</li>
+<li>Use Spearman for skewed data, extreme values and scores.</li>
+<li>A group that you forgot can turn the direction around.</li>
+<li>A correlation doesn’t show that one thing causes the other.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>r is 0.5. How many percent of the variation do the two variables share? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;25&quot;]"></p>
+<p>You find r = 0 between the dose and the response. What do you do first? <select class="webex-select"><option value="blank"></option><option value="">Write that the dose has no effect</option><option value="answer">Make a plot, because it could be a curve</option><option value="">Collect more data</option></select></p>
+<p>You want to compare a pain score from 0 to 10 with a blood value. Which correlation do you use? <select class="webex-select"><option value="blank"></option><option value="">Pearson</option><option value="answer">Spearman</option></select></p>
+<p>True or false? r = 0.12 with p &lt; 0.001 is a strong correlation. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>In all your patients together r is negative, but in women and in men it is positive. What is this? <select class="webex-select"><option value="blank"></option><option value="">A mistake in the code</option><option value="answer">Simpson’s paradox</option><option value="">Spearman’s correlation</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Use Spearman when (1) one or both variables are skewed or contain outliers, (2) the relationship is monotonic but not necessarily linear, or (3) one variable is ordinal.</li>
-<li>No.&nbsp;Correlation describes the strength of association, not direction of causation. The two biomarkers may both reflect a third underlying process (confounding), or the direction of causality could run either way.</li>
-<li>Not necessarily. With 45 tests at α = 0.05, you expect 45 × 0.05 = 2.25 false positives by chance. Three significant results is only slightly above the expected false-positive count. Adjust for multiple testing and scrutinise the findings carefully.</li>
-<li>This is Simpson’s Paradox. The species variable is a confounder: different species have distinct bill morphologies, and within each species the relationship is positive. The overall correlation is dominated by between-species variation, which moves in the opposite direction.</li>
-<li>Spearman’s ρ (or Kendall’s τ). Pain scores are ordinal; the difference between 4 and 5 is not necessarily the same as between 7 and 8; so rank-based methods are more appropriate than Pearson’s r.</li>
+<li><span class="math inline">\(0.5 \times 0.5 = 0.25\)</span>, so 25%.</li>
+<li>r only sees straight patterns. If the response is highest in the middle, r can be 0.</li>
+<li>The steps in a score may not be equal, so ranks are safer.</li>
+<li>The pattern is weak. The p-value is small because the study is large.</li>
+<li>The groups differ from each other, and that hides the pattern inside them.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="10.10">
-<h2 data-number="10.10" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">10.10</span> How to Report</h2>
-<section id="reporting-correlation-coefficients" class="level3" data-number="10.10.1">
-<h3 data-number="10.10.1" class="anchored" data-anchor-id="reporting-correlation-coefficients"><span class="header-section-number">10.10.1</span> Reporting Correlation Coefficients</h3>
+<section id="how-to-report" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">10.8</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Reporting a Correlation
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “The association between [variable 1] and [variable 2] was assessed using Pearson’s correlation coefficient. Spearman’s rank correlation was used for [skewed variable] because [reason].”</p>
-<p><strong>In results:</strong> “There was a [strong/moderate/weak] [positive/negative] correlation between [variable 1] and [variable 2] (r = X, 95% CI [L, U], p = Y, n = N).”</p>
-<p><strong>Correlation benchmarks (Cohen):</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th></th>
-<th>r</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>&lt; 0.1</td>
-<td>Negligible</td>
-</tr>
-<tr class="even">
-<td>0.1–0.3</td>
-<td>Small</td>
-</tr>
-<tr class="odd">
-<td>0.3–0.5</td>
-<td>Moderate</td>
-</tr>
-<tr class="even">
-<td>&gt; 0.5</td>
-<td>Large</td>
-</tr>
-</tbody>
-</table>
-<p><strong>What to always include:</strong></p>
+<p><strong>In the methods section</strong></p>
+<blockquote class="blockquote">
+<p>“We used Pearson’s correlation for [variables]. For [variables], which were skewed, we used Spearman’s correlation.”</p>
+</blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“[A] was higher in patients with higher [B] (r = 0.XX, 95% CI L to U, p = 0.XXX, n = N).”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Correlation coefficient (r for Pearson, ρ for Spearman)</li>
-<li>95% CI for the coefficient</li>
-<li>Sample size (n)</li>
-<li>Which method was used (Pearson or Spearman) and why</li>
+<li>the name of the correlation, Pearson or Spearman</li>
+<li>r with its confidence interval, and the number of patients</li>
+<li>a plot</li>
+<li>no words such as “leads to” or “causes”</li>
 </ul>
-<p><strong>Never report r² alone</strong>: the sign (direction) is lost and readers cannot recover it.</p>
 </div>
 </div>
 </section>
-</section>
-<section id="further-reading" class="level2" data-number="10.11">
-<h2 data-number="10.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">10.11</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">10.9</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: Correlation in <em>An Introduction to Medical Statistics</em></li>
-<li><span class="citation" data-cites="Dalgaard-2008">Dalgaard (<a href="#ref-Dalgaard-2008" role="doc-biblioref">2008</a>)</span>: Chapter on correlation and regression</li>
-<li><code>?cor.test</code> in R: documentation covering all three methods</li>
-<li><code>GGally::ggpairs()</code> vignette for visualising multivariate relationships</li>
+<li><ol class="example" type="1">
+<li>The chapter about correlation is written for people who work in medicine.</li>
+</ol></li>
+<li><a href="https://www.guessthecorrelation.com/">Guess the Correlation</a>. A small game that trains your eyes.</li>
+<li><code>?cor.test</code> shows you all the options in R.</li>
 </ul>
+<p><strong>What’s next.</strong> You know that albumin is lower when bilirubin is higher. But by how much? A correlation can’t tell you, because it has no unit. For that you need a line, and you draw it in <a href="../sessions/linear-regression.html">Simple Linear Regression</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bland-2015" class="csl-entry" role="listitem">
-Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
-</div>
-<div id="ref-Dalgaard-2008" class="csl-entry" role="listitem">
-Dalgaard, Peter. 2008. <em>Introductory Statistics with r</em>. 2nd ed. Springer.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

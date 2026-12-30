@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -402,27 +383,30 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-linear-regression" id="toc-sec-linear-regression" class="nav-link active" data-scroll-target="#sec-linear-regression"><span class="header-section-number">11.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">11.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-from-correlation-to-prediction" id="toc-the-key-idea-from-correlation-to-prediction" class="nav-link" data-scroll-target="#the-key-idea-from-correlation-to-prediction"><span class="header-section-number">11.3</span> The Key Idea: From Correlation to Prediction</a></li>
-  <li><a href="#background-the-linear-model" id="toc-background-the-linear-model" class="nav-link" data-scroll-target="#background-the-linear-model"><span class="header-section-number">11.4</span> Background: The Linear Model</a></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">11.5</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#the-idea-of-a-line" id="toc-the-idea-of-a-line" class="nav-link" data-scroll-target="#the-idea-of-a-line"><span class="header-section-number">11.2</span> The Idea of a Line</a>
   <ul class="collapse">
-  <li><a href="#predict-albumin-from-logbilirubin" id="toc-predict-albumin-from-logbilirubin" class="nav-link" data-scroll-target="#predict-albumin-from-logbilirubin"><span class="header-section-number">11.5.1</span> Predict Albumin from Log(Bilirubin)</a></li>
-  <li><a href="#interpreting-the-output" id="toc-interpreting-the-output" class="nav-link" data-scroll-target="#interpreting-the-output"><span class="header-section-number">11.5.2</span> Interpreting the Output</a></li>
-  <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions"><span class="header-section-number">11.5.3</span> Checking Assumptions</a></li>
-  <li><a href="#predictions" id="toc-predictions" class="nav-link" data-scroll-target="#predictions"><span class="header-section-number">11.5.4</span> Predictions</a></li>
+  <li><a href="#a-taxi-ride" id="toc-a-taxi-ride" class="nav-link" data-scroll-target="#a-taxi-ride"><span class="header-section-number">11.2.1</span> A Taxi Ride</a></li>
+  <li><a href="#real-data-arent-on-a-line" id="toc-real-data-arent-on-a-line" class="nav-link" data-scroll-target="#real-data-arent-on-a-line"><span class="header-section-number">11.2.2</span> Real Data Aren’t on a Line</a></li>
   </ul></li>
-  <li><a href="#example-2-animal-data-palmerpenguins" id="toc-example-2-animal-data-palmerpenguins" class="nav-link" data-scroll-target="#example-2-animal-data-palmerpenguins"><span class="header-section-number">11.6</span> Example 2: Animal Data (palmerpenguins)</a></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">11.7</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.8</span> Exercises</a>
+  <li><a href="#example-1-how-heavy-is-a-penguin" id="toc-example-1-how-heavy-is-a-penguin" class="nav-link" data-scroll-target="#example-1-how-heavy-is-a-penguin"><span class="header-section-number">11.3</span> Example 1: How Heavy Is a Penguin?</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-prothrombin-time-predicts-albumin" id="toc-exercise-1-guided-prothrombin-time-predicts-albumin" class="nav-link" data-scroll-target="#exercise-1-guided-prothrombin-time-predicts-albumin"><span class="header-section-number">11.8.1</span> Exercise 1 (Guided): Prothrombin Time Predicts Albumin</a></li>
-  <li><a href="#exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" id="toc-exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" class="nav-link" data-scroll-target="#exercise-2-semi-guided-bill-length-predicts-body-mass-penguins"><span class="header-section-number">11.8.2</span> Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">11.8.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#is-a-straight-line-a-good-idea" id="toc-is-a-straight-line-a-good-idea" class="nav-link" data-scroll-target="#is-a-straight-line-a-good-idea"><span class="header-section-number">11.3.1</span> Is a Straight Line a Good Idea?</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">11.9</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">11.10</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">11.11</span> Further Reading</a></li>
+  <li><a href="#example-2-how-much-does-albumin-fall" id="toc-example-2-how-much-does-albumin-fall" class="nav-link" data-scroll-target="#example-2-how-much-does-albumin-fall"><span class="header-section-number">11.4</span> Example 2: How Much Does Albumin Fall?</a>
+  <ul class="collapse">
+  <li><a href="#make-the-slope-easy-to-understand" id="toc-make-the-slope-easy-to-understand" class="nav-link" data-scroll-target="#make-the-slope-easy-to-understand"><span class="header-section-number">11.4.1</span> Make the Slope Easy to Understand</a></li>
+  <li><a href="#check-the-model" id="toc-check-the-model" class="nav-link" data-scroll-target="#check-the-model"><span class="header-section-number">11.4.2</span> Check the Model</a></li>
+  <li><a href="#predict-a-new-patient" id="toc-predict-a-new-patient" class="nav-link" data-scroll-target="#predict-a-new-patient"><span class="header-section-number">11.4.3</span> Predict a New Patient</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.5</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-the-clotting-time" id="toc-exercise-1-the-clotting-time" class="nav-link" data-scroll-target="#exercise-1-the-clotting-time"><span class="header-section-number">11.5.1</span> Exercise 1: The Clotting Time</a></li>
+  <li><a href="#exercise-2-bills-and-body-mass" id="toc-exercise-2-bills-and-body-mass" class="nav-link" data-scroll-target="#exercise-2-bills-and-body-mass"><span class="header-section-number">11.5.2</span> Exercise 2: Bills and Body Mass</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">11.5.3</span> Exercise 3: Your Own Data</a></li>
+  </ul></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">11.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">11.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">11.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -448,233 +432,291 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Fit a straight line to your data.</li>
+<li>Explain what the slope and the intercept mean, in words.</li>
+<li>Check if a straight line is a good idea.</li>
+<li>Predict a value for a new patient, and say how uncertain it is.</li>
+<li>Write the result for a paper.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/correlation-and-association.html">Correlation and Association</a>. We use the same data here.</p>
+<p><strong>Self-paced tip.</strong> Say each slope out loud as a sentence with units. If you can’t, you haven’t understood it yet.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: ~130 minutes</strong>, plus exercises.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>~5 min</td>
-<td>reading</td>
+<td><code>lm(y ~ x, data = df)</code></td>
+<td>Fits a straight line</td>
 </tr>
 <tr class="even">
-<td>The Key Idea: From Correlation to Prediction</td>
-<td>~10 min</td>
-<td>reading/discussion</td>
+<td><code>summary()</code></td>
+<td>Shows the whole result</td>
 </tr>
 <tr class="odd">
-<td>Background: The Linear Model</td>
-<td>~15 min</td>
-<td>reading</td>
+<td><code>tidy(fit, conf.int = TRUE)</code></td>
+<td>Shows the slope with its confidence interval, in a table</td>
 </tr>
 <tr class="even">
-<td>Example 1: Clinical Data (PBC)</td>
-<td>~30 min</td>
-<td>code-along</td>
+<td><code>glance()</code></td>
+<td>Shows how well the model fits</td>
 </tr>
 <tr class="odd">
-<td>Example 2: Animal Data (palmerpenguins)</td>
-<td>~20 min</td>
-<td>code-along</td>
+<td><code>augment()</code></td>
+<td>Adds the residuals to your data</td>
 </tr>
 <tr class="even">
-<td>What Can Go Wrong</td>
-<td>~10 min</td>
-<td>reading</td>
-</tr>
-<tr class="odd">
-<td>Exercises 1 &amp; 2</td>
-<td>~30 min</td>
-<td>guided practice</td>
-</tr>
-<tr class="even">
-<td>Comprehension Check</td>
-<td>~10 min</td>
-<td>self-test</td>
+<td><code>predict()</code></td>
+<td>Predicts new values</td>
 </tr>
 </tbody>
 </table>
-<p>If you are short on time, the two worked examples (Example 1 and Example 2) are the heart of the session. Exercise 3 is open-ended and can be assigned as take-home work rather than completed live.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-linear-regression" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="sec-linear-regression"><span class="header-section-number">11.1</span> When Do You Use This?</h2>
+<p>In the last session you saw that heavier penguins have longer flippers. The correlation was 0.87. But what if somebody asks “how much heavier is a penguin with flippers that are 10 mm longer?”</p>
+<p>A correlation can’t answer that. You need a <strong>line</strong>. This is called <strong>linear regression</strong>, and you will use it more than any other method in this course.</p>
+<p>Do you have a question like this in your own work, where you want to know “how much more” or “how much less”?</p>
+</section>
+<section id="the-idea-of-a-line" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="the-idea-of-a-line"><span class="header-section-number">11.2</span> The Idea of a Line</h2>
+<section id="a-taxi-ride" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="a-taxi-ride"><span class="header-section-number">11.2.1</span> A Taxi Ride</h3>
+<p>A taxi costs 5 euros when you get in, and then 2 euros for each kilometre. What do you pay for 10 kilometres?</p>
+<p>You pay <span class="math inline">\(5 + 2 \times 10 = 25\)</span> euros. You have just used a regression line.</p>
+<p><span class="math display">\[\text{price} = 5 + 2 \times \text{kilometres}\]</span></p>
+<p>The 5 is the <strong>intercept</strong>. It is the price for 0 kilometres. The 2 is the <strong>slope</strong>. It tells you how much the price goes up for each extra kilometre. In your own data, the slope is nearly always the number you want.</p>
+</section>
+<section id="real-data-arent-on-a-line" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="real-data-arent-on-a-line"><span class="header-section-number">11.2.2</span> Real Data Aren’t on a Line</h3>
+<p>With the taxi you know the price exactly. With patients or penguins, the points are spread around the line. The distance from a point to the line is called the <strong>residual</strong>. It is what the line gets wrong for this patient.</p>
+<p>R finds the line that makes these mistakes as small as possible. It squares each residual, adds them, and takes the line with the lowest sum.</p>
+<p>You will also meet <strong>R²</strong>. It tells you how much of the variation the line explains, from 0 to 1. With one variable, it is the same as the correlation multiplied by itself.</p>
+</section>
+</section>
+<section id="example-1-how-heavy-is-a-penguin" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="example-1-how-heavy-is-a-penguin"><span class="header-section-number">11.3</span> Example 1: How Heavy Is a Penguin?</h2>
+<p>We want to predict the body mass from the length of the flippers. In R you write the outcome first, then <code>~</code>, and then what you predict it from.</p>
+<p>Before you run it, remember the correlation of 0.87. How much of the variation will the line explain?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>peng <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(body_mass_g, flipper_length_mm, species)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>fit_p <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm, <span class="at">data =</span> peng)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_p, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 7
+  term              estimate std.error statistic   p.value conf.low conf.high
+  &lt;chr&gt;                &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)        -5781.     306.       -18.9 5.59e- 55  -6382.    -5179. 
+2 flipper_length_mm     49.7      1.52      32.7 4.37e-107     46.7      52.7</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit_p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 12
+  r.squared adj.r.squared sigma statistic   p.value    df logLik   AIC   BIC
+      &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1     0.759         0.758  394.     1071. 4.37e-107     1 -2528. 5063. 5074.
+# ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;</code></pre>
+</div>
+</div>
+<p>The first table is the most important one. Find the row <code>flipper_length_mm</code> and the column <code>estimate</code>. What does the number say? Try to make a sentence with grams and millimetres.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You have a continuous outcome and a continuous predictor, and you want to quantify how much the outcome changes per unit increase in the predictor, and test whether that relationship is statistically meaningful. Simple linear regression gives you a straight-line model with an estimated slope and its confidence interval. For example: predicting albumin from bilirubin, or estimating how body mass changes with flipper length in penguins.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Ask the room: “Suppose you already know two variables are correlated (r = 0.6). What extra information does a regression slope give you that the correlation coefficient does not?” Steer toward: <em>units</em> and <em>magnitude</em> – “albumin drops by X g/dL per unit increase in log(bilirubin)” is something you can act on; “r = 0.6” on its own is not.</p>
+<p>The slope is 49.7. So for each extra <strong>millimetre</strong> of flipper, a penguin is on average 49.7 <strong>grams</strong> heavier. For 10 mm it is about 500 grams.</p>
 </div>
 </div>
 </div>
-</section>
-<section id="learning-objectives" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">11.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Fit a simple linear regression model with <code>lm()</code> in R</li>
-<li>Interpret the intercept, slope, standard error, and <span class="math inline">\(R^2\)</span></li>
-<li>Check the four key regression assumptions using ggplot diagnostic plots</li>
-<li>Extract and present results with <code>broom::tidy()</code> and <code>broom::glance()</code></li>
-<li>Predict new values with <code>predict()</code> and plot the regression line with uncertainty</li>
-</ul>
-</section>
-<section id="the-key-idea-from-correlation-to-prediction" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="the-key-idea-from-correlation-to-prediction"><span class="header-section-number">11.3</span> The Key Idea: From Correlation to Prediction</h2>
-<p><em>Estimated time: ~10 minutes (reading/discussion)</em></p>
-<p>In the <a href="../sessions/correlation-and-association.html">correlation session</a> we measured <em>whether</em> two variables are related. Linear regression goes further: it tells you <em>how much</em> one variable changes when the other increases by one unit, and it gives you a confidence interval for that change.</p>
-<p>The key quantity is the <strong>slope</strong> (<span class="math inline">\(\beta_1\)</span>): “for every one-unit increase in X, Y changes by <span class="math inline">\(\beta_1\)</span> units, on average.” That is the number you will quote in a paper, a grant, or a presentation, not r, not R², but the slope with its uncertainty.</p>
-</section>
-<section id="background-the-linear-model" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="background-the-linear-model"><span class="header-section-number">11.4</span> Background: The Linear Model</h2>
-<p><em>Estimated time: ~15 minutes (reading)</em></p>
-<p>A simple linear regression models the relationship between a continuous outcome <span class="math inline">\(Y\)</span> and a single predictor <span class="math inline">\(X\)</span>:</p>
-<p><span class="math display">\[Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i \quad \varepsilon_i \sim N(0, \sigma^2)\]</span></p>
-<ul>
-<li><span class="math inline">\(\beta_0\)</span>: <strong>intercept</strong>: the expected value of <span class="math inline">\(Y\)</span> when <span class="math inline">\(X = 0\)</span></li>
-<li><span class="math inline">\(\beta_1\)</span>: <strong>slope</strong>: the expected change in <span class="math inline">\(Y\)</span> for a one-unit increase in <span class="math inline">\(X\)</span></li>
-<li><span class="math inline">\(\varepsilon_i\)</span>: <strong>residual</strong>: what the model does not explain</li>
-</ul>
-<p>The model is fitted by minimising the sum of squared residuals (ordinary least squares, OLS).</p>
-<p><strong>Assumptions (LINE):</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Assumption</th>
-<th>How to check</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>L</strong>inearity</td>
-<td>Residuals vs fitted plot → no pattern</td>
-</tr>
-<tr class="even">
-<td><strong>I</strong>ndependence</td>
-<td>Study design → cannot check from data alone</td>
-</tr>
-<tr class="odd">
-<td><strong>N</strong>ormality of residuals</td>
-<td>QQ-plot of residuals</td>
-</tr>
-<tr class="even">
-<td><strong>E</strong>qual variance (homoscedasticity)</td>
-<td>Residuals vs fitted → no funnel shape</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">11.5</span> Example 1: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~30 minutes (code-along)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before running the model, ask learners to predict: do they expect the slope of albumin on log(bilirubin) to be positive or negative, and roughly how strong (in R² terms) do they expect the relationship to be? Most will correctly guess “negative” (sicker liver -&gt; higher bilirubin, lower albumin), but few will guess that a single biomarker explains only around 10–15% of the variance in another. This sets up the “Is this R² any good?” discussion later in the example.</p>
-</div>
-</div>
-</div>
-<section id="predict-albumin-from-logbilirubin" class="level3" data-number="11.5.1">
-<h3 data-number="11.5.1" class="anchored" data-anchor-id="predict-albumin-from-logbilirubin"><span class="header-section-number">11.5.1</span> Predict Albumin from Log(Bilirubin)</h3>
-<p>Bilirubin is right-skewed; we log-transform it to achieve a more linear relationship with albumin.</p>
+<p>The interval for the slope goes from 46.7 to 52.7, so we know it quite precisely.</p>
+<p>And the intercept? It is -5781. So a penguin with flippers of 0 mm weighs minus 5.8 kilos! Of course there is no such penguin. The line needs the intercept to be at the right height, but often it has no meaning by itself. You don’t have to explain it.</p>
+<p>In the second table, <code>r.squared</code> is 0.76. The length of the flippers explains 76% of the variation in body mass. That is a lot.</p>
+<blockquote class="blockquote">
+<p>Body mass was 49.7 g higher for each extra millimetre of flipper length (95% CI 46.7 to 52.7, p &lt; 0.001, R² = 0.76, n = 342).</p>
+</blockquote>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Always plot first:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> log_bili, <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin vs log(bilirubin) in PBC"</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>peng <span class="sc">%&gt;%</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> species), <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>, <span class="st">"seagreen"</span>)) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Body mass predicted by flipper length"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Flipper length (mm)"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/pbc-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/penguin-plot-1.png" class="img-fluid figure-img" alt="Flipper length against body mass with one line that goes up. Gentoo penguins are at the upper right" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Now use the line yourself. How heavy is a penguin with flippers of 200 mm? You get <span class="math inline">\(-5781 + 49.7 \times 200\)</span>, which is about 4,160 grams.</p>
+<section id="is-a-straight-line-a-good-idea" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="is-a-straight-line-a-good-idea"><span class="header-section-number">11.3.1</span> Is a Straight Line a Good Idea?</h3>
+<p>R always gives you a line, also when it is a bad idea. So you must check it. We plot the residuals.</p>
+<p>If the line is good, the residuals are a cloud without any pattern. The red line in the plot should then be flat.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili, <span class="at">data =</span> pbc)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>aug_p <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_p)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_p, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>, <span class="at">title =</span> <span class="st">"Residuals vs Fitted (penguins)"</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="linear-regression_files/figure-html/penguin-diagnostics-1.png" class="img-fluid figure-img" alt="Residuals against fitted values for the penguins. The red curve is high on the left, dips below zero in the middle and ends just above zero" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_p, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal Q-Q (penguins)"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="linear-regression_files/figure-html/penguin-diagnostics-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line, and the highest ones are a little above it" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>What do you think of the first plot?</p>
+<p>The red line isn’t flat. It starts high, goes below zero in the middle and comes up again. So the line guesses too low for the smallest penguins and too high for those in the middle. Why? Look at the colours in the plot before. There are three species, and one line can’t be right for all of them. You will repair this in <a href="../sessions/multiple-regression.html">Multiple Regression</a>.</p>
+<p>The second plot is the Q-Q plot that you know. The residuals are close to normal, so that part is fine.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 30%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What to check</th>
+<th>How</th>
+<th>What is a bad sign?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is the pattern a straight line?</td>
+<td>Residuals against fitted values</td>
+<td>The red line has a clear curve.</td>
+</tr>
+<tr class="even">
+<td>Is the spread the same everywhere?</td>
+<td>The same plot</td>
+<td>The cloud looks like a funnel.</td>
+</tr>
+<tr class="odd">
+<td>Are the residuals close to normal?</td>
+<td>Q-Q plot</td>
+<td>The points bend far away from the line.</td>
+</tr>
+<tr class="even">
+<td>Are the measurements independent?</td>
+<td>Think about how you collected them</td>
+<td>The same patient is there twice.</td>
+</tr>
+</tbody>
+</table>
+<p>This is a good place for a break.</p>
+</section>
+</section>
+<section id="example-2-how-much-does-albumin-fall" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="example-2-how-much-does-albumin-fall"><span class="header-section-number">11.4</span> Example 2: How Much Does Albumin Fall?</h2>
+<p>Now the liver patients. You know that albumin is lower when bilirubin is higher. By how much?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili)) <span class="sc">%&gt;%</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Bilirubin is very skewed, so we use the logarithm again.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> log_bili, <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin vs log(bilirubin) in PBC"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="linear-regression_files/figure-html/pbc-plot-1.png" class="img-fluid figure-img" alt="Albumin against log bilirubin with a line that goes down a little. The points are widely spread around it" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The correlation was -0.34. Will R² be higher or lower than for the penguins?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili, <span class="at">data =</span> pbc)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
@@ -696,485 +738,244 @@ Multiple R-squared:  0.1211,    Adjusted R-squared:  0.119
 F-statistic: 57.34 on 1 and 416 DF,  p-value: 2.391e-13</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
+<p>This is the classic output, and you will meet it everywhere. Find the slope and R² before you open the box.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the <code>summary()</code> Output: Line by Line
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>When you run <code>summary(fit)</code>, R prints several blocks. Here is what each one means.</p>
-<p><strong><code>Call:</code></strong> Just echoes back the formula you used: <code>albumin ~ log_bili</code>. Confirms R fitted the right model.</p>
-<p><strong><code>Residuals:</code></strong></p>
-<pre><code>Min      1Q  Median      3Q     Max
--1.44   -0.23   0.03    0.25    1.15</code></pre>
-<p>These are the differences between each patient’s observed albumin and the model’s prediction. Ideally: - The <strong>Median</strong> should be close to 0 (no systematic over- or under-prediction) - The <strong>Min</strong> and <strong>Max</strong> should be roughly symmetric: if the biggest error is <code>+1.15</code> and smallest is <code>-1.44</code>, that is reasonably balanced - Very large Max or very negative Min suggests outliers</p>
-<p><strong><code>Coefficients:</code> table</strong></p>
-<pre><code>              Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)   3.58      0.02      160.2   &lt;2e-16 ***
-log_bili     -0.14      0.02      -7.57   2.39e-13 ***</code></pre>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 35%">
+<col style="width: 65%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Column</th>
+<th>Output</th>
 <th>What it means</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Estimate</strong></td>
-<td>The fitted value of the coefficient: the slope or intercept</td>
+<td><code>Residuals</code></td>
+<td>How wrong the line is for the patients. The median should be close to 0.</td>
 </tr>
 <tr class="even">
-<td><strong>Std. Error</strong></td>
-<td>How uncertain the estimate is: smaller is more precise</td>
+<td><code>(Intercept)</code> 3.58</td>
+<td>The mean albumin when <code>log_bili</code> is 0. This is a bilirubin of 1 mg/dL, so here the intercept does have a meaning.</td>
 </tr>
 <tr class="odd">
-<td><strong>t value</strong></td>
-<td>Estimate / Std. Error: how many standard errors away from zero</td>
+<td><code>log_bili</code> -0.144</td>
+<td>The slope.</td>
 </tr>
 <tr class="even">
-<td><strong>Pr(&gt;|t|)</strong></td>
-<td>p-value: probability of seeing a t-value this large <em>if the true slope were zero</em></td>
+<td><code>Std. Error</code></td>
+<td>How uncertain each number is.</td>
 </tr>
 <tr class="odd">
-<td><strong>Stars (***)</strong></td>
-<td>Shorthand: <code>***</code> = p &lt; 0.001, <code>**</code> = p &lt; 0.01, <code>*</code> = p &lt; 0.05, <code>.</code> = p &lt; 0.1</td>
+<td><code>Pr(&gt;|t|)</code></td>
+<td>The p-value. It asks if the slope could be 0.</td>
+</tr>
+<tr class="even">
+<td><code>Residual standard error</code> 0.40</td>
+<td>A typical mistake is about 0.40 g/dL.</td>
+</tr>
+<tr class="odd">
+<td><code>Multiple R-squared</code> 0.12</td>
+<td>Bilirubin explains 12% of the variation in albumin.</td>
+</tr>
+<tr class="even">
+<td><code>F-statistic</code></td>
+<td>A test of the whole model. With one variable it says the same as the p-value for the slope.</td>
 </tr>
 </tbody>
 </table>
-<p><strong><code>Residual standard error: 0.40 on 416 degrees of freedom</code></strong> The estimated SD of the residuals: the typical size of a prediction error. Individual patients’ albumin values typically sit about 0.40 g/dL from the model’s prediction. Degrees of freedom = observations minus parameters estimated (418 − 2 = 416).</p>
-<p><strong><code>Multiple R-squared: 0.12</code></strong> Log(bilirubin) explains <strong>about 12% of the variability</strong> in albumin. The remaining 88% is unexplained by this model: other factors, measurement error, and natural biological variation.</p>
-<p><strong><code>Adjusted R-squared: 0.12</code></strong> Almost the same here because we have one predictor. It drops relative to R² if many predictors are uninformative. Prefer adjusted R² when comparing models.</p>
-<p><strong><code>F-statistic: 57.3 on 1 and 416 DF, p-value: 2.39e-13</code></strong> Tests whether the whole model explains significantly more variance than just predicting the mean for everyone. With one predictor, this is equivalent to the t-test on the slope.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the <code>fit-lm</code> chunk above. You should see <code>(Intercept) = 3.58</code> and <code>log_bili = -0.14</code> in the coefficients table, a residual standard error of about 0.40, and <code>Multiple R-squared: 0.12</code>. Does the sign of the slope match what you predicted in the Teacher Note before this example?</p>
-</div>
-</div>
-</section>
-<section id="interpreting-the-output" class="level3" data-number="11.5.2">
-<h3 data-number="11.5.2" class="anchored" data-anchor-id="interpreting-the-output"><span class="header-section-number">11.5.2</span> Interpreting the Output</h3>
+<section id="make-the-slope-easy-to-understand" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="make-the-slope-easy-to-understand"><span class="header-section-number">11.4.1</span> Make the Slope Easy to Understand</h3>
+<p>The slope is -0.144 for one step on the log scale. But what is one step? It means that bilirubin is 2.7 times as high, and nobody thinks in steps of 2.7. <strong>Twice</strong> as high is much easier. You get it if you multiply the slope by <code>log(2)</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)[<span class="st">"log_bili"</span>] <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 7
-  term        estimate std.error statistic  p.value conf.low conf.high
-  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)    3.58     0.0223    160.   0           3.54      3.62 
-2 log_bili      -0.144    0.0191     -7.57 2.39e-13   -0.182    -0.107</code></pre>
+<pre><code>  log_bili 
+-0.1001419 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(fit)[<span class="st">"log_bili"</span>, ] <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 12
-  r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC
-      &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-1     0.121         0.119 0.399      57.3 2.39e-13     1  -208.  422.  434.
-# ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;</code></pre>
+<pre><code>      2.5 %      97.5 % 
+-0.12613740 -0.07414645 </code></pre>
 </div>
 </div>
-<p><strong>Reading the coefficients:</strong></p>
-<ul>
-<li><strong>Intercept (3.58):</strong> Expected albumin when log(bilirubin) = 0, i.e., bilirubin = 1 mg/dL, is 3.58 g/dL.</li>
-<li><strong>Slope (−0.14):</strong> For each one-unit increase in log(bilirubin), albumin decreases by 0.14 g/dL on average.</li>
-<li><strong>R² (0.12):</strong> Log(bilirubin) explains about 12% of the variability in albumin.</li>
-</ul>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What Does This Actually Tell Us?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Translate the numbers into a scientific sentence before you report anything:</p>
+<p>Now you can say it in words. When bilirubin is twice as high, albumin is on average 0.10 g/dL lower.</p>
 <blockquote class="blockquote">
-<p><em>“In PBC patients, higher bilirubin is associated with lower albumin. For every approximate 2.7-fold increase in bilirubin (one unit on the log scale), albumin is on average 0.14 g/dL lower (95% CI: −0.18 to −0.11, p &lt; 0.001). Log(bilirubin) explains about 12% of the variability in albumin across patients.”</em></p>
+<p>Albumin was 0.10 g/dL lower for each doubling of bilirubin (95% CI 0.07 to 0.13, p &lt; 0.001, R² = 0.12, n = 418).</p>
 </blockquote>
-<p>Notice:</p>
-<ul>
-<li>You state the <strong>direction</strong> (lower albumin)</li>
-<li>You give the <strong>magnitude</strong> (0.14 g/dL)</li>
-<li>You give the <strong>uncertainty</strong> (95% CI)</li>
-<li>You give the <strong>p-value</strong>, but note it only tells you the effect is unlikely to be zero, not that it is large or clinically important</li>
-<li>You give <strong>R²</strong> to indicate how much of the outcome this one predictor explains</li>
-</ul>
-<p><strong>Is 12% a good R²?</strong> In clinical and biological data, a single biomarker rarely explains more than 20–30% of an outcome: there are too many other factors involved. R² = 0.12 is realistic for a single biomarker: log(bilirubin) alone leaves 88% of the variation in albumin unexplained, which is expected. R² of 0.90+ is typical in physics or engineering, not medicine.</p>
-</div>
-</div>
+<p>R² is only 0.12. Is this a bad model? It depends on what you want. If you want to understand how the two are connected, it is fine. Many things affect albumin, and one blood value never explains all of it. But if you want to <strong>predict</strong> the albumin of one patient, it isn’t good enough. You will see that in a moment.</p>
 </section>
-<section id="checking-assumptions" class="level3" data-number="11.5.3">
-<h3 data-number="11.5.3" class="anchored" data-anchor-id="checking-assumptions"><span class="header-section-number">11.5.3</span> Checking Assumptions</h3>
-<p>We use <code>broom::augment()</code> to extract residuals and fitted values, then plot with ggplot, consistent with the rest of the course.</p>
+<section id="check-the-model" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="check-the-model"><span class="header-section-number">11.4.2</span> Check the Model</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>, <span class="at">title =</span> <span class="st">"Residuals vs Fitted"</span>) <span class="sc">+</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>aug <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>, <span class="at">title =</span> <span class="st">"Residuals vs Fitted"</span>) <span class="sc">+</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/diagnostics-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/diagnostics-1.png" class="img-fluid figure-img" alt="Residuals against fitted values for the liver patients. The red line is almost flat" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal Q-Q"</span>) <span class="sc">+</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal Q-Q"</span>) <span class="sc">+</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/diagnostics-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/diagnostics-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line and bend a little below it at the lower end" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>How to Read These Diagnostic Plots
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Residuals vs Fitted</strong> You are looking for a flat, horizontal cloud of points with no pattern.</p>
-<ul>
-<li>✓ <strong>Good:</strong> Points scattered randomly around zero, no trend.</li>
-<li>✗ <strong>Bad (U-shape or arc):</strong> The relationship is non-linear; try log-transforming X.</li>
-<li>✗ <strong>Bad (funnel shape):</strong> Variance increases with fitted values (heteroscedasticity); try log-transforming Y.</li>
-</ul>
-<p><strong>Normal Q-Q</strong> You are checking whether residuals follow a normal distribution.</p>
-<ul>
-<li>✓ <strong>Good:</strong> Points follow the diagonal line closely.</li>
-<li>✗ <strong>Bad (one-way bend, like a banana):</strong> Residuals are skewed; try log-transforming Y.</li>
-<li>✗ <strong>Bad (S-curve, the two ends leave the line in opposite directions):</strong> The tails are heavier or lighter than normal. Heavy tails mean more extreme values than expected: low points fall below the line and high points rise above it. Mild deviation is usually acceptable for large samples.</li>
-</ul>
-</div>
-</div>
+<p>Compare the first plot with the one for the penguins. What is different?</p>
+<p>Here the red line is almost flat, and the cloud has about the same height everywhere. The Q-Q plot bends a little at the lower end. With 418 patients that is no problem.</p>
 </section>
-<section id="predictions" class="level3" data-number="11.5.4">
-<h3 data-number="11.5.4" class="anchored" data-anchor-id="predictions"><span class="header-section-number">11.5.4</span> Predictions</h3>
+<section id="predict-a-new-patient" class="level3" data-number="11.4.3">
+<h3 data-number="11.4.3" class="anchored" data-anchor-id="predict-a-new-patient"><span class="header-section-number">11.4.3</span> Predict a New Patient</h3>
+<p>A patient has a bilirubin of 2 mg/dL. What is their albumin? There are two ways to ask.</p>
+<ol type="1">
+<li>What is the <strong>mean</strong> of all the patients with a bilirubin of 2?</li>
+<li>What is the value for <strong>this one patient</strong>?</li>
+</ol>
+<p>The best guess is the same. But which one can you answer more precisely?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>new_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)))</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">newdata =</span> new_data, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>new_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>)))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">newdata =</span> new_data, <span class="at">interval =</span> <span class="st">"confidence"</span>)   <span class="co"># the mean of many patients</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       fit      lwr      upr
 1 3.479864 3.441244 3.518485
 2 3.347484 3.292840 3.402128
 3 3.247342 3.171939 3.322745</code></pre>
 </div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. For bilirubin = 2, 5, and 10 mg/dL, the model predicts albumin of about 3.48, 3.35, and 3.25 g/dL respectively, with narrow confidence intervals because all three values are well within the range of observed bilirubin. Notice the predicted albumin keeps dropping as bilirubin rises, but more slowly each time, because the predictor is log(bilirubin): equal <em>ratios</em> of bilirubin (2 to 5 is roughly the same ratio as 5 to 12.5) produce roughly equal drops in albumin.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pred_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">log_bili =</span> <span class="fu">seq</span>(<span class="fu">min</span>(pbc<span class="sc">$</span>log_bili), <span class="fu">max</span>(pbc<span class="sc">$</span>log_bili), <span class="at">length.out =</span> <span class="dv">100</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>pred_df <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(pred_df,</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">as_tibble</span>(<span class="fu">predict</span>(fit, <span class="at">newdata =</span> pred_df, <span class="at">interval =</span> <span class="st">"prediction"</span>)))</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> log_bili, <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> pred_df, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr),</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> pred_df, <span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Linear regression with 95% prediction interval"</span>,</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
-<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="linear-regression_files/figure-html/prediction-plot-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section id="example-2-animal-data-palmerpenguins" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="example-2-animal-data-palmerpenguins"><span class="header-section-number">11.6</span> Example 2: Animal Data (palmerpenguins)</h2>
-<p><em>Estimated time: ~20 minutes (code-along)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before running this chunk, ask learners to predict: do they expect flipper length to explain <em>more</em> or <em>less</em> of the variability in body mass than log(bilirubin) explained in albumin (R² = 0.12 in Example 1)? Both are single-predictor models, but morphological measurements within a species tend to be much more tightly linked to body size than a single blood biomarker is to a complex clinical outcome – so R² here will be substantially higher.</p>
-</div>
-</div>
-</div>
-<p>We predict body mass from flipper length, a practical calibration question in ecology.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>peng <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(body_mass_g, flipper_length_mm, species)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>fit_p <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm, <span class="at">data =</span> peng)</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_p, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="at">newdata =</span> new_data, <span class="at">interval =</span> <span class="st">"prediction"</span>)   <span class="co"># one new patient</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 7
-  term              estimate std.error statistic   p.value conf.low conf.high
-  &lt;chr&gt;                &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)        -5781.     306.       -18.9 5.59e- 55  -6382.    -5179. 
-2 flipper_length_mm     49.7      1.52      32.7 4.37e-107     46.7      52.7</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit_p)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 12
-  r.squared adj.r.squared sigma statistic   p.value    df logLik   AIC   BIC
-      &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-1     0.759         0.758  394.     1071. 4.37e-107     1 -2528. 5063. 5074.
-# ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;</code></pre>
+<pre><code>       fit      lwr      upr
+1 3.479864 2.694844 4.264884
+2 3.347484 2.561513 4.133455
+3 3.247342 2.459655 4.035029</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get a slope of about <strong>49.7 g per mm</strong> of flipper length (95% CI: 46.7 to 52.7, p &lt; 0.001), and <code>Multiple R-squared</code> of about <strong>0.76</strong>. Flipper length alone explains roughly three-quarters of the variability in body mass – much higher than the 12% from Example 1, as predicted in the Teacher Note above. The intercept (about −5781 g) is not meaningful on its own: a penguin with 0 mm flippers is impossible, so it is purely a mathematical anchor for the line.</p>
-</div>
-</div>
+<p>Look at the first row in each table. The mean is between 3.44 and 3.52, and that is very precise. But for one patient the interval goes from 2.69 to 4.26. That covers nearly everything, from very ill to healthy.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>peng <span class="sc">%&gt;%</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> flipper_length_mm, <span class="at">y =</span> body_mass_g)) <span class="sc">+</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> species), <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>, <span class="st">"seagreen"</span>)) <span class="sc">+</span></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Body mass predicted by flipper length"</span>,</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Flipper length (mm)"</span>, <span class="at">y =</span> <span class="st">"Body mass (g)"</span>) <span class="sc">+</span></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pred_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">log_bili =</span> <span class="fu">seq</span>(<span class="fu">min</span>(pbc<span class="sc">$</span>log_bili), <span class="fu">max</span>(pbc<span class="sc">$</span>log_bili), <span class="at">length.out =</span> <span class="dv">100</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>pred_df <span class="ot">&lt;-</span> <span class="fu">bind_cols</span>(pred_df,</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>                     <span class="fu">as_tibble</span>(<span class="fu">predict</span>(fit, <span class="at">newdata =</span> pred_df, <span class="at">interval =</span> <span class="st">"prediction"</span>)))</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> log_bili, <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> pred_df, <span class="fu">aes</span>(<span class="at">y =</span> fit, <span class="at">ymin =</span> lwr, <span class="at">ymax =</span> upr),</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> pred_df, <span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Linear regression with 95% prediction interval"</span>,</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/penguin-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/prediction-plot-1.png" class="img-fluid figure-img" alt="Albumin against log bilirubin with a wide blue band that contains nearly all the points" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>aug_p <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_p)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_p, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>, <span class="at">title =</span> <span class="st">"Residuals vs Fitted (penguins)"</span>) <span class="sc">+</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="linear-regression_files/figure-html/penguin-diagnostics-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_p, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>,</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal Q-Q (penguins)"</span>) <span class="sc">+</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="linear-regression_files/figure-html/penguin-diagnostics-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Notice that residuals may cluster by species, a sign that species confounds the relationship. This motivates <a href="../sessions/multiple-regression.html">multiple regression</a>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>PBC dataset:</strong> <code>survival::pbc</code>: multiple continuous variables with clinically interpretable relationships.</p>
-<p><strong>palmerpenguins:</strong> <code>palmerpenguins::penguins</code>: clean morphological measurements, ideal for regression with a natural grouping structure.</p>
-<p><strong>MASS::Boston:</strong> Housing data commonly used to teach regression; however, contains a problematic racial variable: examine the data carefully before use.</p>
-</div>
-</div>
-</section>
-<section id="what-can-go-wrong" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">11.7</span> What Can Go Wrong</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
+<p>The blue band is for single patients. So the study tells us a lot about the group, and very little about one person. Remember this when somebody wants to use one blood value to predict the future of a patient.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Extrapolation.</strong> A regression line is only valid within the range of the observed data. Predicting outside this range can produce nonsensical values, e.g., negative albumin.</p>
-<p><strong>Ignoring non-linearity.</strong> If the Residuals vs Fitted plot shows a U-shape, the linear model is misspecified. Try a log-transformation of X, or consider polynomial terms.</p>
-<p><strong>Heteroscedasticity.</strong> If variance increases with fitted values (fan-shaped residuals), OLS standard errors are incorrect. Consider transforming Y, or use heteroscedasticity-consistent (robust) standard errors.</p>
-<p><strong>Confounding.</strong> A simple regression coefficient is not causal. A third variable may drive both X and Y. See the <a href="../sessions/multiple-regression.html">multiple regression session</a> for how to adjust for confounders.</p>
-<p><strong>Outliers and influential points.</strong> Check Cook’s distance via <code>augment()</code>, the <code>.cooksd</code> column. Values above 4/n flag cases to investigate; they may be data errors or genuinely unusual patients.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Common Misinterpretations
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>“p &lt; 0.05 means the effect is large.”</strong> p &lt; 0.05 means the effect is unlikely to be exactly zero given your sample size. A slope of −0.001 can be highly significant with 10,000 patients. Always report the <em>magnitude</em> (estimate and CI), not just the p-value.</p>
-<p><strong>“p = 0.06 means there is no effect.”</strong> It means you do not have enough evidence to rule out chance with this sample size. A study with 20 patients and p = 0.06 may simply be underpowered. Never say “no association” based on p &gt; 0.05 alone.</p>
-<p><strong>“R² = 0.05 means the model is useless.”</strong> In medicine and biology, outcomes are driven by hundreds of factors. A single biomarker explaining 5% of variance may still be scientifically meaningful. Judge R² relative to what is realistic in your field.</p>
-<p><strong>“The intercept is always meaningful.”</strong> Only if X = 0 is a realistic value. In <code>lm(albumin ~ log_bili)</code>, the intercept is albumin when bilirubin = 1 mg/dL. If few patients have bilirubin near 1 mg/dL, the intercept is a mathematical anchor, not a clinically interpretable number.</p>
-<p><strong>“A significant p-value means my model assumptions are met.”</strong> The p-value tells you nothing about model assumptions. Check the diagnostic plots regardless of the p-value.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>A quick true/false check before moving to the exercises:</p>
-<ol type="1">
-<li>“A slope’s 95% CI that excludes zero means the effect is large.” <strong>False</strong> – it means the effect is unlikely to be exactly zero, not that it is big.</li>
-<li>“If R² is low, the slope estimate is wrong.” <strong>False</strong> – R² and the slope answer different questions; a precise, statistically significant slope can coexist with a low R² when many other factors also affect the outcome.</li>
-<li>“The residuals-vs-fitted plot should be checked regardless of whether p &lt; 0.05.” <strong>True</strong> – a significant p-value says nothing about whether the linearity, equal-variance, or normality assumptions hold.</li>
-</ol>
-</div>
+<ul>
+<li><strong>Predicting outside your data.</strong> The highest bilirubin in these patients is 28. You can’t use the line for a value of 80, because you don’t know what happens there.</li>
+<li><strong>Not looking at the residuals.</strong> A small p-value doesn’t mean that a straight line is right.</li>
+<li><strong>Checking if x and y are normal.</strong> They don’t have to be. It is the <strong>residuals</strong> that should be close to normal.</li>
+<li><strong>Explaining the intercept when it makes no sense.</strong> A penguin without flippers doesn’t exist.</li>
+<li><strong>Forgetting the unit.</strong> “The slope was 49.7” tells nobody anything. Write “49.7 g for each millimetre”.</li>
+<li><strong>Saying that x causes y.</strong> The line shows that they go together. Something else could be behind both.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.8</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Pair learners up for Exercise 1 and 2. Before they start Exercise 1, ask them to predict: will the relationship between prothrombin time and albumin be stronger or weaker than the bilirubin-albumin relationship in Example 1 (R² = 0.12)? After Exercise 2, ask whether the species-specific slopes (bill length vs body mass within each species) are larger or smaller than the slope from the pooled model – this previews the confounding-by-species theme that <a href="../sessions/multiple-regression.html">multiple regression</a> will address directly.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-prothrombin-time-predicts-albumin" class="level3" data-number="11.8.1">
-<h3 data-number="11.8.1" class="anchored" data-anchor-id="exercise-1-guided-prothrombin-time-predicts-albumin"><span class="header-section-number">11.8.1</span> Exercise 1 (Guided): Prothrombin Time Predicts Albumin</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
+</section>
+<section id="exercises" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.5</span> Exercises</h2>
+<section id="exercise-1-the-clotting-time" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="exercise-1-the-clotting-time"><span class="header-section-number">11.5.1</span> Exercise 1: The Clotting Time</h3>
+<p>Use the <code>pbc</code> data. The variable <code>protime</code> tells you how many seconds the blood needs to clot.</p>
 <ol type="1">
-<li>Plot albumin (y) vs prothrombin time (x) in <code>pbc</code>. Log-transform prothrombin time.</li>
-<li>Fit <code>lm(albumin ~ log(protime), data = pbc)</code>. Interpret the slope.</li>
-<li>Check the residuals-vs-fitted and QQ plots using <code>broom::augment()</code>.</li>
-<li>Report the slope, 95% CI, and R².</li>
+<li>Plot albumin against <code>log(protime)</code>. What do you expect?</li>
+<li>Fit a line. How much lower is albumin when the clotting time is 10% longer? Multiply the slope by <code>log(1.1)</code>.</li>
+<li>Check the residuals.</li>
+<li>Which one explains more of the variation in albumin, <code>protime</code> or bilirubin?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pbc2 <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(protime))</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>pbc2 <span class="sc">%&gt;%</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log</span>(protime), <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"log(Prothrombin time)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>pbc2 <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(protime))</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>pbc2 <span class="sc">%&gt;%</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log</span>(protime), <span class="at">y =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"log(Prothrombin time)"</span>, <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span>) <span class="sc">+</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Albumin against log clotting time with a line that goes down" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>fit2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> <span class="fu">I</span>(<span class="fu">log</span>(protime)), <span class="at">data =</span> pbc2)</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit2, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>fit2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> <span class="fu">I</span>(<span class="fu">log</span>(protime)), <span class="at">data =</span> pbc2)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit2, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 7
   term            estimate std.error statistic  p.value conf.low conf.high
@@ -1182,7 +983,7 @@ Warning
 1 (Intercept)        5.86      0.546     10.7  7.52e-24     4.79     6.94 
 2 I(log(protime))   -0.997     0.231     -4.32 1.93e- 5    -1.45    -0.543</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glance</span>(fit2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 12
   r.squared adj.r.squared sigma statistic   p.value    df logLik   AIC   BIC
@@ -1190,64 +991,65 @@ Warning
 1    0.0432        0.0409 0.415      18.7 0.0000193     1  -223.  452.  464.
 # ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>aug2 <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit2)</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug2, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>aug2 <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit2)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug2, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid figure-img" alt="Residuals against fitted values. Most points are on the right and a few on the left pull the red line up" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug2, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug2, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/unnamed-chunk-1-3.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/unnamed-chunk-1-3.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line and bend below it at the lower end" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Run the chunk above. You should get a slope of about −1.00 for <code>I(log(protime))</code> (95% CI: −1.45 to −0.54, p &lt; 0.001), and <code>Multiple R-squared</code> of about 0.04. The direction is the same as the bilirubin-albumin relationship (longer prothrombin time -&gt; lower albumin, both reflecting worse liver function), but the relationship is considerably weaker (R² ≈ 0.04 vs 0.12 for log(bilirubin)).</p>
+<p><strong>2.</strong> The slope is -1.00, and <span class="math inline">\(-1.00 \times 0.095 = -0.095\)</span>. So albumin is about 0.1 g/dL lower when the clotting time is 10% longer (95% CI 0.05 to 0.14).</p>
+<p><strong>3.</strong> Most of the points are fine. The red line goes up on the left, but there are only two or three patients there. So don’t worry too much about it.</p>
+<p><strong>4.</strong> Bilirubin does. R² is 0.12 for bilirubin and only 0.04 for <code>protime</code>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-bill-length-predicts-body-mass-penguins" class="level3" data-number="11.8.2">
-<h3 data-number="11.8.2" class="anchored" data-anchor-id="exercise-2-semi-guided-bill-length-predicts-body-mass-penguins"><span class="header-section-number">11.8.2</span> Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
+<section id="exercise-2-bills-and-body-mass" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="exercise-2-bills-and-body-mass"><span class="header-section-number">11.5.2</span> Exercise 2: Bills and Body Mass</h3>
 <ol type="1">
-<li>Fit <code>lm(body_mass_g ~ bill_length_mm, data = penguins)</code>.</li>
-<li>Check the diagnostic plots using <code>augment()</code>. Do the residuals look well-behaved?</li>
-<li>Fit the model separately for each species. Compare the slopes. How do they differ from the overall model?</li>
+<li>Fit a line that predicts <code>body_mass_g</code> from <code>bill_length_mm</code> for all the penguins.</li>
+<li>Look at the residuals. What do you notice?</li>
+<li>Fit one line for each species. Are the slopes the same?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>peng2 <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>()</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>fit_all <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> bill_length_mm, <span class="at">data =</span> peng2)</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_all, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>peng2 <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>()</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>fit_all <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> bill_length_mm, <span class="at">data =</span> peng2)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_all, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 7
   term           estimate std.error statistic  p.value conf.low conf.high
@@ -1255,38 +1057,38 @@ Warning
 1 (Intercept)       389.     290.        1.34 1.81e- 1   -181.      959. 
 2 bill_length_mm     86.8      6.54     13.3  1.54e-32     73.9      99.7</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>aug_all <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_all)</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_all, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>aug_all <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_all)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_all, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Residuals against fitted values. On the right the points split into two clouds, one above and one below zero" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_all, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_all, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="linear-regression_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="linear-regression_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line and bend below it at the upper end" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>peng2 <span class="sc">%&gt;%</span></span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do</span>(<span class="fu">tidy</span>(<span class="fu">lm</span>(body_mass_g <span class="sc">~</span> bill_length_mm, <span class="at">data =</span> .), <span class="at">conf.int =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"bill_length_mm"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>peng2 <span class="sc">%&gt;%</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(species) <span class="sc">%&gt;%</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do</span>(<span class="fu">tidy</span>(<span class="fu">lm</span>(body_mass_g <span class="sc">~</span> bill_length_mm, <span class="at">data =</span> .), <span class="at">conf.int =</span> <span class="cn">TRUE</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"bill_length_mm"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(species, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 3 × 5
 # Groups:   species [3]
@@ -1297,100 +1099,101 @@ Warning
 3 Gentoo       108.      85.6     130.  1.26e-16</code></pre>
 </div>
 </div>
-<p>Run the chunk above. The pooled model gives a slope of about 86.8 g per mm of bill length (95% CI: 73.9 to 99.7). The species-specific slopes are Adelie ≈ 93.7, Chinstrap ≈ 59.1, and Gentoo ≈ 108 g per mm (all p &lt; 0.001): two are larger than the pooled slope and one is smaller.</p>
-<p>Two different things are going on here, and it is worth keeping them apart:</p>
+<p><strong>1.</strong> For each extra millimetre of bill, a penguin is 86.8 g heavier (95% CI 73.9 to 99.7).</p>
+<p><strong>2.</strong> On the right side the points split into two clouds. The lower one is a species with long bills and a low body mass, the Chinstrap penguins. You saw them in the last session too.</p>
+<p><strong>3.</strong> The slopes are 93.7, 59.1 and 108 g for each millimetre. They look different, but be careful. We haven’t tested if the difference between the slopes is real. You will do that in <a href="../sessions/multiple-regression.html">Multiple Regression</a>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-your-own-data" class="level3" data-number="11.5.3">
+<h3 data-number="11.5.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">11.5.3</span> Exercise 3: Your Own Data</h3>
+<p>Choose an outcome and one variable that could explain it. Fit a line, check the residuals and write the result with units. Is your R² high or low? Is that a problem for your question?</p>
+</section>
+</section>
+<section id="summary-self-check" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">11.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
 <ul>
-<li><strong>Confounding by species.</strong> Species differ in both bill length and body mass. The pooled slope therefore mixes the within-species relationship with between-species differences, and need not equal the within-species slope. Adjusting for species (<code>+ species</code> in a multiple regression) addresses this.</li>
-<li><strong>Effect modification (interaction).</strong> The slopes themselves seem to differ between species (59 vs 94 vs 108). That is not confounding. It means the bill-length effect <em>depends on</em> species, which you would model with a <code>bill_length_mm * species</code> interaction and test formally before claiming the slopes differ.</li>
+<li>The slope tells you how much y changes when x goes up by one.</li>
+<li>Say the slope with its units, and choose a step that people understand.</li>
+<li>R² tells you how much of the variation the line explains.</li>
+<li>Always look at the residuals. They should have no pattern.</li>
+<li>You know the mean of a group much better than the value of one person.</li>
 </ul>
-<p>The <a href="../sessions/multiple-regression.html">multiple regression</a> session covers both.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercise-3-open-ended" class="level3" data-number="11.8.3">
-<h3 data-number="11.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">11.8.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes</em></p>
-<p>In your own research, identify a continuous outcome and a single continuous predictor you expect to be linearly related. Fit a simple linear regression, check all assumptions, and write a Results paragraph including: the slope (95% CI), the R², and a sentence on whether the assumptions are satisfied.</p>
-</section>
-</section>
-<section id="comprehension-check" class="level2" data-number="11.9">
-<h2 data-number="11.9" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">11.9</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (self-test)</em></p>
-<ol type="1">
-<li>You fit <code>lm(albumin ~ log_bili)</code> and get slope = −0.14, SE = 0.02. Interpret the slope in plain language.</li>
-<li>The QQ-plot of residuals shows a heavy right tail. Is this a problem? What would you do?</li>
-<li>R² = 0.05. Does this mean the model is useless?</li>
-<li>You predict albumin = 2.1 g/dL for a patient with bilirubin = 80 mg/dL. The maximum observed bilirubin in your data is 28 mg/dL. Should you trust this prediction?</li>
-<li>What does the intercept represent in <code>lm(albumin ~ log_bili)</code> when many patients have bilirubin values far from 1 mg/dL?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<p><strong>Check your understanding</strong></p>
+<p>A line is <span class="math inline">\(y = 10 + 3x\)</span>. What is y when x is 4? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;22&quot;]"></p>
+<p>The slope for age is 0.6 mmHg for each year. How many mmHg higher is the blood pressure in a person who is 10 years older? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;6&quot;]"></p>
+<p>The residuals show a clear U shape. What does it tell you? <select class="webex-select"><option value="blank"></option><option value="">The model is good</option><option value="answer">A straight line doesn’t fit well</option><option value="">There are too few patients</option></select></p>
+<p>True or false? R² is 0.05 and the p-value is 0.001. So the variable explains most of the outcome. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>Which interval is wider for the same bilirubin? <select class="webex-select"><option value="blank"></option><option value="">The one for the mean of many patients</option><option value="answer">The one for a single new patient</option><option value="">They are the same</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>For every one-unit increase in log(bilirubin) (roughly a 2.7-fold increase in bilirubin on the original scale), albumin is expected to be 0.14 g/dL lower, on average.</li>
-<li>A heavy right tail means large positive residuals occur more often than expected under normality. For inference (CIs, p-values), mild non-normality is acceptable with large samples (Central Limit Theorem). For severe non-normality, especially in small samples, try a log-transformation of the outcome or bootstrap the CIs. (Robust “sandwich” standard errors fix unequal variance, not non-normality.) Also check whether a few outliers are causing the tail.</li>
-<li>R² = 0.05 means the predictor explains 5% of the outcome’s variability. Whether this is “useful” depends on context. In complex biological systems, a single biomarker explaining even 5% of variance may be scientifically meaningful. The slope and CI are more informative than R² alone.</li>
-<li>No.&nbsp;Bilirubin = 80 mg/dL is well outside the range of the data used to fit the model (max = 28). Extrapolation is unreliable; the linear relationship may not hold at extreme values.</li>
-<li>The intercept is the predicted albumin when log(bilirubin) = 0, i.e., when bilirubin = 1 mg/dL. If few patients have bilirubin near 1 mg/dL, the intercept is an extrapolation with high uncertainty and limited clinical meaning.</li>
+<li><span class="math inline">\(10 + 3 \times 4 = 22\)</span>.</li>
+<li><span class="math inline">\(0.6 \times 10 = 6\)</span>. For most readers, a step of 10 years is easier to understand than one year.</li>
+<li>The line is too low at the ends and too high in the middle, or the other way around. Try the logarithm, or look for groups.</li>
+<li>It explains 5%. The p-value only says that the slope is probably not zero.</li>
+<li>Single patients vary much more than a mean does.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="11.10">
-<h2 data-number="11.10" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">11.10</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">11.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Reporting a Linear Regression
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “The association between [outcome] and [predictor] was estimated using linear regression. Potential confounders [list] were included in the model. Model assumptions (linearity, homoscedasticity, normality of residuals) were assessed using diagnostic plots.”</p>
-<p><strong>In results:</strong> “Each additional [unit] of [predictor] was associated with a [β] [unit] change in [outcome] (β = X, 95% CI [L, U], p = Y).”</p>
-<p><strong>Always include:</strong></p>
+<p><strong>In the methods section</strong></p>
+<blockquote class="blockquote">
+<p>“We used linear regression to study how [outcome] changes with [variable]. [Variable] was log-transformed because it was skewed. We checked the residuals with plots.”</p>
+</blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“[Outcome] was X.X [unit] higher for each [step] of [variable] (95% CI L to U, p = 0.XXX, R² = 0.XX, n = N).”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Regression coefficient (β) with 95% CI and p-value</li>
-<li>Adjusted R² (proportion of variance explained)</li>
-<li>Number of observations and any excluded due to missing data</li>
-<li>Whether the model is unadjusted or adjusted (and for what)</li>
+<li>the slope with its unit and its 95% confidence interval</li>
+<li>a step that makes sense, such as 10 years or a doubling</li>
+<li>R² and the number of patients</li>
+<li>a note about missing values and transformations</li>
 </ul>
-<p><strong>Reporting R² alone is not enough</strong>: always report the coefficient and CI so readers know the direction and magnitude of the effect.</p>
-<p>For models with multiple predictors, see the <a href="../sessions/multiple-regression.html">Multiple Regression</a> session.</p>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="11.11">
-<h2 data-number="11.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">11.11</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">11.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Dalgaard-2008">Dalgaard (<a href="#ref-Dalgaard-2008" role="doc-biblioref">2008</a>)</span>: Chapter on linear models in <em>Introductory Statistics with R</em></li>
-<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: Regression chapters in <em>An Introduction to Medical Statistics</em></li>
-<li><code>?lm</code>, <code>?predict.lm</code> in R: full documentation</li>
-<li><code>broom</code> package vignette for tidy model output</li>
+<li><ol class="example" type="1">
+<li>Shows linear regression in R step by step.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>The chapter about regression has many examples from medicine.</li>
+</ol></li>
+<li><code>?lm</code> and <code>?predict.lm</code> show you all the options in R.</li>
 </ul>
+<p><strong>What’s next.</strong> One line wasn’t enough for three species of penguins. In <a href="../sessions/multiple-regression.html">Multiple Regression</a> you put more than one variable in the model.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bland-2015" class="csl-entry" role="listitem">
-Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
-</div>
-<div id="ref-Dalgaard-2008" class="csl-entry" role="listitem">
-Dalgaard, Peter. 2008. <em>Introductory Statistics with r</em>. 2nd ed. Springer.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

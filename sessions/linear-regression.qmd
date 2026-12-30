@@ -10,115 +10,178 @@ library(janitor)
 library(survival)
 library(broom)
 library(palmerpenguins)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: ~130 minutes**, plus exercises.
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | ~5 min | reading |
-| The Key Idea: From Correlation to Prediction | ~10 min | reading/discussion |
-| Background: The Linear Model | ~15 min | reading |
-| Example 1: Clinical Data (PBC) | ~30 min | code-along |
-| Example 2: Animal Data (palmerpenguins) | ~20 min | code-along |
-| What Can Go Wrong | ~10 min | reading |
-| Exercises 1 & 2 | ~30 min | guided practice |
-| Comprehension Check | ~10 min | self-test |
+**By the end of this session you'll be able to**
 
-If you are short on time, the two worked examples (Example 1 and Example 2)
-are the heart of the session. Exercise 3 is open-ended and can be assigned
-as take-home work rather than completed live.
+-   Fit a straight line to your data.
+-   Explain what the slope and the intercept mean, in words.
+-   Check if a straight line is a good idea.
+-   Predict a value for a new patient, and say how uncertain it is.
+-   Write the result for a paper.
+
+**Before you start.** Complete [Correlation and Association](correlation-and-association.qmd). We use the same data here.
+
+**Self-paced tip.** Say each slope out loud as a sentence with units. If you can't, you haven't understood it yet.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `lm(y ~ x, data = df)` | Fits a straight line |
+| `summary()` | Shows the whole result |
+| `tidy(fit, conf.int = TRUE)` | Shows the slope with its confidence interval, in a table |
+| `glance()` | Shows how well the model fits |
+| `augment()` | Adds the residuals to your data |
+| `predict()` | Predicts new values |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[40,60]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(janitor)
+library(survival)
+library(broom)
+library(palmerpenguins)
+```
 
 ## When Do You Use This? {#sec-linear-regression}
 
-::: {.callout-tip}
-You have a continuous outcome and a continuous predictor, and you want to quantify how much the outcome changes per unit increase in the predictor, and test whether that relationship is statistically meaningful. Simple linear regression gives you a straight-line model with an estimated slope and its confidence interval. For example: predicting albumin from bilirubin, or estimating how body mass changes with flipper length in penguins.
+In the last session you saw that heavier penguins have longer flippers. The correlation was 0.87. But what if somebody asks "how much
+heavier is a penguin with flippers that are 10 mm longer?"
+
+A correlation can't answer that. You need a **line**. This is called **linear regression**, and you will use it more than any other method in
+this course.
+
+Do you have a question like this in your own work, where you want to know "how much more" or "how much less"?
+
+## The Idea of a Line
+
+### A Taxi Ride
+
+A taxi costs 5 euros when you get in, and then 2 euros for each kilometre. What do you pay for 10 kilometres?
+
+You pay $5 + 2 \times 10 = 25$ euros. You have just used a regression line.
+
+$$\text{price} = 5 + 2 \times \text{kilometres}$$
+
+The 5 is the **intercept**. It is the price for 0 kilometres. The 2 is the **slope**. It tells you how much the price goes up for each extra
+kilometre. In your own data, the slope is nearly always the number you want.
+
+### Real Data Aren't on a Line
+
+With the taxi you know the price exactly. With patients or penguins, the points are spread around the line. The distance from a point to the
+line is called the **residual**. It is what the line gets wrong for this patient.
+
+R finds the line that makes these mistakes as small as possible. It squares each residual, adds them, and takes the line with the lowest sum.
+
+You will also meet **R²**. It tells you how much of the variation the line explains, from 0 to 1. With one variable, it is the same as the
+correlation multiplied by itself.
+
+## Example 1: How Heavy Is a Penguin?
+
+We want to predict the body mass from the length of the flippers. In R you write the outcome first, then `~`, and then what you predict it
+from.
+
+Before you run it, remember the correlation of 0.87. How much of the variation will the line explain?
+
+```{r penguin-lm}
+peng <- penguins %>% drop_na(body_mass_g, flipper_length_mm, species)
+
+fit_p <- lm(body_mass_g ~ flipper_length_mm, data = peng)
+tidy(fit_p, conf.int = TRUE)
+glance(fit_p)
+```
+
+The first table is the most important one. Find the row `flipper_length_mm` and the column `estimate`. What does the number say? Try to make a
+sentence with grams and millimetres.
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+The slope is 49.7. So for each extra **millimetre** of flipper, a penguin is on average 49.7 **grams** heavier. For 10 mm it is about 500
+grams.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+The interval for the slope goes from 46.7 to 52.7, so we know it quite precisely.
 
-Ask the room: "Suppose you already know two variables are correlated
-(r = 0.6). What extra information does a regression slope give you that
-the correlation coefficient does not?" Steer toward: *units* and
-*magnitude* -- "albumin drops by X g/dL per unit increase in log(bilirubin)"
-is something you can act on; "r = 0.6" on its own is not.
-:::
+And the intercept? It is -5781. So a penguin with flippers of 0 mm weighs minus 5.8 kilos! Of course there is no such penguin. The line needs
+the intercept to be at the right height, but often it has no meaning by itself. You don't have to explain it.
 
-## Learning Objectives
+In the second table, `r.squared` is 0.76. The length of the flippers explains 76% of the variation in body mass. That is a lot.
 
-After completing this session you will be able to:
+> Body mass was 49.7 g higher for each extra millimetre of flipper length (95% CI 46.7 to 52.7, p < 0.001, R² = 0.76, n = 342).
 
-- Fit a simple linear regression model with `lm()` in R
-- Interpret the intercept, slope, standard error, and $R^2$
-- Check the four key regression assumptions using ggplot diagnostic plots
-- Extract and present results with `broom::tidy()` and `broom::glance()`
-- Predict new values with `predict()` and plot the regression line with uncertainty
+```{r penguin-plot}
+#| fig-alt: "Flipper length against body mass with one line that goes up. Gentoo penguins are at the upper right"
+peng %>%
+  ggplot(aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(aes(colour = species), alpha = 0.6) +
+  geom_smooth(method = "lm", colour = "black", se = TRUE) +
+  scale_colour_manual(values = c("steelblue", "tomato", "seagreen")) +
+  labs(title = "Body mass predicted by flipper length",
+       x = "Flipper length (mm)", y = "Body mass (g)") +
+  theme_bw()
+```
 
-## The Key Idea: From Correlation to Prediction
+Now use the line yourself. How heavy is a penguin with flippers of 200 mm? You get $-5781 + 49.7 \times 200$, which is about 4,160 grams.
 
-*Estimated time: ~10 minutes (reading/discussion)*
+### Is a Straight Line a Good Idea?
 
-In the [correlation session](correlation-and-association.qmd) we measured *whether* two variables are related. Linear regression goes further: it tells you *how much* one variable changes when the other increases by one unit, and it gives you a confidence interval for that change.
+R always gives you a line, also when it is a bad idea. So you must check it. We plot the residuals.
 
-The key quantity is the **slope** ($\beta_1$): "for every one-unit increase in X, Y changes by $\beta_1$ units, on average." That is the number you will quote in a paper, a grant, or a presentation, not r, not R², but the slope with its uncertainty.
+If the line is good, the residuals are a cloud without any pattern. The red line in the plot should then be flat.
 
-## Background: The Linear Model
+```{r penguin-diagnostics}
+#| fig-alt:
+#|   - "Residuals against fitted values for the penguins. The red curve is high on the left, dips below zero in the middle and ends just above zero"
+#|   - "Q-Q plot of the residuals. The points follow the line, and the highest ones are a little above it"
+aug_p <- augment(fit_p)
 
-*Estimated time: ~15 minutes (reading)*
+ggplot(aug_p, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.4) +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey50") +
+  geom_smooth(method = "loess", colour = "tomato", se = FALSE) +
+  labs(x = "Fitted values", y = "Residuals", title = "Residuals vs Fitted (penguins)") +
+  theme_bw()
 
-A simple linear regression models the relationship between a continuous outcome $Y$ and a single predictor $X$:
+ggplot(aug_p, aes(sample = .std.resid)) +
+  stat_qq() + stat_qq_line(colour = "tomato") +
+  labs(x = "Theoretical quantiles", y = "Standardised residuals",
+       title = "Normal Q-Q (penguins)") +
+  theme_bw()
+```
 
-$$Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i \quad \varepsilon_i \sim N(0, \sigma^2)$$
+What do you think of the first plot?
 
-- $\beta_0$: **intercept**: the expected value of $Y$ when $X = 0$
-- $\beta_1$: **slope**: the expected change in $Y$ for a one-unit increase in $X$
-- $\varepsilon_i$: **residual**: what the model does not explain
+The red line isn't flat. It starts high, goes below zero in the middle and comes up again. So the line guesses too low for the smallest
+penguins and too high for those in the middle. Why? Look at the colours in the plot before. There are three species, and one line can't be
+right for all of them. You will repair this in [Multiple Regression](multiple-regression.qmd).
 
-The model is fitted by minimising the sum of squared residuals (ordinary least squares, OLS).
+The second plot is the Q-Q plot that you know. The residuals are close to normal, so that part is fine.
 
-**Assumptions (LINE):**
+| What to check | How | What is a bad sign? |
+|---|---|---|
+| Is the pattern a straight line? | Residuals against fitted values | The red line has a clear curve. |
+| Is the spread the same everywhere? | The same plot | The cloud looks like a funnel. |
+| Are the residuals close to normal? | Q-Q plot | The points bend far away from the line. |
+| Are the measurements independent? | Think about how you collected them | The same patient is there twice. |
 
-| Assumption | How to check |
-|---|---|
-| **L**inearity | Residuals vs fitted plot → no pattern |
-| **I**ndependence | Study design → cannot check from data alone |
-| **N**ormality of residuals | QQ-plot of residuals |
-| **E**qual variance (homoscedasticity) | Residuals vs fitted → no funnel shape |
+: {tbl-colwidths="[35,30,35]"}
 
+This is a good place for a break.
 
-## Example 1: Clinical Data (PBC)
+## Example 2: How Much Does Albumin Fall?
 
-*Estimated time: ~30 minutes (code-along)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before running the model, ask learners to predict: do they expect the
-slope of albumin on log(bilirubin) to be positive or negative, and roughly
-how strong (in R² terms) do they expect the relationship to be? Most will
-correctly guess "negative" (sicker liver -> higher bilirubin, lower
-albumin), but few will guess that a single biomarker explains only around
-10--15% of the variance in another. This sets up the "Is this R² any
-good?" discussion later in the example.
-:::
-
-### Predict Albumin from Log(Bilirubin)
-
-Bilirubin is right-skewed; we log-transform it to achieve a more linear relationship with albumin.
+Now the liver patients. You know that albumin is lower when bilirubin is higher. By how much?
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -128,9 +191,10 @@ pbc <- survival::pbc %>%
   mutate(log_bili = log(bili))
 ```
 
-Always plot first:
+Bilirubin is very skewed, so we use the logarithm again.
 
 ```{r pbc-plot}
+#| fig-alt: "Albumin against log bilirubin with a line that goes down a little. The points are widely spread around it"
 pbc %>%
   ggplot(aes(x = log_bili, y = albumin)) +
   geom_point(alpha = 0.4, size = 1.5) +
@@ -140,102 +204,54 @@ pbc %>%
   theme_bw()
 ```
 
+The correlation was -0.34. Will R² be higher or lower than for the penguins?
+
 ```{r fit-lm}
 fit <- lm(albumin ~ log_bili, data = pbc)
 summary(fit)
 ```
 
-::: {.callout-note}
-### Reading the `summary()` Output: Line by Line
+This is the classic output, and you will meet it everywhere. Find the slope and R² before you open the box.
 
-When you run `summary(fit)`, R prints several blocks. Here is what each one means.
-
-**`Call:`**
-Just echoes back the formula you used: `albumin ~ log_bili`. Confirms R fitted the right model.
-
-**`Residuals:`**
-```
-Min      1Q  Median      3Q     Max
--1.44   -0.23   0.03    0.25    1.15
-```
-These are the differences between each patient's observed albumin and the model's prediction. Ideally:
-- The **Median** should be close to 0 (no systematic over- or under-prediction)
-- The **Min** and **Max** should be roughly symmetric: if the biggest error is `+1.15` and smallest is `-1.44`, that is reasonably balanced
-- Very large Max or very negative Min suggests outliers
-
-**`Coefficients:` table**
-```
-              Estimate Std. Error t value Pr(>|t|)
-(Intercept)   3.58      0.02      160.2   <2e-16 ***
-log_bili     -0.14      0.02      -7.57   2.39e-13 ***
-```
-
-| Column | What it means |
+::: {.callout-tip collapse="true" title="How to read the output, click to open"}
+| Output | What it means |
 |---|---|
-| **Estimate** | The fitted value of the coefficient: the slope or intercept |
-| **Std. Error** | How uncertain the estimate is: smaller is more precise |
-| **t value** | Estimate / Std. Error: how many standard errors away from zero |
-| **Pr(>\|t\|)** | p-value: probability of seeing a t-value this large *if the true slope were zero* |
-| **Stars (\*\*\*)** | Shorthand: `***` = p < 0.001, `**` = p < 0.01, `*` = p < 0.05, `.` = p < 0.1 |
+| `Residuals` | How wrong the line is for the patients. The median should be close to 0. |
+| `(Intercept)` 3.58 | The mean albumin when `log_bili` is 0. This is a bilirubin of 1 mg/dL, so here the intercept does have a meaning. |
+| `log_bili` -0.144 | The slope. |
+| `Std. Error` | How uncertain each number is. |
+| `Pr(>|t|)` | The p-value. It asks if the slope could be 0. |
+| `Residual standard error` 0.40 | A typical mistake is about 0.40 g/dL. |
+| `Multiple R-squared` 0.12 | Bilirubin explains 12% of the variation in albumin. |
+| `F-statistic` | A test of the whole model. With one variable it says the same as the p-value for the slope. |
 
-**`Residual standard error: 0.40 on 416 degrees of freedom`**
-The estimated SD of the residuals: the typical size of a prediction error. Individual patients' albumin values typically sit about 0.40 g/dL from the model's prediction. Degrees of freedom = observations minus parameters estimated (418 − 2 = 416).
-
-**`Multiple R-squared: 0.12`**
-Log(bilirubin) explains **about 12% of the variability** in albumin. The remaining 88% is unexplained by this model: other factors, measurement error, and natural biological variation.
-
-**`Adjusted R-squared: 0.12`**
-Almost the same here because we have one predictor. It drops relative to R² if many predictors are uninformative. Prefer adjusted R² when comparing models.
-
-**`F-statistic: 57.3 on 1 and 416 DF, p-value: 2.39e-13`**
-Tests whether the whole model explains significantly more variance than just predicting the mean for everyone. With one predictor, this is equivalent to the t-test on the slope.
+: {tbl-colwidths="[35,65]"}
 :::
 
-::: {.callout-tip}
-### Run It Yourself
+### Make the Slope Easy to Understand
 
-Run the `fit-lm` chunk above. You should see `(Intercept) = 3.58` and
-`log_bili = -0.14` in the coefficients table, a residual standard error of
-about 0.40, and `Multiple R-squared: 0.12`. Does the sign of the slope
-match what you predicted in the Teacher Note before this example?
-:::
+The slope is -0.144 for one step on the log scale. But what is one step? It means that bilirubin is 2.7 times as high, and nobody thinks in
+steps of 2.7. **Twice** as high is much easier. You get it if you multiply the slope by `log(2)`.
 
-### Interpreting the Output
-
-```{r tidy-output}
-tidy(fit, conf.int = TRUE)
-glance(fit)
+```{r doubling}
+coef(fit)["log_bili"] * log(2)
+confint(fit)["log_bili", ] * log(2)
 ```
 
-**Reading the coefficients:**
+Now you can say it in words. When bilirubin is twice as high, albumin is on average 0.10 g/dL lower.
 
-- **Intercept (3.58):** Expected albumin when log(bilirubin) = 0, i.e., bilirubin = 1 mg/dL, is 3.58 g/dL.
-- **Slope (−0.14):** For each one-unit increase in log(bilirubin), albumin decreases by 0.14 g/dL on average.
-- **R² (0.12):** Log(bilirubin) explains about 12% of the variability in albumin.
+> Albumin was 0.10 g/dL lower for each doubling of bilirubin (95% CI 0.07 to 0.13, p < 0.001, R² = 0.12, n = 418).
 
-::: {.callout-tip}
-### What Does This Actually Tell Us?
+R² is only 0.12. Is this a bad model? It depends on what you want. If you want to understand how the two are connected, it is fine. Many
+things affect albumin, and one blood value never explains all of it. But if you want to **predict** the albumin of one patient, it isn't good
+enough. You will see that in a moment.
 
-Translate the numbers into a scientific sentence before you report anything:
-
-> *"In PBC patients, higher bilirubin is associated with lower albumin. For every approximate 2.7-fold increase in bilirubin (one unit on the log scale), albumin is on average 0.14 g/dL lower (95% CI: −0.18 to −0.11, p < 0.001). Log(bilirubin) explains about 12% of the variability in albumin across patients."*
-
-Notice:
-
-- You state the **direction** (lower albumin)
-- You give the **magnitude** (0.14 g/dL)
-- You give the **uncertainty** (95% CI)
-- You give the **p-value**, but note it only tells you the effect is unlikely to be zero, not that it is large or clinically important
-- You give **R²** to indicate how much of the outcome this one predictor explains
-
-**Is 12% a good R²?** In clinical and biological data, a single biomarker rarely explains more than 20--30% of an outcome: there are too many other factors involved. R² = 0.12 is realistic for a single biomarker: log(bilirubin) alone leaves 88% of the variation in albumin unexplained, which is expected. R² of 0.90+ is typical in physics or engineering, not medicine.
-:::
-
-### Checking Assumptions
-
-We use `broom::augment()` to extract residuals and fitted values, then plot with ggplot, consistent with the rest of the course.
+### Check the Model
 
 ```{r diagnostics}
+#| fig-alt:
+#|   - "Residuals against fitted values for the liver patients. The red line is almost flat"
+#|   - "Q-Q plot of the residuals. The points follow the line and bend a little below it at the lower end"
 aug <- augment(fit)
 
 ggplot(aug, aes(x = .fitted, y = .resid)) +
@@ -252,44 +268,32 @@ ggplot(aug, aes(sample = .std.resid)) +
   theme_bw()
 ```
 
-::: {.callout-note}
-### How to Read These Diagnostic Plots
+Compare the first plot with the one for the penguins. What is different?
 
-**Residuals vs Fitted**
-You are looking for a flat, horizontal cloud of points with no pattern.
+Here the red line is almost flat, and the cloud has about the same height everywhere. The Q-Q plot bends a little at the lower end. With 418
+patients that is no problem.
 
-- ✓ **Good:** Points scattered randomly around zero, no trend.
-- ✗ **Bad (U-shape or arc):** The relationship is non-linear; try log-transforming X.
-- ✗ **Bad (funnel shape):** Variance increases with fitted values (heteroscedasticity); try log-transforming Y.
+### Predict a New Patient
 
-**Normal Q-Q**
-You are checking whether residuals follow a normal distribution.
+A patient has a bilirubin of 2 mg/dL. What is their albumin? There are two ways to ask.
 
-- ✓ **Good:** Points follow the diagonal line closely.
-- ✗ **Bad (one-way bend, like a banana):** Residuals are skewed; try log-transforming Y.
-- ✗ **Bad (S-curve, the two ends leave the line in opposite directions):** The tails are heavier or lighter than normal. Heavy tails mean more extreme values than expected: low points fall below the line and high points rise above it. Mild deviation is usually acceptable for large samples.
-:::
+1.  What is the **mean** of all the patients with a bilirubin of 2?
+2.  What is the value for **this one patient**?
 
-### Predictions
+The best guess is the same. But which one can you answer more precisely?
 
 ```{r predictions}
 new_data <- tibble(log_bili = log(c(2, 5, 10)))
-predict(fit, newdata = new_data, interval = "confidence")
+
+predict(fit, newdata = new_data, interval = "confidence")   # the mean of many patients
+predict(fit, newdata = new_data, interval = "prediction")   # one new patient
 ```
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. For bilirubin = 2, 5, and 10 mg/dL, the model
-predicts albumin of about 3.48, 3.35, and 3.25 g/dL respectively, with
-narrow confidence intervals because all three values are well within the
-range of observed bilirubin. Notice the predicted albumin keeps dropping
-as bilirubin rises, but more slowly each time, because the predictor is
-log(bilirubin): equal *ratios* of bilirubin (2 to 5 is roughly the same
-ratio as 5 to 12.5) produce roughly equal drops in albumin.
-:::
+Look at the first row in each table. The mean is between 3.44 and 3.52, and that is very precise. But for one patient the interval goes from 2.69
+to 4.26. That covers nearly everything, from very ill to healthy.
 
 ```{r prediction-plot}
+#| fig-alt: "Albumin against log bilirubin with a wide blue band that contains nearly all the points"
 pred_df <- tibble(
   log_bili = seq(min(pbc$log_bili), max(pbc$log_bili), length.out = 100)
 )
@@ -307,163 +311,36 @@ pbc %>%
   theme_bw()
 ```
 
+The blue band is for single patients. So the study tells us a lot about the group, and very little about one person. Remember this when
+somebody wants to use one blood value to predict the future of a patient.
 
-## Example 2: Animal Data (palmerpenguins)
-
-*Estimated time: ~20 minutes (code-along)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before running this chunk, ask learners to predict: do they expect flipper
-length to explain *more* or *less* of the variability in body mass than
-log(bilirubin) explained in albumin (R² = 0.12 in Example 1)? Both are
-single-predictor models, but morphological measurements within a species
-tend to be much more tightly linked to body size than a single blood
-biomarker is to a complex clinical outcome -- so R² here will be
-substantially higher.
-:::
-
-We predict body mass from flipper length, a practical calibration question in ecology.
-
-```{r penguin-lm}
-peng <- penguins %>% drop_na(body_mass_g, flipper_length_mm, species)
-
-fit_p <- lm(body_mass_g ~ flipper_length_mm, data = peng)
-tidy(fit_p, conf.int = TRUE)
-glance(fit_p)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get a slope of about **49.7 g per mm** of
-flipper length (95% CI: 46.7 to 52.7, p < 0.001), and `Multiple R-squared`
-of about **0.76**. Flipper length alone explains roughly three-quarters of
-the variability in body mass -- much higher than the 12% from Example 1,
-as predicted in the Teacher Note above. The intercept (about −5781 g) is
-not meaningful on its own: a penguin with 0 mm flippers is impossible, so
-it is purely a mathematical anchor for the line.
-:::
-
-```{r penguin-plot}
-peng %>%
-  ggplot(aes(x = flipper_length_mm, y = body_mass_g)) +
-  geom_point(aes(colour = species), alpha = 0.6) +
-  geom_smooth(method = "lm", colour = "black", se = TRUE) +
-  scale_colour_manual(values = c("steelblue", "tomato", "seagreen")) +
-  labs(title = "Body mass predicted by flipper length",
-       x = "Flipper length (mm)", y = "Body mass (g)") +
-  theme_bw()
-```
-
-```{r penguin-diagnostics}
-aug_p <- augment(fit_p)
-
-ggplot(aug_p, aes(x = .fitted, y = .resid)) +
-  geom_point(alpha = 0.4) +
-  geom_hline(yintercept = 0, linetype = "dashed", colour = "grey50") +
-  geom_smooth(method = "loess", colour = "tomato", se = FALSE) +
-  labs(x = "Fitted values", y = "Residuals", title = "Residuals vs Fitted (penguins)") +
-  theme_bw()
-
-ggplot(aug_p, aes(sample = .std.resid)) +
-  stat_qq() + stat_qq_line(colour = "tomato") +
-  labs(x = "Theoretical quantiles", y = "Standardised residuals",
-       title = "Normal Q-Q (penguins)") +
-  theme_bw()
-```
-
-Notice that residuals may cluster by species, a sign that species confounds the relationship. This motivates [multiple regression](multiple-regression.qmd).
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**PBC dataset:** `survival::pbc`: multiple continuous variables with clinically interpretable relationships.
-
-**palmerpenguins:** `palmerpenguins::penguins`: clean morphological measurements, ideal for regression with a natural grouping structure.
-
-**MASS::Boston:** Housing data commonly used to teach regression; however, contains a problematic racial variable: examine the data carefully before use.
-:::
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-warning}
-**Extrapolation.**
-A regression line is only valid within the range of the observed data. Predicting outside this range can produce nonsensical values, e.g., negative albumin.
-
-**Ignoring non-linearity.**
-If the Residuals vs Fitted plot shows a U-shape, the linear model is misspecified. Try a log-transformation of X, or consider polynomial terms.
-
-**Heteroscedasticity.**
-If variance increases with fitted values (fan-shaped residuals), OLS standard errors are incorrect. Consider transforming Y, or use heteroscedasticity-consistent (robust) standard errors.
-
-**Confounding.**
-A simple regression coefficient is not causal. A third variable may drive both X and Y. See the [multiple regression session](multiple-regression.qmd) for how to adjust for confounders.
-
-**Outliers and influential points.**
-Check Cook's distance via `augment()`, the `.cooksd` column. Values above 4/n flag cases to investigate; they may be data errors or genuinely unusual patients.
-:::
-
-::: {.callout-warning}
-### Common Misinterpretations
-
-**"p < 0.05 means the effect is large."**
-p < 0.05 means the effect is unlikely to be exactly zero given your sample size. A slope of −0.001 can be highly significant with 10,000 patients. Always report the *magnitude* (estimate and CI), not just the p-value.
-
-**"p = 0.06 means there is no effect."**
-It means you do not have enough evidence to rule out chance with this sample size. A study with 20 patients and p = 0.06 may simply be underpowered. Never say "no association" based on p > 0.05 alone.
-
-**"R² = 0.05 means the model is useless."**
-In medicine and biology, outcomes are driven by hundreds of factors. A single biomarker explaining 5% of variance may still be scientifically meaningful. Judge R² relative to what is realistic in your field.
-
-**"The intercept is always meaningful."**
-Only if X = 0 is a realistic value. In `lm(albumin ~ log_bili)`, the intercept is albumin when bilirubin = 1 mg/dL. If few patients have bilirubin near 1 mg/dL, the intercept is a mathematical anchor, not a clinically interpretable number.
-
-**"A significant p-value means my model assumptions are met."**
-The p-value tells you nothing about model assumptions. Check the diagnostic plots regardless of the p-value.
-:::
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-A quick true/false check before moving to the exercises:
-
-1. "A slope's 95% CI that excludes zero means the effect is large." **False** -- it means the effect is unlikely to be exactly zero, not that it is big.
-2. "If R² is low, the slope estimate is wrong." **False** -- R² and the slope answer different questions; a precise, statistically significant slope can coexist with a low R² when many other factors also affect the outcome.
-3. "The residuals-vs-fitted plot should be checked regardless of whether p < 0.05." **True** -- a significant p-value says nothing about whether the linearity, equal-variance, or normality assumptions hold.
+::: {.callout-warning title="Common Mistakes"}
+-   **Predicting outside your data.** The highest bilirubin in these patients is 28. You can't use the line for a value of 80, because you don't
+    know what happens there.
+-   **Not looking at the residuals.** A small p-value doesn't mean that a straight line is right.
+-   **Checking if x and y are normal.** They don't have to be. It is the **residuals** that should be close to normal.
+-   **Explaining the intercept when it makes no sense.** A penguin without flippers doesn't exist.
+-   **Forgetting the unit.** "The slope was 49.7" tells nobody anything. Write "49.7 g for each millimetre".
+-   **Saying that x causes y.** The line shows that they go together. Something else could be behind both.
 :::
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: The Clotting Time
 
-Pair learners up for Exercise 1 and 2. Before they start Exercise 1, ask
-them to predict: will the relationship between prothrombin time and
-albumin be stronger or weaker than the bilirubin-albumin relationship in
-Example 1 (R² = 0.12)? After Exercise 2, ask whether the species-specific
-slopes (bill length vs body mass within each species) are larger or
-smaller than the slope from the pooled model -- this previews the
-confounding-by-species theme that [multiple regression](multiple-regression.qmd)
-will address directly.
-:::
+Use the `pbc` data. The variable `protime` tells you how many seconds the blood needs to clot.
 
-### Exercise 1 (Guided): Prothrombin Time Predicts Albumin
+1.  Plot albumin against `log(protime)`. What do you expect?
+2.  Fit a line. How much lower is albumin when the clotting time is 10% longer? Multiply the slope by `log(1.1)`.
+3.  Check the residuals.
+4.  Which one explains more of the variation in albumin, `protime` or bilirubin?
 
-*Estimated time: ~15 minutes*
-
-1. Plot albumin (y) vs prothrombin time (x) in `pbc`. Log-transform prothrombin time.
-2. Fit `lm(albumin ~ log(protime), data = pbc)`. Interpret the slope.
-3. Check the residuals-vs-fitted and QQ plots using `broom::augment()`.
-4. Report the slope, 95% CI, and R².
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r}
+#| fig-alt:
+#|   - "Albumin against log clotting time with a line that goes down"
+#|   - "Residuals against fitted values. Most points are on the right and a few on the left pull the red line up"
+#|   - "Q-Q plot of the residuals. The points follow the line and bend below it at the lower end"
 pbc2 <- pbc %>% filter(!is.na(protime))
 
 pbc2 %>%
@@ -490,26 +367,26 @@ ggplot(aug2, aes(sample = .std.resid)) +
   labs(x = "Theoretical quantiles", y = "Standardised residuals") + theme_bw()
 ```
 
-Run the chunk above. You should get a slope of about −1.00 for
-`I(log(protime))` (95% CI: −1.45 to −0.54, p < 0.001), and `Multiple
-R-squared` of about 0.04. The direction is the same as the
-bilirubin-albumin relationship (longer prothrombin time -> lower albumin,
-both reflecting worse liver function), but the relationship is
-considerably weaker (R² ≈ 0.04 vs 0.12 for log(bilirubin)).
+**2.** The slope is -1.00, and $-1.00 \times 0.095 = -0.095$. So albumin is about 0.1 g/dL lower when the clotting time is 10% longer (95% CI 0.05 to
+0.14).
+
+**3.** Most of the points are fine. The red line goes up on the left, but there are only two or three patients there. So don't worry too much about
+it.
+
+**4.** Bilirubin does. R² is 0.12 for bilirubin and only 0.04 for `protime`.
 :::
 
-### Exercise 2 (Semi-guided): Bill Length Predicts Body Mass (Penguins)
+### Exercise 2: Bills and Body Mass
 
-*Estimated time: ~15 minutes*
+1.  Fit a line that predicts `body_mass_g` from `bill_length_mm` for all the penguins.
+2.  Look at the residuals. What do you notice?
+3.  Fit one line for each species. Are the slopes the same?
 
-1. Fit `lm(body_mass_g ~ bill_length_mm, data = penguins)`.
-2. Check the diagnostic plots using `augment()`. Do the residuals look well-behaved?
-3. Fit the model separately for each species. Compare the slopes. How do they differ from the overall model?
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r}
+#| fig-alt:
+#|   - "Residuals against fitted values. On the right the points split into two clouds, one above and one below zero"
+#|   - "Q-Q plot of the residuals. The points follow the line and bend below it at the upper end"
 peng2 <- penguins %>% drop_na()
 
 fit_all <- lm(body_mass_g ~ bill_length_mm, data = peng2)
@@ -534,78 +411,79 @@ peng2 %>%
   select(species, estimate, conf.low, conf.high, p.value)
 ```
 
-Run the chunk above. The pooled model gives a slope of about 86.8 g per mm
-of bill length (95% CI: 73.9 to 99.7). The species-specific slopes are
-Adelie ≈ 93.7, Chinstrap ≈ 59.1, and Gentoo ≈ 108 g per mm (all
-p < 0.001): two are larger than the pooled slope and one is smaller.
+**1.** For each extra millimetre of bill, a penguin is 86.8 g heavier (95% CI 73.9 to 99.7).
 
-Two different things are going on here, and it is worth keeping them
-apart:
+**2.** On the right side the points split into two clouds. The lower one is a species with long bills and a low body mass, the Chinstrap penguins.
+You saw them in the last session too.
 
-- **Confounding by species.** Species differ in both bill length and
-  body mass. The pooled slope therefore mixes the within-species
-  relationship with between-species differences, and need not equal the
-  within-species slope. Adjusting for species (`+ species` in a multiple
-  regression) addresses this.
-- **Effect modification (interaction).** The slopes themselves seem to
-  differ between species (59 vs 94 vs 108). That is not confounding. It
-  means the bill-length effect *depends on* species, which you would
-  model with a `bill_length_mm * species` interaction and test formally
-  before claiming the slopes differ.
-
-The [multiple regression](multiple-regression.qmd) session covers both.
+**3.** The slopes are 93.7, 59.1 and 108 g for each millimetre. They look different, but be careful. We haven't tested if the difference between the
+slopes is real. You will do that in [Multiple Regression](multiple-regression.qmd).
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes*
+Choose an outcome and one variable that could explain it. Fit a line, check the residuals and write the result with units. Is your R² high or low? Is
+that a problem for your question?
 
-In your own research, identify a continuous outcome and a single continuous predictor you expect to be linearly related. Fit a simple linear regression, check all assumptions, and write a Results paragraph including: the slope (95% CI), the R², and a sentence on whether the assumptions are satisfied.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   The slope tells you how much y changes when x goes up by one.
+-   Say the slope with its units, and choose a step that people understand.
+-   R² tells you how much of the variation the line explains.
+-   Always look at the residuals. They should have no pattern.
+-   You know the mean of a group much better than the value of one person.
 
-*Estimated time: ~10 minutes (self-test)*
+**Check your understanding**
 
-1. You fit `lm(albumin ~ log_bili)` and get slope = −0.14, SE = 0.02. Interpret the slope in plain language.
-2. The QQ-plot of residuals shows a heavy right tail. Is this a problem? What would you do?
-3. R² = 0.05. Does this mean the model is useless?
-4. You predict albumin = 2.1 g/dL for a patient with bilirubin = 80 mg/dL. The maximum observed bilirubin in your data is 28 mg/dL. Should you trust this prediction?
-5. What does the intercept represent in `lm(albumin ~ log_bili)` when many patients have bilirubin values far from 1 mg/dL?
+A line is $y = 10 + 3x$. What is y when x is 4? `r fitb(22)`
 
-::: {.callout-note collapse="true"}
-### Answers
+The slope for age is 0.6 mmHg for each year. How many mmHg higher is the blood pressure in a person who is 10 years older? `r fitb(6)`
 
-1. For every one-unit increase in log(bilirubin) (roughly a 2.7-fold increase in bilirubin on the original scale), albumin is expected to be 0.14 g/dL lower, on average.
-2. A heavy right tail means large positive residuals occur more often than expected under normality. For inference (CIs, p-values), mild non-normality is acceptable with large samples (Central Limit Theorem). For severe non-normality, especially in small samples, try a log-transformation of the outcome or bootstrap the CIs. (Robust "sandwich" standard errors fix unequal variance, not non-normality.) Also check whether a few outliers are causing the tail.
-3. R² = 0.05 means the predictor explains 5% of the outcome's variability. Whether this is "useful" depends on context. In complex biological systems, a single biomarker explaining even 5% of variance may be scientifically meaningful. The slope and CI are more informative than R² alone.
-4. No. Bilirubin = 80 mg/dL is well outside the range of the data used to fit the model (max = 28). Extrapolation is unreliable; the linear relationship may not hold at extreme values.
-5. The intercept is the predicted albumin when log(bilirubin) = 0, i.e., when bilirubin = 1 mg/dL. If few patients have bilirubin near 1 mg/dL, the intercept is an extrapolation with high uncertainty and limited clinical meaning.
+The residuals show a clear U shape. What does it tell you?
+`r mcq(c("The model is good", answer = "A straight line doesn't fit well", "There are too few patients"))`
+
+True or false? R² is 0.05 and the p-value is 0.001. So the variable explains most of the outcome. `r torf(FALSE)`
+
+Which interval is wider for the same bilirubin?
+`r mcq(c("The one for the mean of many patients", answer = "The one for a single new patient", "They are the same"))`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  $10 + 3 \times 4 = 22$.
+2.  $0.6 \times 10 = 6$. For most readers, a step of 10 years is easier to understand than one year.
+3.  The line is too low at the ends and too high in the middle, or the other way around. Try the logarithm, or look for groups.
+4.  It explains 5%. The p-value only says that the slope is probably not zero.
+5.  Single patients vary much more than a mean does.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "The association between [outcome] and [predictor] was estimated using linear regression. Potential confounders [list] were included in the model. Model assumptions (linearity, homoscedasticity, normality of residuals) were assessed using diagnostic plots."
+### Reporting a Linear Regression
 
-**In results:** "Each additional [unit] of [predictor] was associated with a [β] [unit] change in [outcome] (β = X, 95% CI [L, U], p = Y)."
+**In the methods section**
 
-**Always include:**
+> "We used linear regression to study how [outcome] changes with [variable]. [Variable] was log-transformed because it was skewed. We checked the
+> residuals with plots."
 
-- Regression coefficient (β) with 95% CI and p-value
-- Adjusted R² (proportion of variance explained)
-- Number of observations and any excluded due to missing data
-- Whether the model is unadjusted or adjusted (and for what)
+**In the results section**
 
-**Reporting R² alone is not enough**: always report the coefficient and CI so readers know the direction and magnitude of the effect.
+> "[Outcome] was X.X [unit] higher for each [step] of [variable] (95% CI L to U, p = 0.XXX, R² = 0.XX, n = N)."
 
-For models with multiple predictors, see the [Multiple Regression](multiple-regression.qmd) session.
+**Before you send it, check that you have**
+
+-   the slope with its unit and its 95% confidence interval
+-   a step that makes sense, such as 10 years or a doubling
+-   R² and the number of patients
+-   a note about missing values and transformations
 :::
 
 ## Further Reading
 
-- @Dalgaard-2008: Chapter on linear models in *Introductory Statistics with R*
-- @Bland-2015: Regression chapters in *An Introduction to Medical Statistics*
-- `?lm`, `?predict.lm` in R: full documentation
-- `broom` package vignette for tidy model output
+-   @Dalgaard-2008. Shows linear regression in R step by step.
+-   @Bland-2015. The chapter about regression has many examples from medicine.
+-   `?lm` and `?predict.lm` show you all the options in R.
+
+**What's next.** One line wasn't enough for three species of penguins. In [Multiple Regression](multiple-regression.qmd) you put more than one variable
+in the model.

@@ -15,120 +15,162 @@ if (!requireNamespace("naniar", quietly = TRUE)) {
 } else {
   library(naniar)
 }
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: ~160 minutes** (about 2.5--3 hours). If you need to split this across sessions, a natural break point is after the complete-case analysis (end of "Complete-Case Analysis (Baseline)")---cover the multiple-imputation comparison and Example 2 in a second sitting. Exercise 3 is open-ended and its time will vary with your own data.
+**Estimated time.** About 1.5 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---------|------|------|
-| The Key Idea: Three Mechanisms | ~10 min | Concept |
-| Background: Why Missing Data Matter | ~15 min | Concept |
-| Example 1: Clinical Data (PBC) | ~50 min | Walkthrough |
-| Example 2: Penguins Data | ~15 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~20 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
+**By the end of this session you'll be able to**
 
-If you are short on time, the single most important result in this session is the `compare` table near the end of Example 1: it shows directly how much complete-case analysis can diverge from a properly imputed analysis.
+-   Find out how much is missing in your data, and where.
+-   Think about **why** it is missing.
+-   Explain when it is safe to leave patients out.
+-   Fill in missing values in an honest way, with multiple imputation.
+-   Report missing data in a paper.
+
+**Before you start.** Complete [Multiple Regression](multiple-regression.qmd). It also helps to know [Logistic Regression](logistic-regression.qmd).
+
+**Self-paced tip.** The thinking is harder than the code here. Take your time with the question "why is this value missing?"
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `is.na()` | Finds the missing values |
+| `vis_miss()` | Draws a picture of what is missing. It is in the `naniar` package. |
+| `mice()` | Fills in the missing values several times |
+| `with()` | Fits your model in each of the filled data sets |
+| `pool()` | Puts all the results together into one |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[25,75]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(janitor)
+library(survival)
+library(naniar)
+library(mice)
+```
 
 ## When Do You Use This? {#sec-imputation}
 
-::: {.callout-tip}
-Your dataset has missing values. Simply dropping incomplete cases loses statistical power, and if data are not missing at random, dropping them biases your estimates in ways that are difficult to detect. Missing data methods let you use all available information and make your assumptions about missingness explicit. For example: if sicker patients are more likely to have missing lab values, a complete-case analysis systematically excludes the most severely ill and distorts every downstream estimate.
+A sample was lost. A patient didn't come back. Somebody forgot to fill in a page. Nearly all real data have holes.
+
+What does R do with them? Try to remember what `lm()` did in the last sessions. It said nothing, or only one small line at the end of the output. But it **removed every patient with a missing value** in one of the variables. With many variables, you can lose half of your patients and
+never notice.
+
+Do you know how many patients you lost in your last analysis?
+
+## Why Is It Missing?
+
+You measure the blood pressure in a study, and some values are missing. Look at these three reasons.
+
+1.  The machine was broken on a Tuesday.
+2.  Older patients were too tired to come. You know the age of everybody.
+3.  Patients with a very high blood pressure were sent to the hospital before you could measure it.
+
+In which of them would you worry the most?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+The third one. The highest values are missing **because** they are high. The patients who are left look healthier than they should, and nothing in your data tells you about it.
+
+The first one is only bad luck. You lose some patients, but the others are still a fair sample. The second one is in between. Older patients are missing, but you know their age, so you can do something about it.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+The three reasons have names, and you will meet them in papers. The names are not very good, so the examples are easier to remember.
 
-Before running anything, ask learners to predict: in the PBC dataset, which lab values do they expect to have the most missingness, and why? (Hint: this is a study that recruited patients over many years, and some tests were added partway through the study.) The real answer---`trig` and `chol` are each missing for about a third of patients---often surprises learners who expect missingness to be rare. This sets up the "Exploring Missingness" section nicely.
-:::
+| Name | What it means | Example | What you can do |
+|---|---|---|---|
+| **MCAR**, missing completely at random | It has nothing to do with the patient. | The broken machine | Leaving patients out is fair, but you lose power. |
+| **MAR**, missing at random | It depends on something you **have** measured. | Older patients didn't come, and you know the age. | Multiple imputation works well. |
+| **MNAR**, missing not at random | It depends on the missing value itself. | The highest values are missing. | No method can fully repair it. |
 
-## Learning Objectives
+: {tbl-colwidths="[22,28,25,25]"}
 
-After completing this session you will be able to:
+Can R tell you which one you have? No. The answer is in the values you don't have. A test like `mcar_test()` can sometimes tell you that it isn't MCAR, but nothing in the data can separate MAR from MNAR. You have to ask the people who collected the data.
 
-- Classify missing data as MCAR, MAR, or MNAR and explain why the distinction matters
-- Explore missingness patterns and assess whether missingness is related to other variables
-- Implement complete-case analysis and explain when it is valid
-- Perform multiple imputation with `mice` and combine results using Rubin's rules
-- Report imputed analyses correctly in a manuscript
+## Example 1: What Happens When You Leave Patients Out?
 
-## The Key Idea: Three Mechanisms, Three Consequences
+To see if a method works, we must know the true answer. So we make our own patients. For each extra gram of salt, the blood pressure goes up by **2 mmHg**. That is the truth.
 
-*Estimated time: ~10 minutes (Concept)*
+Some patients don't hand in their food diary, so we don't know how much salt they eat. This happens more often when the blood pressure is high.
 
-The most important concept in missing data is *why* values are missing. The answer determines what you can validly do about it.
+```{r salt-data}
+set.seed(1)
+everyone <- tibble(
+  salt = rnorm(1000, mean = 9, sd = 2.5),
+  bp   = 110 + 2 * salt + rnorm(1000, sd = 8)
+)
 
-Think of it this way: imagine you are measuring blood pressure. Some readings are missing because the machine broke randomly: that is truly random, unrelated to anything else. Some are missing because elderly patients were too tired to attend follow-up (missingness depends on their age, which you can observe). And some are missing because patients with dangerously high pressure were admitted to hospital before the reading (missingness depends on the very thing you are trying to measure, which you cannot observe).
+with_holes <- everyone %>%
+  mutate(salt = ifelse(runif(1000) < plogis((bp - 130) / 6), NA, salt))
 
-Those three scenarios have completely different consequences for your analysis.
+sum(is.na(with_holes$salt))
+```
 
-## Background: Why Missing Data Matter
+The diary is missing for 429 of the 1,000 patients. (The `plogis()` part only makes a missing diary more likely when the blood pressure is high.)
 
-*Estimated time: ~15 minutes (Concept)*
+Now we fit the line for everyone, and then for those with a diary. The truth is 2. What do you think the second one will say?
 
-### Three Mechanisms
+```{r salt-complete}
+coef(lm(bp ~ salt, data = everyone))["salt"]
+coef(lm(bp ~ salt, data = with_holes))["salt"]
+```
 
-| Mechanism | Definition | Implication |
-|-----------|------------|-------------|
-| **MCAR**: Missing Completely At Random | Probability of missing is unrelated to any variable | Complete-case analysis is unbiased (but loses power) |
-| **MAR**: Missing At Random | Probability of missing depends on *observed* variables, not on the missing value itself | Multiple imputation (with a good imputation model) is valid; complete-case *may* be biased |
-| **MNAR**: Missing Not At Random | Probability of missing depends on the *unobserved* missing value itself | Standard MI is not valid; sensitivity analysis required |
+With everyone we get 2.02, close to the truth. With only the complete patients we get 1.56. The effect looks much smaller than it is. It isn't bad luck either. I repeated it with 80 new data sets, and the mean was 1.6.
 
-**An important subtlety for regression.** Whether complete-case analysis
-is biased depends on *what* missingness is related to, not only on the
-label. If, given the covariates in your model, missingness does not
-depend on the **outcome**, then a complete-case regression gives
-unbiased coefficients. That holds even under MAR, and even when
-missingness in a covariate depends on that covariate's own value. It
-loses power, but not validity. Complete-case analysis becomes biased
-when missingness is related to the outcome after accounting for the
-covariates. MI can recover from that if the missingness is MAR, but not
-if it is MNAR.
+### Can We Fill In the Mean?
 
-**Example:** Patients with high bilirubin are less likely to have platelet counts recorded (perhaps because they were too ill for the test). Missingness depends on observed bilirubin (MAR). Imputation conditioned on bilirubin will recover unbiased estimates.
+It sounds like a good idea. We give each patient without a diary the mean salt of the others.
 
-### Why Not Just Drop Missing Rows?
+```{r salt-mean}
+filled <- with_holes %>%
+  mutate(salt = replace_na(salt, mean(salt, na.rm = TRUE)))
 
-Complete-case analysis:
+coef(lm(bp ~ salt, data = filled))["salt"]
+sd(everyone$salt)
+sd(filled$salt)
+```
 
-- Reduces sample size and loses statistical power, often substantially, because a patient missing *any* variable is dropped entirely
-- Can be biased when missingness is related to the outcome (see the subtlety above)
-- Does not strictly require MCAR, but its validity rests on an assumption about *why* data are missing. That assumption can be argued but never fully tested from the data (MAR and MNAR cannot be told apart using the observed data alone)
+It gives exactly the same wrong answer! And look at the standard deviation. It fell from 2.6 to 1.9, because 429 patients now have the same value. So never fill in the mean.
 
-### Multiple Imputation Overview
+### Fill It In Several Times
 
-Multiple imputation (MI) replaces each missing value with $m$ plausible draws from the conditional distribution of the missing variable given the observed data. This produces $m$ complete datasets. Each is analysed separately and results are combined using **Rubin's rules**, which pool point estimates and propagate the extra uncertainty due to imputation into the standard errors.
+What would be better? Think of a patient with a high blood pressure and no diary. You know that these patients often eat a lot of salt. So you can make a good guess, but you can't be sure.
 
+**Multiple imputation** does exactly this, and it is honest about not being sure.
 
-## Example 1: Clinical Data (PBC)
+1.  **Guess.** For each hole, find some patients who are similar, and take the value from one of them. Do this 20 times. Now you have 20 complete data sets, with slightly different guesses.
+2.  **Fit.** Fit your model in each of the 20 data sets.
+3.  **Pool.** Take the mean of the 20 results. Where the guesses differ a lot, the confidence interval gets wider.
 
-*Estimated time: ~50 minutes (Walkthrough)*
+In R these are three short lines.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+```{r salt-mice}
+salt_imp  <- mice(with_holes, m = 20, seed = 1, printFlag = FALSE)   # guess
+salt_fits <- with(salt_imp, lm(bp ~ salt))                           # fit
+summary(pool(salt_fits), conf.int = TRUE) %>%                        # pool
+  select(term, estimate, `2.5 %`, `97.5 %`)
+```
 
-This example has five natural stopping points: (1) the missingness table, (2) the bilirubin-by-missingness plot, (3) the complete-case fit, (4) the `mice` trace plots and pooled fit, and (5) the side-by-side comparison table. The comparison table is the payoff for the whole example---make sure learners reach it, even if you need to move quickly through earlier sections. Little's MCAR test requires the `naniar` package, which is not installed in every environment; if it is not available, skip straight from the exploratory plot to the complete-case analysis.
-:::
+Now the slope is 2.11 (95% CI 1.85 to 2.37), and the truth is inside. In the 80 new data sets the mean was 2.0. We got the right answer back, although 4 of 10 diaries were gone.
 
-### Exploring Missingness
+Why does it work here? The diary is missing because of the blood pressure, and we **know** the blood pressure. This is MAR. If the patients who eat the most salt didn't hand it in, whatever their blood pressure is, it wouldn't work so well.
 
-*Estimated time: ~15 minutes (Walkthrough)*
+This is a good place for a break.
+
+## Example 2: The Liver Patients
+
+Now real data, where we don't know the truth.
+
+### How Much Is Missing?
 
 ```{r miss-explore}
 pbc <- survival::pbc %>%
@@ -142,380 +184,220 @@ pbc %>%
   arrange(desc(prop_missing))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should see a 12-row table sorted by `prop_missing`, with `trig` (0.325) and `chol` (0.321) at the top---about a third of patients are missing these. `copper`, `trt`, `ascites`, `hepato`, `spiders`, `alk_phos`, and `ast` are all missing for about a quarter (0.254) of patients, `platelet` for 2.6%, `stage` for 1.4%, and `protime` for less than 0.5%.
-
-Before reading on: does a third of patients missing `trig` and `chol` surprise you? What might explain such a high rate for these two variables specifically, when `albumin` and `bili` have no missing values at all?
-
-Notice also the block of variables all missing for exactly 25.4% (`trt`, `copper`, `ascites`, ...). That is 106 patients: the PBC data contain 312 randomised trial patients plus 106 eligible patients who were not randomised and had only basic measurements recorded. This missingness is **by design**, not by chance. Always find out *why* data are missing before choosing a method. Here, the right handling depends on whether the analysis should include the non-trial patients at all.
-:::
+About a third of the patients have no cholesterol. And look at the rows with 0.254. Seven variables are missing for exactly the same share of the patients. Can this be luck?
 
 ```{r miss-pattern}
 #| eval: !expr requireNamespace("naniar", quietly = TRUE)
+#| fig-alt: "A picture of the missing values. Cholesterol, triglycerides and copper are all missing for the same block of patients at the bottom"
 vis_miss(pbc %>% select(albumin, bili, platelet, protime, chol, trig, copper)) +
   theme(plot.margin = margin(t = 35, r = 45, b = 5, l = 5))  # room for the labels
 ```
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+The picture shows you why. The same patients are missing everything. The help page `?pbc` has the answer. These 106 patients weren't part of the trial. They only agreed to have some basic values taken.
 
-The `vis_miss()` plot above requires the `naniar` package. If `naniar` is not installed, this chunk produces no output at all---install it with `install.packages("naniar")` to see a heatmap of missingness across every variable and observation at once. The histogram in the next chunk (`miss-gg`) works without any extra packages and tells a similar story for one variable at a time.
-:::
+So nobody lost these values. They were **never measured**. It would be strange to guess them all. We use the 312 patients from the trial.
 
-```{r miss-gg}
-pbc %>%
-  mutate(platelet_missing = is.na(platelet)) %>%
-  ggplot(aes(x = log(bili), fill = platelet_missing)) +
-  geom_histogram(position = "dodge", bins = 30, alpha = 0.8) +
-  scale_fill_manual(values = c("steelblue", "tomato"),
-                    labels = c("Observed", "Missing")) +
-  labs(title = "Bilirubin distribution by platelet missingness",
-       x = "log(Bilirubin)", fill = "Platelet") +
-  theme_bw()
-```
+**This is the most important step.** Find out why the values are missing, before you do anything else.
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should see a histogram of `log(bili)` with two overlapping bars at each bin: blue for patients with an observed platelet count, and orange/red for patients with a missing platelet count. The red bars appear scattered across most of the range of `log(bili)`, from about -1 to 2.5, rather than clustering at one end.
-
-This is a useful preview: if missingness were strongly tied to bilirubin, you'd expect the red bars to cluster at high (or low) values of `log(bili)`. They don't obviously do so here---keep this in mind for Exercise 1, which tests this relationship formally.
-:::
-
-If the distributions differ, missingness is related to bilirubin, consistent with MAR rather than MCAR.
-
-### Little's MCAR Test
-
-*Estimated time: ~5 minutes (Reading)*
-
-```{r mcar-test}
-#| eval: !expr requireNamespace("naniar", quietly = TRUE)
-mcar_test(pbc %>% select(albumin, bili, platelet, protime, chol))
-```
-
-Here the test gives a chi-squared statistic of 38.0 (df = 14, p = 0.0005, n = 418). A significant p-value (p < 0.05) is evidence that the data are not MCAR. The reason is mostly the study design: the 106 patients outside the trial have no cholesterol measurement at all. Among the 312 trial patients alone, the same test gives p = 0.73. A significant result does not automatically mean complete-case analysis is biased for *your* model (see the subtlety above), but it does mean you should think carefully about the mechanism and usually prefer multiple imputation.
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-`mcar_test()` is part of the `naniar` package and, like `vis_miss()` above, produces no output if `naniar` is not installed. Where it is available, it returns a chi-squared statistic and p-value: a significant result (p < 0.05) is evidence against MCAR. Don't over-interpret a non-significant result as proof of MCAR, though---the test has limited power and cannot detect MNAR at all. The complete-case vs. multiple-imputation comparison later in this example is a more practical check: if the two sets of estimates differ substantially, that is direct evidence that complete-case analysis is doing something different from MI.
-:::
-
-### Complete-Case Analysis (Baseline)
-
-*Estimated time: ~10 minutes (Walkthrough)*
-
-```{r complete-case}
-pbc_cc <- pbc %>%
-  filter(!is.na(albumin), !is.na(bili), !is.na(platelet), !is.na(protime), !is.na(stage)) %>%
+```{r trial-data}
+trial <- pbc %>%
+  filter(!is.na(trt)) %>%
   mutate(
     log_bili = log(bili),
-    stage    = factor(stage, levels = 1:4, labels = paste("Stage", 1:4))
+    log_chol = log(chol),
+    log_trig = log(trig),
+    stage    = factor(stage)
   )
 
-cat("Complete cases:", nrow(pbc_cc), "of", nrow(pbc), "\n")
+colSums(is.na(select(trial, albumin, bili, chol, trig, platelet, stage)))
+```
 
-fit_cc <- lm(albumin ~ log_bili + platelet + stage, data = pbc_cc)
+Now only 28 patients have no cholesterol. That is 9%.
+
+### Leave Them Out
+
+We want to know how albumin goes together with bilirubin, cholesterol and the stage. First we do what R always does.
+
+```{r trial-complete}
+fit_cc <- lm(albumin ~ log_bili + log_chol + stage, data = trial)
+
+nobs(fit_cc)
 broom::tidy(fit_cc, conf.int = TRUE) %>%
-  select(term, estimate, conf.low, conf.high, p.value)
+  select(term, estimate, conf.low, conf.high)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The function `nobs()` tells you how many patients are really in the model. It is 284 and not 312. Make it a habit to check this.
 
-Run the chunk above. You should see:
+### Fill Them In
 
-- **Complete cases: 399 of 418**---19 patients (4.5%) are dropped entirely, even though most of them have only one or two missing values.
-- `fit_cc` coefficients: `log_bili` = -0.106 (95% CI -0.144 to -0.067, p < 0.001); `platelet` = 0.000385 (95% CI -0.0000237 to 0.000793, p = 0.065, not significant); `stageStage 4` = -0.300 (95% CI -0.489 to -0.112, p = 0.002); `stageStage 2` and `stageStage 3` are both non-significant (p = 0.351 and p = 0.412).
+What should we give to `mice()`? More than only the variables in the model. Everything that helps it to guess is good, such as triglycerides, age and platelets. And always include the **outcome**. If you leave out albumin, the guesses don't know that the two belong together, and your effects get too small.
 
-So in the complete-case analysis, only `log_bili` and `stage 4` are clearly associated with albumin. Keep these numbers in mind---you'll compare them directly to the multiply-imputed estimates shortly.
-:::
+```{r trial-mice}
+to_impute <- trial %>%
+  select(albumin, log_bili, log_chol, stage, log_trig, platelet, protime, age, sex)
 
-### Multiple Imputation with `mice`
-
-*Estimated time: ~15 minutes (Walkthrough)*
-
-```{r mice-setup}
-pbc_imp <- pbc %>%
-  select(albumin, bili, platelet, protime, chol, trig, copper, stage, age, sex) %>%
-  mutate(
-    log_bili  = log(bili),
-    stage     = factor(stage, levels = 1:4),
-    sex       = factor(sex)
-  ) %>%
-  select(-bili)
-
-set.seed(2024)
-imp <- mice(pbc_imp, m = 10, method = "pmm", printFlag = FALSE)
+imp <- mice(to_impute, m = 20, seed = 2024, printFlag = FALSE)
 ```
 
-```{r mice-diagnostics}
-plot(imp, c("platelet", "chol"), layout = c(2, 2))
+Before you use the guesses, check if they make sense. The blue points are real patients and the red ones are guesses.
+
+```{r trial-check}
+#| fig-alt: "Log cholesterol for the real patients and for each filled data set. The red guesses are in the same range as the blue real values"
+#| fig-height: 3.8
+stripplot(imp, log_chol ~ .imp, pch = 20, cex = 0.8,
+          xlab = "1 is the real data, 2 to 21 are the filled data sets", ylab = "Log cholesterol")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The red points are in the same range as the blue ones. If they were far away, something would be wrong.
 
-Run the chunk above. You should see a 2x2 grid of trace plots: mean and standard deviation of the imputed values for `platelet` (top row) and `chol` (bottom row), across 5 iterations, with one line per imputed dataset (`m = 10` lines).
+```{r trial-pool}
+fit_mi <- with(imp, lm(albumin ~ log_bili + log_chol + stage))
 
-Good convergence looks like the lines criss-crossing back and forth without any overall upward or downward drift---a "fat hairball" rather than lines that diverge or trend in one direction. The plots above show exactly this: the lines for both variables wander up and down across iterations but show no systematic trend, which is what you want to see. (Five iterations, the `mice` default, is a short run for judging this. For a real analysis, set `maxit = 20` or more and recheck the plots.)
-:::
-
-The trace plots should mix well (lines criss-crossing rather than staying in one area): this indicates the imputation algorithm has converged.
-
-```{r mice-analyse}
-fit_mi <- with(imp, lm(albumin ~ log_bili + platelet + stage))
-pooled  <- pool(fit_mi)
-summary(pooled, conf.int = TRUE) %>%
-  select(term, estimate, `2.5 %`, `97.5 %`, p.value)
+summary(pool(fit_mi), conf.int = TRUE) %>%
+  select(term, estimate, `2.5 %`, `97.5 %`)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Compare the two results for bilirubin and Stage 4.
 
-Run the chunk above. The pooled multiple-imputation estimates are: `log_bili` = -0.111 (95% CI -0.149 to -0.073, p < 0.001); `platelet` = 0.000338 (95% CI -0.0000586 to 0.000735, p = 0.095, not significant); `stage2` = -0.055 (p = 0.558), `stage3` = -0.040 (p = 0.666), `stage4` = -0.260 (95% CI -0.446 to -0.075, p = 0.006).
+| | 284 patients, others left out | 312 patients, filled in |
+|---|---|---|
+| Bilirubin, one step on the log scale | -0.120 (-0.171 to -0.068) | -0.130 (-0.180 to -0.080) |
+| Stage 4 compared with Stage 1 | -0.291 (-0.509 to -0.073) | -0.293 (-0.496 to -0.090) |
 
-Compare these to the complete-case numbers from the previous section. The conclusions are broadly similar---`log_bili` and `stage 4` remain significant, `platelet` and the lower stage categories remain non-significant---but every estimate has shifted slightly, and (as you'll see in the comparison table next) the standard errors have changed too.
-:::
+: {tbl-colwidths="[34,33,33]"}
 
-### Comparing Complete-Case and Imputed Estimates
+They tell the same story. Was the work for nothing? No. Now you **know** that the 28 patients don't change your conclusion, and you can write that in the paper.
 
-*Estimated time: ~5 minutes (Walkthrough)*
+> Cholesterol was missing for 28 of 312 patients (9%). The results were similar when we left these patients out.
 
-```{r compare}
-cc_results <- broom::tidy(fit_cc, conf.int = TRUE) %>%
-  select(term, estimate, conf.low, conf.high, p.value) %>%
-  mutate(method = "Complete-case")
-
-mi_results <- summary(pooled, conf.int = TRUE) %>%
-  as_tibble() %>%
-  select(term, estimate, conf.low = `2.5 %`, conf.high = `97.5 %`, p.value) %>%
-  mutate(method = "Multiple imputation")
-
-bind_rows(cc_results, mi_results) %>%
-  filter(term %in% c("log_bili", "platelet",
-                     "stageStage 2", "stageStage 3", "stageStage 4")) %>%
-  select(method, term, estimate, conf.low, conf.high, p.value) %>%
-  arrange(term, method)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should see a 7-row table:
-
-| method | term | estimate | conf.low | conf.high | p.value |
-|---|---|---|---|---|---|
-| Complete-case | log_bili | -0.106 | -0.144 | -0.0670 | 1.3e-7 |
-| Multiple imputation | log_bili | -0.111 | -0.149 | -0.0732 | 1.8e-8 |
-| Complete-case | platelet | 0.000385 | -0.0000237 | 0.000793 | 0.065 |
-| Multiple imputation | platelet | 0.000338 | -0.0000586 | 0.000735 | 0.095 |
-| Complete-case | stageStage 2 | -0.0903 | -0.280 | 0.0998 | 0.351 |
-| Complete-case | stageStage 3 | -0.0766 | -0.260 | 0.107 | 0.412 |
-| Complete-case | stageStage 4 | -0.300 | -0.489 | -0.112 | 0.002 |
-
-**Spot the gotcha:** there are no "Multiple imputation" rows for `stage`. Look closely at the `filter()` step: it keeps terms named `"stageStage 2"`, `"stageStage 3"`, `"stageStage 4"`---the names produced by `fit_cc`, where `stage` was coded as a labelled factor (`"Stage 1"`, ..., `"Stage 4"`). But in `pbc_imp`, `stage` was coded as a plain numeric factor (`factor(stage, levels = 1:4)`), so `fit_mi`'s terms are named `"stage2"`, `"stage3"`, `"stage4"`---and these don't match the filter, so they are silently dropped.
-
-This is a realistic bug: the code runs without error and produces a plausible-looking table, but it is quietly incomplete. From the `mice-analyse` Run It Yourself box above, you already have the missing numbers: `stage2` = -0.055, `stage3` = -0.040, `stage4` = -0.260 for multiple imputation, versus -0.090, -0.077, -0.300 for complete-case.
-
-Are these differences evidence of bias? No. The largest, for Stage 4 (−0.300 vs −0.260), is 0.04 g/dL, well under half a standard error (SE ≈ 0.096). With only 19 of 418 patients (4.5%) incomplete, the two analyses use almost the same data, and differences of this size are what you would expect from the slightly different samples and from the randomness of imputation. The honest conclusion is that **the two approaches agree**, which is reassuring.
-:::
-
-If the estimates differ *substantially*, relative to their standard errors, that is a signal worth investigating. But it does not by itself prove that complete-case analysis was biased. The difference could also come from a misspecified imputation model, from chance, or from missingness that is MNAR, in which case *neither* analysis is fully trustworthy.
-
-
-## Example 2: Penguins Data
-
-*Estimated time: ~15 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example deliberately uses a dataset with very little missingness (`palmerpenguins`), to show that the MI workflow is the same regardless of how much data is missing---only the consequences differ. Ask learners to predict, before running the code: with only 2 missing values per numeric variable (out of 344 penguins), would they expect the multiply-imputed estimates to differ much from a complete-case analysis here? (They shouldn't---and that is the point: MI is "do no harm" when missingness is minimal, but essential when it is not, as in the PBC example.)
-:::
-
-```{r penguins-miss}
-penguins %>%
-  summarise(across(everything(), \(x) sum(is.na(x)))) %>%
-  pivot_longer(everything()) %>%
-  filter(value > 0)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should see a 5-row table: `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, and `body_mass_g` are each missing for 2 penguins (out of 344), and `sex` is missing for 11. This is a tiny fraction of the data---well under 1% for the numeric variables.
-:::
-
-```{r penguins-imp}
-peng_imp <- penguins %>%
-  select(body_mass_g, flipper_length_mm, bill_length_mm, bill_depth_mm, species, sex) %>%
-  mutate(species = factor(species), sex = factor(sex))
-
-set.seed(2024)
-imp_peng <- mice(peng_imp, m = 5, method = "pmm", printFlag = FALSE)
-
-fit_peng <- with(imp_peng, lm(body_mass_g ~ flipper_length_mm + species))
-summary(pool(fit_peng), conf.int = TRUE)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. The pooled estimates are: `(Intercept)` = -4015.7 (95% CI -5159.7 to -2871.7); `flipper_length_mm` = 40.6 (95% CI 34.6 to 46.6, p < 0.001); `speciesChinstrap` = -206.4 (95% CI -319.6 to -93.1, p < 0.001); `speciesGentoo` = 268.3 (95% CI 81.6 to 454.9, p = 0.005).
-
-If you re-ran this with `na.omit()` and a plain `lm()` instead of `mice`, you would find the coefficients are nearly identical---because with only 2 missing values per variable, there is very little for imputation to "do." This confirms the prediction from the Teacher Note above: MI matters most when missingness is substantial, as in the PBC example, not when it is minimal.
-:::
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**`survival::pbc`:** Real-world clinical data with informative missingness in laboratory values, a classic MI teaching example.
-
-**`palmerpenguins`:** Minimal missingness; useful to practice the workflow without bias concerns.
-
-**`NHANES`** (via the `NHANES` or `nhanesA` packages): Large survey with complex, realistic missingness patterns across demographic and clinical variables.
-:::
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (Reading)*
-
-**Leaving the outcome out of the imputation model.**
-When imputing missing *covariates*, the outcome variable **must** be included in the imputation model. If it is left out, the imputed covariate values are generated as if they were unrelated to the outcome, and the estimated associations are biased toward zero. This is one of the most common MI mistakes. (Missing values *in the outcome itself* are a separate issue. If only the outcome is missing and the covariates are complete, imputing it adds little under MAR. Report the proportion of missing outcomes and consider a sensitivity analysis.)
-
-**Leaving out variables needed for the analysis.**
-The imputation model should include every variable in your analysis model, including interactions and non-linear terms, plus auxiliary variables that predict missingness or the missing values. An imputation model that is simpler than the analysis model biases the results.
-
-**Too few imputed datasets.**
-A common rule of thumb is m ≥ the percentage of *incomplete cases* (e.g., 20% of patients with any missing value → m ≥ 20). Five imputations is typically insufficient when missingness is substantial.
-
-**Using complete-case AIC to select variables before imputing.**
-Model selection should be done within the multiply-imputed framework, not on complete cases only. Selecting variables on complete cases and then imputing introduces bias.
-
-**MNAR without sensitivity analysis.**
-If you have reason to believe data are MNAR (e.g., lab values missing because the patient refused due to anxiety about results), standard MI is not sufficient. Perform a sensitivity analysis under plausible MNAR scenarios using `mice` with a delta adjustment.
+::: {.callout-warning title="Common Mistakes"}
+-   **Not telling anyone.** "We removed patients with missing values" is not enough. Write how many, and for which variables.
+-   **Filling in the mean.** The effect stays wrong, and everybody looks more alike than they are.
+-   **Filling in values once.** Then R thinks that your guesses are real, and the confidence interval gets too narrow.
+-   **Forgetting the outcome in `mice()`.** Your effects will be too small. It feels like cheating to include it, but it is correct.
+-   **Using too few data sets.** A simple rule is to use at least as many as the percent of patients with a hole. With 30% you make 30 data sets.
+-   **Filling in values that can't exist.** Don't guess the date of death for somebody who is alive, or a pregnancy test for a man.
+-   **Believing that it always works.** If the highest values are missing because they are high, no method can bring them back. Say so in the paper.
 :::
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Why Is It Missing?
 
-Before learners run Exercise 1, ask them to predict: based on the `miss-gg` plot earlier (which showed missing platelet values scattered across the bilirubin range), do they expect a logistic regression of platelet-missingness on `log(bili)` to be statistically significant? After they run it, discuss why a non-significant result here does not prove the data are MCAR overall---it only tells you that *this one variable* does not explain platelet missingness; other variables (e.g., `trt`, calendar time) might still matter.
+No code this time. For each study, decide if it is MCAR, MAR or MNAR. Would you worry?
+
+1.  A freezer breaks, and 30 random blood samples are lost.
+2.  In a study of depression, the patients who feel worst don't fill in the last questionnaire. You have nothing else that tells you how they feel.
+3.  Men answer a question about sleep less often than women. You know the sex of everybody. Among men, sleep makes no difference for who answers.
+4.  People with a high income don't want to write how much they earn.
+
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+**1.** MCAR. It is only bad luck, so you lose power but the result is fair.
+
+**2.** MNAR. The value is missing because it is bad. The treatment can look better than it is. If you had asked the same patients every month, the earlier answers could help you.
+
+**3.** MAR. It depends on the sex, and you know the sex. Include it in the imputation.
+
+**4.** MNAR. But if you know their job and education, a lot of the problem goes away. So it helps to collect such things when you plan the study.
 :::
 
-### Exercise 1 (Guided): Explore PBC Missingness
+### Exercise 2: Who Gets Diabetes?
 
-*Estimated time: ~15 minutes (Practice)*
+The data `MASS::Pima.tr2` have 300 women. The variable `type` tells you if they have diabetes, `skin` is the thickness of a fold of skin, and `age` is the age in years.
 
-1. Count the proportion of missing values for each variable in `survival::pbc`.
-2. Visualise the missingness pattern for `platelet`, `chol`, `trig`, and `copper`.
-3. Test whether missingness in `platelet` is associated with `bili` (logistic regression). What does a significant result tell you?
+1.  How many values are missing in each variable?
+2.  Fit `type ~ skin + age` with logistic regression. How many women are in the model?
+3.  Now use `mice()` with 30 data sets. What happens to the odds ratio for age?
+4.  Nobody has a missing age. So why does the result for age change?
 
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-pima}
+#| message: false
+women <- as_tibble(MASS::Pima.tr2)
+colSums(is.na(women))
 
-```{r}
-pbc %>%
-  summarise(across(everything(), \(x) mean(is.na(x)))) %>%
-  pivot_longer(everything()) %>%
-  filter(value > 0) %>%
-  arrange(desc(value))
+fit_women <- glm(type ~ skin + age, data = women, family = binomial)
+nobs(fit_women)
+broom::tidy(fit_women, conf.int = TRUE, exponentiate = TRUE) %>%
+  select(term, estimate, conf.low, conf.high)
 
-pbc_test <- pbc %>% mutate(platelet_miss = as.integer(is.na(platelet)))
-glm(platelet_miss ~ log(bili), data = pbc_test, family = binomial) %>%
-  broom::tidy(conf.int = TRUE, exponentiate = TRUE)
+women_imp <- mice(women, m = 30, seed = 2024, printFlag = FALSE)
+women_fit <- with(women_imp, glm(type ~ skin + age, family = binomial))
+summary(pool(women_fit), conf.int = TRUE, exponentiate = TRUE) %>%
+  select(term, estimate, `2.5 %`, `97.5 %`)
 ```
 
-The missingness table reproduces the 12-row result from "Exploring Missingness" above (`trig` 0.325, `chol` 0.321, ..., `protime` 0.00478).
+**1 and 2.** The skin fold is missing for 98 women. So R uses only 202 of the 300 women, and a third of the study is gone.
 
-For the logistic regression, `log(bili)` has OR ≈ 0.758 (95% CI 0.369--1.38, p ≈ 0.40)---**not statistically significant**. So in this univariable test, missingness in `platelet` is not detectably associated with bilirubin, consistent with the scattered pattern you saw in the `miss-gg` plot. This does *not* prove the data are MCAR (the test has limited power, and other variables could still be related to platelet missingness), but it is at least reassuring: the variable most central to this session's analyses (`log_bili`) does not appear to drive platelet missingness on its own.
+**3.** For each year of age, the odds ratio goes from 1.07 (95% CI 1.04 to 1.10) to 1.04 (95% CI 1.01 to 1.06).
+
+**4.** When R removes a woman because of her skin fold, it also throws away her age and her diabetes. In the 98 women who were removed, age and diabetes went together less closely. When you bring them back, the effect gets smaller.
+
+Here the two analyses are different, so this is a result to think about and to report.
 :::
 
-### Exercise 2 (Semi-guided): Multiple Imputation of PBC
+### Exercise 3: Your Own Data
 
-*Estimated time: ~20 minutes (Practice)*
+Run `colSums(is.na(your_data))`. For each variable with holes, write one sentence about **why** the value is missing. If you don't know, whom can you ask? Then compare your main result with and without imputation.
 
-1. Select variables: `albumin`, `log_bili`, `platelet`, `chol`, `stage`.
-2. Create 20 imputed datasets using `mice` with `method = "pmm"`.
-3. Fit `lm(albumin ~ log_bili + platelet + stage)` in each and pool.
-4. Compare pooled SEs to the complete-case SEs. Which are larger, and why?
+## Summary & Self-Check
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
+**Main points**
 
-```{r}
-pbc_ex <- pbc %>%
-  mutate(log_bili = log(bili), stage = factor(stage)) %>%
-  select(albumin, log_bili, platelet, chol, stage)
+-   R removes patients with missing values and hardly tells you. Check with `nobs()`.
+-   First find out why the values are missing.
+-   Leaving patients out can give you the wrong effect, and not only a wider interval.
+-   Never fill in the mean.
+-   Multiple imputation guesses several times, so it stays honest about what it doesn't know.
 
-set.seed(42)
-imp_ex <- mice(pbc_ex, m = 20, method = "pmm", printFlag = FALSE)
+**Check your understanding**
 
-fit_ex2 <- with(imp_ex, lm(albumin ~ log_bili + platelet + stage))
-summary(pool(fit_ex2), conf.int = TRUE)
-```
+Which reason is the most dangerous one?
+`r mcq(c("A sample was dropped on the floor", "Older patients didn't come, and you know the age", answer = "Patients with the highest values are missing"))`
 
-The pooled (m = 20) estimates are: `log_bili` = -0.1117 (SE = 0.0194, 95% CI -0.150 to -0.074, p < 0.001); `platelet` = 0.000304 (SE = 0.000203, 95% CI -0.0000946 to 0.000703, p = 0.13, not significant); `stage2` = -0.0629 (SE = 0.0930, p = 0.50), `stage3` = -0.0471 (SE = 0.0900, p = 0.60), `stage4` = -0.268 (SE = 0.0928, 95% CI -0.451 to -0.086, p = 0.004).
+True or false? A test can prove that your data are MAR. `r torf(FALSE)`
 
-Now compare these SEs to the complete-case SEs (from `fit_cc`, n = 399): `log_bili` SE ≈ 0.0196, `platelet` SE ≈ 0.000208, `stage4` SE ≈ 0.0962. With m = 20 imputations, the pooled SEs here are very similar to---if anything, marginally *smaller* than---the complete-case SEs.
+40% of your patients have at least one hole. How many data sets do you make, at the least? `r fitb(40)`
 
-This is the usual pattern (see Comprehension Check, Q3). Rubin's rules add *extra* uncertainty for the imputed values, but MI also uses more information. Here, multiple imputation uses all 418 patients (plus the auxiliary variable `chol`, which is 32% missing but still informs the imputation model), whereas the complete-case analysis discards 19 patients entirely. The gain in information from the larger effective sample roughly cancels out the extra between-imputation variance, so the net SEs end up about the same. The lesson: imputation does not always widen confidence intervals---it depends on how much information is recovered versus how much uncertainty about the missing values is being honestly propagated.
+You want to fill in the missing BMI, and your outcome is diabetes. Should `mice()` get to see the diabetes?
+`r mcq(c(answer = "Yes, always include the outcome", "No, that is cheating"))`
+
+Why do we fill in the values several times and not once?
+`r mcq(c("To get a larger study", answer = "To show how uncertain the guesses are", "Because R needs it"))`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  This is MNAR. What you need to know is exactly what is gone.
+2.  To separate MAR from MNAR you would need the values that you don't have.
+3.  Use at least as many data sets as the percent of patients with a hole.
+4.  Without the outcome, the guesses ignore how the two belong together, and the effect gets too small.
+5.  If you guess once, R treats the guess as a real measurement.
 :::
-
-### Exercise 3 (Open-ended)
-
-*Estimated time: 15--30 minutes (Practice)*
-
-In your own dataset, identify variables with missing data. Determine whether the missing mechanism is likely MCAR, MAR, or MNAR (document your reasoning). Perform multiple imputation and compare the complete-case and imputed estimates. Write a Missing Data section for a methods paper following STROBE or CONSORT reporting guidelines.
-
-
-## Comprehension Check
-
-*Estimated time: ~10 minutes (Self-test)*
-
-1. A variable is missing in 30% of patients. The probability of being missing is higher in older patients. What missing mechanism does this suggest?
-2. You run complete-case analysis and get n = 180 (originally 300). Your colleague says this is fine because the results are "still significant." What is wrong with this reasoning?
-3. You impute 5 datasets and pool the results. The pooled standard error for your key predictor is larger than the complete-case SE. Why?
-4. A reviewer asks why you used predictive mean matching (PMM) rather than normal imputation. What is the advantage of PMM?
-5. A key predictor is missing for 60% of patients. Can you still use multiple imputation? What concerns arise?
-
-::: {.callout-note collapse="true"}
-### Answers
-
-1. Missingness depends on an observed variable (age): this is consistent with MAR. Whether complete-case analysis is biased depends on the model. If age is a covariate in your regression and missingness does not depend on the outcome given age, complete-case estimates are unbiased but less precise. If missingness is related to the outcome, complete-case can be biased. Multiple imputation with age (and the outcome) in the imputation model handles both cases under MAR, and also recovers the lost power.
-2. Significance alone does not validate the analysis. Dropping 40% of patients may introduce bias if missingness is related to the outcome, and it wastes information: the CIs are *wider* than they would be with all 300 patients. The key question is whether the missing data mechanism biases the estimates, not whether the result is still statistically significant.
-3. Rubin's rules combine two sources of uncertainty: within-imputation variance (ordinary sampling variance) and between-imputation variance (uncertainty about the imputed values). MI usually gives *smaller* SEs than complete-case analysis, because it uses more patients (see Exercise 2). When the pooled SE is larger, the between-imputation variance is large: the missing values carry a lot of information that the imputation model cannot pin down. That larger SE is the honest one. It is not that the complete-case analysis "ignored" imputation uncertainty. Complete-case has no imputations; its SE is correct for its smaller sample, provided its estimates are unbiased.
-4. PMM imputes values by drawing from observed cases whose predicted values are closest to the predicted value of the missing case. This preserves the actual distribution of the variable (no impossible values like negative counts or probabilities outside 0--1) and is robust to non-normality. Normal imputation assumes the variable is normally distributed, which is often violated.
-5. Imputing 60% missing is possible but requires careful consideration. The imputed values will be almost entirely model-driven with very little information, so results will be highly sensitive to the imputation model specification. You should perform sensitivity analyses, include many auxiliary variables in the imputation model, use m ≥ 60 datasets, and consider whether data with 60% missingness can meaningfully contribute to the analysis.
-:::
-
 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "Missing data were handled using multiple imputation with chained equations (MICE), generating M = [number] imputed datasets. Variables used in the imputation model included [list]. Estimates were pooled across imputed datasets using Rubin's rules. A complete-case analysis was performed as a sensitivity analysis."
+### Reporting Missing Data
 
-**In results:** Report the missing data rates explicitly: "Data were missing for [variable 1] (X%), [variable 2] (Y%), and [variable 3] (Z%); N patients (P%) had at least one missing value."
+**In the methods section**
 
-**Always include:**
+> "[Variable] was missing for N patients (X%), mostly because [reason]. We used multiple imputation with [20] data sets, and included [variables] and the outcome. As a check, we repeated the analysis with only the complete patients."
 
-- Percentage of missing data per key variable (as a table or in-text)
-- Missing data mechanism assumed (MCAR, MAR, or MNAR) and justification
-- Number of imputed datasets (m ≥ 20 is recommended)
-- Variables included in the imputation model
-- Results of the sensitivity analysis (complete-case)
+**In the results section**
 
-**Avoid:** Simply writing "missing values were excluded" without reporting how many observations were affected or whether data were plausibly missing at random.
+> "The results were similar [or: different] when we only used the N patients with complete data ([effect] X.X, 95% CI L to U)."
+
+**Before you send it, check that you have**
+
+-   the number of missing values for each important variable
+-   the reason, or an honest "we don't know"
+-   the number of data sets and the variables you used for the guesses
+-   the result with and without imputation
 :::
 
 ## Further Reading
 
-- @vanBuuren-2018: *Flexible Imputation of Missing Data* (free online at stefvanbuuren.name/fimd/)
-- @Sterne-2009: *Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls* (BMJ)
-- `mice` package documentation and vignettes
-- `naniar` package for visualising missingness
+-   @vanBuuren-2018. The book by the person who made `mice`. It is [free online](https://stefvanbuuren.name/fimd/).
+-   @Sterne-2009. A short article about how to use multiple imputation, and how to use it wrongly.
+-   `?mice` shows you all the options in R.
+
+**What's next.** So far each patient was in the data only once. But what if you measure the same patient five times? Then the rows aren't independent anymore, and you need [Mixed Models](mixed-models.qmd).

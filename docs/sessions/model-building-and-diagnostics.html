@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -136,6 +117,35 @@ div.csl-indent {
 <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../includes/webex.css">
 </head>
@@ -373,37 +383,32 @@ div.csl-indent {
    
   <ul>
   <li><a href="#sec-model-building" id="toc-sec-model-building" class="nav-link active" data-scroll-target="#sec-model-building"><span class="header-section-number">14.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">14.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-fit-a-model-then-check-it" id="toc-the-key-idea-fit-a-model-then-check-it" class="nav-link" data-scroll-target="#the-key-idea-fit-a-model-then-check-it"><span class="header-section-number">14.3</span> The Key Idea: Fit a Model, Then Check It</a></li>
-  <li><a href="#background-a-model-building-framework" id="toc-background-a-model-building-framework" class="nav-link" data-scroll-target="#background-a-model-building-framework"><span class="header-section-number">14.4</span> Background: A Model-Building Framework</a></li>
-  <li><a href="#example-1-linear-regression-diagnostics-pbc" id="toc-example-1-linear-regression-diagnostics-pbc" class="nav-link" data-scroll-target="#example-1-linear-regression-diagnostics-pbc"><span class="header-section-number">14.5</span> Example 1: Linear Regression Diagnostics (PBC)</a>
+  <li><a href="#the-idea-of-an-honest-test" id="toc-the-idea-of-an-honest-test" class="nav-link" data-scroll-target="#the-idea-of-an-honest-test"><span class="header-section-number">14.2</span> The Idea of an Honest Test</a></li>
+  <li><a href="#example-1-does-the-model-fit" id="toc-example-1-does-the-model-fit" class="nav-link" data-scroll-target="#example-1-does-the-model-fit"><span class="header-section-number">14.3</span> Example 1: Does the Model Fit?</a>
   <ul class="collapse">
-  <li><a href="#fit-a-model" id="toc-fit-a-model" class="nav-link" data-scroll-target="#fit-a-model"><span class="header-section-number">14.5.1</span> Fit a Model</a></li>
-  <li><a href="#residual-diagnostics" id="toc-residual-diagnostics" class="nav-link" data-scroll-target="#residual-diagnostics"><span class="header-section-number">14.5.2</span> Residual Diagnostics</a></li>
-  <li><a href="#detecting-influential-observations" id="toc-detecting-influential-observations" class="nav-link" data-scroll-target="#detecting-influential-observations"><span class="header-section-number">14.5.3</span> Detecting Influential Observations</a></li>
-  <li><a href="#checking-multicollinearity" id="toc-checking-multicollinearity" class="nav-link" data-scroll-target="#checking-multicollinearity"><span class="header-section-number">14.5.4</span> Checking Multicollinearity</a></li>
-  <li><a href="#testing-for-heteroscedasticity" id="toc-testing-for-heteroscedasticity" class="nav-link" data-scroll-target="#testing-for-heteroscedasticity"><span class="header-section-number">14.5.5</span> Testing for Heteroscedasticity</a></li>
+  <li><a href="#look-at-the-residuals" id="toc-look-at-the-residuals" class="nav-link" data-scroll-target="#look-at-the-residuals"><span class="header-section-number">14.3.1</span> Look at the Residuals</a></li>
+  <li><a href="#is-the-spread-the-same-everywhere" id="toc-is-the-spread-the-same-everywhere" class="nav-link" data-scroll-target="#is-the-spread-the-same-everywhere"><span class="header-section-number">14.3.2</span> Is the Spread the Same Everywhere?</a></li>
+  <li><a href="#who-pulls-on-the-line" id="toc-who-pulls-on-the-line" class="nav-link" data-scroll-target="#who-pulls-on-the-line"><span class="header-section-number">14.3.3</span> Who Pulls on the Line?</a></li>
   </ul></li>
-  <li><a href="#example-2-logistic-regression-diagnostics-pbc-mortality" id="toc-example-2-logistic-regression-diagnostics-pbc-mortality" class="nav-link" data-scroll-target="#example-2-logistic-regression-diagnostics-pbc-mortality"><span class="header-section-number">14.6</span> Example 2: Logistic Regression Diagnostics (PBC Mortality)</a>
+  <li><a href="#example-2-which-variables-belong-in-the-model" id="toc-example-2-which-variables-belong-in-the-model" class="nav-link" data-scroll-target="#example-2-which-variables-belong-in-the-model"><span class="header-section-number">14.4</span> Example 2: Which Variables Belong in the Model?</a>
   <ul class="collapse">
-  <li><a href="#residual-and-influence-diagnostics" id="toc-residual-and-influence-diagnostics" class="nav-link" data-scroll-target="#residual-and-influence-diagnostics"><span class="header-section-number">14.6.1</span> Residual and Influence Diagnostics</a></li>
-  <li><a href="#aic-comparison-model-selection-without-p-value-fishing" id="toc-aic-comparison-model-selection-without-p-value-fishing" class="nav-link" data-scroll-target="#aic-comparison-model-selection-without-p-value-fishing"><span class="header-section-number">14.6.2</span> AIC Comparison: Model Selection Without P-value Fishing</a></li>
+  <li><a href="#compare-a-few-models" id="toc-compare-a-few-models" class="nav-link" data-scroll-target="#compare-a-few-models"><span class="header-section-number">14.4.1</span> Compare a Few Models</a></li>
   </ul></li>
-  <li><a href="#example-3-penalised-regression-lasso" id="toc-example-3-penalised-regression-lasso" class="nav-link" data-scroll-target="#example-3-penalised-regression-lasso"><span class="header-section-number">14.7</span> Example 3: Penalised Regression (Lasso)</a></li>
-  <li><a href="#sec-validation" id="toc-sec-validation" class="nav-link" data-scroll-target="#sec-validation"><span class="header-section-number">14.8</span> Example 4: Validation – Will the Model Work on New Patients?</a>
+  <li><a href="#sec-validation" id="toc-sec-validation" class="nav-link" data-scroll-target="#sec-validation"><span class="header-section-number">14.5</span> Example 3: Will It Work for New Patients?</a>
   <ul class="collapse">
-  <li><a href="#cross-validation-for-a-linear-model" id="toc-cross-validation-for-a-linear-model" class="nav-link" data-scroll-target="#cross-validation-for-a-linear-model"><span class="header-section-number">14.8.1</span> Cross-Validation for a Linear Model</a></li>
-  <li><a href="#bootstrap-validation-for-a-logistic-model" id="toc-bootstrap-validation-for-a-logistic-model" class="nav-link" data-scroll-target="#bootstrap-validation-for-a-logistic-model"><span class="header-section-number">14.8.2</span> Bootstrap Validation for a Logistic Model</a></li>
+  <li><a href="#a-model-full-of-rubbish" id="toc-a-model-full-of-rubbish" class="nav-link" data-scroll-target="#a-model-full-of-rubbish"><span class="header-section-number">14.5.1</span> A Model Full of Rubbish</a></li>
+  <li><a href="#can-r-throw-out-the-rubbish" id="toc-can-r-throw-out-the-rubbish" class="nav-link" data-scroll-target="#can-r-throw-out-the-rubbish"><span class="header-section-number">14.5.2</span> Can R Throw Out the Rubbish?</a></li>
+  <li><a href="#correct-the-c-statistic" id="toc-correct-the-c-statistic" class="nav-link" data-scroll-target="#correct-the-c-statistic"><span class="header-section-number">14.5.3</span> Correct the C-Statistic</a></li>
   </ul></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">14.9</span> Exercises</a>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">14.6</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-full-diagnostic-workflow" id="toc-exercise-1-guided-full-diagnostic-workflow" class="nav-link" data-scroll-target="#exercise-1-guided-full-diagnostic-workflow"><span class="header-section-number">14.9.1</span> Exercise 1 (Guided): Full Diagnostic Workflow</a></li>
-  <li><a href="#exercise-2-semi-guided-aic-model-selection-for-logistic-regression" id="toc-exercise-2-semi-guided-aic-model-selection-for-logistic-regression" class="nav-link" data-scroll-target="#exercise-2-semi-guided-aic-model-selection-for-logistic-regression"><span class="header-section-number">14.9.2</span> Exercise 2 (Semi-guided): AIC Model Selection for Logistic Regression</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">14.9.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-repair-the-penguins" id="toc-exercise-1-repair-the-penguins" class="nav-link" data-scroll-target="#exercise-1-repair-the-penguins"><span class="header-section-number">14.6.1</span> Exercise 1: Repair the Penguins</a></li>
+  <li><a href="#exercise-2-the-patient-the-model-got-wrong" id="toc-exercise-2-the-patient-the-model-got-wrong" class="nav-link" data-scroll-target="#exercise-2-the-patient-the-model-got-wrong"><span class="header-section-number">14.6.2</span> Exercise 2: The Patient the Model Got Wrong</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">14.6.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">14.10</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">14.11</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">14.12</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">14.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">14.8</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">14.9</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -429,297 +434,225 @@ div.csl-indent {
 </header>
 
 
-<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 2.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Check if a model fits your data.</li>
+<li>Find the patients who pull on the result, and decide what to do with them.</li>
+<li>Choose the variables for a model in an honest way.</li>
+<li>Explain why a model looks better than it is.</li>
+<li>Test how well a model would work for new patients.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/multiple-regression.html">Multiple Regression</a> and <a href="../sessions/logistic-regression.html">Logistic Regression</a>. We use the models from there.</p>
+<p><strong>Self-paced tip.</strong> The code in Example 3 is longer than usual. You don’t have to write it yourself. Run it, and use your time on what the numbers mean.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Before You Start
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This session covers model selection and diagnostics for regression models. Complete the <a href="../sessions/linear-regression.html">Linear Regression</a>, <a href="../sessions/multiple-regression.html">Multiple Regression</a>, and <a href="../sessions/logistic-regression.html">Logistic Regression</a> sessions before starting here.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Total core time: ~200 minutes</strong> (plus extra time for Exercise 3, which is open-ended).</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 45%">
+<col style="width: 55%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>The Key Idea: Fit a Model, Then Check It</td>
-<td>~10 min</td>
-<td>Concept</td>
+<td><code>augment()</code></td>
+<td>Adds the residuals and Cook’s distance to your data</td>
 </tr>
 <tr class="even">
-<td>Background: A Model-Building Framework</td>
-<td>~15 min</td>
-<td>Concept</td>
+<td><code>ncvTest()</code></td>
+<td>Tests if the spread of the residuals is the same everywhere</td>
 </tr>
 <tr class="odd">
-<td>Example 1: Linear Regression Diagnostics (PBC)</td>
-<td>~40 min</td>
-<td>Walkthrough</td>
+<td><code>Confint(fit, vcov. = hccm)</code></td>
+<td>Gives confidence intervals that allow for an uneven spread</td>
 </tr>
 <tr class="even">
-<td>Example 2: Logistic Regression Diagnostics (PBC Mortality)</td>
-<td>~25 min</td>
-<td>Walkthrough</td>
+<td><code>AIC()</code></td>
+<td>Compares models for the same patients</td>
 </tr>
 <tr class="odd">
-<td>Example 3: Penalised Regression (Lasso)</td>
-<td>~15 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="even">
-<td>Example 4: Validation</td>
-<td>~30 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="odd">
-<td>What Can Go Wrong</td>
-<td>~10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercise 1 (Guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Exercise 2 (Semi-guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Exercise 3 (Open-ended)</td>
-<td>15–30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>~10 min</td>
-<td>Self-test</td>
+<td><code>cv.glmnet()</code></td>
+<td>Fits a lasso, which can throw out useless variables</td>
 </tr>
 </tbody>
 </table>
-<p>If you are working through this self-paced and have limited time, Example 1 (linear regression diagnostics) is the core of this session – it introduces residual plots, Cook’s distance, VIF, and the Breusch-Pagan test, all of which reappear in Example 2. Example 3 (lasso) can be skimmed or done as homework if the <code>glmnet</code> package is not available. Example 4 (validation) is essential if you want to use a model for <em>prediction</em>. Exercise 3 is open-ended: budget extra time if you want to apply this to your own data.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(glmnet)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The code in Example 3 also needs the <code>pROC</code> package from the last session.</p>
 <section id="sec-model-building" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="sec-model-building"><span class="header-section-number">14.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You have fitted a regression model, but before trusting its conclusions you need to verify that the model is appropriate: are the assumptions met? Are there influential outliers? Is the model overfitted? Model building and diagnostics are the quality-control steps between fitting a model and reporting it.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This session reuses the PBC dataset and the <code>fit_full</code>-style model from <a href="../sessions/multiple-regression.html">Multiple Regression</a> and the <code>fit_log</code>/<code>fit_multi</code> models from <a href="../sessions/logistic-regression.html">Logistic Regression</a>. If learners remember those coefficients, ask them to predict: do they expect the residuals from <code>albumin ~ log_bili + log_proto + stage</code> to look “clean” (a flat band around zero) given that earlier sessions found R² ≈ 0.18–0.19 for similar models – i.e.&nbsp;most of the variance in albumin is <em>not</em> explained by these predictors?</p>
-</div>
-</div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">14.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Apply a systematic model-building strategy for linear and logistic regression</li>
-<li>Diagnose assumption violations using ggplot-based residual plots and leverage diagnostics</li>
-<li>Detect influential observations with Cook’s distance</li>
-<li>Evaluate model performance: R², AIC, and cross-validation RMSE</li>
-<li>Validate a prediction model with the bootstrap and report corrected performance</li>
-<li>Apply penalised regression (lasso) when variable selection is needed</li>
-</ul>
-</section>
-<section id="the-key-idea-fit-a-model-then-check-it" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="the-key-idea-fit-a-model-then-check-it"><span class="header-section-number">14.3</span> The Key Idea: Fit a Model, Then Check It</h2>
-<p><em>Estimated time: ~10 minutes (concept)</em></p>
-<p>A common mistake is to fit a model, look at the p-values, and write up the results, without ever checking whether the model is appropriate. If the assumptions are violated, the p-values and confidence intervals are wrong, regardless of how elegant the model looks.</p>
-<p>Think of diagnostic checks as the peer review step <em>before</em> you show anyone your results. Residual plots take a few lines of code. They can save you from a retraction.</p>
-</section>
-<section id="background-a-model-building-framework" class="level2" data-number="14.4">
-<h2 data-number="14.4" class="anchored" data-anchor-id="background-a-model-building-framework"><span class="header-section-number">14.4</span> Background: A Model-Building Framework</h2>
-<p><em>Estimated time: ~15 minutes (concept)</em></p>
-<p>Good regression modelling is a structured process, not a p-value fishing expedition.</p>
-<p><strong>Steps:</strong></p>
+<p>Your model is finished and the p-value is small. Can you write the paper now?</p>
+<p>Not yet. R gives you an answer for every model, also for a bad one, and it doesn’t warn you. So before you show your result to anyone, ask three questions.</p>
 <ol type="1">
-<li><strong>Define the research question</strong>: outcome, predictors, and target population</li>
-<li><strong>Explore the data</strong>: distributions, missingness, correlations</li>
-<li><strong>Pre-specify the model</strong>: driven by domain knowledge, not by initial results</li>
-<li><strong>Fit and assess assumptions</strong>: residuals, influential points</li>
-<li><strong>Compare a small number of pre-specified candidate models</strong>: use AIC/BIC or likelihood ratio tests, not stepwise selection. (Searching through many models by AIC is itself a form of data-driven selection, with the same over-optimism as stepwise.)</li>
-<li><strong>Validate</strong>: internal (cross-validation or bootstrap) and, ideally, external (patients from another place or time)</li>
-<li><strong>Report</strong>: all results, including assumption checks</li>
+<li>Does the model fit my data?</li>
+<li>Did I choose the variables in an honest way?</li>
+<li>Would it work for new patients?</li>
 </ol>
-<p><strong>The selection problem:</strong> Choosing predictors based on their p-values from the same data you use to estimate coefficients inflates the apparent significance and overfits the model. Pre-specification and penalised methods address this.</p>
+<p>Think of the last model you made, or one you read about. Which of the three questions do you have an answer to?</p>
 </section>
-<section id="example-1-linear-regression-diagnostics-pbc" class="level2" data-number="14.5">
-<h2 data-number="14.5" class="anchored" data-anchor-id="example-1-linear-regression-diagnostics-pbc"><span class="header-section-number">14.5</span> Example 1: Linear Regression Diagnostics (PBC)</h2>
-<p><em>Estimated time: ~40 minutes (walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example has four stops: (1) fit the model and produce residual plots, (2) check Cook’s distance for influential points, (3) check VIF for multicollinearity, and (4) test for heteroscedasticity with <code>ncvTest()</code>. The model is the same <code>albumin ~ log_bili + log_proto + stage</code> model from <a href="../sessions/multiple-regression.html">Multiple Regression</a> (there called <code>fit_full</code>-style), so learners already know its R² ≈ 0.18. Use that as a hook: a model that “only” explains 18% of the variance can still have well-behaved residuals – R² and diagnostics answer different questions.</p>
-</div>
-</div>
-</div>
-<section id="fit-a-model" class="level3" data-number="14.5.1">
-<h3 data-number="14.5.1" class="anchored" data-anchor-id="fit-a-model"><span class="header-section-number">14.5.1</span> Fit a Model</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(stage)) <span class="sc">%&gt;%</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili  =</span> <span class="fu">log</span>(bili),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_proto =</span> <span class="fu">log</span>(protime),</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage     =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>))</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> stage, <span class="at">data =</span> pbc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="the-idea-of-an-honest-test" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="the-idea-of-an-honest-test"><span class="header-section-number">14.2</span> The Idea of an Honest Test</h2>
+<p>Say that you give your students the exam questions the day before the exam. They all get top marks. Have they learned the subject?</p>
+<p>You don’t know. You only know that they remember these questions. To find out, you must ask them <strong>new</strong> questions.</p>
+<p>A model is just like that. You build it from your patients, and then you look at how well it fits the same patients. Of course it looks good. It has already seen the answers. Keep this picture in mind, because the whole session is about it.</p>
 </section>
-<section id="residual-diagnostics" class="level3" data-number="14.5.2">
-<h3 data-number="14.5.2" class="anchored" data-anchor-id="residual-diagnostics"><span class="header-section-number">14.5.2</span> Residual Diagnostics</h3>
-<p>We use <code>broom::augment()</code> to extract residuals, fitted values, leverage, and Cook’s distance, then plot with ggplot.</p>
+<section id="example-1-does-the-model-fit" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="example-1-does-the-model-fit"><span class="header-section-number">14.3</span> Example 1: Does the Model Fit?</h2>
+<p>We use the model for albumin that you made in <a href="../sessions/multiple-regression.html">Multiple Regression</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>diag_df <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit) <span class="sc">%&gt;%</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">.row =</span> <span class="fu">row_number</span>())</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_df, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>, <span class="at">title =</span> <span class="st">"Residuals vs Fitted"</span>) <span class="sc">+</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(stage)) <span class="sc">%&gt;%</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili  =</span> <span class="fu">log</span>(bili),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_proto =</span> <span class="fu">log</span>(protime),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage     =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> stage, <span class="at">data =</span> pbc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="look-at-the-residuals" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="look-at-the-residuals"><span class="header-section-number">14.3.1</span> Look at the Residuals</h3>
+<p>You know these two plots already. What do you want to see in the first one?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>diag_df <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit) <span class="sc">%&gt;%</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">.row =</span> <span class="fu">row_number</span>())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_df, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>, <span class="at">title =</span> <span class="st">"Residuals vs Fitted"</span>) <span class="sc">+</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/residuals-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="model-building-and-diagnostics_files/figure-html/residuals-1.png" class="img-fluid figure-img" alt="Residuals against fitted values. The red line is almost flat and falls a little at both ends" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_df, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal Q-Q"</span>) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_df, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Normal Q-Q"</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/residuals-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="model-building-and-diagnostics_files/figure-html/residuals-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line and bend a little below it at the lower end" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Reading the plots:</strong></p>
-<ul>
-<li><strong>Residuals vs Fitted:</strong> Should be a horizontal cloud around zero. Any systematic pattern (U-shape, funnel) indicates non-linearity or heteroscedasticity.</li>
-<li><strong>Normal Q-Q:</strong> Residuals should follow the diagonal line. Systematic deviation indicates non-normality.</li>
-</ul>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The Residuals vs Fitted plot shows a roughly flat LOESS line hovering near zero across the range of fitted values – there is no strong U-shape or funnel, so linearity and (visually) constant variance look reasonable. The Normal Q-Q plot tracks the diagonal closely through the middle, with mild deviation in both tails (a few points below −2 and above 2 sit slightly off the line). <strong>Check:</strong> later in this example we will run a formal test for heteroscedasticity (<code>ncvTest()</code>). Based on this plot alone, would you have predicted that test to come back significant or not?</p>
-</div>
-</div>
+<p>You want a cloud with no pattern and a flat red line, and that is nearly what we have. The line falls a little at both ends, but there are only a few patients there. The Q-Q plot bends a little at the lower end. A few patients have less albumin than the model expects. With 410 patients that is no problem.</p>
 </section>
-<section id="detecting-influential-observations" class="level3" data-number="14.5.3">
-<h3 data-number="14.5.3" class="anchored" data-anchor-id="detecting-influential-observations"><span class="header-section-number">14.5.3</span> Detecting Influential Observations</h3>
+<section id="is-the-spread-the-same-everywhere" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="is-the-spread-the-same-everywhere"><span class="header-section-number">14.3.2</span> Is the Spread the Same Everywhere?</h3>
+<p>There is also a test for it. A small p-value means that the spread changes.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_df, <span class="fu">aes</span>(<span class="at">x =</span> .row, <span class="at">y =</span> .cooksd)) <span class="sc">+</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(pbc), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">nrow</span>(pbc) <span class="sc">*</span> <span class="fl">0.85</span>, <span class="at">y =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(pbc) <span class="sc">*</span> <span class="fl">1.3</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"4/n threshold"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Cook's distance: influential observations"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Observation"</span>, <span class="at">y =</span> <span class="st">"Cook's distance"</span>) <span class="sc">+</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncvTest</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Non-constant Variance Score Test 
+Variance formula: ~ fitted.values 
+Chisquare = 6.050681, Df = 1, p = 0.013901</code></pre>
+</div>
+</div>
+<p>The p-value is 0.014. But in the plot we didn’t see a funnel! Who is right?</p>
+<p>Both are. With 410 patients, a test can find a very small difference. So don’t ask “is it significant?” but “does it change my answer?” You can check that. Here are the usual confidence intervals, and then intervals that allow for an uneven spread.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Confint</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               Estimate      2.5 %      97.5 %
+(Intercept)   4.4105698  3.3164244  5.50471533
+log_bili     -0.1065503 -0.1459850 -0.06711569
+log_proto    -0.2832929 -0.7395377  0.17295183
+stageStage 2 -0.1111453 -0.2970551  0.07476448
+stageStage 3 -0.1034106 -0.2835412  0.07672000
+stageStage 4 -0.3196829 -0.5032213 -0.13614462</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Confint</span>(fit, <span class="at">vcov. =</span> hccm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Standard errors computed by hccm </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               Estimate      2.5 %      97.5 %
+(Intercept)   4.4105698  3.2702153  5.55092441
+log_bili     -0.1065503 -0.1464547 -0.06664594
+log_proto    -0.2832929 -0.7600667  0.19348084
+stageStage 2 -0.1111453 -0.2719638  0.04967316
+stageStage 3 -0.1034106 -0.2582038  0.05138266
+stageStage 4 -0.3196829 -0.4777407 -0.16162517</code></pre>
+</div>
+</div>
+<p>Compare the rows for <code>log_bili</code> and Stage 4. They are nearly the same, so the uneven spread doesn’t matter here. If they were different, you would report the second table.</p>
+</section>
+<section id="who-pulls-on-the-line" class="level3" data-number="14.3.3">
+<h3 data-number="14.3.3" class="anchored" data-anchor-id="who-pulls-on-the-line"><span class="header-section-number">14.3.3</span> Who Pulls on the Line?</h3>
+<p>Imagine five people carrying a heavy table. If one of them is much stronger, the table goes where that person wants. In a model, one unusual patient can do the same.</p>
+<p><strong>Cook’s distance</strong> tells you how much the whole model would change if you left out this patient.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_df, <span class="fu">aes</span>(<span class="at">x =</span> .row, <span class="at">y =</span> .cooksd)) <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(pbc), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fu">nrow</span>(pbc) <span class="sc">*</span> <span class="fl">0.85</span>, <span class="at">y =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(pbc) <span class="sc">*</span> <span class="fl">1.3</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"4/n threshold"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Cook's distance: influential observations"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Observation"</span>, <span class="at">y =</span> <span class="st">"Cook's distance"</span>) <span class="sc">+</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/cook-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="model-building-and-diagnostics_files/figure-html/cook-plot-1.png" class="img-fluid figure-img" alt="Bar plot of Cook's distance for each patient. Most bars are very low and one bar near patient 270 is much higher than the others" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>Most patients have almost no influence. The dashed line is a rough guide, and it is good to look at the patients who are far above it. Who is the tall one?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>diag_df <span class="sc">%&gt;%</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">%&gt;%</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.row, albumin, log_bili, .fitted, .resid, .cooksd, .hat) <span class="sc">%&gt;%</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>diag_df <span class="sc">%&gt;%</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.row, albumin, log_bili, .fitted, .resid, .cooksd, .hat) <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 7
     .row albumin log_bili .fitted .resid .cooksd    .hat
@@ -736,168 +669,77 @@ Tip
 10   361    4.52    1.48     3.26  1.26   0.0153 0.00825</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. With <code>n = 410</code>, the 4/n threshold is about 0.0098. The most influential observation is row 272 (Cook’s distance ≈ 0.056, about 5.7 times the threshold): a patient with albumin = 2.93 g/dL and log_bili = −0.693 (bilirubin ≈ 0.5 mg/dL), for whom the model predicts albumin ≈ 3.84 – a residual of about −0.91. Several of the top 10 rows have Cook’s distance well above 0.0098. <strong>Check:</strong> do these look like data-entry errors (e.g.&nbsp;implausible values), or genuinely unusual-but-real patients? This is the judgement call the next paragraph warns you not to skip.</p>
-</div>
-</div>
-<p>Points above the 4/n threshold merit investigation. They may be data errors or genuinely extreme but valid cases. <strong>Do not remove them automatically</strong>: investigate first.</p>
-</section>
-<section id="checking-multicollinearity" class="level3" data-number="14.5.4">
-<h3 data-number="14.5.4" class="anchored" data-anchor-id="checking-multicollinearity"><span class="header-section-number">14.5.4</span> Checking Multicollinearity</h3>
+<p>It is patient 272. The model expected an albumin of 3.84, but it is only 2.93. This patient is in Stage 1, where there are only 20 patients, so one person has a lot to say.</p>
+<p>Now what do you do? Would you delete the patient?</p>
+<p><strong>Don’t.</strong> The values are possible, and unusual patients exist. First look for a mistake, for example a wrong unit or a typing error. If there is no mistake, keep the patient and see what happens without them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit_without <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> stage, <span class="at">data =</span> pbc[<span class="sc">-</span><span class="dv">272</span>, ])</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(<span class="at">everybody =</span> <span class="fu">coef</span>(fit), <span class="at">without_272 =</span> <span class="fu">coef</span>(fit_without)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>              GVIF Df GVIF^(1/(2*Df))
-log_bili  1.180386  1        1.086456
-log_proto 1.188617  1        1.090237
-stage     1.188763  3        1.029238</code></pre>
+<pre><code>             everybody without_272
+(Intercept)      4.411       4.519
+log_bili        -0.107      -0.108
+log_proto       -0.283      -0.309
+stageStage 2    -0.111      -0.159
+stageStage 3    -0.103      -0.151
+stageStage 4    -0.320      -0.366</code></pre>
 </div>
 </div>
+<p>The number for bilirubin doesn’t move. For Stage 4 it goes from -0.32 to -0.37. That is a small change, and the conclusion is the same. So keep the patient, and write one sentence about it in your paper.</p>
+</section>
+</section>
+<section id="example-2-which-variables-belong-in-the-model" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="example-2-which-variables-belong-in-the-model"><span class="header-section-number">14.4</span> Example 2: Which Variables Belong in the Model?</h2>
+<p>You have 40 blood values and you want to know which ones are important. So you try them all, and keep those with a small p-value. What is wrong with this?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. All three predictors have GVIF^(1/(2*Df)) close to 1.03–1.09 (GVIF values around 1.18 for <code>log_bili</code> and <code>log_proto</code>, and 1.19 for <code>stage</code>), all far below the threshold of 5. Multicollinearity is not a concern for this model – consistent with what we found for the same predictors in <a href="../sessions/multiple-regression.html">Multiple Regression</a>.</p>
-</div>
-</div>
-</section>
-<section id="testing-for-heteroscedasticity" class="level3" data-number="14.5.5">
-<h3 data-number="14.5.5" class="anchored" data-anchor-id="testing-for-heteroscedasticity"><span class="header-section-number">14.5.5</span> Testing for Heteroscedasticity</h3>
-<p><em>Estimated time: ~5 minutes</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncvTest</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Non-constant Variance Score Test 
-Variance formula: ~ fitted.values 
-Chisquare = 6.050681, Df = 1, p = 0.013901</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>Chisquare = 6.05</code>, <code>Df = 1</code>, <code>p = 0.014</code>. This <strong>is</strong> statistically significant (p &lt; 0.05): the Breusch-Pagan test detects heteroscedasticity in this model, even though the Residuals vs Fitted plot above did not show an obvious funnel shape by eye. <strong>Check:</strong> does this change your answer to the question in the “Run It Yourself” box above the residual plots? This is the same tension you met with Shapiro–Wilk in <a href="../sessions/describing-data.html">Describing Data</a>. With n = 410, a formal test can detect heteroscedasticity too mild to matter. The test tells you some non-constant variance is present. The plot tells you it is small. The practical response is cheap: report robust (HC) standard errors alongside the usual ones and check that the conclusions do not change.</p>
-</div>
-</div>
-<p>A significant p-value from the Breusch-Pagan test (from the <code>car</code> package) indicates heteroscedasticity. Consider transforming Y or using heteroscedasticity-consistent (HC) standard errors.</p>
-</section>
-</section>
-<section id="example-2-logistic-regression-diagnostics-pbc-mortality" class="level2" data-number="14.6">
-<h2 data-number="14.6" class="anchored" data-anchor-id="example-2-logistic-regression-diagnostics-pbc-mortality"><span class="header-section-number">14.6</span> Example 2: Logistic Regression Diagnostics (PBC Mortality)</h2>
-<p><em>Estimated time: ~25 minutes (walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><code>fit_log</code> here uses the same predictors as <code>fit_multi</code> from <a href="../sessions/logistic-regression.html">Logistic Regression</a> (<code>log_bili + log_proto + albumin + stage</code>), so its AIC should match what learners already saw there (≈ 416). The deviance-residuals-vs-fitted-probability plot looks very different from the linear-regression residual plot: binary outcomes produce two curving bands of points (one for each outcome value) rather than a flat cloud. Warn learners not to mistake this expected pattern for a problem.</p>
+<p>Say that all 40 are useless. With a limit of 0.05, you still expect about 2 of them to be “significant”, just by luck. You would write a paper about luck.</p>
+<p>And it gets worse. The ones that you keep are the ones that looked best in <strong>your</strong> patients. So their effects are too large and their p-values are too small.</p>
 </div>
 </div>
 </div>
+<p>There is a function called <code>step()</code> that does this hunting for you. Please don’t use it to find out what is important. Choose the variables with your head, before you look at the results.</p>
+<ol type="1">
+<li>Write down the question.</li>
+<li>Write down what is known to affect the outcome, from papers and from people who know the field.</li>
+<li>Decide which variables you adjust for, and why. You will learn a method for this in <a href="../sessions/causal-inference.html">Causal Inference</a>.</li>
+<li>Fit the model. Then check it, as in Example 1.</li>
+</ol>
+<section id="compare-a-few-models" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="compare-a-few-models"><span class="header-section-number">14.4.1</span> Compare a Few Models</h3>
+<p>Sometimes you have two or three good models in mind. Then you can compare them with <strong>AIC</strong>. We use the risk of death, as in <a href="../sessions/logistic-regression.html">Logistic Regression</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pbc2 <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">died =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>),</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex  =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>))</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(died))</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>fit_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> albumin <span class="sc">+</span> stage,</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pbc2 <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">died =</span> <span class="fu">as.integer</span>(status <span class="sc">==</span> <span class="dv">2</span>),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex  =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>))</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(died))</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>fit_log <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> albumin <span class="sc">+</span> stage,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="residual-and-influence-diagnostics" class="level3" data-number="14.6.1">
-<h3 data-number="14.6.1" class="anchored" data-anchor-id="residual-and-influence-diagnostics"><span class="header-section-number">14.6.1</span> Residual and Influence Diagnostics</h3>
+<p>Each model has one more variable than the one before. Which step do you think helps the most?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>diag_log <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_log, <span class="at">type.predict =</span> <span class="st">"response"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">row =</span> <span class="fu">row_number</span>())</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_log, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Deviance residuals vs fitted probabilities"</span>,</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Fitted probability"</span>, <span class="at">y =</span> <span class="st">"Deviance residual"</span>) <span class="sc">+</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using method = 'loess' and formula = 'y ~ x'</code></pre>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/logistic-diag-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diag_log, <span class="fu">aes</span>(<span class="at">x =</span> row, <span class="at">y =</span> .cooksd)) <span class="sc">+</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(pbc2), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Cook's distance: logistic model"</span>,</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Observation"</span>, <span class="at">y =</span> <span class="st">"Cook's distance"</span>) <span class="sc">+</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/logistic-cook-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run both chunks above. In the deviance-residuals plot, you will see <strong>two curving bands</strong> of points – one trending from a large positive residual down to near zero (the patients who died, <code>died = 1</code>, moving from low to high fitted probability), and one going from near zero down to a large negative residual (the patients who survived, <code>died = 0</code>). The largest residuals are the surprises: deaths the model thought unlikely, and survivors it expected to die. This two-band pattern is <strong>expected</strong> for binary outcomes and is not, by itself, evidence of a problem; the red LOESS line staying close to zero across the range is the reassuring sign.</p>
-<p>In the Cook’s distance plot, with <code>n = 410</code> the 4/n threshold is again about 0.0098. A handful of points clearly exceed it, including one around Cook’s distance ≈ 0.12 – noticeably larger than anything we saw for the linear model. <strong>Check:</strong> would you expect a single PBC patient to have more influence on a model predicting their own death (binary) than on a model predicting their albumin level (continuous)? Why might that be?</p>
-</div>
-</div>
-</section>
-<section id="aic-comparison-model-selection-without-p-value-fishing" class="level3" data-number="14.6.2">
-<h3 data-number="14.6.2" class="anchored" data-anchor-id="aic-comparison-model-selection-without-p-value-fishing"><span class="header-section-number">14.6.2</span> AIC Comparison: Model Selection Without P-value Fishing</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili,                              <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto,                  <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> albumin,        <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>m4 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> albumin <span class="sc">+</span> stage, <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2, m3, m4) <span class="sc">%&gt;%</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"model"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(AIC)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili,                              <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto,                  <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> albumin,        <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>m4 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> albumin <span class="sc">+</span> stage, <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2, m3, m4) <span class="sc">%&gt;%</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"model"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(AIC)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  model df      AIC
 1    m4  7 415.9624
@@ -906,132 +748,24 @@ Chisquare = 6.050681, Df = 1, p = 0.013901</code></pre>
 4    m1  2 446.7112</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Sorted by AIC: <code>m4</code> (all four predictors, AIC ≈ 415.96) is lowest, then <code>m3</code> (<code>log_bili + log_proto + albumin</code>, AIC ≈ 417.94), then <code>m2</code> (<code>log_bili + log_proto</code>, AIC ≈ 418.57), and <code>m1</code> (<code>log_bili</code> alone, AIC ≈ 446.71) is clearly worst. <strong>Check:</strong> the gap between <code>m4</code> and <code>m3</code> is only about 2 AIC points – recall from the Comprehension Check guidance that models within about 2 AIC units are considered roughly equivalent. Does that change which model you would report as “the” final model, versus reporting both as comparable and letting your pre-specified hypothesis (about <code>stage</code>) decide?</p>
-</div>
-</div>
-<p>Choose the model with the lowest AIC that aligns with your pre-specified hypotheses.</p>
+<p>Lower is better. The clotting time helps a lot, because the AIC falls by 28. After that, the steps are small. Two models with a difference of about 2 are nearly equally good. So here AIC doesn’t tell you if the stage belongs in the model. Your plan does.</p>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-3-penalised-regression-lasso" class="level2" data-number="14.7">
-<h2 data-number="14.7" class="anchored" data-anchor-id="example-3-penalised-regression-lasso"><span class="header-section-number">14.7</span> Example 3: Penalised Regression (Lasso)</h2>
-<p><em>Estimated time: ~15 minutes (walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example only has three candidate predictors (<code>log_bili</code>, <code>log_proto</code>, <code>platelet</code>), so it is a small-scale demonstration of the <em>mechanism</em> rather than a realistic variable-selection scenario – with so few predictors, lasso may not drop any of them. If <code>glmnet</code> is not installed, this chunk is skipped automatically (<code>eval</code> is conditional); tell learners what the output <em>would</em> look like using the numbers in the “Run It Yourself” box below.</p>
-</div>
-</div>
-</div>
-<p>When you have many candidate predictors and want data-driven selection, lasso (L1 penalisation) shrinks some coefficients to exactly zero.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pbc_mat <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, log_bili, log_proto, platelet, bili, protime) <span class="sc">%&gt;%</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>()</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> platelet, <span class="at">data =</span> pbc_mat)[, <span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> pbc_mat<span class="sc">$</span>albumin</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>cv_lasso <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>)</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cv_lasso)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/lasso-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(cv_lasso, <span class="at">s =</span> <span class="st">"lambda.min"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>4 x 1 sparse Matrix of class "dgCMatrix"
-               lambda.min
-(Intercept)  4.4690606855
-log_bili    -0.1223933328
-log_proto   -0.4405941333
-platelet     0.0005532384</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above (it requires the <code>glmnet</code> package). At <code>lambda.min</code>, the coefficients are approximately: intercept ≈ 4.47, <code>log_bili</code> ≈ −0.122, <code>log_proto</code> ≈ −0.441, and <code>platelet</code> ≈ 0.00055. <strong>None of the three predictors were shrunk to exactly zero</strong> – with only three candidates, lasso has little to “select” here. The cross-validation plot shows mean-squared error decreasing as <code>-log(lambda)</code> increases (less shrinkage), levelling off once all three predictors are included. <strong>Check:</strong> try re-running with <code>s = "lambda.1se"</code> (a more conservative choice, one standard error away from the minimum). Does it drop any predictors? This illustrates the <code>lambda.min</code> vs <code>lambda.1se</code> trade-off: <code>lambda.min</code> minimises cross-validated error, while <code>lambda.1se</code> gives a simpler model that is still within one SE of the best.</p>
-</div>
-</div>
-<p>Lasso selects predictors by shrinking small coefficients to zero. It is useful for exploratory modelling with many candidates, but coefficients are biased (shrunk toward zero) and should not be interpreted as effect estimates without post-selection inference.</p>
-</section>
-<section id="sec-validation" class="level2" data-number="14.8">
-<h2 data-number="14.8" class="anchored" data-anchor-id="sec-validation"><span class="header-section-number">14.8</span> Example 4: Validation – Will the Model Work on New Patients?</h2>
-<p><em>Estimated time: ~30 minutes (walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>An analogy that works well: testing a model on the data used to build it is like giving students the exam questions the day before. The marks will look good, but they do not tell you what the students can do with new questions. Before running the <code>cv-rmse</code> chunk, ask: “if I add 40 columns of random numbers to the model, will R² go up or down?” Many will say down. It always goes up, and that surprise is the point of the example.</p>
-</div>
-</div>
-</div>
-<p>A model is always tested on easy terms when you check it on the same patients you used to build it. It has already seen the answers. The difference between performance on the original patients and performance on new patients is called <strong>optimism</strong>. The more predictors you have, and the fewer patients, the larger the optimism.</p>
-<p>There are two common ways to estimate performance on new patients without collecting new data:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Method</th>
-<th>How it works</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>k-fold cross-validation</strong></td>
-<td>Split the patients into k groups. Fit the model on all groups but one, predict the group left out, and repeat until every patient has been predicted once.</td>
-</tr>
-<tr class="even">
-<td><strong>Bootstrap validation</strong></td>
-<td>Draw many new samples from your own data, with replacement. Build the model again in each one, and measure how much worse it does on the original data.</td>
-</tr>
-</tbody>
-</table>
-<section id="cross-validation-for-a-linear-model" class="level3" data-number="14.8.1">
-<h3 data-number="14.8.1" class="anchored" data-anchor-id="cross-validation-for-a-linear-model"><span class="header-section-number">14.8.1</span> Cross-Validation for a Linear Model</h3>
-<p>For a continuous outcome we measure prediction error with the <strong>RMSE</strong> (root mean squared error): roughly, the typical size of a prediction error, in the units of the outcome. Lower is better.</p>
-<p>We compare three models for albumin. The third adds 40 columns of pure random numbers, so it is a bad model by design.</p>
+<section id="sec-validation" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-validation"><span class="header-section-number">14.5</span> Example 3: Will It Work for New Patients?</h2>
+<p>Now we come back to the exam. We need new questions, but we don’t have any new patients. What can we do?</p>
+<p>We can hide some of our patients from the model. We build it without them, and then we let it guess their values. This is called <strong>cross-validation</strong>.</p>
+<ol type="1">
+<li>Put the patients in 10 groups.</li>
+<li>Build the model with 9 of the groups.</li>
+<li>Predict the patients in the last group.</li>
+<li>Do it again until each group has been hidden once.</li>
+</ol>
+<section id="a-model-full-of-rubbish" class="level3" data-number="14.5.1">
+<h3 data-number="14.5.1" class="anchored" data-anchor-id="a-model-full-of-rubbish"><span class="header-section-number">14.5.1</span> A Model Full of Rubbish</h3>
+<p>We compare three models for albumin. The third one gets 40 extra columns with random numbers. They have nothing to do with albumin. What will happen to R², and what will happen to the predictions?</p>
+<p>The code measures the mistakes with the <strong>RMSE</strong>. That is the size of a typical mistake, in g/dL. Lower is better.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(observed, predicted) <span class="fu">sqrt</span>(<span class="fu">mean</span>((observed <span class="sc">-</span> predicted)<span class="sc">^</span><span class="dv">2</span>))</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1079,91 +813,78 @@ platelet     0.0005532384</code></pre>
 3 Our model + 40 noise     0.264          0.362   0.409</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Model</th>
-<th>R²</th>
-<th>RMSE, same data</th>
-<th>RMSE, cross-validated</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Bilirubin only</td>
-<td>0.124</td>
-<td>0.395</td>
-<td>0.397</td>
-</tr>
-<tr class="even">
-<td>Our model</td>
-<td>0.193</td>
-<td>0.379</td>
-<td>0.384</td>
-</tr>
-<tr class="odd">
-<td>Our model + 40 noise</td>
-<td>0.264</td>
-<td>0.362</td>
-<td><strong>0.409</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Judged on the same data, the noise model looks best: highest R², lowest error. Cross-validation shows the truth. It is the <em>worst</em> of the three on patients it has not seen, worse even than bilirubin alone. This is <strong>overfitting</strong>: the model has learned random patterns that do not repeat.</p>
-<p>For our real model, the two errors are close (0.379 and 0.384 g/dL). It has only 5 coefficients plus an intercept and 410 patients, so there is little overfitting. <strong>Check:</strong> the SD of albumin is about 0.42 g/dL. How much better is our model than simply predicting the average albumin for everyone?</p>
-</div>
-</div>
+<p>First look only at <code>r_squared</code> and <code>rmse_same_data</code>. Which model looks best?</p>
+<p>It is the one with the random numbers! It has the highest R² and the smallest mistakes. Now look at the last column, where the model must predict patients it hasn’t seen. There it is the <strong>worst</strong> of the three, even worse than bilirubin alone.</p>
+<p>This is called <strong>overfitting</strong>. The model has learned the luck in these patients, and luck doesn’t come back in new ones. It is the student who learned the old exam by heart.</p>
+<p>And our own model? Its mistake goes from 0.379 to 0.384. That is almost nothing, because it has few variables and many patients.</p>
 </section>
-<section id="bootstrap-validation-for-a-logistic-model" class="level3" data-number="14.8.2">
-<h3 data-number="14.8.2" class="anchored" data-anchor-id="bootstrap-validation-for-a-logistic-model"><span class="header-section-number">14.8.2</span> Bootstrap Validation for a Logistic Model</h3>
-<p>For a yes/no outcome we usually report two things: <strong>discrimination</strong> (the C-statistic) and <strong>calibration</strong> (are the predicted risks right?). Both are explained in <a href="../sessions/logistic-regression.html">Logistic Regression</a>. The bootstrap corrects both for optimism, and it uses all patients, so it is often preferred over splitting the data into two halves.</p>
-<p>The steps, for our mortality model <code>fit_log</code>:</p>
+<section id="can-r-throw-out-the-rubbish" class="level3" data-number="14.5.2">
+<h3 data-number="14.5.2" class="anchored" data-anchor-id="can-r-throw-out-the-rubbish"><span class="header-section-number">14.5.2</span> Can R Throw Out the Rubbish?</h3>
+<p>Sometimes you really have a lot of variables, for example hundreds of proteins. Then a <strong>lasso</strong> can help. It makes all the effects smaller, and the useless ones become exactly 0. We give it our model and the 40 random columns. How many of the 40 will it keep?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">reformulate</span>(<span class="fu">c</span>(<span class="st">"log_bili"</span>, <span class="st">"log_proto"</span>, <span class="st">"stage"</span>, <span class="fu">names</span>(noise)), <span class="at">response =</span> <span class="st">"albumin"</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pbc_noise</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>)[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>lasso <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, pbc_noise<span class="sc">$</span>albumin)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>kept <span class="ot">&lt;-</span> <span class="fu">coef</span>(lasso, <span class="at">s =</span> <span class="st">"lambda.min"</span>)[, <span class="dv">1</span>]</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(kept[kept <span class="sc">!=</span> <span class="dv">0</span>], <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> (Intercept)     log_bili    log_proto stageStage 4      noise10 
+       3.631       -0.086       -0.008       -0.173       -0.005 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>kept_strict <span class="ot">&lt;-</span> <span class="fu">coef</span>(lasso, <span class="at">s =</span> <span class="st">"lambda.1se"</span>)[, <span class="dv">1</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(kept_strict[kept_strict <span class="sc">!=</span> <span class="dv">0</span>], <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> (Intercept)     log_bili stageStage 4 
+       3.572       -0.055       -0.107 </code></pre>
+</div>
+</div>
+<p>The first list is from the usual setting. It threw out 39 of the 40 random columns, but <code>noise10</code> is still there. The second list is stricter. There all the noise is gone, and only bilirubin and Stage 4 are left.</p>
+<p>So a lasso is a good helper, but it isn’t perfect. And look at the effect of bilirubin. It was -0.107 before, and now it is -0.086 or -0.055. The lasso makes the effects smaller on purpose, so that the predictions get better. <strong>Use it to predict, and not to say how large an effect is.</strong></p>
+</section>
+<section id="correct-the-c-statistic" class="level3" data-number="14.5.3">
+<h3 data-number="14.5.3" class="anchored" data-anchor-id="correct-the-c-statistic"><span class="header-section-number">14.5.3</span> Correct the C-Statistic</h3>
+<p>Our model for the risk of death had a C-statistic of 0.825. But it was tested on its own patients. How much too good is this number?</p>
+<p>Here we use the <strong>bootstrap</strong>, which you know from <a href="../sessions/sampling-and-estimation.html">Sampling and Estimation</a>.</p>
 <ol type="1">
-<li>Draw a bootstrap sample: 410 patients, chosen with replacement.</li>
-<li>Fit the model again in that sample.</li>
-<li>Measure the C-statistic in the bootstrap sample and in the original data. The difference is the optimism.</li>
-<li>Repeat 200 times and average. Subtract the average optimism from the original C-statistic.</li>
+<li>Draw 410 patients, and put each one back after you draw. Some patients come twice and some don’t come at all.</li>
+<li>Build the model again with these patients.</li>
+<li>Test it on them, and then test it on the original patients. The difference tells you how much too good it looks.</li>
+<li>Do it 200 times and take the mean.</li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>c_stat <span class="ot">&lt;-</span> <span class="cf">function</span>(outcome, prediction) {</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.numeric</span>(pROC<span class="sc">::</span><span class="fu">auc</span>(outcome, prediction, <span class="at">direction =</span> <span class="st">"&lt;"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>one_bootstrap <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  boot_data <span class="ot">&lt;-</span> <span class="fu">slice_sample</span>(pbc2, <span class="at">prop =</span> <span class="dv">1</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  boot_fit  <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="fu">formula</span>(fit_log), <span class="at">data =</span> boot_data, <span class="at">family =</span> binomial)</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Predictions (log-odds) of the bootstrap model for the original patients</span></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  lp_original <span class="ot">&lt;-</span> <span class="fu">predict</span>(boot_fit, <span class="at">newdata =</span> pbc2)</span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_boot     =</span> <span class="fu">c_stat</span>(boot_data<span class="sc">$</span>died, <span class="fu">predict</span>(boot_fit)),</span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_original =</span> <span class="fu">c_stat</span>(pbc2<span class="sc">$</span>died, lp_original),</span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope      =</span> <span class="fu">coef</span>(<span class="fu">glm</span>(pbc2<span class="sc">$</span>died <span class="sc">~</span> lp_original, <span class="at">family =</span> binomial))[<span class="dv">2</span>]</span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>boot_results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">replicate</span>(<span class="dv">200</span>, <span class="fu">one_bootstrap</span>(), <span class="at">simplify =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>boot_results <span class="sc">%&gt;%</span></span>
-<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_apparent        =</span> <span class="fu">c_stat</span>(pbc2<span class="sc">$</span>died, <span class="fu">fitted</span>(fit_log)),</span>
-<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">optimism          =</span> <span class="fu">mean</span>(c_boot <span class="sc">-</span> c_original),</span>
-<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_corrected       =</span> c_apparent <span class="sc">-</span> optimism,</span>
-<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">calibration_slope =</span> <span class="fu">mean</span>(slope)</span>
-<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>c_stat <span class="ot">&lt;-</span> <span class="cf">function</span>(outcome, prediction) {</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.numeric</span>(pROC<span class="sc">::</span><span class="fu">auc</span>(outcome, prediction, <span class="at">direction =</span> <span class="st">"&lt;"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>one_bootstrap <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  boot_data <span class="ot">&lt;-</span> <span class="fu">slice_sample</span>(pbc2, <span class="at">prop =</span> <span class="dv">1</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  boot_fit  <span class="ot">&lt;-</span> <span class="fu">glm</span>(<span class="fu">formula</span>(fit_log), <span class="at">data =</span> boot_data, <span class="at">family =</span> binomial)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Predictions (log-odds) of the bootstrap model for the original patients</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  lp_original <span class="ot">&lt;-</span> <span class="fu">predict</span>(boot_fit, <span class="at">newdata =</span> pbc2)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_boot     =</span> <span class="fu">c_stat</span>(boot_data<span class="sc">$</span>died, <span class="fu">predict</span>(boot_fit)),</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_original =</span> <span class="fu">c_stat</span>(pbc2<span class="sc">$</span>died, lp_original),</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">slope      =</span> <span class="fu">coef</span>(<span class="fu">glm</span>(pbc2<span class="sc">$</span>died <span class="sc">~</span> lp_original, <span class="at">family =</span> binomial))[<span class="dv">2</span>]</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>boot_results <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">replicate</span>(<span class="dv">200</span>, <span class="fu">one_bootstrap</span>(), <span class="at">simplify =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>boot_results <span class="sc">%&gt;%</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_apparent        =</span> <span class="fu">c_stat</span>(pbc2<span class="sc">$</span>died, <span class="fu">fitted</span>(fit_log)),</span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">optimism          =</span> <span class="fu">mean</span>(c_boot <span class="sc">-</span> c_original),</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">c_corrected       =</span> c_apparent <span class="sc">-</span> optimism,</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">calibration_slope =</span> <span class="fu">mean</span>(slope)</span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   c_apparent optimism c_corrected calibration_slope
@@ -1171,270 +892,11 @@ platelet     0.0005532384</code></pre>
 1      0.825    0.012       0.814             0.916</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above (it takes a few seconds). You should see an apparent C-statistic of 0.825, an optimism of 0.012, a corrected C-statistic of <strong>0.814</strong>, and a calibration slope of <strong>0.916</strong>.</p>
-<ul>
-<li><strong>C-statistic:</strong> the model still separates patients well after the correction. The optimism is small because there are 156 deaths for 6 coefficients.</li>
-<li><strong>Calibration slope:</strong> the ideal value is 1. A slope below 1 means the predictions are too extreme: high risks are predicted too high and low risks too low. Here 0.92 is close to 1, so only slight overfitting. A value of, say, 0.6 would be a clear warning.</li>
-</ul>
-<p>Report the corrected values, not only the apparent ones.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Three rules for honest validation
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Repeat every step.</strong> If you chose the predictors by looking at the data (stepwise, lasso, or “dropping what was not significant”), that choice must be repeated inside every fold or bootstrap sample. Validating only the final model hides most of the optimism.</p>
-<p><strong>Avoid one random split.</strong> Splitting a small dataset once into “training” and “test” halves wastes data, and the result depends heavily on which patients land in which half.</p>
-<p><strong>Internal validation is not external validation.</strong> Both methods here answer “how would the model do on new patients <em>like these</em>?” Whether it works in another hospital, country or decade needs data from there.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>PBC dataset:</strong> <code>survival::pbc</code>: multiple correlated continuous and categorical predictors; good for demonstrating overfitting, VIF, and model selection.</p>
-<p><strong>MASS::Boston (or <code>BostonHousing2</code> from <code>mlbench</code>):</strong> Housing data with correlated predictors, commonly used for penalised regression examples.</p>
-<p><strong>Any of your prior datasets</strong>: model building and diagnostics are always applied to real data from a research question.</p>
-</div>
-</div>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>What Can Go Wrong
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Stepwise selection.</strong> Automated forward/backward stepwise selection based on p-values produces overfit models with inflated effect estimates and incorrect standard errors. Avoid for inference; use only for exploration.</p>
-<p><strong>Ignoring assumption violations.</strong> A model that violates assumptions (non-linearity, heteroscedasticity, non-normality of residuals) gives incorrect CIs and p-values. Check diagnostics before reporting.</p>
-<p><strong>Removing outliers without justification.</strong> Influential observations may be genuine extreme cases, not errors. Removing them without documenting and justifying the decision is a form of selective reporting.</p>
-<p><strong>Confusing in-sample fit with predictive performance.</strong> R² measures how well the model fits the data it was built on. AIC goes a step further: its penalty for extra parameters makes it an estimate of <em>relative</em> fit to new data. But it only ranks models fitted to the same data; it does not tell you how accurate the predictions will be. A model that fits the data well may not predict new observations accurately (overfitting). Use cross-validation or the bootstrap to estimate predictive performance (see <a href="#sec-validation" class="quarto-xref"><span>Section 14.8</span></a>).</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Exercise 1 fits the exact same model as Example 1’s <code>fit</code>, so learners should reproduce the VIF and <code>ncvTest()</code> numbers seen above (VIF ≈ 1.18 for <code>log_bili</code> and <code>log_proto</code>, ≈ 1.19 for <code>stage</code>; <code>ncvTest</code> Chisquare ≈ 6.05, p ≈ 0.014) and the same top-5 Cook’s distance rows (row 272 highest, ≈ 0.056). If their numbers differ, check they used <code>pbc</code> (not <code>pbc2</code>) and the same predictor set. For Exercise 2, the model <code>a4</code> is the same as <code>m4</code> from Example 2 (AIC ≈ 415.96), so the AIC ranking should also match.</p>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section id="exercises" class="level2" data-number="14.9">
-<h2 data-number="14.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">14.9</span> Exercises</h2>
-<section id="exercise-1-guided-full-diagnostic-workflow" class="level3" data-number="14.9.1">
-<h3 data-number="14.9.1" class="anchored" data-anchor-id="exercise-1-guided-full-diagnostic-workflow"><span class="header-section-number">14.9.1</span> Exercise 1 (Guided): Full Diagnostic Workflow</h3>
-<p><em>Estimated time: ~15 minutes (practice)</em></p>
-<p>Fit <code>lm(albumin ~ log_bili + log_proto + stage, data = pbc)</code> and:</p>
-<ol type="1">
-<li>Produce ggplot residuals-vs-fitted and QQ-plots using <code>augment()</code>.</li>
-<li>Identify the top 5 observations by Cook’s distance. Are they plausible outliers?</li>
-<li>Check VIF. Is multicollinearity a concern?</li>
-<li>Run <code>ncvTest()</code>. Is heteroscedasticity detected?</li>
-</ol>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>fit_ex <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_proto <span class="sc">+</span> stage, <span class="at">data =</span> pbc)</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>aug_ex <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_ex) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">.row =</span> <span class="fu">row_number</span>())</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_ex, <span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(aug_ex, <span class="fu">aes</span>(<span class="at">sample =</span> .std.resid)) <span class="sc">+</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Theoretical quantiles"</span>, <span class="at">y =</span> <span class="st">"Standardised residuals"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="model-building-and-diagnostics_files/figure-html/unnamed-chunk-1-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>aug_ex <span class="sc">%&gt;%</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">%&gt;%</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(.row, albumin, log_bili, .resid, .cooksd) <span class="sc">%&gt;%</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 5
-   .row albumin log_bili .resid .cooksd
-  &lt;int&gt;   &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
-1   272    2.93   -0.693 -0.908  0.0557
-2   154    2.56    0.875 -0.904  0.0387
-3   107    4.03   -0.511  0.369  0.0284
-4   281    2.1     2.88  -0.959  0.0229
-5   309    2.75   -0.916 -0.973  0.0174</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(fit_ex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>              GVIF Df GVIF^(1/(2*Df))
-log_bili  1.180386  1        1.086456
-log_proto 1.188617  1        1.090237
-stage     1.188763  3        1.029238</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncvTest</span>(fit_ex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Non-constant Variance Score Test 
-Variance formula: ~ fitted.values 
-Chisquare = 6.050681, Df = 1, p = 0.013901</code></pre>
-</div>
-</div>
-<p><code>fit_ex</code> is the same model as <code>fit</code> in Example 1, so the results match: the residual and Q-Q plots look the same as above; row 272 again has the highest Cook’s distance (≈ 0.056); all GVIFs are below 1.2, so multicollinearity is not a concern; and <code>ncvTest()</code> again gives Chisquare ≈ 6.05 (p ≈ 0.014), confirming mild but statistically significant heteroscedasticity. In a write-up, you would note this and either report robust (HC) standard errors or mention it as a limitation.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercise-2-semi-guided-aic-model-selection-for-logistic-regression" class="level3" data-number="14.9.2">
-<h3 data-number="14.9.2" class="anchored" data-anchor-id="exercise-2-semi-guided-aic-model-selection-for-logistic-regression"><span class="header-section-number">14.9.2</span> Exercise 2 (Semi-guided): AIC Model Selection for Logistic Regression</h3>
-<p><em>Estimated time: ~15 minutes (practice)</em></p>
-<p>Using <code>pbc2</code>, fit four logistic models predicting mortality, adding one predictor at a time. Choose the best model by AIC. Then check Cook’s distance for the chosen model.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>a1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili,                               <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>a2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> albumin,                     <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>a3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> albumin <span class="sc">+</span> log_proto,         <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>a4 <span class="ot">&lt;-</span> <span class="fu">glm</span>(died <span class="sc">~</span> log_bili <span class="sc">+</span> albumin <span class="sc">+</span> log_proto <span class="sc">+</span> stage, <span class="at">data =</span> pbc2, <span class="at">family =</span> binomial)</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(a1, a2, a3, a4) <span class="sc">%&gt;%</span> tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>() <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(AIC)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  rowname df      AIC
-1      a4  7 415.9624
-2      a3  4 417.9369
-3      a2  3 443.5458
-4      a1  2 446.7112</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(a4, <span class="at">type.predict =</span> <span class="st">"response"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">%&gt;%</span></span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 11
-   died log_bili albumin log_proto stage   .fitted .resid   .hat .sigma .cooksd
-  &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt; &lt;fct&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
-1     0    0.588    3.24      2.89 Stage 2   0.956  -2.50 0.0361  0.992  0.121 
-2     0   -0.511    4.03      2.84 Stage 1   0.553  -1.27 0.276   0.997  0.0934
-3     1    1.79     3.7       2.36 Stage 1   0.257   1.65 0.146   0.996  0.0831
-4     1    1.99     3.52      2.41 Stage 1   0.379   1.39 0.179   0.997  0.0621
-5     0    2.56     4.16      2.48 Stage 3   0.858  -1.98 0.0258  0.995  0.0234
-# ℹ 1 more variable: .std.resid &lt;dbl&gt;</code></pre>
-</div>
-</div>
-<p>Sorted by AIC: <code>a4</code> (all four predictors) ≈ 415.96, <code>a3</code> (<code>log_bili + albumin + log_proto</code>) ≈ 417.94, <code>a2</code> (<code>log_bili + albumin</code>) ≈ 443.55, and <code>a1</code> (<code>log_bili</code> alone) ≈ 446.71. <code>a4</code> is the same model as <code>m4</code> from Example 2, so it has the same AIC, as expected. The single largest jump in AIC is between <code>a2</code> and <code>a3</code> (adding <code>log_proto</code> drops AIC by about 26), much bigger than the gap between <code>a3</code> and <code>a4</code> (about 2).</p>
-<p>For <code>a4</code>, the highest Cook’s distance (≈ 0.12) belongs to a patient coded <strong><code>died = 0</code></strong> whose predictors gave a predicted probability of death ≈ 0.96. The model was confidently wrong about this patient, which is exactly the kind of case Cook’s distance is designed to flag. This matches the Cook’s distance plot from Example 2.</p>
-<p>Before calling this patient an “outlier”, check <code>status</code> and <code>time</code>. In PBC, <code>died = 0</code> lumps together patients who survived to the end of follow-up, patients censored early, and patients who received a liver transplant (<code>status == 1</code>). A very sick patient who was transplanted, or who left the study after a few months, would look exactly like this. Investigating an influential point often reveals a problem with how the outcome was defined, as here, rather than a strange patient.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercise-3-open-ended" class="level3" data-number="14.9.3">
-<h3 data-number="14.9.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">14.9.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes (practice)</em></p>
-<p>Take a model from your own research and apply the full diagnostic workflow: residual plots, QQ-plot, influence analysis, VIF. Write a one-paragraph Supplementary Methods section documenting your model-checking process and how you handled any issues found.</p>
-</section>
-</section>
-<section id="comprehension-check" class="level2" data-number="14.10">
-<h2 data-number="14.10" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">14.10</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (self-test)</em></p>
-<ol type="1">
-<li>The Residuals vs Fitted plot shows a clear U-shape. What does this indicate, and how should you fix it?</li>
-<li>One observation has Cook’s distance = 0.8 (the threshold 4/n = 0.01). Should you automatically remove it?</li>
-<li>All VIFs are 1.1 except one predictor with VIF = 9.2. What does this mean, and what are your options?</li>
-<li>You compare three models with AIC: 312, 308, 307. Which should you prefer?</li>
-<li>A lasso model shrinks 14 out of 20 coefficients to zero, leaving 6 non-zero predictors. Can you interpret those 6 coefficients as the “true” effects?</li>
-<li>A prediction model has a C-statistic of 0.88 in the data used to build it, and 0.71 after bootstrap correction. The calibration slope is 0.55. What has happened, and what would you do?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li>A U-shape indicates non-linearity; the linear model misses a curved relationship. Check whether X needs to be log-transformed, squared, or modelled with a spline. You can also use a LOESS smoother on the scatter plot to visualise the true shape.</li>
-<li>No; influential observations should be investigated, not automatically removed. Check whether the observation is a data entry error (correct it) or a genuinely extreme but valid case (keep it and report sensitivity analyses with and without that observation).</li>
-<li>VIF = 9.2 indicates high collinearity with other predictors: that predictor’s SE is inflated about 3-fold (√9.2). First ask whether it matters. If the collinear variable is an adjustment covariate and not the exposure of interest, collinearity among covariates does not harm the exposure estimate, and removing a needed confounder would reintroduce bias. If it is the predictor you care about: (1) consider whether it and its correlated partner measure the same thing, and keep one; (2) combine correlated predictors into a composite score; (3) use ridge regression (for prediction rather than inference).</li>
-<li>The third model (AIC = 307) is preferred; it has the lowest AIC. However, the difference from model 2 (AIC = 308) is only 1, which is not a meaningful improvement. Models within 2 AIC units of the minimum are considered roughly equivalent.</li>
-<li>No.&nbsp;Lasso coefficients are deliberately shrunk toward zero by the penalty. Refitting ordinary regression on the selected variables removes the shrinkage, but it does <strong>not</strong> give valid CIs or p-values. The same data chose the variables, so the refitted estimates are biased away from zero and the CIs are too narrow. Valid inference after selection needs specialised methods (e.g., the <code>selectiveInference</code> package) or a separate dataset. In practice, treat lasso as a tool for prediction or exploration, and pre-specify the variables for any confirmatory model.</li>
-<li>The model is badly overfitted. An optimism of 0.17 is large, and a slope of 0.55 means the predicted risks are far too extreme. The usual cause is too many predictors for the number of events. Use fewer, pre-specified predictors, or a penalised model, or collect more data, and then validate again. Do not report 0.88 as the model’s performance.</li>
-</ol>
-</div>
-</div>
-</div>
-</section>
-<section id="how-to-report" class="level2" data-number="14.11">
-<h2 data-number="14.11" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">14.11</span> How to Report</h2>
+<p>The model looked 0.012 too good. So the honest C-statistic is 0.814. That is still fine.</p>
+<p>The calibration slope is 0.92. You remember it from <a href="logistic-regression.html#sec-calibration" class="quarto-xref"><span>Section 13.5.3</span></a>, where 1 was perfect. Below 1 means that the model is a little too sure of itself. Here it is close to 1. If it was 0.6, you would have a problem.</p>
+<blockquote class="blockquote">
+<p>The C-statistic was 0.83 in our patients and 0.81 after correction for overfitting. The calibration slope was 0.92 (410 patients, 156 deaths).</p>
+</blockquote>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1445,39 +907,234 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “Model assumptions were assessed using residual vs.&nbsp;fitted plots (linearity, homoscedasticity), normal QQ-plots (residual normality), and Cook’s distance (influential observations; threshold: 4/n). Model selection was guided by AIC, with lower values indicating better relative fit.”</p>
-<p><strong>If the model is for prediction, add:</strong> “Internal validation used 200 bootstrap samples, repeating all modelling steps in each. We report optimism-corrected C-statistics and calibration slopes.”</p>
-<p><strong>In results:</strong> “The C-statistic was 0.83 in the original data and 0.81 after correction for optimism; the calibration slope was 0.92 (410 patients, 156 deaths).”</p>
-<p><strong>In results:</strong> “Diagnostic plots showed no important departures from model assumptions [or: showed mild heteroscedasticity; robust standard errors gave the same conclusions]. [N] observations with Cook’s distance &gt; 4/n were identified; excluding them did not materially change conclusions (β changed from X to Y). The final model had AIC = X vs.&nbsp;AIC = Y for the null model.”</p>
-<p><strong>Always include:</strong></p>
+<p>If you used the data to choose the variables, you must also do the choosing again in each of the 200 rounds. Otherwise the test is not honest.</p>
+<p>And all of this only tells you about new patients who are <strong>like yours</strong>. Will the model work in another country, or in 20 years? You can only find out with patients from there.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common Mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
-<li>Confirmation that residual diagnostics were performed</li>
-<li>Any influential observations identified and how they were handled</li>
-<li>Model comparison metric used (AIC, BIC, or likelihood ratio test)</li>
-<li>Whether a sensitivity analysis was performed</li>
+<li><strong>Deleting unusual patients.</strong> They may be the most interesting ones. Look for a mistake, compare the result with and without them, and tell the reader.</li>
+<li><strong>Checking nothing because p is small.</strong> A small p-value says nothing about whether the model fits.</li>
+<li><strong>Letting <code>step()</code> choose the variables.</strong> You get p-values that are too small and effects that are too large.</li>
+<li><strong>Reporting only the numbers from your own patients.</strong> R² and the C-statistic are always too good there.</li>
+<li><strong>Cutting the data in half once.</strong> With 200 patients you lose half of them, and the result depends on who landed where. Cross-validation and the bootstrap use everybody.</li>
+<li><strong>Reading the effects from a lasso as normal effects.</strong> They are too small on purpose.</li>
 </ul>
-<p><strong>Avoid:</strong> Reporting only R² without diagnostic checks. A high R² with violated assumptions indicates a mis-specified model, not a good one.</p>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="14.12">
-<h2 data-number="14.12" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">14.12</span> Further Reading</h2>
+</section>
+<section id="exercises" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">14.6</span> Exercises</h2>
+<section id="exercise-1-repair-the-penguins" class="level3" data-number="14.6.1">
+<h3 data-number="14.6.1" class="anchored" data-anchor-id="exercise-1-repair-the-penguins"><span class="header-section-number">14.6.1</span> Exercise 1: Repair the Penguins</h3>
+<p>In <a href="../sessions/linear-regression.html">Simple Linear Regression</a> you predicted the body mass from the flippers, and the red line had a clear curve. Then you added the species.</p>
+<ol type="1">
+<li>Fit <code>body_mass_g ~ flipper_length_mm + species</code> and plot the residuals. Is the red line better now?</li>
+<li>Now use <code>flipper_length_mm * species</code>, so that each species gets its own slope. What changes?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>bird <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span> <span class="fu">drop_na</span>(body_mass_g, flipper_length_mm, species)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>fit_plus  <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm <span class="sc">+</span> species, <span class="at">data =</span> bird)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>fit_slope <span class="ot">&lt;-</span> <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm <span class="sc">*</span> species, <span class="at">data =</span> bird)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">augment</span>(fit_plus)  <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"1. With species"</span>),</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">augment</span>(fit_slope) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"2. Own slope for each species"</span>)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">colour =</span> <span class="st">"tomato"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span>) <span class="sc">+</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="model-building-and-diagnostics_files/figure-html/ex1-penguins-1.png" class="img-fluid figure-img" alt="Residuals against fitted values for two penguin models. With species the red line still goes up at both ends. With an own slope for each species it is nearly flat" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>1.</strong> It is better than before, but it still goes up at both ends. The lightest and the heaviest penguins are heavier than the model expects.</p>
+<p><strong>2.</strong> Now the line is nearly flat. You saw the reason in <a href="../sessions/multiple-regression.html">Multiple Regression</a>, where the line for Gentoo was steeper than the others. So the plot told you that something was missing in the model.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-the-patient-the-model-got-wrong" class="level3" data-number="14.6.2">
+<h3 data-number="14.6.2" class="anchored" data-anchor-id="exercise-2-the-patient-the-model-got-wrong"><span class="header-section-number">14.6.2</span> Exercise 2: The Patient the Model Got Wrong</h3>
+<p>Now you are a detective. Use <code>fit_log</code> and <code>pbc2</code> from Example 2.</p>
+<ol type="1">
+<li>Find the patient with the largest Cook’s distance.</li>
+<li>What risk did the model give? What really happened?</li>
+<li>Look at the patient’s blood values. Which one is strange?</li>
+<li>Leave out the two patients with a clotting time above 16 seconds. What happens to the odds ratio for a 10% longer clotting time?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>suspects <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_log, <span class="at">data =</span> pbc2, <span class="at">type.predict =</span> <span class="st">"response"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(.cooksd)) <span class="sc">%&gt;%</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, time, died, .fitted, bili, albumin, protime, stage, .cooksd)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(suspects, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 9
+     id  time  died .fitted  bili albumin protime stage   .cooksd
+  &lt;int&gt; &lt;int&gt; &lt;int&gt;   &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt; &lt;fct&gt;     &lt;dbl&gt;
+1   325  4795     0   0.956   1.8    3.24    18   Stage 2  0.121 
+2   107  3388     0   0.553   0.6    4.03    17.1 Stage 1  0.0934
+3    52  2386     1   0.257   6      3.7     10.6 Stage 1  0.0831</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pbc2<span class="sc">$</span>protime)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   9.00   10.00   10.60   10.73   11.10   18.00 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>fit_less <span class="ot">&lt;-</span> <span class="fu">update</span>(fit_log, <span class="at">data =</span> <span class="fu">filter</span>(pbc2, protime <span class="sc">&lt;</span> <span class="dv">16</span>))</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(fit_log)[<span class="st">"log_proto"</span>] <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">1.1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>log_proto 
+ 2.010706 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(fit_less)[<span class="st">"log_proto"</span>] <span class="sc">*</span> <span class="fu">log</span>(<span class="fl">1.1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>log_proto 
+ 2.574682 </code></pre>
+</div>
+</div>
+<p><strong>1 and 2.</strong> It is patient 325. The model gave a risk of 96%, but this patient was still alive after 4,795 days. That is 13 years!</p>
+<p><strong>3.</strong> The bilirubin is only 1.8. But the clotting time is 18 seconds, the longest of all. Half of the patients are below 10.6 seconds. Number two on the list is the same story, with 17.1 seconds and also alive.</p>
+<p>What could it be? Perhaps a typing error. Or perhaps they took a medicine that makes the blood thinner, because that also makes the clotting time longer. We can’t know from the data. In your own study you would look in the patient’s file.</p>
+<p><strong>4.</strong> It goes from 2.0 to 2.6. So 2 of 410 patients made the effect of the clotting time look clearly smaller. You would tell the reader about both numbers.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-your-own-data" class="level3" data-number="14.6.3">
+<h3 data-number="14.6.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">14.6.3</span> Exercise 3: Your Own Data</h3>
+<p>Take a model from your own work. Plot the residuals and find the three patients with the largest Cook’s distance. Is there a mistake in the data? What happens without them? Write three sentences for your methods section.</p>
+</section>
+</section>
+<section id="summary-self-check" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">14.7</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
 <ul>
-<li><span class="citation" data-cites="Harrell-2015">Harrell (<a href="#ref-Harrell-2015" role="doc-biblioref">2015</a>)</span>: <em>Regression Modeling Strategies</em>, the definitive reference for clinical regression</li>
-<li><span class="citation" data-cites="Fox-2019">Fox and Weisberg (<a href="#ref-Fox-2019" role="doc-biblioref">2019</a>)</span>: <em>An R Companion to Applied Regression</em>, covering all diagnostics in R</li>
-<li><code>?plot.lm</code>, <code>?augment</code>, <code>?vif</code> in R</li>
-<li><code>glmnet</code> package vignette for penalised regression</li>
+<li>R never tells you that a model is bad. You have to look.</li>
+<li>Unusual patients should be checked, and not deleted.</li>
+<li>Choose the variables before you see the results.</li>
+<li>A model always looks better on its own patients than on new ones.</li>
+<li>Use cross-validation or the bootstrap to get honest numbers.</li>
 </ul>
+<p><strong>Check your understanding</strong></p>
+<p>You test 60 useless variables with a limit of 0.05. How many “significant” ones do you expect? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;3&quot;]"></p>
+<p>A patient has a very large Cook’s distance, but you find no mistake. What do you do? <select class="webex-select"><option value="blank"></option><option value="">Delete the patient</option><option value="answer">Keep the patient, and also show the result without them</option><option value="">Say nothing about it</option></select></p>
+<p>Three models have an AIC of 312, 308 and 307. What do you say? <select class="webex-select"><option value="blank"></option><option value="">The third one is clearly the best</option><option value="answer">The second and the third are about equally good</option><option value="">The first one is the best</option></select></p>
+<p>True or false? A higher R² always means better predictions for new patients. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>A model has a C-statistic of 0.88. After the bootstrap it is 0.71. What happened? <select class="webex-select"><option value="blank"></option><option value="">The bootstrap made a mistake</option><option value="answer">The model learned the luck in its own patients</option><option value="">The model needs more variables</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(60 \times 0.05 = 3\)</span>, and all three are only luck.</li>
+<li>Unusual patients are real. The reader should know how much the result depends on one person.</li>
+<li>A difference of about 2 or less is too small to choose a winner. The first model is worse than both.</li>
+<li>R² goes up even when you add random numbers.</li>
+<li>This is overfitting. Use fewer variables or find more patients, and report 0.71.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="how-to-report" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">14.8</span> How to Report</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Reporting How You Checked a Model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>In the methods section</strong></p>
+<blockquote class="blockquote">
+<p>“We chose the variables before the analysis, based on [papers or knowledge]. We checked the residuals with plots and looked for patients with a large influence using Cook’s distance.”</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>“We tested the model with 200 bootstrap samples, and report the C-statistic and the calibration slope after correction for overfitting.”</p>
+</blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“[N] patients had a large influence. Without them, [the effect] went from X to Y, and the conclusion was the same.”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
+<ul>
+<li>the reason for each variable in the model</li>
+<li>one sentence about the residuals</li>
+<li>what you did with unusual patients</li>
+<li>the corrected numbers, if the model is made for predictions</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="further-reading" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">14.9</span> Further Reading</h2>
+<ul>
+<li><ol class="example" type="1">
+<li>The large book about building models and testing them in an honest way.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>Shows how to check a model in R, with the <code>car</code> package that you used here.</li>
+</ol></li>
+<li><code>?cv.glmnet</code> and <code>?augment</code> show you all the options in R.</li>
+</ul>
+<p><strong>What’s next.</strong> In all these models, R quietly removed the patients who had a missing value. Is that a problem? You will find out in <a href="../sessions/data-imputation.html">Missing Data</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Fox-2019" class="csl-entry" role="listitem">
-Fox, John, and Sanford Weisberg. 2019. <em>An r Companion to Applied Regression</em>. 3rd ed. SAGE Publications.
-</div>
-<div id="ref-Harrell-2015" class="csl-entry" role="listitem">
-Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springer.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

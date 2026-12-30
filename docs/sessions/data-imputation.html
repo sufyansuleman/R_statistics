@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -136,35 +117,6 @@ div.csl-indent {
 <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../includes/webex.css">
 </head>
@@ -402,32 +354,27 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-imputation" id="toc-sec-imputation" class="nav-link active" data-scroll-target="#sec-imputation"><span class="header-section-number">15.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">15.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-three-mechanisms-three-consequences" id="toc-the-key-idea-three-mechanisms-three-consequences" class="nav-link" data-scroll-target="#the-key-idea-three-mechanisms-three-consequences"><span class="header-section-number">15.3</span> The Key Idea: Three Mechanisms, Three Consequences</a></li>
-  <li><a href="#background-why-missing-data-matter" id="toc-background-why-missing-data-matter" class="nav-link" data-scroll-target="#background-why-missing-data-matter"><span class="header-section-number">15.4</span> Background: Why Missing Data Matter</a>
+  <li><a href="#why-is-it-missing" id="toc-why-is-it-missing" class="nav-link" data-scroll-target="#why-is-it-missing"><span class="header-section-number">15.2</span> Why Is It Missing?</a></li>
+  <li><a href="#example-1-what-happens-when-you-leave-patients-out" id="toc-example-1-what-happens-when-you-leave-patients-out" class="nav-link" data-scroll-target="#example-1-what-happens-when-you-leave-patients-out"><span class="header-section-number">15.3</span> Example 1: What Happens When You Leave Patients Out?</a>
   <ul class="collapse">
-  <li><a href="#three-mechanisms" id="toc-three-mechanisms" class="nav-link" data-scroll-target="#three-mechanisms"><span class="header-section-number">15.4.1</span> Three Mechanisms</a></li>
-  <li><a href="#why-not-just-drop-missing-rows" id="toc-why-not-just-drop-missing-rows" class="nav-link" data-scroll-target="#why-not-just-drop-missing-rows"><span class="header-section-number">15.4.2</span> Why Not Just Drop Missing Rows?</a></li>
-  <li><a href="#multiple-imputation-overview" id="toc-multiple-imputation-overview" class="nav-link" data-scroll-target="#multiple-imputation-overview"><span class="header-section-number">15.4.3</span> Multiple Imputation Overview</a></li>
+  <li><a href="#can-we-fill-in-the-mean" id="toc-can-we-fill-in-the-mean" class="nav-link" data-scroll-target="#can-we-fill-in-the-mean"><span class="header-section-number">15.3.1</span> Can We Fill In the Mean?</a></li>
+  <li><a href="#fill-it-in-several-times" id="toc-fill-it-in-several-times" class="nav-link" data-scroll-target="#fill-it-in-several-times"><span class="header-section-number">15.3.2</span> Fill It In Several Times</a></li>
   </ul></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">15.5</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#example-2-the-liver-patients" id="toc-example-2-the-liver-patients" class="nav-link" data-scroll-target="#example-2-the-liver-patients"><span class="header-section-number">15.4</span> Example 2: The Liver Patients</a>
   <ul class="collapse">
-  <li><a href="#exploring-missingness" id="toc-exploring-missingness" class="nav-link" data-scroll-target="#exploring-missingness"><span class="header-section-number">15.5.1</span> Exploring Missingness</a></li>
-  <li><a href="#littles-mcar-test" id="toc-littles-mcar-test" class="nav-link" data-scroll-target="#littles-mcar-test"><span class="header-section-number">15.5.2</span> Little’s MCAR Test</a></li>
-  <li><a href="#complete-case-analysis-baseline" id="toc-complete-case-analysis-baseline" class="nav-link" data-scroll-target="#complete-case-analysis-baseline"><span class="header-section-number">15.5.3</span> Complete-Case Analysis (Baseline)</a></li>
-  <li><a href="#multiple-imputation-with-mice" id="toc-multiple-imputation-with-mice" class="nav-link" data-scroll-target="#multiple-imputation-with-mice"><span class="header-section-number">15.5.4</span> Multiple Imputation with <code>mice</code></a></li>
-  <li><a href="#comparing-complete-case-and-imputed-estimates" id="toc-comparing-complete-case-and-imputed-estimates" class="nav-link" data-scroll-target="#comparing-complete-case-and-imputed-estimates"><span class="header-section-number">15.5.5</span> Comparing Complete-Case and Imputed Estimates</a></li>
+  <li><a href="#how-much-is-missing" id="toc-how-much-is-missing" class="nav-link" data-scroll-target="#how-much-is-missing"><span class="header-section-number">15.4.1</span> How Much Is Missing?</a></li>
+  <li><a href="#leave-them-out" id="toc-leave-them-out" class="nav-link" data-scroll-target="#leave-them-out"><span class="header-section-number">15.4.2</span> Leave Them Out</a></li>
+  <li><a href="#fill-them-in" id="toc-fill-them-in" class="nav-link" data-scroll-target="#fill-them-in"><span class="header-section-number">15.4.3</span> Fill Them In</a></li>
   </ul></li>
-  <li><a href="#example-2-penguins-data" id="toc-example-2-penguins-data" class="nav-link" data-scroll-target="#example-2-penguins-data"><span class="header-section-number">15.6</span> Example 2: Penguins Data</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">15.7</span> Exercises</a>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">15.5</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-explore-pbc-missingness" id="toc-exercise-1-guided-explore-pbc-missingness" class="nav-link" data-scroll-target="#exercise-1-guided-explore-pbc-missingness"><span class="header-section-number">15.7.1</span> Exercise 1 (Guided): Explore PBC Missingness</a></li>
-  <li><a href="#exercise-2-semi-guided-multiple-imputation-of-pbc" id="toc-exercise-2-semi-guided-multiple-imputation-of-pbc" class="nav-link" data-scroll-target="#exercise-2-semi-guided-multiple-imputation-of-pbc"><span class="header-section-number">15.7.2</span> Exercise 2 (Semi-guided): Multiple Imputation of PBC</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">15.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-why-is-it-missing" id="toc-exercise-1-why-is-it-missing" class="nav-link" data-scroll-target="#exercise-1-why-is-it-missing"><span class="header-section-number">15.5.1</span> Exercise 1: Why Is It Missing?</a></li>
+  <li><a href="#exercise-2-who-gets-diabetes" id="toc-exercise-2-who-gets-diabetes" class="nav-link" data-scroll-target="#exercise-2-who-gets-diabetes"><span class="header-section-number">15.5.2</span> Exercise 2: Who Gets Diabetes?</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">15.5.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">15.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">15.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">15.10</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">15.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">15.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">15.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -453,224 +400,253 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Note</span>Session Overview
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: ~160 minutes</strong> (about 2.5–3 hours). If you need to split this across sessions, a natural break point is after the complete-case analysis (end of “Complete-Case Analysis (Baseline)”)—cover the multiple-imputation comparison and Example 2 in a second sitting. Exercise 3 is open-ended and its time will vary with your own data.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>The Key Idea: Three Mechanisms</td>
-<td>~10 min</td>
-<td>Concept</td>
-</tr>
-<tr class="even">
-<td>Background: Why Missing Data Matter</td>
-<td>~15 min</td>
-<td>Concept</td>
-</tr>
-<tr class="odd">
-<td>Example 1: Clinical Data (PBC)</td>
-<td>~50 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="even">
-<td>Example 2: Penguins Data</td>
-<td>~15 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="odd">
-<td>What Can Go Wrong</td>
-<td>~10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercise 1 (Guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Exercise 2 (Semi-guided)</td>
-<td>~20 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Exercise 3 (Open-ended)</td>
-<td>15–30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>~10 min</td>
-<td>Self-test</td>
-</tr>
-</tbody>
-</table>
-<p>If you are short on time, the single most important result in this session is the <code>compare</code> table near the end of Example 1: it shows directly how much complete-case analysis can diverge from a properly imputed analysis.</p>
+<p><strong>Estimated time.</strong> About 1.5 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Find out how much is missing in your data, and where.</li>
+<li>Think about <strong>why</strong> it is missing.</li>
+<li>Explain when it is safe to leave patients out.</li>
+<li>Fill in missing values in an honest way, with multiple imputation.</li>
+<li>Report missing data in a paper.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/multiple-regression.html">Multiple Regression</a>. It also helps to know <a href="../sessions/logistic-regression.html">Logistic Regression</a>.</p>
+<p><strong>Self-paced tip.</strong> The thinking is harder than the code here. Take your time with the question “why is this value missing?”</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
-<section id="sec-imputation" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="sec-imputation"><span class="header-section-number">15.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Your dataset has missing values. Simply dropping incomplete cases loses statistical power, and if data are not missing at random, dropping them biases your estimates in ways that are difficult to detect. Missing data methods let you use all available information and make your assumptions about missingness explicit. For example: if sicker patients are more likely to have missing lab values, a complete-case analysis systematically excludes the most severely ill and distorts every downstream estimate.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before running anything, ask learners to predict: in the PBC dataset, which lab values do they expect to have the most missingness, and why? (Hint: this is a study that recruited patients over many years, and some tests were added partway through the study.) The real answer—<code>trig</code> and <code>chol</code> are each missing for about a third of patients—often surprises learners who expect missingness to be rare. This sets up the “Exploring Missingness” section nicely.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">15.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Classify missing data as MCAR, MAR, or MNAR and explain why the distinction matters</li>
-<li>Explore missingness patterns and assess whether missingness is related to other variables</li>
-<li>Implement complete-case analysis and explain when it is valid</li>
-<li>Perform multiple imputation with <code>mice</code> and combine results using Rubin’s rules</li>
-<li>Report imputed analyses correctly in a manuscript</li>
-</ul>
-</section>
-<section id="the-key-idea-three-mechanisms-three-consequences" class="level2" data-number="15.3">
-<h2 data-number="15.3" class="anchored" data-anchor-id="the-key-idea-three-mechanisms-three-consequences"><span class="header-section-number">15.3</span> The Key Idea: Three Mechanisms, Three Consequences</h2>
-<p><em>Estimated time: ~10 minutes (Concept)</em></p>
-<p>The most important concept in missing data is <em>why</em> values are missing. The answer determines what you can validly do about it.</p>
-<p>Think of it this way: imagine you are measuring blood pressure. Some readings are missing because the machine broke randomly: that is truly random, unrelated to anything else. Some are missing because elderly patients were too tired to attend follow-up (missingness depends on their age, which you can observe). And some are missing because patients with dangerously high pressure were admitted to hospital before the reading (missingness depends on the very thing you are trying to measure, which you cannot observe).</p>
-<p>Those three scenarios have completely different consequences for your analysis.</p>
-</section>
-<section id="background-why-missing-data-matter" class="level2" data-number="15.4">
-<h2 data-number="15.4" class="anchored" data-anchor-id="background-why-missing-data-matter"><span class="header-section-number">15.4</span> Background: Why Missing Data Matter</h2>
-<p><em>Estimated time: ~15 minutes (Concept)</em></p>
-<section id="three-mechanisms" class="level3" data-number="15.4.1">
-<h3 data-number="15.4.1" class="anchored" data-anchor-id="three-mechanisms"><span class="header-section-number">15.4.1</span> Three Mechanisms</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 30%">
-<col style="width: 33%">
-<col style="width: 36%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Mechanism</th>
-<th>Definition</th>
-<th>Implication</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>MCAR</strong>: Missing Completely At Random</td>
-<td>Probability of missing is unrelated to any variable</td>
-<td>Complete-case analysis is unbiased (but loses power)</td>
+<td><code>is.na()</code></td>
+<td>Finds the missing values</td>
 </tr>
 <tr class="even">
-<td><strong>MAR</strong>: Missing At Random</td>
-<td>Probability of missing depends on <em>observed</em> variables, not on the missing value itself</td>
-<td>Multiple imputation (with a good imputation model) is valid; complete-case <em>may</em> be biased</td>
+<td><code>vis_miss()</code></td>
+<td>Draws a picture of what is missing. It is in the <code>naniar</code> package.</td>
 </tr>
 <tr class="odd">
-<td><strong>MNAR</strong>: Missing Not At Random</td>
-<td>Probability of missing depends on the <em>unobserved</em> missing value itself</td>
-<td>Standard MI is not valid; sensitivity analysis required</td>
+<td><code>mice()</code></td>
+<td>Fills in the missing values several times</td>
+</tr>
+<tr class="even">
+<td><code>with()</code></td>
+<td>Fits your model in each of the filled data sets</td>
+</tr>
+<tr class="odd">
+<td><code>pool()</code></td>
+<td>Puts all the results together into one</td>
 </tr>
 </tbody>
 </table>
-<p><strong>An important subtlety for regression.</strong> Whether complete-case analysis is biased depends on <em>what</em> missingness is related to, not only on the label. If, given the covariates in your model, missingness does not depend on the <strong>outcome</strong>, then a complete-case regression gives unbiased coefficients. That holds even under MAR, and even when missingness in a covariate depends on that covariate’s own value. It loses power, but not validity. Complete-case analysis becomes biased when missingness is related to the outcome after accounting for the covariates. MI can recover from that if the missingness is MAR, but not if it is MNAR.</p>
-<p><strong>Example:</strong> Patients with high bilirubin are less likely to have platelet counts recorded (perhaps because they were too ill for the test). Missingness depends on observed bilirubin (MAR). Imputation conditioned on bilirubin will recover unbiased estimates.</p>
+</div>
+</div>
+</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(naniar)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mice)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="sec-imputation" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-imputation"><span class="header-section-number">15.1</span> When Do You Use This?</h2>
+<p>A sample was lost. A patient didn’t come back. Somebody forgot to fill in a page. Nearly all real data have holes.</p>
+<p>What does R do with them? Try to remember what <code>lm()</code> did in the last sessions. It said nothing, or only one small line at the end of the output. But it <strong>removed every patient with a missing value</strong> in one of the variables. With many variables, you can lose half of your patients and never notice.</p>
+<p>Do you know how many patients you lost in your last analysis?</p>
 </section>
-<section id="why-not-just-drop-missing-rows" class="level3" data-number="15.4.2">
-<h3 data-number="15.4.2" class="anchored" data-anchor-id="why-not-just-drop-missing-rows"><span class="header-section-number">15.4.2</span> Why Not Just Drop Missing Rows?</h3>
-<p>Complete-case analysis:</p>
-<ul>
-<li>Reduces sample size and loses statistical power, often substantially, because a patient missing <em>any</em> variable is dropped entirely</li>
-<li>Can be biased when missingness is related to the outcome (see the subtlety above)</li>
-<li>Does not strictly require MCAR, but its validity rests on an assumption about <em>why</em> data are missing. That assumption can be argued but never fully tested from the data (MAR and MNAR cannot be told apart using the observed data alone)</li>
-</ul>
-</section>
-<section id="multiple-imputation-overview" class="level3" data-number="15.4.3">
-<h3 data-number="15.4.3" class="anchored" data-anchor-id="multiple-imputation-overview"><span class="header-section-number">15.4.3</span> Multiple Imputation Overview</h3>
-<p>Multiple imputation (MI) replaces each missing value with <span class="math inline">\(m\)</span> plausible draws from the conditional distribution of the missing variable given the observed data. This produces <span class="math inline">\(m\)</span> complete datasets. Each is analysed separately and results are combined using <strong>Rubin’s rules</strong>, which pool point estimates and propagate the extra uncertainty due to imputation into the standard errors.</p>
-</section>
-</section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="15.5">
-<h2 data-number="15.5" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">15.5</span> Example 1: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~50 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<section id="why-is-it-missing" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="why-is-it-missing"><span class="header-section-number">15.2</span> Why Is It Missing?</h2>
+<p>You measure the blood pressure in a study, and some values are missing. Look at these three reasons.</p>
+<ol type="1">
+<li>The machine was broken on a Tuesday.</li>
+<li>Older patients were too tired to come. You know the age of everybody.</li>
+<li>Patients with a very high blood pressure were sent to the hospital before you could measure it.</li>
+</ol>
+<p>In which of them would you worry the most?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>This example has five natural stopping points: (1) the missingness table, (2) the bilirubin-by-missingness plot, (3) the complete-case fit, (4) the <code>mice</code> trace plots and pooled fit, and (5) the side-by-side comparison table. The comparison table is the payoff for the whole example—make sure learners reach it, even if you need to move quickly through earlier sections. Little’s MCAR test requires the <code>naniar</code> package, which is not installed in every environment; if it is not available, skip straight from the exploratory plot to the complete-case analysis.</p>
+<p>The third one. The highest values are missing <strong>because</strong> they are high. The patients who are left look healthier than they should, and nothing in your data tells you about it.</p>
+<p>The first one is only bad luck. You lose some patients, but the others are still a fair sample. The second one is in between. Older patients are missing, but you know their age, so you can do something about it.</p>
 </div>
 </div>
 </div>
-<section id="exploring-missingness" class="level3" data-number="15.5.1">
-<h3 data-number="15.5.1" class="anchored" data-anchor-id="exploring-missingness"><span class="header-section-number">15.5.1</span> Exploring Missingness</h3>
-<p><em>Estimated time: ~15 minutes (Walkthrough)</em></p>
+<p>The three reasons have names, and you will meet them in papers. The names are not very good, so the examples are easier to remember.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 28%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>What it means</th>
+<th>Example</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MCAR</strong>, missing completely at random</td>
+<td>It has nothing to do with the patient.</td>
+<td>The broken machine</td>
+<td>Leaving patients out is fair, but you lose power.</td>
+</tr>
+<tr class="even">
+<td><strong>MAR</strong>, missing at random</td>
+<td>It depends on something you <strong>have</strong> measured.</td>
+<td>Older patients didn’t come, and you know the age.</td>
+<td>Multiple imputation works well.</td>
+</tr>
+<tr class="odd">
+<td><strong>MNAR</strong>, missing not at random</td>
+<td>It depends on the missing value itself.</td>
+<td>The highest values are missing.</td>
+<td>No method can fully repair it.</td>
+</tr>
+</tbody>
+</table>
+<p>Can R tell you which one you have? No.&nbsp;The answer is in the values you don’t have. A test like <code>mcar_test()</code> can sometimes tell you that it isn’t MCAR, but nothing in the data can separate MAR from MNAR. You have to ask the people who collected the data.</p>
+</section>
+<section id="example-1-what-happens-when-you-leave-patients-out" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="example-1-what-happens-when-you-leave-patients-out"><span class="header-section-number">15.3</span> Example 1: What Happens When You Leave Patients Out?</h2>
+<p>To see if a method works, we must know the true answer. So we make our own patients. For each extra gram of salt, the blood pressure goes up by <strong>2 mmHg</strong>. That is the truth.</p>
+<p>Some patients don’t hand in their food diary, so we don’t know how much salt they eat. This happens more often when the blood pressure is high.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>()</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">mean</span>(<span class="fu">is.na</span>(x)))) <span class="sc">%&gt;%</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"prop_missing"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(prop_missing <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(prop_missing))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>everyone <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">salt =</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="at">mean =</span> <span class="dv">9</span>, <span class="at">sd =</span> <span class="fl">2.5</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bp   =</span> <span class="dv">110</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> salt <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">1000</span>, <span class="at">sd =</span> <span class="dv">8</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>with_holes <span class="ot">&lt;-</span> everyone <span class="sc">%&gt;%</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">salt =</span> <span class="fu">ifelse</span>(<span class="fu">runif</span>(<span class="dv">1000</span>) <span class="sc">&lt;</span> <span class="fu">plogis</span>((bp <span class="sc">-</span> <span class="dv">130</span>) <span class="sc">/</span> <span class="dv">6</span>), <span class="cn">NA</span>, salt))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(with_holes<span class="sc">$</span>salt))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 429</code></pre>
+</div>
+</div>
+<p>The diary is missing for 429 of the 1,000 patients. (The <code>plogis()</code> part only makes a missing diary more likely when the blood pressure is high.)</p>
+<p>Now we fit the line for everyone, and then for those with a diary. The truth is 2. What do you think the second one will say?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(bp <span class="sc">~</span> salt, <span class="at">data =</span> everyone))[<span class="st">"salt"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    salt 
+2.020584 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(bp <span class="sc">~</span> salt, <span class="at">data =</span> with_holes))[<span class="st">"salt"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    salt 
+1.560161 </code></pre>
+</div>
+</div>
+<p>With everyone we get 2.02, close to the truth. With only the complete patients we get 1.56. The effect looks much smaller than it is. It isn’t bad luck either. I repeated it with 80 new data sets, and the mean was 1.6.</p>
+<section id="can-we-fill-in-the-mean" class="level3" data-number="15.3.1">
+<h3 data-number="15.3.1" class="anchored" data-anchor-id="can-we-fill-in-the-mean"><span class="header-section-number">15.3.1</span> Can We Fill In the Mean?</h3>
+<p>It sounds like a good idea. We give each patient without a diary the mean salt of the others.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>filled <span class="ot">&lt;-</span> with_holes <span class="sc">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">salt =</span> <span class="fu">replace_na</span>(salt, <span class="fu">mean</span>(salt, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(bp <span class="sc">~</span> salt, <span class="at">data =</span> filled))[<span class="st">"salt"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    salt 
+1.560161 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(everyone<span class="sc">$</span>salt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.58729</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(filled<span class="sc">$</span>salt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.862789</code></pre>
+</div>
+</div>
+<p>It gives exactly the same wrong answer! And look at the standard deviation. It fell from 2.6 to 1.9, because 429 patients now have the same value. So never fill in the mean.</p>
+</section>
+<section id="fill-it-in-several-times" class="level3" data-number="15.3.2">
+<h3 data-number="15.3.2" class="anchored" data-anchor-id="fill-it-in-several-times"><span class="header-section-number">15.3.2</span> Fill It In Several Times</h3>
+<p>What would be better? Think of a patient with a high blood pressure and no diary. You know that these patients often eat a lot of salt. So you can make a good guess, but you can’t be sure.</p>
+<p><strong>Multiple imputation</strong> does exactly this, and it is honest about not being sure.</p>
+<ol type="1">
+<li><strong>Guess.</strong> For each hole, find some patients who are similar, and take the value from one of them. Do this 20 times. Now you have 20 complete data sets, with slightly different guesses.</li>
+<li><strong>Fit.</strong> Fit your model in each of the 20 data sets.</li>
+<li><strong>Pool.</strong> Take the mean of the 20 results. Where the guesses differ a lot, the confidence interval gets wider.</li>
+</ol>
+<p>In R these are three short lines.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>salt_imp  <span class="ot">&lt;-</span> <span class="fu">mice</span>(with_holes, <span class="at">m =</span> <span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)   <span class="co"># guess</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>salt_fits <span class="ot">&lt;-</span> <span class="fu">with</span>(salt_imp, <span class="fu">lm</span>(bp <span class="sc">~</span> salt))                           <span class="co"># fit</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">pool</span>(salt_fits), <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span>                        <span class="co"># pool</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         term   estimate      2.5 %     97.5 %
+1 (Intercept) 108.672068 106.115056 111.229079
+2        salt   2.111061   1.850403   2.371718</code></pre>
+</div>
+</div>
+<p>Now the slope is 2.11 (95% CI 1.85 to 2.37), and the truth is inside. In the 80 new data sets the mean was 2.0. We got the right answer back, although 4 of 10 diaries were gone.</p>
+<p>Why does it work here? The diary is missing because of the blood pressure, and we <strong>know</strong> the blood pressure. This is MAR. If the patients who eat the most salt didn’t hand it in, whatever their blood pressure is, it wouldn’t work so well.</p>
+<p>This is a good place for a break.</p>
+</section>
+</section>
+<section id="example-2-the-liver-patients" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="example-2-the-liver-patients"><span class="header-section-number">15.4</span> Example 2: The Liver Patients</h2>
+<p>Now real data, where we don’t know the truth.</p>
+<section id="how-much-is-missing" class="level3" data-number="15.4.1">
+<h3 data-number="15.4.1" class="anchored" data-anchor-id="how-much-is-missing"><span class="header-section-number">15.4.1</span> How Much Is Missing?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clean_names</span>()</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">mean</span>(<span class="fu">is.na</span>(x)))) <span class="sc">%&gt;%</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"variable"</span>, <span class="at">values_to =</span> <span class="st">"prop_missing"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(prop_missing <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(prop_missing))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 12 × 2
    variable prop_missing
@@ -689,695 +665,337 @@ Tip
 12 protime       0.00478</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a 12-row table sorted by <code>prop_missing</code>, with <code>trig</code> (0.325) and <code>chol</code> (0.321) at the top—about a third of patients are missing these. <code>copper</code>, <code>trt</code>, <code>ascites</code>, <code>hepato</code>, <code>spiders</code>, <code>alk_phos</code>, and <code>ast</code> are all missing for about a quarter (0.254) of patients, <code>platelet</code> for 2.6%, <code>stage</code> for 1.4%, and <code>protime</code> for less than 0.5%.</p>
-<p>Before reading on: does a third of patients missing <code>trig</code> and <code>chol</code> surprise you? What might explain such a high rate for these two variables specifically, when <code>albumin</code> and <code>bili</code> have no missing values at all?</p>
-<p>Notice also the block of variables all missing for exactly 25.4% (<code>trt</code>, <code>copper</code>, <code>ascites</code>, …). That is 106 patients: the PBC data contain 312 randomised trial patients plus 106 eligible patients who were not randomised and had only basic measurements recorded. This missingness is <strong>by design</strong>, not by chance. Always find out <em>why</em> data are missing before choosing a method. Here, the right handling depends on whether the analysis should include the non-trial patients at all.</p>
-</div>
-</div>
+<p>About a third of the patients have no cholesterol. And look at the rows with 0.254. Seven variables are missing for exactly the same share of the patients. Can this be luck?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vis_miss</span>(pbc <span class="sc">%&gt;%</span> <span class="fu">select</span>(albumin, bili, platelet, protime, chol, trig, copper)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">35</span>, <span class="at">r =</span> <span class="dv">45</span>, <span class="at">b =</span> <span class="dv">5</span>, <span class="at">l =</span> <span class="dv">5</span>))  <span class="co"># room for the labels</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">vis_miss</span>(pbc <span class="sc">%&gt;%</span> <span class="fu">select</span>(albumin, bili, platelet, protime, chol, trig, copper)) <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">35</span>, <span class="at">r =</span> <span class="dv">45</span>, <span class="at">b =</span> <span class="dv">5</span>, <span class="at">l =</span> <span class="dv">5</span>))  <span class="co"># room for the labels</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="data-imputation_files/figure-html/miss-pattern-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="data-imputation_files/figure-html/miss-pattern-1.png" class="img-fluid figure-img" alt="A picture of the missing values. Cholesterol, triglycerides and copper are all missing for the same block of patients at the bottom" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The <code>vis_miss()</code> plot above requires the <code>naniar</code> package. If <code>naniar</code> is not installed, this chunk produces no output at all—install it with <code>install.packages("naniar")</code> to see a heatmap of missingness across every variable and observation at once. The histogram in the next chunk (<code>miss-gg</code>) works without any extra packages and tells a similar story for one variable at a time.</p>
-</div>
-</div>
-</div>
+<p>The picture shows you why. The same patients are missing everything. The help page <code>?pbc</code> has the answer. These 106 patients weren’t part of the trial. They only agreed to have some basic values taken.</p>
+<p>So nobody lost these values. They were <strong>never measured</strong>. It would be strange to guess them all. We use the 312 patients from the trial.</p>
+<p><strong>This is the most important step.</strong> Find out why the values are missing, before you do anything else.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">platelet_missing =</span> <span class="fu">is.na</span>(platelet)) <span class="sc">%&gt;%</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log</span>(bili), <span class="at">fill =</span> platelet_missing)) <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">position =</span> <span class="st">"dodge"</span>, <span class="at">bins =</span> <span class="dv">30</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Observed"</span>, <span class="st">"Missing"</span>)) <span class="sc">+</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bilirubin distribution by platelet missingness"</span>,</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"log(Bilirubin)"</span>, <span class="at">fill =</span> <span class="st">"Platelet"</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>trial <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili =</span> <span class="fu">log</span>(bili),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_chol =</span> <span class="fu">log</span>(chol),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_trig =</span> <span class="fu">log</span>(trig),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage    =</span> <span class="fu">factor</span>(stage)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(<span class="fu">select</span>(trial, albumin, bili, chol, trig, platelet, stage)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> albumin     bili     chol     trig platelet    stage 
+       0        0       28       30        4        0 </code></pre>
+</div>
+</div>
+<p>Now only 28 patients have no cholesterol. That is 9%.</p>
+</section>
+<section id="leave-them-out" class="level3" data-number="15.4.2">
+<h3 data-number="15.4.2" class="anchored" data-anchor-id="leave-them-out"><span class="header-section-number">15.4.2</span> Leave Them Out</h3>
+<p>We want to know how albumin goes together with bilirubin, cholesterol and the stage. First we do what R always does.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>fit_cc <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_chol <span class="sc">+</span> stage, <span class="at">data =</span> trial)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(fit_cc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 284</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(fit_cc, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  term        estimate conf.low conf.high
+  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)   3.33     2.66      4.00  
+2 log_bili     -0.120   -0.171    -0.0683
+3 log_chol      0.0692  -0.0454    0.184 
+4 stage2       -0.101   -0.320     0.119 
+5 stage3       -0.0513  -0.264     0.161 
+6 stage4       -0.291   -0.509    -0.0728</code></pre>
+</div>
+</div>
+<p>The function <code>nobs()</code> tells you how many patients are really in the model. It is 284 and not 312. Make it a habit to check this.</p>
+</section>
+<section id="fill-them-in" class="level3" data-number="15.4.3">
+<h3 data-number="15.4.3" class="anchored" data-anchor-id="fill-them-in"><span class="header-section-number">15.4.3</span> Fill Them In</h3>
+<p>What should we give to <code>mice()</code>? More than only the variables in the model. Everything that helps it to guess is good, such as triglycerides, age and platelets. And always include the <strong>outcome</strong>. If you leave out albumin, the guesses don’t know that the two belong together, and your effects get too small.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>to_impute <span class="ot">&lt;-</span> trial <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, log_bili, log_chol, stage, log_trig, platelet, protime, age, sex)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>imp <span class="ot">&lt;-</span> <span class="fu">mice</span>(to_impute, <span class="at">m =</span> <span class="dv">20</span>, <span class="at">seed =</span> <span class="dv">2024</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Before you use the guesses, check if they make sense. The blue points are real patients and the red ones are guesses.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stripplot</span>(imp, log_chol <span class="sc">~</span> .imp, <span class="at">pch =</span> <span class="dv">20</span>, <span class="at">cex =</span> <span class="fl">0.8</span>,</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">xlab =</span> <span class="st">"1 is the real data, 2 to 21 are the filled data sets"</span>, <span class="at">ylab =</span> <span class="st">"Log cholesterol"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="data-imputation_files/figure-html/miss-gg-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="data-imputation_files/figure-html/trial-check-1.png" class="img-fluid figure-img" alt="Log cholesterol for the real patients and for each filled data set. The red guesses are in the same range as the blue real values" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a histogram of <code>log(bili)</code> with two overlapping bars at each bin: blue for patients with an observed platelet count, and orange/red for patients with a missing platelet count. The red bars appear scattered across most of the range of <code>log(bili)</code>, from about -1 to 2.5, rather than clustering at one end.</p>
-<p>This is a useful preview: if missingness were strongly tied to bilirubin, you’d expect the red bars to cluster at high (or low) values of <code>log(bili)</code>. They don’t obviously do so here—keep this in mind for Exercise 1, which tests this relationship formally.</p>
-</div>
-</div>
-<p>If the distributions differ, missingness is related to bilirubin, consistent with MAR rather than MCAR.</p>
-</section>
-<section id="littles-mcar-test" class="level3" data-number="15.5.2">
-<h3 data-number="15.5.2" class="anchored" data-anchor-id="littles-mcar-test"><span class="header-section-number">15.5.2</span> Little’s MCAR Test</h3>
-<p><em>Estimated time: ~5 minutes (Reading)</em></p>
+<p>The red points are in the same range as the blue ones. If they were far away, something would be wrong.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mcar_test</span>(pbc <span class="sc">%&gt;%</span> <span class="fu">select</span>(albumin, bili, platelet, protime, chol))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>fit_mi <span class="ot">&lt;-</span> <span class="fu">with</span>(imp, <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> log_chol <span class="sc">+</span> stage))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">pool</span>(fit_mi), <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 4
-  statistic    df  p.value missing.patterns
-      &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;            &lt;int&gt;
-1      38.0    14 0.000520                5</code></pre>
+<pre><code>         term    estimate       2.5 %      97.5 %
+1 (Intercept)  3.38341456  2.70648218  4.06034695
+2    log_bili -0.12993656 -0.18016764 -0.07970549
+3    log_chol  0.05941927 -0.05720209  0.17604063
+4      stage2 -0.07910047 -0.28414090  0.12593995
+5      stage3 -0.03496991 -0.23305485  0.16311502
+6      stage4 -0.29302457 -0.49622921 -0.08981993</code></pre>
 </div>
 </div>
-<p>Here the test gives a chi-squared statistic of 38.0 (df = 14, p = 0.0005, n = 418). A significant p-value (p &lt; 0.05) is evidence that the data are not MCAR. The reason is mostly the study design: the 106 patients outside the trial have no cholesterol measurement at all. Among the 312 trial patients alone, the same test gives p = 0.73. A significant result does not automatically mean complete-case analysis is biased for <em>your</em> model (see the subtlety above), but it does mean you should think carefully about the mechanism and usually prefer multiple imputation.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><code>mcar_test()</code> is part of the <code>naniar</code> package and, like <code>vis_miss()</code> above, produces no output if <code>naniar</code> is not installed. Where it is available, it returns a chi-squared statistic and p-value: a significant result (p &lt; 0.05) is evidence against MCAR. Don’t over-interpret a non-significant result as proof of MCAR, though—the test has limited power and cannot detect MNAR at all. The complete-case vs.&nbsp;multiple-imputation comparison later in this example is a more practical check: if the two sets of estimates differ substantially, that is direct evidence that complete-case analysis is doing something different from MI.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="complete-case-analysis-baseline" class="level3" data-number="15.5.3">
-<h3 data-number="15.5.3" class="anchored" data-anchor-id="complete-case-analysis-baseline"><span class="header-section-number">15.5.3</span> Complete-Case Analysis (Baseline)</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pbc_cc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin), <span class="sc">!</span><span class="fu">is.na</span>(bili), <span class="sc">!</span><span class="fu">is.na</span>(platelet), <span class="sc">!</span><span class="fu">is.na</span>(protime), <span class="sc">!</span><span class="fu">is.na</span>(stage)) <span class="sc">%&gt;%</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili =</span> <span class="fu">log</span>(bili),</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage    =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>))</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Complete cases:"</span>, <span class="fu">nrow</span>(pbc_cc), <span class="st">"of"</span>, <span class="fu">nrow</span>(pbc), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Complete cases: 399 of 418 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fit_cc <span class="ot">&lt;-</span> <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> platelet <span class="sc">+</span> stage, <span class="at">data =</span> pbc_cc)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(fit_cc, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 5
-  term          estimate   conf.low conf.high   p.value
-  &lt;chr&gt;            &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)   3.61      3.41       3.82     4.81e-120
-2 log_bili     -0.106    -0.144     -0.0670   1.30e-  7
-3 platelet      0.000385 -0.0000237  0.000793 6.48e-  2
-4 stageStage 2 -0.0903   -0.280      0.0998   3.51e-  1
-5 stageStage 3 -0.0766   -0.260      0.107    4.12e-  1
-6 stageStage 4 -0.300    -0.489     -0.112    1.88e-  3</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see:</p>
-<ul>
-<li><strong>Complete cases: 399 of 418</strong>—19 patients (4.5%) are dropped entirely, even though most of them have only one or two missing values.</li>
-<li><code>fit_cc</code> coefficients: <code>log_bili</code> = -0.106 (95% CI -0.144 to -0.067, p &lt; 0.001); <code>platelet</code> = 0.000385 (95% CI -0.0000237 to 0.000793, p = 0.065, not significant); <code>stageStage 4</code> = -0.300 (95% CI -0.489 to -0.112, p = 0.002); <code>stageStage 2</code> and <code>stageStage 3</code> are both non-significant (p = 0.351 and p = 0.412).</li>
-</ul>
-<p>So in the complete-case analysis, only <code>log_bili</code> and <code>stage 4</code> are clearly associated with albumin. Keep these numbers in mind—you’ll compare them directly to the multiply-imputed estimates shortly.</p>
-</div>
-</div>
-</section>
-<section id="multiple-imputation-with-mice" class="level3" data-number="15.5.4">
-<h3 data-number="15.5.4" class="anchored" data-anchor-id="multiple-imputation-with-mice"><span class="header-section-number">15.5.4</span> Multiple Imputation with <code>mice</code></h3>
-<p><em>Estimated time: ~15 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pbc_imp <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, bili, platelet, protime, chol, trig, copper, stage, age, sex) <span class="sc">%&gt;%</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_bili  =</span> <span class="fu">log</span>(bili),</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">stage     =</span> <span class="fu">factor</span>(stage, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>),</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex       =</span> <span class="fu">factor</span>(sex)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>bili)</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>imp <span class="ot">&lt;-</span> <span class="fu">mice</span>(pbc_imp, <span class="at">m =</span> <span class="dv">10</span>, <span class="at">method =</span> <span class="st">"pmm"</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(imp, <span class="fu">c</span>(<span class="st">"platelet"</span>, <span class="st">"chol"</span>), <span class="at">layout =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="data-imputation_files/figure-html/mice-diagnostics-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a 2x2 grid of trace plots: mean and standard deviation of the imputed values for <code>platelet</code> (top row) and <code>chol</code> (bottom row), across 5 iterations, with one line per imputed dataset (<code>m = 10</code> lines).</p>
-<p>Good convergence looks like the lines criss-crossing back and forth without any overall upward or downward drift—a “fat hairball” rather than lines that diverge or trend in one direction. The plots above show exactly this: the lines for both variables wander up and down across iterations but show no systematic trend, which is what you want to see. (Five iterations, the <code>mice</code> default, is a short run for judging this. For a real analysis, set <code>maxit = 20</code> or more and recheck the plots.)</p>
-</div>
-</div>
-<p>The trace plots should mix well (lines criss-crossing rather than staying in one area): this indicates the imputation algorithm has converged.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fit_mi <span class="ot">&lt;-</span> <span class="fu">with</span>(imp, <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> platelet <span class="sc">+</span> stage))</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pooled  <span class="ot">&lt;-</span> <span class="fu">pool</span>(fit_mi)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(pooled, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>         term      estimate         2.5 %        97.5 %       p.value
-1 (Intercept)  3.5924121923  3.389161e+00  3.7956632913 2.045943e-118
-2    log_bili -0.1113111172 -1.494265e-01 -0.0731957098  1.837281e-08
-3    platelet  0.0003379551 -5.861619e-05  0.0007345263  9.463304e-02
-4      stage2 -0.0553859879 -2.413508e-01  0.1305787874  5.584418e-01
-5      stage3 -0.0396703823 -2.200122e-01  0.1406714038  6.655526e-01
-6      stage4 -0.2603963469 -4.455976e-01 -0.0751950927  5.983364e-03</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The pooled multiple-imputation estimates are: <code>log_bili</code> = -0.111 (95% CI -0.149 to -0.073, p &lt; 0.001); <code>platelet</code> = 0.000338 (95% CI -0.0000586 to 0.000735, p = 0.095, not significant); <code>stage2</code> = -0.055 (p = 0.558), <code>stage3</code> = -0.040 (p = 0.666), <code>stage4</code> = -0.260 (95% CI -0.446 to -0.075, p = 0.006).</p>
-<p>Compare these to the complete-case numbers from the previous section. The conclusions are broadly similar—<code>log_bili</code> and <code>stage 4</code> remain significant, <code>platelet</code> and the lower stage categories remain non-significant—but every estimate has shifted slightly, and (as you’ll see in the comparison table next) the standard errors have changed too.</p>
-</div>
-</div>
-</section>
-<section id="comparing-complete-case-and-imputed-estimates" class="level3" data-number="15.5.5">
-<h3 data-number="15.5.5" class="anchored" data-anchor-id="comparing-complete-case-and-imputed-estimates"><span class="header-section-number">15.5.5</span> Comparing Complete-Case and Imputed Estimates</h3>
-<p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>cc_results <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(fit_cc, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">method =</span> <span class="st">"Complete-case"</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>mi_results <span class="ot">&lt;-</span> <span class="fu">summary</span>(pooled, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, <span class="at">conf.low =</span> <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="at">conf.high =</span> <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">method =</span> <span class="st">"Multiple imputation"</span>)</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(cc_results, mi_results) <span class="sc">%&gt;%</span></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"log_bili"</span>, <span class="st">"platelet"</span>,</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"stageStage 2"</span>, <span class="st">"stageStage 3"</span>, <span class="st">"stageStage 4"</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(method, term, estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(term, method)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 × 6
-  method              term          estimate   conf.low conf.high      p.value
-  &lt;chr&gt;               &lt;chr&gt;            &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;        &lt;dbl&gt;
-1 Complete-case       log_bili     -0.106    -0.144     -0.0670   0.000000130 
-2 Multiple imputation log_bili     -0.111    -0.149     -0.0732   0.0000000184
-3 Complete-case       platelet      0.000385 -0.0000237  0.000793 0.0648      
-4 Multiple imputation platelet      0.000338 -0.0000586  0.000735 0.0946      
-5 Complete-case       stageStage 2 -0.0903   -0.280      0.0998   0.351       
-6 Complete-case       stageStage 3 -0.0766   -0.260      0.107    0.412       
-7 Complete-case       stageStage 4 -0.300    -0.489     -0.112    0.00188     </code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a 7-row table:</p>
+<p>Compare the two results for bilirubin and Stage 4.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
+<col style="width: 34%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>method</th>
-<th>term</th>
-<th>estimate</th>
-<th>conf.low</th>
-<th>conf.high</th>
-<th>p.value</th>
+<th></th>
+<th>284 patients, others left out</th>
+<th>312 patients, filled in</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Complete-case</td>
-<td>log_bili</td>
-<td>-0.106</td>
-<td>-0.144</td>
-<td>-0.0670</td>
-<td>1.3e-7</td>
+<td>Bilirubin, one step on the log scale</td>
+<td>-0.120 (-0.171 to -0.068)</td>
+<td>-0.130 (-0.180 to -0.080)</td>
 </tr>
 <tr class="even">
-<td>Multiple imputation</td>
-<td>log_bili</td>
-<td>-0.111</td>
-<td>-0.149</td>
-<td>-0.0732</td>
-<td>1.8e-8</td>
-</tr>
-<tr class="odd">
-<td>Complete-case</td>
-<td>platelet</td>
-<td>0.000385</td>
-<td>-0.0000237</td>
-<td>0.000793</td>
-<td>0.065</td>
-</tr>
-<tr class="even">
-<td>Multiple imputation</td>
-<td>platelet</td>
-<td>0.000338</td>
-<td>-0.0000586</td>
-<td>0.000735</td>
-<td>0.095</td>
-</tr>
-<tr class="odd">
-<td>Complete-case</td>
-<td>stageStage 2</td>
-<td>-0.0903</td>
-<td>-0.280</td>
-<td>0.0998</td>
-<td>0.351</td>
-</tr>
-<tr class="even">
-<td>Complete-case</td>
-<td>stageStage 3</td>
-<td>-0.0766</td>
-<td>-0.260</td>
-<td>0.107</td>
-<td>0.412</td>
-</tr>
-<tr class="odd">
-<td>Complete-case</td>
-<td>stageStage 4</td>
-<td>-0.300</td>
-<td>-0.489</td>
-<td>-0.112</td>
-<td>0.002</td>
+<td>Stage 4 compared with Stage 1</td>
+<td>-0.291 (-0.509 to -0.073)</td>
+<td>-0.293 (-0.496 to -0.090)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Spot the gotcha:</strong> there are no “Multiple imputation” rows for <code>stage</code>. Look closely at the <code>filter()</code> step: it keeps terms named <code>"stageStage 2"</code>, <code>"stageStage 3"</code>, <code>"stageStage 4"</code>—the names produced by <code>fit_cc</code>, where <code>stage</code> was coded as a labelled factor (<code>"Stage 1"</code>, …, <code>"Stage 4"</code>). But in <code>pbc_imp</code>, <code>stage</code> was coded as a plain numeric factor (<code>factor(stage, levels = 1:4)</code>), so <code>fit_mi</code>’s terms are named <code>"stage2"</code>, <code>"stage3"</code>, <code>"stage4"</code>—and these don’t match the filter, so they are silently dropped.</p>
-<p>This is a realistic bug: the code runs without error and produces a plausible-looking table, but it is quietly incomplete. From the <code>mice-analyse</code> Run It Yourself box above, you already have the missing numbers: <code>stage2</code> = -0.055, <code>stage3</code> = -0.040, <code>stage4</code> = -0.260 for multiple imputation, versus -0.090, -0.077, -0.300 for complete-case.</p>
-<p>Are these differences evidence of bias? No.&nbsp;The largest, for Stage 4 (−0.300 vs −0.260), is 0.04 g/dL, well under half a standard error (SE ≈ 0.096). With only 19 of 418 patients (4.5%) incomplete, the two analyses use almost the same data, and differences of this size are what you would expect from the slightly different samples and from the randomness of imputation. The honest conclusion is that <strong>the two approaches agree</strong>, which is reassuring.</p>
-</div>
-</div>
-<p>If the estimates differ <em>substantially</em>, relative to their standard errors, that is a signal worth investigating. But it does not by itself prove that complete-case analysis was biased. The difference could also come from a misspecified imputation model, from chance, or from missingness that is MNAR, in which case <em>neither</em> analysis is fully trustworthy.</p>
-</section>
-</section>
-<section id="example-2-penguins-data" class="level2" data-number="15.6">
-<h2 data-number="15.6" class="anchored" data-anchor-id="example-2-penguins-data"><span class="header-section-number">15.6</span> Example 2: Penguins Data</h2>
-<p><em>Estimated time: ~15 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example deliberately uses a dataset with very little missingness (<code>palmerpenguins</code>), to show that the MI workflow is the same regardless of how much data is missing—only the consequences differ. Ask learners to predict, before running the code: with only 2 missing values per numeric variable (out of 344 penguins), would they expect the multiply-imputed estimates to differ much from a complete-case analysis here? (They shouldn’t—and that is the point: MI is “do no harm” when missingness is minimal, but essential when it is not, as in the PBC example.)</p>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>penguins <span class="sc">%&gt;%</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">sum</span>(<span class="fu">is.na</span>(x)))) <span class="sc">%&gt;%</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>()) <span class="sc">%&gt;%</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 2
-  name              value
-  &lt;chr&gt;             &lt;int&gt;
-1 bill_length_mm        2
-2 bill_depth_mm         2
-3 flipper_length_mm     2
-4 body_mass_g           2
-5 sex                  11</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a 5-row table: <code>bill_length_mm</code>, <code>bill_depth_mm</code>, <code>flipper_length_mm</code>, and <code>body_mass_g</code> are each missing for 2 penguins (out of 344), and <code>sex</code> is missing for 11. This is a tiny fraction of the data—well under 1% for the numeric variables.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>peng_imp <span class="ot">&lt;-</span> penguins <span class="sc">%&gt;%</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(body_mass_g, flipper_length_mm, bill_length_mm, bill_depth_mm, species, sex) <span class="sc">%&gt;%</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">species =</span> <span class="fu">factor</span>(species), <span class="at">sex =</span> <span class="fu">factor</span>(sex))</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>imp_peng <span class="ot">&lt;-</span> <span class="fu">mice</span>(peng_imp, <span class="at">m =</span> <span class="dv">5</span>, <span class="at">method =</span> <span class="st">"pmm"</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>fit_peng <span class="ot">&lt;-</span> <span class="fu">with</span>(imp_peng, <span class="fu">lm</span>(body_mass_g <span class="sc">~</span> flipper_length_mm <span class="sc">+</span> species))</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">pool</span>(fit_peng), <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>               term    estimate  std.error statistic       df      p.value
-1       (Intercept) -4015.67592 581.583736 -6.904725 337.7001 2.503282e-11
-2 flipper_length_mm    40.62395   3.057504 13.286636 337.7264 1.070355e-32
-3  speciesChinstrap  -206.36073  57.561756 -3.585032 337.7124 3.867145e-04
-4     speciesGentoo   268.25506  94.906156  2.826530 337.8972 4.985667e-03
-        2.5 %      97.5 %    conf.low   conf.high
-1 -5159.65904 -2871.69281 -5159.65904 -2871.69281
-2    34.60980    46.63810    34.60980    46.63810
-3  -319.58547   -93.13598  -319.58547   -93.13598
-4    81.57376   454.93637    81.57376   454.93637</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The pooled estimates are: <code>(Intercept)</code> = -4015.7 (95% CI -5159.7 to -2871.7); <code>flipper_length_mm</code> = 40.6 (95% CI 34.6 to 46.6, p &lt; 0.001); <code>speciesChinstrap</code> = -206.4 (95% CI -319.6 to -93.1, p &lt; 0.001); <code>speciesGentoo</code> = 268.3 (95% CI 81.6 to 454.9, p = 0.005).</p>
-<p>If you re-ran this with <code>na.omit()</code> and a plain <code>lm()</code> instead of <code>mice</code>, you would find the coefficients are nearly identical—because with only 2 missing values per variable, there is very little for imputation to “do.” This confirms the prediction from the Teacher Note above: MI matters most when missingness is substantial, as in the PBC example, not when it is minimal.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong><code>survival::pbc</code>:</strong> Real-world clinical data with informative missingness in laboratory values, a classic MI teaching example.</p>
-<p><strong><code>palmerpenguins</code>:</strong> Minimal missingness; useful to practice the workflow without bias concerns.</p>
-<p><strong><code>NHANES</code></strong> (via the <code>NHANES</code> or <code>nhanesA</code> packages): Large survey with complex, realistic missingness patterns across demographic and clinical variables.</p>
-</div>
-</div>
+<p>They tell the same story. Was the work for nothing? No.&nbsp;Now you <strong>know</strong> that the 28 patients don’t change your conclusion, and you can write that in the paper.</p>
+<blockquote class="blockquote">
+<p>Cholesterol was missing for 28 of 312 patients (9%). The results were similar when we left these patients out.</p>
+</blockquote>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>What Can Go Wrong
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>Estimated time: ~10 minutes (Reading)</em></p>
-<p><strong>Leaving the outcome out of the imputation model.</strong> When imputing missing <em>covariates</em>, the outcome variable <strong>must</strong> be included in the imputation model. If it is left out, the imputed covariate values are generated as if they were unrelated to the outcome, and the estimated associations are biased toward zero. This is one of the most common MI mistakes. (Missing values <em>in the outcome itself</em> are a separate issue. If only the outcome is missing and the covariates are complete, imputing it adds little under MAR. Report the proportion of missing outcomes and consider a sensitivity analysis.)</p>
-<p><strong>Leaving out variables needed for the analysis.</strong> The imputation model should include every variable in your analysis model, including interactions and non-linear terms, plus auxiliary variables that predict missingness or the missing values. An imputation model that is simpler than the analysis model biases the results.</p>
-<p><strong>Too few imputed datasets.</strong> A common rule of thumb is m ≥ the percentage of <em>incomplete cases</em> (e.g., 20% of patients with any missing value → m ≥ 20). Five imputations is typically insufficient when missingness is substantial.</p>
-<p><strong>Using complete-case AIC to select variables before imputing.</strong> Model selection should be done within the multiply-imputed framework, not on complete cases only. Selecting variables on complete cases and then imputing introduces bias.</p>
-<p><strong>MNAR without sensitivity analysis.</strong> If you have reason to believe data are MNAR (e.g., lab values missing because the patient refused due to anxiety about results), standard MI is not sufficient. Perform a sensitivity analysis under plausible MNAR scenarios using <code>mice</code> with a delta adjustment.</p>
+<ul>
+<li><strong>Not telling anyone.</strong> “We removed patients with missing values” is not enough. Write how many, and for which variables.</li>
+<li><strong>Filling in the mean.</strong> The effect stays wrong, and everybody looks more alike than they are.</li>
+<li><strong>Filling in values once.</strong> Then R thinks that your guesses are real, and the confidence interval gets too narrow.</li>
+<li><strong>Forgetting the outcome in <code>mice()</code>.</strong> Your effects will be too small. It feels like cheating to include it, but it is correct.</li>
+<li><strong>Using too few data sets.</strong> A simple rule is to use at least as many as the percent of patients with a hole. With 30% you make 30 data sets.</li>
+<li><strong>Filling in values that can’t exist.</strong> Don’t guess the date of death for somebody who is alive, or a pregnancy test for a man.</li>
+<li><strong>Believing that it always works.</strong> If the highest values are missing because they are high, no method can bring them back. Say so in the paper.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="15.7">
-<h2 data-number="15.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">15.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before learners run Exercise 1, ask them to predict: based on the <code>miss-gg</code> plot earlier (which showed missing platelet values scattered across the bilirubin range), do they expect a logistic regression of platelet-missingness on <code>log(bili)</code> to be statistically significant? After they run it, discuss why a non-significant result here does not prove the data are MCAR overall—it only tells you that <em>this one variable</em> does not explain platelet missingness; other variables (e.g., <code>trt</code>, calendar time) might still matter.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-explore-pbc-missingness" class="level3" data-number="15.7.1">
-<h3 data-number="15.7.1" class="anchored" data-anchor-id="exercise-1-guided-explore-pbc-missingness"><span class="header-section-number">15.7.1</span> Exercise 1 (Guided): Explore PBC Missingness</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
+</section>
+<section id="exercises" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">15.5</span> Exercises</h2>
+<section id="exercise-1-why-is-it-missing" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="exercise-1-why-is-it-missing"><span class="header-section-number">15.5.1</span> Exercise 1: Why Is It Missing?</h3>
+<p>No code this time. For each study, decide if it is MCAR, MAR or MNAR. Would you worry?</p>
 <ol type="1">
-<li>Count the proportion of missing values for each variable in <code>survival::pbc</code>.</li>
-<li>Visualise the missingness pattern for <code>platelet</code>, <code>chol</code>, <code>trig</code>, and <code>copper</code>.</li>
-<li>Test whether missingness in <code>platelet</code> is associated with <code>bili</code> (logistic regression). What does a significant result tell you?</li>
+<li>A freezer breaks, and 30 random blood samples are lost.</li>
+<li>In a study of depression, the patients who feel worst don’t fill in the last questionnaire. You have nothing else that tells you how they feel.</li>
+<li>Men answer a question about sleep less often than women. You know the sex of everybody. Among men, sleep makes no difference for who answers.</li>
+<li>People with a high income don’t want to write how much they earn.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="fu">mean</span>(<span class="fu">is.na</span>(x)))) <span class="sc">%&gt;%</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>()) <span class="sc">%&gt;%</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(value <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(value))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 12 × 2
-   name       value
-   &lt;chr&gt;      &lt;dbl&gt;
- 1 trig     0.325  
- 2 chol     0.321  
- 3 copper   0.258  
- 4 trt      0.254  
- 5 ascites  0.254  
- 6 hepato   0.254  
- 7 spiders  0.254  
- 8 alk_phos 0.254  
- 9 ast      0.254  
-10 platelet 0.0263 
-11 stage    0.0144 
-12 protime  0.00478</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pbc_test <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">platelet_miss =</span> <span class="fu">as.integer</span>(<span class="fu">is.na</span>(platelet)))</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(platelet_miss <span class="sc">~</span> <span class="fu">log</span>(bili), <span class="at">data =</span> pbc_test, <span class="at">family =</span> binomial) <span class="sc">%&gt;%</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(<span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 2 × 7
-  term        estimate std.error statistic  p.value conf.low conf.high
-  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 (Intercept)   0.0306     0.324   -10.8   4.75e-27   0.0150    0.0543
-2 log(bili)     0.758      0.332    -0.836 4.03e- 1   0.369     1.38  </code></pre>
-</div>
-</div>
-<p>The missingness table reproduces the 12-row result from “Exploring Missingness” above (<code>trig</code> 0.325, <code>chol</code> 0.321, …, <code>protime</code> 0.00478).</p>
-<p>For the logistic regression, <code>log(bili)</code> has OR ≈ 0.758 (95% CI 0.369–1.38, p ≈ 0.40)—<strong>not statistically significant</strong>. So in this univariable test, missingness in <code>platelet</code> is not detectably associated with bilirubin, consistent with the scattered pattern you saw in the <code>miss-gg</code> plot. This does <em>not</em> prove the data are MCAR (the test has limited power, and other variables could still be related to platelet missingness), but it is at least reassuring: the variable most central to this session’s analyses (<code>log_bili</code>) does not appear to drive platelet missingness on its own.</p>
+<p><strong>1.</strong> MCAR. It is only bad luck, so you lose power but the result is fair.</p>
+<p><strong>2.</strong> MNAR. The value is missing because it is bad. The treatment can look better than it is. If you had asked the same patients every month, the earlier answers could help you.</p>
+<p><strong>3.</strong> MAR. It depends on the sex, and you know the sex. Include it in the imputation.</p>
+<p><strong>4.</strong> MNAR. But if you know their job and education, a lot of the problem goes away. So it helps to collect such things when you plan the study.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-multiple-imputation-of-pbc" class="level3" data-number="15.7.2">
-<h3 data-number="15.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-multiple-imputation-of-pbc"><span class="header-section-number">15.7.2</span> Exercise 2 (Semi-guided): Multiple Imputation of PBC</h3>
-<p><em>Estimated time: ~20 minutes (Practice)</em></p>
+<section id="exercise-2-who-gets-diabetes" class="level3" data-number="15.5.2">
+<h3 data-number="15.5.2" class="anchored" data-anchor-id="exercise-2-who-gets-diabetes"><span class="header-section-number">15.5.2</span> Exercise 2: Who Gets Diabetes?</h3>
+<p>The data <code>MASS::Pima.tr2</code> have 300 women. The variable <code>type</code> tells you if they have diabetes, <code>skin</code> is the thickness of a fold of skin, and <code>age</code> is the age in years.</p>
 <ol type="1">
-<li>Select variables: <code>albumin</code>, <code>log_bili</code>, <code>platelet</code>, <code>chol</code>, <code>stage</code>.</li>
-<li>Create 20 imputed datasets using <code>mice</code> with <code>method = "pmm"</code>.</li>
-<li>Fit <code>lm(albumin ~ log_bili + platelet + stage)</code> in each and pool.</li>
-<li>Compare pooled SEs to the complete-case SEs. Which are larger, and why?</li>
+<li>How many values are missing in each variable?</li>
+<li>Fit <code>type ~ skin + age</code> with logistic regression. How many women are in the model?</li>
+<li>Now use <code>mice()</code> with 30 data sets. What happens to the odds ratio for age?</li>
+<li>Nobody has a missing age. So why does the result for age change?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>pbc_ex <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili), <span class="at">stage =</span> <span class="fu">factor</span>(stage)) <span class="sc">%&gt;%</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(albumin, log_bili, platelet, chol, stage)</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>imp_ex <span class="ot">&lt;-</span> <span class="fu">mice</span>(pbc_ex, <span class="at">m =</span> <span class="dv">20</span>, <span class="at">method =</span> <span class="st">"pmm"</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>fit_ex2 <span class="ot">&lt;-</span> <span class="fu">with</span>(imp_ex, <span class="fu">lm</span>(albumin <span class="sc">~</span> log_bili <span class="sc">+</span> platelet <span class="sc">+</span> stage))</span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">pool</span>(fit_ex2), <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>women <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(MASS<span class="sc">::</span>Pima.tr2)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(women))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>         term      estimate    std.error  statistic       df       p.value
-1 (Intercept)  3.6085482116 0.1026285377 35.1612553 402.6201 8.476188e-125
-2    log_bili -0.1116984109 0.0193911974 -5.7602637 409.4122  1.651924e-08
-3    platelet  0.0003039787 0.0002027294  1.4994303 380.6666  1.345909e-01
-4      stage2 -0.0628914787 0.0930316896 -0.6760221 408.9293  4.994087e-01
-5      stage3 -0.0471153834 0.0899944311 -0.5235367 408.9861  6.008844e-01
-6      stage4 -0.2681103880 0.0928278907 -2.8882525 408.3277  4.080042e-03
-          2.5 %        97.5 %      conf.low     conf.high
-1  3.406793e+00  3.8103029363  3.406793e+00  3.8103029363
-2 -1.498171e-01 -0.0735796760 -1.498171e-01 -0.0735796760
-3 -9.463109e-05  0.0007025884 -9.463109e-05  0.0007025884
-4 -2.457715e-01  0.1199885495 -2.457715e-01  0.1199885495
-5 -2.240248e-01  0.1297939833 -2.240248e-01  0.1297939833
-6 -4.505906e-01 -0.0856301862 -4.505906e-01 -0.0856301862</code></pre>
+<pre><code>npreg   glu    bp  skin   bmi   ped   age  type 
+    0     0    13    98     3     0     0     0 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>fit_women <span class="ot">&lt;-</span> <span class="fu">glm</span>(type <span class="sc">~</span> skin <span class="sc">+</span> age, <span class="at">data =</span> women, <span class="at">family =</span> binomial)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nobs</span>(fit_women)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 202</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(fit_women, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  term        estimate conf.low conf.high
+  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)   0.0179  0.00429    0.0648
+2 skin          1.04    1.01       1.07  
+3 age           1.07    1.04       1.10  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>women_imp <span class="ot">&lt;-</span> <span class="fu">mice</span>(women, <span class="at">m =</span> <span class="dv">30</span>, <span class="at">seed =</span> <span class="dv">2024</span>, <span class="at">printFlag =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>women_fit <span class="ot">&lt;-</span> <span class="fu">with</span>(women_imp, <span class="fu">glm</span>(type <span class="sc">~</span> skin <span class="sc">+</span> age, <span class="at">family =</span> binomial))</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">pool</span>(women_fit), <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, <span class="st">`</span><span class="at">2.5 %</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5 %</span><span class="st">`</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         term   estimate      2.5 %    97.5 %
+1 (Intercept) 0.05699878 0.01950542 0.1665619
+2        skin 1.03641788 1.00796174 1.0656774
+3         age 1.03618040 1.01400166 1.0588442</code></pre>
 </div>
 </div>
-<p>The pooled (m = 20) estimates are: <code>log_bili</code> = -0.1117 (SE = 0.0194, 95% CI -0.150 to -0.074, p &lt; 0.001); <code>platelet</code> = 0.000304 (SE = 0.000203, 95% CI -0.0000946 to 0.000703, p = 0.13, not significant); <code>stage2</code> = -0.0629 (SE = 0.0930, p = 0.50), <code>stage3</code> = -0.0471 (SE = 0.0900, p = 0.60), <code>stage4</code> = -0.268 (SE = 0.0928, 95% CI -0.451 to -0.086, p = 0.004).</p>
-<p>Now compare these SEs to the complete-case SEs (from <code>fit_cc</code>, n = 399): <code>log_bili</code> SE ≈ 0.0196, <code>platelet</code> SE ≈ 0.000208, <code>stage4</code> SE ≈ 0.0962. With m = 20 imputations, the pooled SEs here are very similar to—if anything, marginally <em>smaller</em> than—the complete-case SEs.</p>
-<p>This is the usual pattern (see Comprehension Check, Q3). Rubin’s rules add <em>extra</em> uncertainty for the imputed values, but MI also uses more information. Here, multiple imputation uses all 418 patients (plus the auxiliary variable <code>chol</code>, which is 32% missing but still informs the imputation model), whereas the complete-case analysis discards 19 patients entirely. The gain in information from the larger effective sample roughly cancels out the extra between-imputation variance, so the net SEs end up about the same. The lesson: imputation does not always widen confidence intervals—it depends on how much information is recovered versus how much uncertainty about the missing values is being honestly propagated.</p>
+<p><strong>1 and 2.</strong> The skin fold is missing for 98 women. So R uses only 202 of the 300 women, and a third of the study is gone.</p>
+<p><strong>3.</strong> For each year of age, the odds ratio goes from 1.07 (95% CI 1.04 to 1.10) to 1.04 (95% CI 1.01 to 1.06).</p>
+<p><strong>4.</strong> When R removes a woman because of her skin fold, it also throws away her age and her diabetes. In the 98 women who were removed, age and diabetes went together less closely. When you bring them back, the effect gets smaller.</p>
+<p>Here the two analyses are different, so this is a result to think about and to report.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="15.7.3">
-<h3 data-number="15.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">15.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes (Practice)</em></p>
-<p>In your own dataset, identify variables with missing data. Determine whether the missing mechanism is likely MCAR, MAR, or MNAR (document your reasoning). Perform multiple imputation and compare the complete-case and imputed estimates. Write a Missing Data section for a methods paper following STROBE or CONSORT reporting guidelines.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="15.5.3">
+<h3 data-number="15.5.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">15.5.3</span> Exercise 3: Your Own Data</h3>
+<p>Run <code>colSums(is.na(your_data))</code>. For each variable with holes, write one sentence about <strong>why</strong> the value is missing. If you don’t know, whom can you ask? Then compare your main result with and without imputation.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="15.8">
-<h2 data-number="15.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">15.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (Self-test)</em></p>
-<ol type="1">
-<li>A variable is missing in 30% of patients. The probability of being missing is higher in older patients. What missing mechanism does this suggest?</li>
-<li>You run complete-case analysis and get n = 180 (originally 300). Your colleague says this is fine because the results are “still significant.” What is wrong with this reasoning?</li>
-<li>You impute 5 datasets and pool the results. The pooled standard error for your key predictor is larger than the complete-case SE. Why?</li>
-<li>A reviewer asks why you used predictive mean matching (PMM) rather than normal imputation. What is the advantage of PMM?</li>
-<li>A key predictor is missing for 60% of patients. Can you still use multiple imputation? What concerns arise?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">15.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>R removes patients with missing values and hardly tells you. Check with <code>nobs()</code>.</li>
+<li>First find out why the values are missing.</li>
+<li>Leaving patients out can give you the wrong effect, and not only a wider interval.</li>
+<li>Never fill in the mean.</li>
+<li>Multiple imputation guesses several times, so it stays honest about what it doesn’t know.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>Which reason is the most dangerous one? <select class="webex-select"><option value="blank"></option><option value="">A sample was dropped on the floor</option><option value="">Older patients didn’t come, and you know the age</option><option value="answer">Patients with the highest values are missing</option></select></p>
+<p>True or false? A test can prove that your data are MAR. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>40% of your patients have at least one hole. How many data sets do you make, at the least? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;40&quot;]"></p>
+<p>You want to fill in the missing BMI, and your outcome is diabetes. Should <code>mice()</code> get to see the diabetes? <select class="webex-select"><option value="blank"></option><option value="answer">Yes, always include the outcome</option><option value="">No, that is cheating</option></select></p>
+<p>Why do we fill in the values several times and not once? <select class="webex-select"><option value="blank"></option><option value="">To get a larger study</option><option value="answer">To show how uncertain the guesses are</option><option value="">Because R needs it</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Missingness depends on an observed variable (age): this is consistent with MAR. Whether complete-case analysis is biased depends on the model. If age is a covariate in your regression and missingness does not depend on the outcome given age, complete-case estimates are unbiased but less precise. If missingness is related to the outcome, complete-case can be biased. Multiple imputation with age (and the outcome) in the imputation model handles both cases under MAR, and also recovers the lost power.</li>
-<li>Significance alone does not validate the analysis. Dropping 40% of patients may introduce bias if missingness is related to the outcome, and it wastes information: the CIs are <em>wider</em> than they would be with all 300 patients. The key question is whether the missing data mechanism biases the estimates, not whether the result is still statistically significant.</li>
-<li>Rubin’s rules combine two sources of uncertainty: within-imputation variance (ordinary sampling variance) and between-imputation variance (uncertainty about the imputed values). MI usually gives <em>smaller</em> SEs than complete-case analysis, because it uses more patients (see Exercise 2). When the pooled SE is larger, the between-imputation variance is large: the missing values carry a lot of information that the imputation model cannot pin down. That larger SE is the honest one. It is not that the complete-case analysis “ignored” imputation uncertainty. Complete-case has no imputations; its SE is correct for its smaller sample, provided its estimates are unbiased.</li>
-<li>PMM imputes values by drawing from observed cases whose predicted values are closest to the predicted value of the missing case. This preserves the actual distribution of the variable (no impossible values like negative counts or probabilities outside 0–1) and is robust to non-normality. Normal imputation assumes the variable is normally distributed, which is often violated.</li>
-<li>Imputing 60% missing is possible but requires careful consideration. The imputed values will be almost entirely model-driven with very little information, so results will be highly sensitive to the imputation model specification. You should perform sensitivity analyses, include many auxiliary variables in the imputation model, use m ≥ 60 datasets, and consider whether data with 60% missingness can meaningfully contribute to the analysis.</li>
+<li>This is MNAR. What you need to know is exactly what is gone.</li>
+<li>To separate MAR from MNAR you would need the values that you don’t have.</li>
+<li>Use at least as many data sets as the percent of patients with a hole.</li>
+<li>Without the outcome, the guesses ignore how the two belong together, and the effect gets too small.</li>
+<li>If you guess once, R treats the guess as a real measurement.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="15.9">
-<h2 data-number="15.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">15.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">15.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Reporting Missing Data
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “Missing data were handled using multiple imputation with chained equations (MICE), generating M = [number] imputed datasets. Variables used in the imputation model included [list]. Estimates were pooled across imputed datasets using Rubin’s rules. A complete-case analysis was performed as a sensitivity analysis.”</p>
-<p><strong>In results:</strong> Report the missing data rates explicitly: “Data were missing for [variable 1] (X%), [variable 2] (Y%), and [variable 3] (Z%); N patients (P%) had at least one missing value.”</p>
-<p><strong>Always include:</strong></p>
+<p><strong>In the methods section</strong></p>
+<blockquote class="blockquote">
+<p>“[Variable] was missing for N patients (X%), mostly because [reason]. We used multiple imputation with [20] data sets, and included [variables] and the outcome. As a check, we repeated the analysis with only the complete patients.”</p>
+</blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“The results were similar [or: different] when we only used the N patients with complete data ([effect] X.X, 95% CI L to U).”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Percentage of missing data per key variable (as a table or in-text)</li>
-<li>Missing data mechanism assumed (MCAR, MAR, or MNAR) and justification</li>
-<li>Number of imputed datasets (m ≥ 20 is recommended)</li>
-<li>Variables included in the imputation model</li>
-<li>Results of the sensitivity analysis (complete-case)</li>
+<li>the number of missing values for each important variable</li>
+<li>the reason, or an honest “we don’t know”</li>
+<li>the number of data sets and the variables you used for the guesses</li>
+<li>the result with and without imputation</li>
 </ul>
-<p><strong>Avoid:</strong> Simply writing “missing values were excluded” without reporting how many observations were affected or whether data were plausibly missing at random.</p>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="15.10">
-<h2 data-number="15.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">15.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">15.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="vanBuuren-2018">Buuren (<a href="#ref-vanBuuren-2018" role="doc-biblioref">2018</a>)</span>: <em>Flexible Imputation of Missing Data</em> (free online at stefvanbuuren.name/fimd/)</li>
-<li><span class="citation" data-cites="Sterne-2009">Sterne et al. (<a href="#ref-Sterne-2009" role="doc-biblioref">2009</a>)</span>: <em>Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls</em> (BMJ)</li>
-<li><code>mice</code> package documentation and vignettes</li>
-<li><code>naniar</code> package for visualising missingness</li>
+<li><ol class="example" type="1">
+<li>The book by the person who made <code>mice</code>. It is <a href="https://stefvanbuuren.name/fimd/">free online</a>.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>A short article about how to use multiple imputation, and how to use it wrongly.</li>
+</ol></li>
+<li><code>?mice</code> shows you all the options in R.</li>
 </ul>
+<p><strong>What’s next.</strong> So far each patient was in the data only once. But what if you measure the same patient five times? Then the rows aren’t independent anymore, and you need <a href="../sessions/mixed-models.html">Mixed Models</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-vanBuuren-2018" class="csl-entry" role="listitem">
-Buuren, Stef van. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd ed. CRC Press. <a href="https://stefvanbuuren.name/fimd/">https://stefvanbuuren.name/fimd/</a>.
-</div>
-<div id="ref-Sterne-2009" class="csl-entry" role="listitem">
-Sterne, Jonathan A. C., Ian R. White, John B. Carlin, et al. 2009. <span>“Multiple Imputation for Missing Data in Epidemiological and Clinical Research: Potential and Pitfalls.”</span> <em>BMJ</em> 338: b2393.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->

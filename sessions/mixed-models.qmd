@@ -9,256 +9,78 @@ library(tidyverse)
 library(lme4)
 library(broom.mixed)
 library(performance)
+library(webexercises)
 ```
 
-::: {.callout-important}
-## Before You Start
-Mixed models extend linear regression to handle repeated measures and clustered data. Complete the **Linear Regression** and **Multiple Regression** sessions before starting this one.
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
+
+**By the end of this session you'll be able to**
+
+-   Notice when the rows in your data aren't independent.
+-   Explain why this makes your p-values too small.
+-   Fit a mixed model for numbers with `lmer()`, and for "yes" and "no" with `glmer()`.
+-   Study how patients or animals change over time.
+-   Report a mixed model.
+
+**Before you start.** Complete [Multiple Regression](multiple-regression.qmd) and [Logistic Regression](logistic-regression.qmd).
+
+**Self-paced tip.** For each data set, ask "how many patients do I really have?" It is often not the number of rows.
 :::
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `lmer(y ~ x + (1 | id), data = df)` | Fits a mixed model, where each `id` has its own level |
+| `lmer(y ~ time + (1 + time | id), data = df)` | Also gives each `id` its own slope |
+| `glmer(..., family = binomial)` | The same for a "yes or no" outcome |
+| `icc()` | Tells you how similar the values from the same `id` are |
 
-**Total core time: ~180 minutes** (about 3 hours). A natural break point is after Example 1 (the chick growth models)---cover Examples 2 and 3 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
-
-| Section | Time | Type |
-|---------|------|------|
-| The Key Idea: Why Independence Matters | ~10 min | Concept |
-| Background: Fixed Effects, Random Effects, Correlation | ~15 min | Concept |
-| Example 1: Longitudinal Chick Growth | ~45 min | Walkthrough |
-| Example 2: Litter Effects in a Mouse Experiment | ~25 min | Walkthrough |
-| Example 3: Yes/No Outcomes with `glmer()` | ~20 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~15 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
-
-If you are short on time, the comparison between the naive `lm()` and the mixed model in Example 2 (the `naive-vs-mixed` table) is the single clearest illustration of why ignoring clustering matters.
+: {tbl-colwidths="[52,48]"}
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
+```r
+library(tidyverse)
+library(lme4)
+library(broom.mixed)
+library(performance)
+```
 
 ## When Do You Use This? {#sec-mixed-models}
 
-::: {.callout-tip}
-Your data have a grouped or hierarchical structure: repeated measurements on the same individuals over time, participants nested within clinics, or samples from the same animal litter. Standard regression assumes all observations are independent, which is violated whenever observations share a common source. Mixed models handle this by estimating a random effect for each group, correctly accounting for within-group correlation and preventing inflated Type I error. For example: a biomarker measured at multiple clinic visits per patient, or body weight measurements across litters in an animal experiment.
-:::
+You want to know the mean weight of adults in your city. So you weigh yourself 100 times. Do you now have 100 people?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Of course not. You have one person, measured 100 times. It sounds silly, but the same thing happens in many studies.
 
-Before running anything, ask learners to think of an example from their own work where observations come in natural clusters (repeated visits, litters, clinics, twins). Ask: if you analysed this data with ordinary `lm()`, treating every observation as independent, would your standard errors be too small, too large, or about right? (Too small---this is the central idea of the whole session.) Keep this example in mind as a personal anchor while working through `ChickWeight` and the mouse litter data below.
-:::
+-   Each patient comes to five visits.
+-   Five mice come from the same mother.
+-   Twenty patients are treated by the same surgeon.
 
-## Learning Objectives
+In all of these, some rows belong together. Nearly every method you have learned so far expects that they don't. Is there something like this in your own data?
 
-After completing this session you will be able to:
+## The Idea of a Mixed Model
 
-- Explain why repeated measures and clustered data violate ordinary regression assumptions
-- Fit a random-intercept model with `lmer()` (continuous outcomes) and `glmer()` (yes/no outcomes) from `lme4`
-- Interpret fixed effects and random effects
-- Calculate the intraclass correlation coefficient (ICC)
-- Compare models with different random effects structures using AIC
+Mice from the same litter have the same mother and the same cage. So if you know the weight of one of them, you can guess the weight of its sister. She doesn't tell you much that is new.
 
+If you use `lm()`, R doesn't know this. It counts every mouse as a full new piece of information. So it becomes too sure of itself. The confidence intervals are too narrow and the p-values are too small.
 
-## The Key Idea: Why Independence Matters
+A **mixed model** knows which rows belong together. It has two parts.
 
-*Estimated time: ~10 minutes (Concept)*
+-   **Fixed effects** are what you want to know, such as the effect of a diet. You read them as in any regression.
+-   **Random effects** say that some litters are simply heavier and others are lighter. You aren't interested in each litter, but the model has to know about them.
 
-Every statistical test in this course assumes observations are independent. But imagine measuring a mouse's tumour volume five times. Those five measurements are not five independent data points: they come from the same mouse. Three siblings from the same litter are not three independent animals: they share genes and environment.
+In R, the random part is in brackets. `(1 | litter)` means "each litter has its own level".
 
-When you ignore this grouping, your model thinks it has more independent information than it really does. The result: standard errors that are too small, p-values that are too low, and results that look more certain than they are.
+## Example 1: Mice from the Same Litter
 
-Mixed models fix this by adding a random effect for each group. This soaks up the within-group correlation, gives you honest standard errors, and lets you estimate the effect of your predictor on the population as a whole.
-
-## Background: Fixed Effects, Random Effects, and Correlation Structure
-
-*Estimated time: ~15 minutes (Concept)*
-
-**Fixed effects** are the predictors you care about: the treatment, time, or exposure. They estimate the population-average relationship between a predictor and the outcome.
-
-**Random effects** model the variation between higher-level units (patients, litters, hospitals) that introduces correlation within those units. A **random intercept** allows each unit to have its own baseline level; a **random slope** allows the relationship between a predictor and the outcome to vary by unit.
-
-The general linear mixed model is:
-
-$$Y_{ij} = (\beta_0 + b_{0j}) + \beta_1 X_{ij} + \varepsilon_{ij}$$
-
-where $b_{0j} \sim \mathcal{N}(0, \sigma_b^2)$ is the random intercept for unit $j$, and $\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$ is the residual.
-
-**Intraclass Correlation Coefficient (ICC):**
-
-$$ICC = \frac{\sigma_b^2}{\sigma_b^2 + \sigma^2}$$
-
-ICC = 0.4 means 40% of the total outcome variance is attributable to between-patient differences. Even a *small* ICC matters when clusters are large. The variance of a mean is inflated by the **design effect**, $1 + (m - 1) \times ICC$, where $m$ is the cluster size. With 50 patients per clinic and ICC = 0.05, that is $1 + 49 \times 0.05 \approx 3.5$: the effective sample size is less than a third of the nominal one.
-
-
-## Example 1: Longitudinal Chick Growth (ChickWeight)
-
-*Estimated time: ~45 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example has four natural stopping points: (1) the data exploration and spaghetti plot, (2) the random-intercept model and its ICC, (3) the random-slope model and likelihood ratio test, and (4) the comparison of the two. The spaghetti plot is worth lingering on---ask learners to predict, before fitting `fit_rs`, whether the lines look "parallel" (random intercept enough) or "fanning out" (random slope needed). The real result is a dramatic one: the random-slope model improves the AIC by about 785 points, one of the largest model-fit improvements you will see in this course. (An AIC difference measures relative fit, not an effect size.)
-:::
-
-The `ChickWeight` dataset (built into base R) records the body weight of 50 chicks measured repeatedly from hatching (day 0) to day 21, under four different diet treatments. This is a genuine repeated-measures design: the same chick is weighed multiple times, so observations within a chick are correlated.
-
-```{r chickweight-explore}
-#| eval: true
-
-chicks <- ChickWeight %>%
-  as_tibble() %>%
-  rename(chick = Chick, diet = Diet, day = Time, weight = weight)
-
-glimpse(chicks)
-
-# How many observations per chick?
-chicks %>%
-  count(chick) %>%
-  summarise(min_obs = min(n), max_obs = max(n), median_obs = median(n))
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. `glimpse()` shows 578 rows and 4 columns: `weight`, `day`, `chick` (an ordered factor with 50 levels), and `diet` (a factor with 4 levels). The second table shows `min_obs = 2`, `max_obs = 12`, `median_obs = 12`: most chicks were weighed all 12 times (days 0, 2, 4, ..., 20, 21), but at least one chick has only 2 measurements.
-
-Before reading on: what do you think happened to the chick(s) with only 2 measurements? (This is real data---chicks occasionally die during a growth study, leaving a short, incomplete trajectory. Mixed models handle this unbalanced structure naturally; a repeated-measures ANOVA would need to drop these chicks entirely. The mixed model's estimates remain valid if dropout depends on the chick's *observed* earlier weights (MAR; see [Missing Data](data-imputation.qmd)). If chicks died *because* of unobserved poor growth after their last weighing, some bias remains.)
-:::
-
-### Visualise Individual Trajectories
-
-```{r chickweight-spaghetti}
-#| eval: true
-
-chicks %>%
-  ggplot(aes(x = day, y = weight, group = chick, colour = diet)) +
-  geom_line(alpha = 0.25, linewidth = 0.4) +
-  geom_smooth(aes(group = diet), method = "lm", se = TRUE, linewidth = 1.5) +
-  facet_wrap(~diet, labeller = label_both) +
-  labs(
-    title = "Chick body weight over time by diet",
-    x = "Day", y = "Weight (g)", colour = "Diet"
-  ) +
-  theme_bw() +
-  theme(legend.position = "none")
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should see four panels (one per diet), each with many thin individual chick trajectories plus a thick fitted line with a shaded confidence band. Within every panel, the individual lines start close together near day 0 but **fan out** as day increases---by day 21, some chicks on diet 3 weigh over 350g while others on the same diet weigh under 150g.
-
-Before reading on: based on this fanning pattern, do you predict that a random intercept alone (`(1 | chick)`) will be enough, or that a random slope for `day` (`(1 + day | chick)`) will substantially improve the fit? Keep your prediction in mind for the likelihood ratio test later in this example.
-:::
-
-### Fit a Random-Intercept Model
-
-*Estimated time: ~15 minutes (Walkthrough)*
-
-The simplest mixed model allows each chick its own baseline weight (random intercept) while estimating the shared population-average growth rate (fixed effect of day) and diet differences.
-
-```{r ri-model}
-#| eval: true
-
-fit_ri <- lmer(weight ~ day + diet + (1 | chick), data = chicks, REML = FALSE)
-summary(fit_ri)
-```
-
-```{r ri-tidy}
-#| eval: true
-
-tidy(fit_ri, conf.int = TRUE) %>%
-  select(effect, term, estimate, conf.low, conf.high) %>%
-  print(n = 20)
-```
-
-**Reading the output:**
-
-- **Fixed effects:** `day` is the population-average weight gain per day. `diet2`, `diet3`, `diet4` are mean weight differences versus Diet 1.
-- **Random effects:** `sd__(Intercept)` is the SD of the chick-level shifts: how far each chick's whole growth line sits above or below the average line. In this model the shift is the same at every age; `sd__Observation` is the residual SD.
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. `summary(fit_ri)` reports AIC = 5619.2; random effects `chick (Intercept)` variance = 478.0 (SD = 21.86) and `Residual` variance = 797.8 (SD = 28.25), from 578 observations across 50 chicks. The fixed effects are: `(Intercept)` = 11.23 (SE = 5.58, t = 2.01); `day` = 8.72 (SE = 0.175, t = 49.7); `diet2` = 16.22 (95% CI -1.57 to 34.0, not significant---the CI crosses zero); `diet3` = 36.55 (95% CI 18.8 to 54.3); `diet4` = 30.03 (95% CI 12.2 to 47.8).
-
-So diets 3 and 4 give clearly heavier chicks than diet 1, but diet 2's effect is not distinguishable from diet 1 at the 95% level---even though its point estimate (16.2) is roughly half of diet 3's.
-
-Be careful what "heavier" means in this model. With `day + diet` and no interaction, each diet coefficient is a **constant shift at every age**: the model forces all diets to grow at the same rate. But the spaghetti plot suggests the diets differ mainly in *growth rate* (the lines diverge over time). The question "does diet change growth?" needs a `day * diet` interaction. Growth here is also visibly curved, not linear. Treat this model as a teaching simplification, not the right analysis of these data.
-:::
-
-### Calculate the ICC
-
-*Estimated time: ~5 minutes (Walkthrough)*
-
-```{r icc-chick}
-#| eval: true
-
-icc(fit_ri)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should see **Adjusted ICC: 0.375** and **Unadjusted ICC: 0.095**---not the "0.8" you might expect from a typical clustered dataset. The two numbers differ substantially here because `day` is such a strong predictor (chicks gain about 8.7g every day, so most of the *total* variance in weight is simply due to chicks getting older).
-
-- The **unadjusted ICC (0.095)** is the proportion of *total* outcome variance attributable to between-chick differences. It is small because most of the variance in raw weight comes from time, not from chick identity.
-- The **adjusted ICC (0.375)** is the proportion of the *residual* variance---after accounting for `day` and `diet`---that is between-chick. This is substantial: even at the same age and on the same diet, chicks still differ from one another by an amount equivalent to 37.5% of the leftover variance.
-
-The lesson: always check which version of the ICC you are looking at, and relative to what. A model with strong fixed-effect predictors can have a low unadjusted ICC and a high adjusted ICC at the same time---both numbers are "correct," they just answer different questions.
-:::
-
-### Fit a Random-Slope Model
-
-*Estimated time: ~10 minutes (Walkthrough)*
-
-Do chicks differ not only in starting weight but also in their rate of growth?
-
-```{r rs-model}
-#| eval: true
-
-fit_rs <- lmer(weight ~ day + diet + (1 + day | chick), data = chicks, REML = FALSE)
-
-# Likelihood ratio test
-anova(fit_ri, fit_rs)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. The likelihood ratio test compares `fit_ri` (AIC = 5619.2, 7 parameters) to `fit_rs` (AIC = 4834.1, 9 parameters): Chisq = 789.12 on 2 df, p < 2.2e-16.
-
-This is about as decisive a result as you will ever see: adding a random slope for `day` improves the AIC by **785 points**, for the cost of just 2 extra parameters. (A technical note: when testing whether a variance is zero, the null value sits on the boundary of the parameter space, so the standard chi-square p-value is conservative, i.e. too large. Here it makes no difference.) This matches the "fanning" pattern you saw in the spaghetti plot---chicks really do grow at different rates, not just from different starting weights, and the random-intercept-only model was substantially mis-specified.
-:::
-
-The random-slope model is biologically plausible -- some chicks simply grow faster than others. The LRT tells you whether the data support this extra complexity.
-
-
-## Example 2: Clustering -- Litter Effects in a Mouse Experiment
-
-*Estimated time: ~25 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example uses simulated data with a known "true" effect (HFD adds 4.5g, baked into the simulation via `set.seed(42)`), so learners can see exactly how close the model estimates come to the truth. The key comparison is the `naive-vs-mixed` table: both models recover the same point estimate, but the confidence intervals differ. Ask learners to predict, before running the code, which model's CI will be wider, and why.
-:::
-
-Mice from the same litter share genetic background and early environment. Their outcomes are correlated within litter -- a fact that naive regression ignores, producing standard errors that are too small and inflated Type I error.
+We make our own data, so that we know the truth. There are 15 litters with 5 mice each. Each litter gets either normal food or a high-fat diet, called HFD. The true effect of the diet is **4.5 grams**.
 
 ```{r mouse-data}
-#| eval: true
-
 set.seed(42)
 n_litters <- 15
 mice_per  <- 5
@@ -277,11 +99,25 @@ mouse_data <- tibble(
   )
 ```
 
-### Why Ignoring Litter Inflates False Positives
+How many mice do we have? And how many litters? Remember both numbers.
+
+```{r litter-plot}
+#| fig-alt: "Mouse weight for each of the 15 litters. The five mice from the same litter are close to each other, and the litters on the high-fat diet are higher"
+#| fig-height: 4
+ggplot(mouse_data, aes(x = reorder(factor(litter), weight_g), y = weight_g, colour = treatment)) +
+  geom_point(size = 2, alpha = 0.7) +
+  scale_colour_manual(values = c(Control = "steelblue", HFD = "tomato")) +
+  labs(x = "Litter", y = "Weight (g)", colour = "Diet") +
+  theme_bw()
+```
+
+Each column is one litter. Mice from the same litter are mostly close together. And some litters are light while others are heavy, also on the same diet.
+
+### With and Without the Litters
+
+First we fit a normal model with `lm()`, and then a mixed model. Which one will have the wider confidence interval?
 
 ```{r naive-vs-mixed}
-#| eval: true
-
 fit_naive  <- lm(weight_g ~ treatment, data = mouse_data)
 fit_litter <- lmer(weight_g ~ treatment + (1 | litter), data = mouse_data)  # REML (default)
 
@@ -296,87 +132,145 @@ bind_rows(
   select(model, estimate, conf.low, conf.high, p.value)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Both say that the diet adds 4.35 g, which is close to the truth. But look at the intervals. From `lm()` it goes from 3.32 to 5.39. From the mixed model it goes from 2.30 to 6.41, which is twice as wide.
 
-Run the chunk above. Both rows show the **same point estimate** (4.35g), but very different intervals: the OLS row gives 95% CI 3.32--5.39 (p = 2.85e-12), while the mixed-model row gives 95% CI 2.30--6.41 with `p.value = NA`.
+The wide one is the honest one. The diet was given to whole **litters**. So we really tested the diet 15 times, and not 75 times.
 
-Three things to notice:
+You can also see it in a simple way. Take the mean of each litter, so that you have only 15 numbers. Then do the t-test that you know.
 
-1. **The CI is about twice as wide for the mixed model** (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.41 − 2.30 = 4.12). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.
-2. **Why is `p.value` `NA` for the mixed model?** By default, `lme4::lmer()` does not report p-values for fixed effects, because the correct denominator degrees of freedom for the t-statistic is not straightforward to determine. If you need a p-value, use `lmerTest::lmer()` (which adds Satterthwaite-approximated degrees of freedom) or compute a likelihood ratio test as in Example 1.
-3. **Even this CI is slightly too narrow.** It uses the normal distribution, which is optimistic with only 15 litters. A t-distribution with 13 degrees of freedom (15 litters minus 2 groups) gives 2.08 to 6.62: exactly what an equal-variance t-test on the 15 litter means gives. For the same reason we fit this model with **REML**. Maximum likelihood (`REML = FALSE`) underestimates the between-litter variance when there are few litters, and would give a CI of 2.44 to 6.27. Use ML only to compare models with different fixed effects.
-:::
+```{r litter-means}
+litter_means <- mouse_data %>%
+  group_by(litter, treatment) %>%
+  summarise(weight_g = mean(weight_g), .groups = "drop")
 
-```{r litter-plot}
-#| eval: true
+t.test(weight_g ~ treatment, data = litter_means, var.equal = TRUE)
+```
 
-mouse_data %>%
-  ggplot(aes(x = treatment, y = weight_g, colour = factor(litter))) +
-  geom_jitter(width = 0.12, alpha = 0.7, size = 2) +
-  stat_summary(aes(group = litter), fun = mean, geom = "line",
-               linewidth = 0.5, alpha = 0.5) +
+It gives the same difference and an interval from 2.1 to 6.6. (R shows it with a minus, because it calculates Control minus HFD.) That is nearly what the mixed model said. When every litter has the same number of mice, this simple way is fine too.
+
+(You can ask why the p-value is `NA` for the mixed model. The package `lme4` doesn't give one, because there is no perfect way to calculate it. If you need one, load `lmerTest`, and then `lmer()` gives you p-values.)
+
+### Is It Really That Bad?
+
+Here is a harder test. We give the mice a diet that does **nothing**, and then we use `lm()`. We do this 1,000 times. How often will p be below 0.05?
+
+```{r false-alarms}
+one_study <- function() {
+  # 15 litters with 5 mice in each
+  diet   <- rep(sample(rep(c(0, 1), length.out = 15)), each = 5)
+  weight <- rep(rnorm(15, sd = 1.8), each = 5) + rnorm(75, sd = 1.2)
+  summary(lm(weight ~ diet))$coefficients["diet", "Pr(>|t|)"]
+}
+
+set.seed(1)
+p_values <- replicate(1000, one_study())
+mean(p_values < 0.05)
+```
+
+It should be 5%, but it is about 31%. In nearly one of three studies you would write a paper about a diet that does nothing.
+
+### How Similar Are They?
+
+The **ICC** tells you how similar the mice in a litter are. At 0, sisters are no more alike than strangers. At 1, they are exactly the same.
+
+```{r litter-icc}
+icc(fit_litter)
+```
+
+Look at the first number, the adjusted one. It is 0.69, so mice from the same litter are very similar.
+
+Even a small ICC can be a problem when the groups are large. Say that you have 50 patients from each clinic and the ICC is only 0.05. Then 50 patients tell you about as much as 14 patients from 14 different clinics.
+
+> Mice on the high-fat diet were 4.4 g heavier (95% CI 2.3 to 6.4, 75 mice from 15 litters, mixed model with a random intercept for litter).
+
+This is a good place for a break.
+
+## Example 2: Chicks That Grow
+
+Now we follow the same animals over time. The data `ChickWeight` come with R. It has 50 chicks, and they were weighed up to 12 times in their first 21 days. There were four diets.
+
+```{r chickweight-explore}
+chicks <- ChickWeight %>%
+  as_tibble() %>%
+  rename(chick = Chick, diet = Diet, day = Time, weight = weight)
+
+glimpse(chicks)
+
+# How many observations per chick?
+chicks %>%
+  count(chick) %>%
+  summarise(min_obs = min(n), max_obs = max(n), median_obs = median(n))
+```
+
+Most chicks have 12 measurements, but one has only 2. What do you think happened to it? Probably it died early. A mixed model can still use its two measurements.
+
+```{r chickweight-spaghetti}
+#| fig-alt: "Weight over time in four panels, one for each diet. Each chick has its own thin line, and the lines spread out as the chicks get older"
+chicks %>%
+  ggplot(aes(x = day, y = weight, group = chick, colour = diet)) +
+  geom_line(alpha = 0.25, linewidth = 0.4) +
+  geom_smooth(aes(group = diet), method = "lm", se = TRUE, linewidth = 1.5) +
+  facet_wrap(~diet, labeller = label_both) +
   labs(
-    title = "Mouse body weight by treatment and litter",
-    x = "Treatment", y = "Weight (g)", colour = "Litter"
+    title = "Chick body weight over time by diet",
+    x = "Day", y = "Weight (g)", colour = "Diet"
   ) +
-  theme_bw()
+  theme_bw() +
+  theme(legend.position = "none")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+This is often called a **spaghetti plot**. Each thin line is one chick. What do you notice from left to right?
 
-Run the chunk above. You should see a jittered scatter plot with two groups (Control, HFD) on the x-axis, each point coloured by its litter of origin. HFD mice are clearly heavier overall, but within each treatment group you can also see clustering by colour---some litters (e.g., litters 5, 7 and 8) sit mostly near the top of the HFD group, while others sit near the bottom of their group (litter 12 in HFD, litter 4 in Control). This visual clustering is exactly what the random intercept in `fit_litter` is modelling.
-:::
+The lines start at the same place, and then they spread out. Some chicks grow fast and others grow slowly. So the chicks don't only have their own level. They also have their own **slope**.
 
-### Extracting Random Effects
+In R you write `(1 + day | chick)` for this. We fit the model without and with an own slope for each chick, and compare them. The `day * diet` lets the diets differ in how fast the chicks grow, and this is our real question.
 
-```{r ranef}
-#| eval: true
+```{r chick-models}
+fit_level <- lmer(weight ~ day * diet + (1 | chick), data = chicks, REML = FALSE)
 
-ranef(fit_litter)$litter %>%
-  tibble::rownames_to_column("litter") %>%
-  rename(intercept_deviation = `(Intercept)`) %>%
-  arrange(desc(abs(intercept_deviation)))
+# The control part gives R a better way to search for the answer
+fit_slope <- lmer(weight ~ day * diet + (1 + day | chick), data = chicks, REML = FALSE,
+                  control = lmerControl(optimizer = "bobyqa"))
+
+AIC(fit_level, fit_slope)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Lower is better, and it falls by nearly 700. That is an enormous difference. The chicks really have their own slopes.
 
-Run the chunk above. You should see 15 rows, one per litter, sorted by the size of their deviation from the grand mean. The largest deviations are litter 4 (-3.32), litter 15 (+2.54), litter 1 (+2.39), litter 12 (-2.31), and litter 2 (-2.30); the smallest is litter 10 (-0.15, essentially average).
+### Which Diet Is the Best?
 
-These numbers are on the same scale as `weight_g`: litter 4's pups are, on average, about 3.3g lighter than the population mean (after accounting for treatment), and litter 15's are about 2.5g heavier. With `litter_re` simulated as `rnorm(15, 0, 1.8)`, deviations of this magnitude are entirely expected---this is the random variation the model is designed to soak up.
+```{r chick-result}
+tidy(fit_slope, conf.int = TRUE, effects = "fixed") %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+Diet 1 is the reference. Look at the row `day`. What does the 6.28 mean? And what does the row `day:diet3` mean?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+On diet 1, a chick gains on average 6.28 g each day. On diet 3 it gains 5.14 g **more** each day, so it is about 11.4 g.
+
+The rows `diet2`, `diet3` and `diet4` compare the lines on day 0. All chicks weigh about the same when they hatch, so these rows aren't interesting here.
 :::
 
-Each row is one litter's deviation from the grand mean. Large deviations flag litters with unusual genetics, housing, or batch effects.
+> Chicks on diet 3 gained 5.1 g more each day than chicks on diet 1 (95% CI 2.7 to 7.6, 50 chicks, mixed model with a random intercept and slope for each chick).
 
+What about diet 2? It is 2.3 g more each day, but the interval goes from -0.1 to 4.8, so we can't be sure.
 
-## Example 3: Yes/No Outcomes -- Repeated Infection Tests in Children
+::: {.callout-tip collapse="true" title="What would the model without own slopes say? Click to open"}
+```{r chick-compare}
+tidy(fit_level, conf.int = TRUE, effects = "fixed") %>%
+  filter(term == "day:diet2") %>%
+  select(term, estimate, conf.low, conf.high)
+```
 
-*Estimated time: ~20 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Learners already know both parts of this example: logistic regression
-(yes/no outcome) and random intercepts (repeated measures). `glmer()` is
-simply the two together. Before running the models, ask: "we have 170
-tests, but only 50 children. Which number tells you how much information
-we have?" The honest answer is "something in between". Do not let the
-discussion become "significant or not": the p-values move from 0.013 to
-0.060, and the lesson is that the first model *overstated* the evidence.
+It says 1.9 g, with an interval from 1.1 to 2.7. So here diet 2 looks clearly better than diet 1. This model is too sure of itself, because it doesn't know that each chick grows at its own speed.
 :::
 
-`lmer()` is for continuous outcomes. For a yes/no outcome, use
-`glmer(..., family = binomial)`: a logistic regression with random
-effects.
+One warning. Look at the thin lines again. Many of them bend, because chicks grow faster when they get older. A straight line is a simple first model, and not the last word about these chicks.
 
-The `MASS::bacteria` dataset comes from a study of 50 children with a
-history of ear infections. They were randomised to a drug or a placebo,
-and tested for the bacterium *H. influenzae* at weeks 0, 2, 4, 6 and 11.
-The outcome is whether the bacterium was found. Each child was tested
-several times, so the tests are not independent. We use only the tests
-after week 0, because week 0 was before the treatment could work.
+## Example 3: Yes or No, Again and Again
+
+A study tested 50 children with ear infections. They got a drug or a placebo, and they were tested for a bacterium again and again. The outcome is "yes" or "no" at each visit.
 
 ```{r bacteria-setup}
 bacteria <- MASS::bacteria %>%
@@ -393,9 +287,9 @@ bacteria %>%
             proportion_infected = round(mean(infected), 2))
 ```
 
-Now we fit two models: an ordinary logistic regression that treats all
-170 tests as independent, and a mixed model with a random intercept for
-each child.
+There are 170 tests, but only 50 children. In the drug group 71% of the tests were positive, and in the placebo group 87%.
+
+For "yes" and "no" you use `glmer()`. It is logistic regression and a mixed model in one. Again we compare it with the model that doesn't know about the children.
 
 ```{r bacteria-models}
 fit_glm   <- glm(infected ~ treatment + week, data = bacteria, family = binomial)
@@ -417,210 +311,142 @@ bind_rows(
 icc(fit_glmer)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Look at the two rows for the drug. In the first model, the odds ratio is 0.36 and p is 0.013. In the mixed model it is 0.28 and p is 0.060, with an interval from 0.08 to 1.05.
 
-Run the two chunks above. The bacterium was found in 87% of tests in the
-placebo group (21 children, 75 tests) and 71% in the drug group (29
-children, 95 tests). The models give, for drug versus placebo:
+What should you believe? The first model thinks it has 170 different children, so it is too sure. The drug may well help, but the evidence is weaker than it looked. Don't write that the drug "doesn't work". Both a large effect and almost no effect fit these data.
 
-| Model | OR | 95% CI | p-value |
-|---|---|---|---|
-| Logistic, ignores child | 0.36 | 0.15 to 0.78 | 0.013 |
-| Mixed logistic | 0.28 | 0.08 to 1.05 | 0.060 |
+::: {.callout-tip collapse="true" title="Why is the odds ratio different too? Click to open"}
+The two models answer different questions. The first one compares a **group** of children with the drug to a group without it. The mixed model asks what happens to **one child** with and without the drug. When children differ a lot from each other, the second odds ratio is further from 1.
 
-Two things to notice:
-
-1. **The CI is much wider in the mixed model.** The ordinary model counts
-   170 independent tests and is too confident. The mixed model knows there
-   are only 50 children. The direction is the same (fewer infections with
-   the drug), but the evidence is weaker than the first model claims: the
-   data are compatible with a large benefit and with almost no effect.
-2. **The OR is further from 1 in the mixed model.** This is not a mistake.
-   The two ORs answer different questions, as explained below.
-
-The adjusted ICC is 0.39: tests from the same child are clearly similar.
+Both are correct. If you need the first kind with an honest interval, look at a method called GEE, in the `geepack` package.
 :::
 
-::: {.callout-important}
-### What does the OR from `glmer()` mean?
-
-The OR from `glmer()` compares the odds for **the same child** (or two
-children with the same underlying tendency) with and without the drug. It
-is called a *conditional* or *subject-specific* OR. The OR from an
-ordinary logistic regression compares **groups of children**, and is
-called *population-average*. When children differ a lot from each other,
-the subject-specific OR is further from 1.
-
-If you want the population-average effect, for example for a public health
-decision, use generalised estimating equations (GEE; `geepack` package).
-Say in your paper which of the two you report.
+::: {.callout-warning title="Common Mistakes"}
+-   **Counting rows and not patients.** Report both numbers, for example "170 tests from 50 children".
+-   **Taking the mean and forgetting that you did.** It is fine to use one mean for each litter. But then your n is the number of litters.
+-   **Making the random part too complicated.** Start with `(1 | id)`. Add a slope for time when you follow people over time.
+-   **Asking for a slope that can't exist.** Each litter got only one diet, so the diet can't have a different effect in each litter. `(1 + treatment | litter)` makes no sense there.
+-   **Ignoring a warning such as "singular fit".** It means that the random part is too complicated for your data. Make it simpler.
+-   **Using it with very few groups.** With 3 hospitals, R can't learn how much hospitals differ. Put the hospital in as a normal variable.
 :::
-
-
-::: {.callout-note}
-## Where to Find Data Like This
-
-**`ChickWeight`** (base R, used in Example 1): Repeated body weight measurements in 50 chicks across four diets. The definitive beginner repeated-measures dataset: genuinely longitudinal, biologically intuitive, no extra packages required.
-
-**`lme4::sleepstudy`:** Reaction time measured on 18 subjects over 10 days of sleep deprivation: the canonical random-slope example. Use it for Exercise 3.
-
-**`nlme::Orthodont`:** Jaw growth measurements in 27 children over four time points: classic clinical repeated-measures dataset with mixed sex groups.
-
-**`survival::pbcseq`:** The real longitudinal extension of the PBC trial: lab values measured at multiple visits per patient. More complex than `ChickWeight` but clinically authentic.
-
-**`MASS::bacteria`** (used in Example 3): Repeated yes/no infection tests in 50 children. Good for `glmer()`.
-
-**Your own data:** Any experiment with repeated measures per subject (cell line, animal, patient) or a hierarchy (animals within litters, patients within clinics) is a candidate for a mixed model.
-:::
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (Reading)*
-
-**Using a paired t-test or repeated-measures ANOVA when you have covariates.**
-These simpler methods cannot adjust for continuous covariates or handle unbalanced time points. A mixed model does both.
-
-**Over-complex random effects structures.**
-Fitting a random slope for every predictor often leads to singular fits (variance estimate collapses to zero) or convergence failures. Start with a random intercept and add random slopes only if theoretically motivated and if the model converges.
-
-**Singular fit warning.**
-`lmer()` warns "singular fit" when the random effects variance is estimated as zero or the correlation between random effects is ±1. This usually means the model is overparameterised for your data. Simplify the random effects structure.
-
-**Interpreting the ICC as a nuisance.**
-High ICC is not a problem to solve; it is a finding. It tells you there is substantial patient-level (or litter-level) variation that your predictors do not explain. Report it and consider whether it has scientific meaning.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Tired Drivers
 
-Before learners run Exercise 1, ask them to predict whether adding `diet` to the random-intercept model will improve the AIC by a little or a lot, given that `fit_ri` (which already includes `diet`) had AIC = 5619.2. After they run it, point out that `m1` in Exercise 1 *is* `fit_ri` from Example 1---so its ICC will reproduce the same Adjusted/Unadjusted values (0.375 / 0.095) discussed earlier.
-:::
+In the data `sleepstudy`, 18 people got only 3 hours of sleep each night. Each day their reaction time was measured in milliseconds.
 
-### Exercise 1 (Guided): Fit a Random-Intercept Model
+1.  Make a spaghetti plot. Do all the people react in the same way?
+2.  Fit a model with an own level for each person, and one with an own slope too. Which is better?
+3.  How much slower do people get with each day?
+4.  Compare the interval with the one from `lm()`.
 
-*Estimated time: ~15 minutes (Practice)*
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+```{r ex1-sleep}
+#| fig-alt: "Reaction time over ten days for 18 people. Most lines go up, some of them steeply, and a few stay flat"
+#| fig-height: 4
+ggplot(sleepstudy, aes(x = Days, y = Reaction, group = Subject)) +
+  geom_line(alpha = 0.6, colour = "steelblue") +
+  labs(x = "Days with little sleep", y = "Reaction time (ms)") +
+  theme_bw()
 
-Using the `chicks` dataset from Example 1:
+sleep_level <- lmer(Reaction ~ Days + (1 | Subject), data = sleepstudy, REML = FALSE)
+sleep_slope <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy, REML = FALSE)
+AIC(sleep_level, sleep_slope)
 
-1. Fit a random-intercept model with only `day` as a fixed effect: `lmer(weight ~ day + (1 | chick), data = chicks, REML = FALSE)`.
-2. Add `diet` as a fixed effect. Compare AIC of the two models.
-3. Report the fixed-effect coefficient for Diet 4 versus Diet 1 with 95% CI.
-4. Calculate the ICC.
+tidy(sleep_slope, conf.int = TRUE, effects = "fixed") %>%
+  select(term, estimate, conf.low, conf.high)
 
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
-```{r}
-m0 <- lmer(weight ~ day        + (1 | chick), data = chicks, REML = FALSE)
-m1 <- lmer(weight ~ day + diet + (1 | chick), data = chicks, REML = FALSE)
-
-AIC(m0, m1)
-
-tidy(m1, conf.int = TRUE, effects = "fixed")
-
-icc(m1)
+confint(lm(Reaction ~ Days, data = sleepstudy))
 ```
 
-`AIC(m0, m1)` gives `m0` AIC = 5630.34 (4 parameters, `day` only) versus `m1` AIC = 5619.20 (7 parameters, `day` + `diet`)---adding `diet` improves the AIC by about 11 points for 3 extra parameters, a modest but real improvement. (`m1` is identical to `fit_ri` from Example 1.)
+**1.** No. Some people get much slower, and a few stay nearly the same.
 
-For Diet 4 vs. Diet 1: `diet4` = 30.03, 95% CI 12.2 to 47.8---a clear, statistically significant difference. `icc(m1)` reproduces Example 1's result: **Adjusted ICC = 0.375, Unadjusted ICC = 0.095**.
+**2.** The one with own slopes. The AIC goes from 1802 to 1764.
+
+**3.** They get 10.5 ms slower with each day (95% CI 7.5 to 13.4, 18 people with 10 measurements each).
+
+**4.** With `lm()` the interval goes from 8.0 to 12.9. It is narrower than it should be.
 :::
 
-### Exercise 2 (Semi-guided): Random Slope in the Mouse Data
+### Exercise 2: Write the Random Part
 
-*Estimated time: ~15 minutes (Practice)*
+No data this time. What would you write in the brackets?
 
-Using `mouse_data`:
+1.  You measure the pain of 60 patients once a month for a year. You want to know if the pain falls faster with a new treatment.
+2.  You have 400 patients from 25 hospitals, and each patient was measured once.
+3.  You count the cells in 6 pictures from each of 12 mice. Six of the mice got a drug.
 
-1. Fit a random-intercept model for weight by treatment.
-2. Try adding a random slope for treatment within litter: `(1 + treatment | litter)`. Does it converge?
-3. Compare AIC of the two models.
-4. Examine the random effects. Which litters deviate most from the mean?
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+**1.** `pain ~ month * treatment + (1 + month | patient)`. Each patient has an own level and an own slope. The answer to your question is in the row for `month:treatment`.
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
+**2.** `outcome ~ ... + (1 | hospital)`. Patients from the same hospital are treated by the same people.
 
-```{r}
-ml1 <- lmer(weight_g ~ treatment + (1 | litter),             data = mouse_data, REML = FALSE)
-ml2 <- lmer(weight_g ~ treatment + (1 + treatment | litter), data = mouse_data, REML = FALSE)
-
-AIC(ml1, ml2)
-
-ranef(ml1)$litter %>%
-  tibble::rownames_to_column("litter") %>%
-  arrange(desc(abs(`(Intercept)`)))
-```
-
-Fitting `ml2` produces a convergence warning ("Model failed to converge: degenerate Hessian with 1 negative eigenvalue")---a direct illustration of the "Over-complex random effects structures" warning above. `AIC(ml1, ml2)` gives `ml1` AIC = 295.39 (4 parameters) versus `ml2` AIC = 297.92 (6 parameters): `ml2` is *worse* despite having 2 extra parameters to play with. The deeper reason: in this experiment, treatment was assigned to *whole litters*. Every mouse in a litter got the same treatment, so no litter contains both Control and HFD mice. A "treatment effect that varies by litter" therefore cannot be estimated at all. There is no within-litter treatment contrast to vary. A random slope only makes sense for a predictor that varies *within* the grouping unit (like `day` within chick in Example 1).
-
-`ranef(ml1)$litter` shows the same litters at the top as `fit_litter` in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, ...). The values are slightly closer to zero because `ml1` is fitted with ML and `fit_litter` with REML. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.
+**3.** `cells ~ drug + (1 | mouse)`. You have 72 pictures, but only 12 mice. This one is easy to get wrong.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes (Practice)*
+What is a row in your data? What do rows share, such as a patient, a cage, a plate or a clinic? Write the model with the right random part. Then compare the confidence interval with the one from `lm()`.
 
-Using `lme4::sleepstudy`, fit a random-intercept and then a random-slope model for reaction time as a function of days of sleep deprivation. Report:
+## Summary & Self-Check
 
-1. The population-average slope for days (fixed effect).
-2. The between-subject SD for slope (random effect).
-3. Whether the random slope significantly improves fit (LRT).
-4. A "spaghetti plot" of individual trajectories.
+**Main points**
 
-Write a Methods paragraph as you would in a neuroscience paper.
+-   Rows that belong together tell you less than independent rows.
+-   If you ignore it, your p-values are too small.
+-   `(1 | id)` gives each patient an own level. `(1 + time | id)` also gives each one an own slope.
+-   Read the fixed effects as in any other regression.
+-   Report the number of patients and also the number of measurements.
 
+**Check your understanding**
 
-## Comprehension Check
+You take 4 blood samples from each of 25 patients. How many independent patients do you have? `r fitb(25)`
 
-*Estimated time: ~10 minutes (Self-test)*
+You ignore that the mice come from litters. What happens to the p-value?
+`r mcq(c(answer = "It is usually too small", "It is usually too large", "Nothing"))`
 
-1. You have 50 mice from 10 litters (5 per litter). Your outcome is tumour volume and your predictor is drug dose. Why should you use a mixed model rather than simple regression?
-2. The ICC in your model is 0.55. What does this mean?
-3. `lmer()` gives a "singular fit" warning. What should you do?
-4. In a mixed model of serum albumin (g/dL) over time (months), adjusted for treatment, the fixed effect for time is -0.015 (SE = 0.004). Interpret this estimate.
-5. You want to know whether the *slope* of albumin over time differs by treatment. How would you specify this model?
-6. Your outcome is "relapse: yes/no", recorded at four visits per patient. Which function do you use, and what does the OR for treatment mean?
+What does `(1 | clinic)` mean?
+`r mcq(c("Only one clinic is used", answer = "Each clinic has its own level", "Each clinic has its own slope"))`
 
-::: {.callout-note collapse="true"}
-### Answers
-1. Mice from the same litter share genetic background and early environment, making their tumour volumes correlated within litter. Ignoring this within-litter correlation treats 50 mice as 50 independent observations, but the effective sample size is closer to 10 (litters). Simple regression will produce standard errors that are too small, inflating Type I error. A random intercept per litter accounts for this correlation.
-2. ICC = 0.55 means 55% of the total outcome variance is explained by between-patient (or between-litter) differences. 45% is within-patient noise. High ICC indicates substantial clustering - the random effect is important and cannot be ignored.
-3. Singular fit means one variance component is estimated as zero or a correlation is ±1; the model is too complex for your data. First, check whether the random slope or random correlation term is the issue (`isSingular(fit)` details). Simplify the random effects structure: remove random slopes, drop the intercept–slope correlation with `(1 + time || id)` (equivalent to `(1 | id) + (0 + time | id)`), or use only a random intercept. (Note: `(0 + time | id)` on its own removes the random *intercept*, not the correlation.)
-4. Holding treatment constant, albumin declines by 0.015 g/dL per month on average across patients. This is the population-average rate of decline (fixed effect), not the rate for any individual patient.
-5. Specify a treatment × time interaction in the fixed effects and a random slope for time: `lmer(albumin ~ time * trt + (1 + time | id), data = ..., REML = FALSE)`. The interaction term `time:trtDrug` gives the difference in slope between Drug and Placebo. The random slope `(1 + time | id)` allows individual patients to have their own rate of change.
-6. Use `glmer(relapse ~ treatment + visit + (1 | patient), family = binomial)`. The OR is subject-specific: it compares the odds of relapse with and without treatment for the same patient, or for patients with the same underlying tendency to relapse.
+You follow patients over two years, and some get worse much faster than others. Which random part do you choose?
+`r mcq(c("(1 | patient)", answer = "(1 + time | patient)"))`
+
+True or false? If the mixed model gives a wider interval than `lm()`, the mixed model is worse. `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  Samples from the same patient belong together. You have 100 samples but only 25 patients.
+2.  R thinks that you have more information than you really have.
+3.  Some clinics have higher values than others, and the model allows for it.
+4.  The patients differ in how fast they change, so each one needs an own slope.
+5.  The wide interval is honest, and the narrow one is too sure of itself.
 :::
-
 
 ## How to Report
 
-### Reporting Mixed Model Results
-
 ::: {.callout-note}
-**In a methods section:** "Linear mixed models were fitted with [outcome] as the dependent variable and [fixed effects] as fixed effects. A random intercept for [grouping variable] was included to account for [repeated measurements / clustering]. Models were fitted using restricted maximum likelihood (REML) with the `lme4` package; models differing in fixed effects were compared using maximum likelihood (ML) and likelihood ratio tests. P-values for fixed effects used Satterthwaite degrees of freedom (`lmerTest`)."
+### Reporting a Mixed Model
 
-**In results:** "After accounting for individual variation, [predictor] was significantly associated with [outcome] (β = X, 95% CI [L, U], p = Y). The intraclass correlation coefficient (ICC) was X, indicating that X% of the total variance was attributable to between-[subject/litter] differences."
+**In the methods section**
 
-**For a yes/no outcome:** "We used a mixed-effects logistic regression with a random intercept for each [patient], fitted with adaptive Gauss-Hermite quadrature (10 points). Odds ratios are subject-specific."
+> "Each [patient] was measured several times, so we used a linear mixed model with a random intercept [and a random slope for time] for each [patient]. The fixed effects were [variables]. We used the package `lme4` in R."
 
-**What to always include:**
+**In the results section**
 
-- Fixed-effect estimates with 95% CI and p-values
-- Random effects structure (intercept only, or intercept + slope)
-- The grouping variable (subject ID, litter, site)
-- ICC or variance components
-- How p-values were obtained (Satterthwaite degrees of freedom or likelihood ratio test)
+> "[Outcome] was X.X [unit] higher with [treatment] (95% CI L to U, N measurements from N patients)."
+
+**Before you send it, check that you have**
+
+-   the number of patients (or litters, or clinics) **and** the number of measurements
+-   the random part in words, with or without own slopes
+-   the fixed effects with their 95% confidence intervals
+-   how you got the p-value, if you report one (for example with `lmerTest`)
 :::
 
 ## Further Reading
 
-- @Bates-2015: *Fitting Linear Mixed-Effects Models Using lme4* (JSS paper, free online)
-- @Zuur-2009: *Mixed Effects Models and Extensions in Ecology with R*
-- `?lmer`, `?glmer` in R
-- `broom.mixed` package for tidy output from mixed models
-- `performance::icc()` documentation
+-   @Bates-2015. The article about `lme4`, by the people who made it. It is free online.
+-   @Zuur-2009. A friendly book with many examples from animals and nature.
+-   `?lmer` and `?glmer` show you all the options in R.
+
+**What's next.** You have finished Part 2! You can now build a model, check it, and use it when the data have holes or belong together. In Part 3 you meet a new kind of question. Not only "did it happen?" but "**when** did it happen?" Go on with [Survival Analysis](survival-and-time-to-event.qmd).

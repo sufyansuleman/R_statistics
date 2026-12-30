@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -136,35 +117,6 @@ div.csl-indent {
 <meta name="twitter:description" content="A free, self-paced, hands-on statistics course for clinical, biomedical, and life sciences researchers, taught with R on real clinical and biological datasets.">
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../includes/webex.css">
 </head>
@@ -402,34 +354,27 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-mixed-models" id="toc-sec-mixed-models" class="nav-link active" data-scroll-target="#sec-mixed-models"><span class="header-section-number">16.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">16.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-why-independence-matters" id="toc-the-key-idea-why-independence-matters" class="nav-link" data-scroll-target="#the-key-idea-why-independence-matters"><span class="header-section-number">16.3</span> The Key Idea: Why Independence Matters</a></li>
-  <li><a href="#background-fixed-effects-random-effects-and-correlation-structure" id="toc-background-fixed-effects-random-effects-and-correlation-structure" class="nav-link" data-scroll-target="#background-fixed-effects-random-effects-and-correlation-structure"><span class="header-section-number">16.4</span> Background: Fixed Effects, Random Effects, and Correlation Structure</a></li>
-  <li><a href="#example-1-longitudinal-chick-growth-chickweight" id="toc-example-1-longitudinal-chick-growth-chickweight" class="nav-link" data-scroll-target="#example-1-longitudinal-chick-growth-chickweight"><span class="header-section-number">16.5</span> Example 1: Longitudinal Chick Growth (ChickWeight)</a>
+  <li><a href="#the-idea-of-a-mixed-model" id="toc-the-idea-of-a-mixed-model" class="nav-link" data-scroll-target="#the-idea-of-a-mixed-model"><span class="header-section-number">16.2</span> The Idea of a Mixed Model</a></li>
+  <li><a href="#example-1-mice-from-the-same-litter" id="toc-example-1-mice-from-the-same-litter" class="nav-link" data-scroll-target="#example-1-mice-from-the-same-litter"><span class="header-section-number">16.3</span> Example 1: Mice from the Same Litter</a>
   <ul class="collapse">
-  <li><a href="#visualise-individual-trajectories" id="toc-visualise-individual-trajectories" class="nav-link" data-scroll-target="#visualise-individual-trajectories"><span class="header-section-number">16.5.1</span> Visualise Individual Trajectories</a></li>
-  <li><a href="#fit-a-random-intercept-model" id="toc-fit-a-random-intercept-model" class="nav-link" data-scroll-target="#fit-a-random-intercept-model"><span class="header-section-number">16.5.2</span> Fit a Random-Intercept Model</a></li>
-  <li><a href="#calculate-the-icc" id="toc-calculate-the-icc" class="nav-link" data-scroll-target="#calculate-the-icc"><span class="header-section-number">16.5.3</span> Calculate the ICC</a></li>
-  <li><a href="#fit-a-random-slope-model" id="toc-fit-a-random-slope-model" class="nav-link" data-scroll-target="#fit-a-random-slope-model"><span class="header-section-number">16.5.4</span> Fit a Random-Slope Model</a></li>
+  <li><a href="#with-and-without-the-litters" id="toc-with-and-without-the-litters" class="nav-link" data-scroll-target="#with-and-without-the-litters"><span class="header-section-number">16.3.1</span> With and Without the Litters</a></li>
+  <li><a href="#is-it-really-that-bad" id="toc-is-it-really-that-bad" class="nav-link" data-scroll-target="#is-it-really-that-bad"><span class="header-section-number">16.3.2</span> Is It Really That Bad?</a></li>
+  <li><a href="#how-similar-are-they" id="toc-how-similar-are-they" class="nav-link" data-scroll-target="#how-similar-are-they"><span class="header-section-number">16.3.3</span> How Similar Are They?</a></li>
   </ul></li>
-  <li><a href="#example-2-clustering-litter-effects-in-a-mouse-experiment" id="toc-example-2-clustering-litter-effects-in-a-mouse-experiment" class="nav-link" data-scroll-target="#example-2-clustering-litter-effects-in-a-mouse-experiment"><span class="header-section-number">16.6</span> Example 2: Clustering – Litter Effects in a Mouse Experiment</a>
+  <li><a href="#example-2-chicks-that-grow" id="toc-example-2-chicks-that-grow" class="nav-link" data-scroll-target="#example-2-chicks-that-grow"><span class="header-section-number">16.4</span> Example 2: Chicks That Grow</a>
   <ul class="collapse">
-  <li><a href="#why-ignoring-litter-inflates-false-positives" id="toc-why-ignoring-litter-inflates-false-positives" class="nav-link" data-scroll-target="#why-ignoring-litter-inflates-false-positives"><span class="header-section-number">16.6.1</span> Why Ignoring Litter Inflates False Positives</a></li>
-  <li><a href="#extracting-random-effects" id="toc-extracting-random-effects" class="nav-link" data-scroll-target="#extracting-random-effects"><span class="header-section-number">16.6.2</span> Extracting Random Effects</a></li>
+  <li><a href="#which-diet-is-the-best" id="toc-which-diet-is-the-best" class="nav-link" data-scroll-target="#which-diet-is-the-best"><span class="header-section-number">16.4.1</span> Which Diet Is the Best?</a></li>
   </ul></li>
-  <li><a href="#example-3-yesno-outcomes-repeated-infection-tests-in-children" id="toc-example-3-yesno-outcomes-repeated-infection-tests-in-children" class="nav-link" data-scroll-target="#example-3-yesno-outcomes-repeated-infection-tests-in-children"><span class="header-section-number">16.7</span> Example 3: Yes/No Outcomes – Repeated Infection Tests in Children</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.8</span> Exercises</a>
+  <li><a href="#example-3-yes-or-no-again-and-again" id="toc-example-3-yes-or-no-again-and-again" class="nav-link" data-scroll-target="#example-3-yes-or-no-again-and-again"><span class="header-section-number">16.5</span> Example 3: Yes or No, Again and Again</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.6</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-fit-a-random-intercept-model" id="toc-exercise-1-guided-fit-a-random-intercept-model" class="nav-link" data-scroll-target="#exercise-1-guided-fit-a-random-intercept-model"><span class="header-section-number">16.8.1</span> Exercise 1 (Guided): Fit a Random-Intercept Model</a></li>
-  <li><a href="#exercise-2-semi-guided-random-slope-in-the-mouse-data" id="toc-exercise-2-semi-guided-random-slope-in-the-mouse-data" class="nav-link" data-scroll-target="#exercise-2-semi-guided-random-slope-in-the-mouse-data"><span class="header-section-number">16.8.2</span> Exercise 2 (Semi-guided): Random Slope in the Mouse Data</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">16.8.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-tired-drivers" id="toc-exercise-1-tired-drivers" class="nav-link" data-scroll-target="#exercise-1-tired-drivers"><span class="header-section-number">16.6.1</span> Exercise 1: Tired Drivers</a></li>
+  <li><a href="#exercise-2-write-the-random-part" id="toc-exercise-2-write-the-random-part" class="nav-link" data-scroll-target="#exercise-2-write-the-random-part"><span class="header-section-number">16.6.2</span> Exercise 2: Write the Random Part</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">16.6.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">16.9</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">16.10</span> How to Report</a>
-  <ul class="collapse">
-  <li><a href="#reporting-mixed-model-results" id="toc-reporting-mixed-model-results" class="nav-link" data-scroll-target="#reporting-mixed-model-results"><span class="header-section-number">16.10.1</span> Reporting Mixed Model Results</a></li>
-  </ul></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">16.11</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">16.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">16.8</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">16.9</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -455,474 +400,154 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Notice when the rows in your data aren’t independent.</li>
+<li>Explain why this makes your p-values too small.</li>
+<li>Fit a mixed model for numbers with <code>lmer()</code>, and for “yes” and “no” with <code>glmer()</code>.</li>
+<li>Study how patients or animals change over time.</li>
+<li>Report a mixed model.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/multiple-regression.html">Multiple Regression</a> and <a href="../sessions/logistic-regression.html">Logistic Regression</a>.</p>
+<p><strong>Self-paced tip.</strong> For each data set, ask “how many patients do I really have?” It is often not the number of rows.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Before You Start
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Mixed models extend linear regression to handle repeated measures and clustered data. Complete the <strong>Linear Regression</strong> and <strong>Multiple Regression</strong> sessions before starting this one.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Total core time: ~180 minutes</strong> (about 3 hours). A natural break point is after Example 1 (the chick growth models)—cover Examples 2 and 3 and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 42%">
-<col style="width: 28%">
-<col style="width: 28%">
+<col style="width: 52%">
+<col style="width: 48%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>The Key Idea: Why Independence Matters</td>
-<td>~10 min</td>
-<td>Concept</td>
+<td><code>lmer(y ~ x + (1 | id), data = df)</code></td>
+<td>Fits a mixed model, where each <code>id</code> has its own level</td>
 </tr>
 <tr class="even">
-<td>Background: Fixed Effects, Random Effects, Correlation</td>
-<td>~15 min</td>
-<td>Concept</td>
+<td><code>lmer(y ~ time + (1 + time | id), data = df)</code></td>
+<td>Also gives each <code>id</code> its own slope</td>
 </tr>
 <tr class="odd">
-<td>Example 1: Longitudinal Chick Growth</td>
-<td>~45 min</td>
-<td>Walkthrough</td>
+<td><code>glmer(..., family = binomial)</code></td>
+<td>The same for a “yes or no” outcome</td>
 </tr>
 <tr class="even">
-<td>Example 2: Litter Effects in a Mouse Experiment</td>
-<td>~25 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="odd">
-<td>Example 3: Yes/No Outcomes with <code>glmer()</code></td>
-<td>~20 min</td>
-<td>Walkthrough</td>
-</tr>
-<tr class="even">
-<td>What Can Go Wrong</td>
-<td>~10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Exercise 1 (Guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Exercise 2 (Semi-guided)</td>
-<td>~15 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Exercise 3 (Open-ended)</td>
-<td>15–30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Comprehension Check</td>
-<td>~10 min</td>
-<td>Self-test</td>
+<td><code>icc()</code></td>
+<td>Tells you how similar the values from the same <code>id</code> are</td>
 </tr>
 </tbody>
 </table>
-<p>If you are short on time, the comparison between the naive <code>lm()</code> and the mixed model in Example 2 (the <code>naive-vs-mixed</code> table) is the single clearest illustration of why ignoring clustering matters.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lme4)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom.mixed)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(performance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-mixed-models" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="sec-mixed-models"><span class="header-section-number">16.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Your data have a grouped or hierarchical structure: repeated measurements on the same individuals over time, participants nested within clinics, or samples from the same animal litter. Standard regression assumes all observations are independent, which is violated whenever observations share a common source. Mixed models handle this by estimating a random effect for each group, correctly accounting for within-group correlation and preventing inflated Type I error. For example: a biomarker measured at multiple clinic visits per patient, or body weight measurements across litters in an animal experiment.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before running anything, ask learners to think of an example from their own work where observations come in natural clusters (repeated visits, litters, clinics, twins). Ask: if you analysed this data with ordinary <code>lm()</code>, treating every observation as independent, would your standard errors be too small, too large, or about right? (Too small—this is the central idea of the whole session.) Keep this example in mind as a personal anchor while working through <code>ChickWeight</code> and the mouse litter data below.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">16.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
+<p>You want to know the mean weight of adults in your city. So you weigh yourself 100 times. Do you now have 100 people?</p>
+<p>Of course not. You have one person, measured 100 times. It sounds silly, but the same thing happens in many studies.</p>
 <ul>
-<li>Explain why repeated measures and clustered data violate ordinary regression assumptions</li>
-<li>Fit a random-intercept model with <code>lmer()</code> (continuous outcomes) and <code>glmer()</code> (yes/no outcomes) from <code>lme4</code></li>
-<li>Interpret fixed effects and random effects</li>
-<li>Calculate the intraclass correlation coefficient (ICC)</li>
-<li>Compare models with different random effects structures using AIC</li>
+<li>Each patient comes to five visits.</li>
+<li>Five mice come from the same mother.</li>
+<li>Twenty patients are treated by the same surgeon.</li>
 </ul>
+<p>In all of these, some rows belong together. Nearly every method you have learned so far expects that they don’t. Is there something like this in your own data?</p>
 </section>
-<section id="the-key-idea-why-independence-matters" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="the-key-idea-why-independence-matters"><span class="header-section-number">16.3</span> The Key Idea: Why Independence Matters</h2>
-<p><em>Estimated time: ~10 minutes (Concept)</em></p>
-<p>Every statistical test in this course assumes observations are independent. But imagine measuring a mouse’s tumour volume five times. Those five measurements are not five independent data points: they come from the same mouse. Three siblings from the same litter are not three independent animals: they share genes and environment.</p>
-<p>When you ignore this grouping, your model thinks it has more independent information than it really does. The result: standard errors that are too small, p-values that are too low, and results that look more certain than they are.</p>
-<p>Mixed models fix this by adding a random effect for each group. This soaks up the within-group correlation, gives you honest standard errors, and lets you estimate the effect of your predictor on the population as a whole.</p>
+<section id="the-idea-of-a-mixed-model" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="the-idea-of-a-mixed-model"><span class="header-section-number">16.2</span> The Idea of a Mixed Model</h2>
+<p>Mice from the same litter have the same mother and the same cage. So if you know the weight of one of them, you can guess the weight of its sister. She doesn’t tell you much that is new.</p>
+<p>If you use <code>lm()</code>, R doesn’t know this. It counts every mouse as a full new piece of information. So it becomes too sure of itself. The confidence intervals are too narrow and the p-values are too small.</p>
+<p>A <strong>mixed model</strong> knows which rows belong together. It has two parts.</p>
+<ul>
+<li><strong>Fixed effects</strong> are what you want to know, such as the effect of a diet. You read them as in any regression.</li>
+<li><strong>Random effects</strong> say that some litters are simply heavier and others are lighter. You aren’t interested in each litter, but the model has to know about them.</li>
+</ul>
+<p>In R, the random part is in brackets. <code>(1 | litter)</code> means “each litter has its own level”.</p>
 </section>
-<section id="background-fixed-effects-random-effects-and-correlation-structure" class="level2" data-number="16.4">
-<h2 data-number="16.4" class="anchored" data-anchor-id="background-fixed-effects-random-effects-and-correlation-structure"><span class="header-section-number">16.4</span> Background: Fixed Effects, Random Effects, and Correlation Structure</h2>
-<p><em>Estimated time: ~15 minutes (Concept)</em></p>
-<p><strong>Fixed effects</strong> are the predictors you care about: the treatment, time, or exposure. They estimate the population-average relationship between a predictor and the outcome.</p>
-<p><strong>Random effects</strong> model the variation between higher-level units (patients, litters, hospitals) that introduces correlation within those units. A <strong>random intercept</strong> allows each unit to have its own baseline level; a <strong>random slope</strong> allows the relationship between a predictor and the outcome to vary by unit.</p>
-<p>The general linear mixed model is:</p>
-<p><span class="math display">\[Y_{ij} = (\beta_0 + b_{0j}) + \beta_1 X_{ij} + \varepsilon_{ij}\]</span></p>
-<p>where <span class="math inline">\(b_{0j} \sim \mathcal{N}(0, \sigma_b^2)\)</span> is the random intercept for unit <span class="math inline">\(j\)</span>, and <span class="math inline">\(\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)\)</span> is the residual.</p>
-<p><strong>Intraclass Correlation Coefficient (ICC):</strong></p>
-<p><span class="math display">\[ICC = \frac{\sigma_b^2}{\sigma_b^2 + \sigma^2}\]</span></p>
-<p>ICC = 0.4 means 40% of the total outcome variance is attributable to between-patient differences. Even a <em>small</em> ICC matters when clusters are large. The variance of a mean is inflated by the <strong>design effect</strong>, <span class="math inline">\(1 + (m - 1) \times ICC\)</span>, where <span class="math inline">\(m\)</span> is the cluster size. With 50 patients per clinic and ICC = 0.05, that is <span class="math inline">\(1 + 49 \times 0.05 \approx 3.5\)</span>: the effective sample size is less than a third of the nominal one.</p>
-</section>
-<section id="example-1-longitudinal-chick-growth-chickweight" class="level2" data-number="16.5">
-<h2 data-number="16.5" class="anchored" data-anchor-id="example-1-longitudinal-chick-growth-chickweight"><span class="header-section-number">16.5</span> Example 1: Longitudinal Chick Growth (ChickWeight)</h2>
-<p><em>Estimated time: ~45 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example has four natural stopping points: (1) the data exploration and spaghetti plot, (2) the random-intercept model and its ICC, (3) the random-slope model and likelihood ratio test, and (4) the comparison of the two. The spaghetti plot is worth lingering on—ask learners to predict, before fitting <code>fit_rs</code>, whether the lines look “parallel” (random intercept enough) or “fanning out” (random slope needed). The real result is a dramatic one: the random-slope model improves the AIC by about 785 points, one of the largest model-fit improvements you will see in this course. (An AIC difference measures relative fit, not an effect size.)</p>
-</div>
-</div>
-</div>
-<p>The <code>ChickWeight</code> dataset (built into base R) records the body weight of 50 chicks measured repeatedly from hatching (day 0) to day 21, under four different diet treatments. This is a genuine repeated-measures design: the same chick is weighed multiple times, so observations within a chick are correlated.</p>
+<section id="example-1-mice-from-the-same-litter" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="example-1-mice-from-the-same-litter"><span class="header-section-number">16.3</span> Example 1: Mice from the Same Litter</h2>
+<p>We make our own data, so that we know the truth. There are 15 litters with 5 mice each. Each litter gets either normal food or a high-fat diet, called HFD. The true effect of the diet is <strong>4.5 grams</strong>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>chicks <span class="ot">&lt;-</span> ChickWeight <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">chick =</span> Chick, <span class="at">diet =</span> Diet, <span class="at">day =</span> Time, <span class="at">weight =</span> weight)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(chicks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 578
-Columns: 4
-$ weight &lt;dbl&gt; 42, 51, 59, 64, 76, 93, 106, 125, 149, 171, 199, 205, 40, 49, 5…
-$ day    &lt;dbl&gt; 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21, 0, 2, 4, 6, 8, 10, 1…
-$ chick  &lt;ord&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, …
-$ diet   &lt;fct&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n_litters <span class="ot">&lt;-</span> <span class="dv">15</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>mice_per  <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>mouse_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">litter    =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n_litters, <span class="at">each =</span> mice_per),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">mouse_id  =</span> <span class="fu">seq_len</span>(n_litters <span class="sc">*</span> mice_per),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">treatment =</span> <span class="fu">rep</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"HFD"</span>), n_litters, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                  <span class="at">each =</span> mice_per),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">litter_re =</span> <span class="fu">rep</span>(<span class="fu">rnorm</span>(n_litters, <span class="dv">0</span>, <span class="fl">1.8</span>), <span class="at">each =</span> mice_per)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">weight_g  =</span> <span class="dv">22</span> <span class="sc">+</span> <span class="fl">4.5</span> <span class="sc">*</span> (treatment <span class="sc">==</span> <span class="st">"HFD"</span>) <span class="sc">+</span> litter_re <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                <span class="fu">rnorm</span>(n_litters <span class="sc">*</span> mice_per, <span class="dv">0</span>, <span class="fl">1.2</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"HFD"</span>))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How many observations per chick?</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>chicks <span class="sc">%&gt;%</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chick) <span class="sc">%&gt;%</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">min_obs =</span> <span class="fu">min</span>(n), <span class="at">max_obs =</span> <span class="fu">max</span>(n), <span class="at">median_obs =</span> <span class="fu">median</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 3
-  min_obs max_obs median_obs
-    &lt;int&gt;   &lt;int&gt;      &lt;dbl&gt;
-1       2      12         12</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. <code>glimpse()</code> shows 578 rows and 4 columns: <code>weight</code>, <code>day</code>, <code>chick</code> (an ordered factor with 50 levels), and <code>diet</code> (a factor with 4 levels). The second table shows <code>min_obs = 2</code>, <code>max_obs = 12</code>, <code>median_obs = 12</code>: most chicks were weighed all 12 times (days 0, 2, 4, …, 20, 21), but at least one chick has only 2 measurements.</p>
-<p>Before reading on: what do you think happened to the chick(s) with only 2 measurements? (This is real data—chicks occasionally die during a growth study, leaving a short, incomplete trajectory. Mixed models handle this unbalanced structure naturally; a repeated-measures ANOVA would need to drop these chicks entirely. The mixed model’s estimates remain valid if dropout depends on the chick’s <em>observed</em> earlier weights (MAR; see <a href="../sessions/data-imputation.html">Missing Data</a>). If chicks died <em>because</em> of unobserved poor growth after their last weighing, some bias remains.)</p>
-</div>
-</div>
-<section id="visualise-individual-trajectories" class="level3" data-number="16.5.1">
-<h3 data-number="16.5.1" class="anchored" data-anchor-id="visualise-individual-trajectories"><span class="header-section-number">16.5.1</span> Visualise Individual Trajectories</h3>
+<p>How many mice do we have? And how many litters? Remember both numbers.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>chicks <span class="sc">%&gt;%</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> weight, <span class="at">group =</span> chick, <span class="at">colour =</span> diet)) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> diet), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>diet, <span class="at">labeller =</span> label_both) <span class="sc">+</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Chick body weight over time by diet"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Day"</span>, <span class="at">y =</span> <span class="st">"Weight (g)"</span>, <span class="at">colour =</span> <span class="st">"Diet"</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mouse_data, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(<span class="fu">factor</span>(litter), weight_g), <span class="at">y =</span> weight_g, <span class="at">colour =</span> treatment)) <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Control =</span> <span class="st">"steelblue"</span>, <span class="at">HFD =</span> <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Litter"</span>, <span class="at">y =</span> <span class="st">"Weight (g)"</span>, <span class="at">colour =</span> <span class="st">"Diet"</span>) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="mixed-models_files/figure-html/chickweight-spaghetti-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="mixed-models_files/figure-html/litter-plot-1.png" class="img-fluid figure-img" alt="Mouse weight for each of the 15 litters. The five mice from the same litter are close to each other, and the litters on the high-fat diet are higher" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see four panels (one per diet), each with many thin individual chick trajectories plus a thick fitted line with a shaded confidence band. Within every panel, the individual lines start close together near day 0 but <strong>fan out</strong> as day increases—by day 21, some chicks on diet 3 weigh over 350g while others on the same diet weigh under 150g.</p>
-<p>Before reading on: based on this fanning pattern, do you predict that a random intercept alone (<code>(1 | chick)</code>) will be enough, or that a random slope for <code>day</code> (<code>(1 + day | chick)</code>) will substantially improve the fit? Keep your prediction in mind for the likelihood ratio test later in this example.</p>
-</div>
-</div>
-</section>
-<section id="fit-a-random-intercept-model" class="level3" data-number="16.5.2">
-<h3 data-number="16.5.2" class="anchored" data-anchor-id="fit-a-random-intercept-model"><span class="header-section-number">16.5.2</span> Fit a Random-Intercept Model</h3>
-<p><em>Estimated time: ~15 minutes (Walkthrough)</em></p>
-<p>The simplest mixed model allows each chick its own baseline weight (random intercept) while estimating the shared population-average growth rate (fixed effect of day) and diet differences.</p>
+<p>Each column is one litter. Mice from the same litter are mostly close together. And some litters are light while others are heavy, also on the same diet.</p>
+<section id="with-and-without-the-litters" class="level3" data-number="16.3.1">
+<h3 data-number="16.3.1" class="anchored" data-anchor-id="with-and-without-the-litters"><span class="header-section-number">16.3.1</span> With and Without the Litters</h3>
+<p>First we fit a normal model with <code>lm()</code>, and then a mixed model. Which one will have the wider confidence interval?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fit_ri <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight <span class="sc">~</span> day <span class="sc">+</span> diet <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> chick), <span class="at">data =</span> chicks, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_ri)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Linear mixed model fit by maximum likelihood  ['lmerMod']
-Formula: weight ~ day + diet + (1 | chick)
-   Data: chicks
-
-      AIC       BIC    logLik -2*log(L)  df.resid 
-   5619.2    5649.7   -2802.6    5605.2       571 
-
-Scaled residuals: 
-    Min      1Q  Median      3Q     Max 
--3.0814 -0.5816 -0.1170  0.4914  3.4718 
-
-Random effects:
- Groups   Name        Variance Std.Dev.
- chick    (Intercept) 478.0    21.86   
- Residual             797.8    28.25   
-Number of obs: 578, groups:  chick, 50
-
-Fixed effects:
-            Estimate Std. Error t value
-(Intercept)  11.2311     5.5780   2.013
-day           8.7175     0.1753  49.742
-diet2        16.2193     9.0788   1.787
-diet3        36.5527     9.0788   4.026
-diet4        30.0255     9.0855   3.305
-
-Correlation of Fixed Effects:
-      (Intr) day    diet2  diet3 
-day   -0.318                     
-diet2 -0.547 -0.015              
-diet3 -0.547 -0.015  0.339       
-diet4 -0.548 -0.012  0.339  0.339</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_ri, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(effect, term, estimate, conf.low, conf.high) <span class="sc">%&gt;%</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="at">n =</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 7 × 5
-  effect   term            estimate conf.low conf.high
-  &lt;chr&gt;    &lt;chr&gt;              &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 fixed    (Intercept)        11.2     0.298     22.2 
-2 fixed    day                 8.72    8.37       9.06
-3 fixed    diet2              16.2    -1.57      34.0 
-4 fixed    diet3              36.6    18.8       54.3 
-5 fixed    diet4              30.0    12.2       47.8 
-6 ran_pars sd__(Intercept)    21.9    NA         NA   
-7 ran_pars sd__Observation    28.2    NA         NA   </code></pre>
-</div>
-</div>
-<p><strong>Reading the output:</strong></p>
-<ul>
-<li><strong>Fixed effects:</strong> <code>day</code> is the population-average weight gain per day. <code>diet2</code>, <code>diet3</code>, <code>diet4</code> are mean weight differences versus Diet 1.</li>
-<li><strong>Random effects:</strong> <code>sd__(Intercept)</code> is the SD of the chick-level shifts: how far each chick’s whole growth line sits above or below the average line. In this model the shift is the same at every age; <code>sd__Observation</code> is the residual SD.</li>
-</ul>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. <code>summary(fit_ri)</code> reports AIC = 5619.2; random effects <code>chick (Intercept)</code> variance = 478.0 (SD = 21.86) and <code>Residual</code> variance = 797.8 (SD = 28.25), from 578 observations across 50 chicks. The fixed effects are: <code>(Intercept)</code> = 11.23 (SE = 5.58, t = 2.01); <code>day</code> = 8.72 (SE = 0.175, t = 49.7); <code>diet2</code> = 16.22 (95% CI -1.57 to 34.0, not significant—the CI crosses zero); <code>diet3</code> = 36.55 (95% CI 18.8 to 54.3); <code>diet4</code> = 30.03 (95% CI 12.2 to 47.8).</p>
-<p>So diets 3 and 4 give clearly heavier chicks than diet 1, but diet 2’s effect is not distinguishable from diet 1 at the 95% level—even though its point estimate (16.2) is roughly half of diet 3’s.</p>
-<p>Be careful what “heavier” means in this model. With <code>day + diet</code> and no interaction, each diet coefficient is a <strong>constant shift at every age</strong>: the model forces all diets to grow at the same rate. But the spaghetti plot suggests the diets differ mainly in <em>growth rate</em> (the lines diverge over time). The question “does diet change growth?” needs a <code>day * diet</code> interaction. Growth here is also visibly curved, not linear. Treat this model as a teaching simplification, not the right analysis of these data.</p>
-</div>
-</div>
-</section>
-<section id="calculate-the-icc" class="level3" data-number="16.5.3">
-<h3 data-number="16.5.3" class="anchored" data-anchor-id="calculate-the-icc"><span class="header-section-number">16.5.3</span> Calculate the ICC</h3>
-<p><em>Estimated time: ~5 minutes (Walkthrough)</em></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">icc</span>(fit_ri)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># Intraclass Correlation Coefficient
-
-    Adjusted ICC: 0.375
-  Unadjusted ICC: 0.095</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see <strong>Adjusted ICC: 0.375</strong> and <strong>Unadjusted ICC: 0.095</strong>—not the “0.8” you might expect from a typical clustered dataset. The two numbers differ substantially here because <code>day</code> is such a strong predictor (chicks gain about 8.7g every day, so most of the <em>total</em> variance in weight is simply due to chicks getting older).</p>
-<ul>
-<li>The <strong>unadjusted ICC (0.095)</strong> is the proportion of <em>total</em> outcome variance attributable to between-chick differences. It is small because most of the variance in raw weight comes from time, not from chick identity.</li>
-<li>The <strong>adjusted ICC (0.375)</strong> is the proportion of the <em>residual</em> variance—after accounting for <code>day</code> and <code>diet</code>—that is between-chick. This is substantial: even at the same age and on the same diet, chicks still differ from one another by an amount equivalent to 37.5% of the leftover variance.</li>
-</ul>
-<p>The lesson: always check which version of the ICC you are looking at, and relative to what. A model with strong fixed-effect predictors can have a low unadjusted ICC and a high adjusted ICC at the same time—both numbers are “correct,” they just answer different questions.</p>
-</div>
-</div>
-</section>
-<section id="fit-a-random-slope-model" class="level3" data-number="16.5.4">
-<h3 data-number="16.5.4" class="anchored" data-anchor-id="fit-a-random-slope-model"><span class="header-section-number">16.5.4</span> Fit a Random-Slope Model</h3>
-<p><em>Estimated time: ~10 minutes (Walkthrough)</em></p>
-<p>Do chicks differ not only in starting weight but also in their rate of growth?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fit_rs <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight <span class="sc">~</span> day <span class="sc">+</span> diet <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> day <span class="sc">|</span> chick), <span class="at">data =</span> chicks, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Likelihood ratio test</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(fit_ri, fit_rs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Data: chicks
-Models:
-fit_ri: weight ~ day + diet + (1 | chick)
-fit_rs: weight ~ day + diet + (1 + day | chick)
-       npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(&gt;Chisq)    
-fit_ri    7 5619.2 5649.7 -2802.6    5605.2                         
-fit_rs    9 4834.1 4873.3 -2408.0    4816.1 789.12  2  &lt; 2.2e-16 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The likelihood ratio test compares <code>fit_ri</code> (AIC = 5619.2, 7 parameters) to <code>fit_rs</code> (AIC = 4834.1, 9 parameters): Chisq = 789.12 on 2 df, p &lt; 2.2e-16.</p>
-<p>This is about as decisive a result as you will ever see: adding a random slope for <code>day</code> improves the AIC by <strong>785 points</strong>, for the cost of just 2 extra parameters. (A technical note: when testing whether a variance is zero, the null value sits on the boundary of the parameter space, so the standard chi-square p-value is conservative, i.e.&nbsp;too large. Here it makes no difference.) This matches the “fanning” pattern you saw in the spaghetti plot—chicks really do grow at different rates, not just from different starting weights, and the random-intercept-only model was substantially mis-specified.</p>
-</div>
-</div>
-<p>The random-slope model is biologically plausible – some chicks simply grow faster than others. The LRT tells you whether the data support this extra complexity.</p>
-</section>
-</section>
-<section id="example-2-clustering-litter-effects-in-a-mouse-experiment" class="level2" data-number="16.6">
-<h2 data-number="16.6" class="anchored" data-anchor-id="example-2-clustering-litter-effects-in-a-mouse-experiment"><span class="header-section-number">16.6</span> Example 2: Clustering – Litter Effects in a Mouse Experiment</h2>
-<p><em>Estimated time: ~25 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example uses simulated data with a known “true” effect (HFD adds 4.5g, baked into the simulation via <code>set.seed(42)</code>), so learners can see exactly how close the model estimates come to the truth. The key comparison is the <code>naive-vs-mixed</code> table: both models recover the same point estimate, but the confidence intervals differ. Ask learners to predict, before running the code, which model’s CI will be wider, and why.</p>
-</div>
-</div>
-</div>
-<p>Mice from the same litter share genetic background and early environment. Their outcomes are correlated within litter – a fact that naive regression ignores, producing standard errors that are too small and inflated Type I error.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>n_litters <span class="ot">&lt;-</span> <span class="dv">15</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>mice_per  <span class="ot">&lt;-</span> <span class="dv">5</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>mouse_data <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">litter    =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>n_litters, <span class="at">each =</span> mice_per),</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">mouse_id  =</span> <span class="fu">seq_len</span>(n_litters <span class="sc">*</span> mice_per),</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">treatment =</span> <span class="fu">rep</span>(<span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"HFD"</span>), n_litters, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>                  <span class="at">each =</span> mice_per),</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">litter_re =</span> <span class="fu">rep</span>(<span class="fu">rnorm</span>(n_litters, <span class="dv">0</span>, <span class="fl">1.8</span>), <span class="at">each =</span> mice_per)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">weight_g  =</span> <span class="dv">22</span> <span class="sc">+</span> <span class="fl">4.5</span> <span class="sc">*</span> (treatment <span class="sc">==</span> <span class="st">"HFD"</span>) <span class="sc">+</span> litter_re <span class="sc">+</span></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>                <span class="fu">rnorm</span>(n_litters <span class="sc">*</span> mice_per, <span class="dv">0</span>, <span class="fl">1.2</span>),</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">treatment =</span> <span class="fu">factor</span>(treatment, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"HFD"</span>))</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<section id="why-ignoring-litter-inflates-false-positives" class="level3" data-number="16.6.1">
-<h3 data-number="16.6.1" class="anchored" data-anchor-id="why-ignoring-litter-inflates-false-positives"><span class="header-section-number">16.6.1</span> Why Ignoring Litter Inflates False Positives</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit_naive  <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight_g <span class="sc">~</span> treatment, <span class="at">data =</span> mouse_data)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>fit_litter <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight_g <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> litter), <span class="at">data =</span> mouse_data)  <span class="co"># REML (default)</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit_naive, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"OLS -- ignores litter"</span>),</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_litter, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Mixed model -- random litter intercept"</span>)</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fit_naive  <span class="ot">&lt;-</span> <span class="fu">lm</span>(weight_g <span class="sc">~</span> treatment, <span class="at">data =</span> mouse_data)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fit_litter <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight_g <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> litter), <span class="at">data =</span> mouse_data)  <span class="co"># REML (default)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit_naive, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"OLS -- ignores litter"</span>),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_litter, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"treatmentHFD"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Mixed model -- random litter intercept"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   model                                  estimate conf.low conf.high   p.value
@@ -931,139 +556,229 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 2 Mixed model -- random litter intercept     4.35     2.30      6.41 NA       </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Both rows show the <strong>same point estimate</strong> (4.35g), but very different intervals: the OLS row gives 95% CI 3.32–5.39 (p = 2.85e-12), while the mixed-model row gives 95% CI 2.30–6.41 with <code>p.value = NA</code>.</p>
-<p>Three things to notice:</p>
-<ol type="1">
-<li><strong>The CI is about twice as wide for the mixed model</strong> (OLS width = 5.39 − 3.32 = 2.07; mixed width = 6.41 − 2.30 = 4.12). The point estimate did not move, but the honest uncertainty is much larger. Treatment was assigned to whole litters, so there are really only 15 independent units of treatment assignment, not 75 independent mice.</li>
-<li><strong>Why is <code>p.value</code> <code>NA</code> for the mixed model?</strong> By default, <code>lme4::lmer()</code> does not report p-values for fixed effects, because the correct denominator degrees of freedom for the t-statistic is not straightforward to determine. If you need a p-value, use <code>lmerTest::lmer()</code> (which adds Satterthwaite-approximated degrees of freedom) or compute a likelihood ratio test as in Example 1.</li>
-<li><strong>Even this CI is slightly too narrow.</strong> It uses the normal distribution, which is optimistic with only 15 litters. A t-distribution with 13 degrees of freedom (15 litters minus 2 groups) gives 2.08 to 6.62: exactly what an equal-variance t-test on the 15 litter means gives. For the same reason we fit this model with <strong>REML</strong>. Maximum likelihood (<code>REML = FALSE</code>) underestimates the between-litter variance when there are few litters, and would give a CI of 2.44 to 6.27. Use ML only to compare models with different fixed effects.</li>
-</ol>
-</div>
-</div>
+<p>Both say that the diet adds 4.35 g, which is close to the truth. But look at the intervals. From <code>lm()</code> it goes from 3.32 to 5.39. From the mixed model it goes from 2.30 to 6.41, which is twice as wide.</p>
+<p>The wide one is the honest one. The diet was given to whole <strong>litters</strong>. So we really tested the diet 15 times, and not 75 times.</p>
+<p>You can also see it in a simple way. Take the mean of each litter, so that you have only 15 numbers. Then do the t-test that you know.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>mouse_data <span class="sc">%&gt;%</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> treatment, <span class="at">y =</span> weight_g, <span class="at">colour =</span> <span class="fu">factor</span>(litter))) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.12</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="fu">aes</span>(<span class="at">group =</span> litter), <span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"line"</span>,</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">linewidth =</span> <span class="fl">0.5</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Mouse body weight by treatment and litter"</span>,</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Treatment"</span>, <span class="at">y =</span> <span class="st">"Weight (g)"</span>, <span class="at">colour =</span> <span class="st">"Litter"</span></span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>litter_means <span class="ot">&lt;-</span> mouse_data <span class="sc">%&gt;%</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(litter, treatment) <span class="sc">%&gt;%</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">weight_g =</span> <span class="fu">mean</span>(weight_g), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(weight_g <span class="sc">~</span> treatment, <span class="at">data =</span> litter_means, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Two Sample t-test
+
+data:  weight_g by treatment
+t = -4.146, df = 13, p-value = 0.00115
+alternative hypothesis: true difference in means between group Control and group HFD is not equal to 0
+95 percent confidence interval:
+ -6.621573 -2.084872
+sample estimates:
+mean in group Control     mean in group HFD 
+             22.85940              27.21262 </code></pre>
+</div>
+</div>
+<p>It gives the same difference and an interval from 2.1 to 6.6. (R shows it with a minus, because it calculates Control minus HFD.) That is nearly what the mixed model said. When every litter has the same number of mice, this simple way is fine too.</p>
+<p>(You can ask why the p-value is <code>NA</code> for the mixed model. The package <code>lme4</code> doesn’t give one, because there is no perfect way to calculate it. If you need one, load <code>lmerTest</code>, and then <code>lmer()</code> gives you p-values.)</p>
+</section>
+<section id="is-it-really-that-bad" class="level3" data-number="16.3.2">
+<h3 data-number="16.3.2" class="anchored" data-anchor-id="is-it-really-that-bad"><span class="header-section-number">16.3.2</span> Is It Really That Bad?</h3>
+<p>Here is a harder test. We give the mice a diet that does <strong>nothing</strong>, and then we use <code>lm()</code>. We do this 1,000 times. How often will p be below 0.05?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>one_study <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># 15 litters with 5 mice in each</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  diet   <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">sample</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">length.out =</span> <span class="dv">15</span>)), <span class="at">each =</span> <span class="dv">5</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  weight <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">rnorm</span>(<span class="dv">15</span>, <span class="at">sd =</span> <span class="fl">1.8</span>), <span class="at">each =</span> <span class="dv">5</span>) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">75</span>, <span class="at">sd =</span> <span class="fl">1.2</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summary</span>(<span class="fu">lm</span>(weight <span class="sc">~</span> diet))<span class="sc">$</span>coefficients[<span class="st">"diet"</span>, <span class="st">"Pr(&gt;|t|)"</span>]</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, <span class="fu">one_study</span>())</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(p_values <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.307</code></pre>
+</div>
+</div>
+<p>It should be 5%, but it is about 31%. In nearly one of three studies you would write a paper about a diet that does nothing.</p>
+</section>
+<section id="how-similar-are-they" class="level3" data-number="16.3.3">
+<h3 data-number="16.3.3" class="anchored" data-anchor-id="how-similar-are-they"><span class="header-section-number">16.3.3</span> How Similar Are They?</h3>
+<p>The <strong>ICC</strong> tells you how similar the mice in a litter are. At 0, sisters are no more alike than strangers. At 1, they are exactly the same.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">icc</span>(fit_litter)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># Intraclass Correlation Coefficient
+
+    Adjusted ICC: 0.692
+  Unadjusted ICC: 0.369</code></pre>
+</div>
+</div>
+<p>Look at the first number, the adjusted one. It is 0.69, so mice from the same litter are very similar.</p>
+<p>Even a small ICC can be a problem when the groups are large. Say that you have 50 patients from each clinic and the ICC is only 0.05. Then 50 patients tell you about as much as 14 patients from 14 different clinics.</p>
+<blockquote class="blockquote">
+<p>Mice on the high-fat diet were 4.4 g heavier (95% CI 2.3 to 6.4, 75 mice from 15 litters, mixed model with a random intercept for litter).</p>
+</blockquote>
+<p>This is a good place for a break.</p>
+</section>
+</section>
+<section id="example-2-chicks-that-grow" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="example-2-chicks-that-grow"><span class="header-section-number">16.4</span> Example 2: Chicks That Grow</h2>
+<p>Now we follow the same animals over time. The data <code>ChickWeight</code> come with R. It has 50 chicks, and they were weighed up to 12 times in their first 21 days. There were four diets.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>chicks <span class="ot">&lt;-</span> ChickWeight <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">chick =</span> Chick, <span class="at">diet =</span> Diet, <span class="at">day =</span> Time, <span class="at">weight =</span> weight)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(chicks)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 578
+Columns: 4
+$ weight &lt;dbl&gt; 42, 51, 59, 64, 76, 93, 106, 125, 149, 171, 199, 205, 40, 49, 5…
+$ day    &lt;dbl&gt; 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 21, 0, 2, 4, 6, 8, 10, 1…
+$ chick  &lt;ord&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, …
+$ diet   &lt;fct&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How many observations per chick?</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>chicks <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(chick) <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">min_obs =</span> <span class="fu">min</span>(n), <span class="at">max_obs =</span> <span class="fu">max</span>(n), <span class="at">median_obs =</span> <span class="fu">median</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  min_obs max_obs median_obs
+    &lt;int&gt;   &lt;int&gt;      &lt;dbl&gt;
+1       2      12         12</code></pre>
+</div>
+</div>
+<p>Most chicks have 12 measurements, but one has only 2. What do you think happened to it? Probably it died early. A mixed model can still use its two measurements.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>chicks <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> day, <span class="at">y =</span> weight, <span class="at">group =</span> chick, <span class="at">colour =</span> diet)) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.25</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">group =</span> diet), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>diet, <span class="at">labeller =</span> label_both) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Chick body weight over time by diet"</span>,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Day"</span>, <span class="at">y =</span> <span class="st">"Weight (g)"</span>, <span class="at">colour =</span> <span class="st">"Diet"</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>`geom_line()`: Each group consists of only one observation.
-ℹ Do you need to adjust the group aesthetic?</code></pre>
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
 </div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="mixed-models_files/figure-html/litter-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="mixed-models_files/figure-html/chickweight-spaghetti-1.png" class="img-fluid figure-img" alt="Weight over time in four panels, one for each diet. Each chick has its own thin line, and the lines spread out as the chicks get older" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see a jittered scatter plot with two groups (Control, HFD) on the x-axis, each point coloured by its litter of origin. HFD mice are clearly heavier overall, but within each treatment group you can also see clustering by colour—some litters (e.g., litters 5, 7 and 8) sit mostly near the top of the HFD group, while others sit near the bottom of their group (litter 12 in HFD, litter 4 in Control). This visual clustering is exactly what the random intercept in <code>fit_litter</code> is modelling.</p>
-</div>
-</div>
-</section>
-<section id="extracting-random-effects" class="level3" data-number="16.6.2">
-<h3 data-number="16.6.2" class="anchored" data-anchor-id="extracting-random-effects"><span class="header-section-number">16.6.2</span> Extracting Random Effects</h3>
+<p>This is often called a <strong>spaghetti plot</strong>. Each thin line is one chick. What do you notice from left to right?</p>
+<p>The lines start at the same place, and then they spread out. Some chicks grow fast and others grow slowly. So the chicks don’t only have their own level. They also have their own <strong>slope</strong>.</p>
+<p>In R you write <code>(1 + day | chick)</code> for this. We fit the model without and with an own slope for each chick, and compare them. The <code>day * diet</code> lets the diets differ in how fast the chicks grow, and this is our real question.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ranef</span>(fit_litter)<span class="sc">$</span>litter <span class="sc">%&gt;%</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"litter"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">intercept_deviation =</span> <span class="st">`</span><span class="at">(Intercept)</span><span class="st">`</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(intercept_deviation)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>fit_level <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight <span class="sc">~</span> day <span class="sc">*</span> diet <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> chick), <span class="at">data =</span> chicks, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The control part gives R a better way to search for the answer</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>fit_slope <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight <span class="sc">~</span> day <span class="sc">*</span> diet <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> day <span class="sc">|</span> chick), <span class="at">data =</span> chicks, <span class="at">REML =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">control =</span> <span class="fu">lmerControl</span>(<span class="at">optimizer =</span> <span class="st">"bobyqa"</span>))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(fit_level, fit_slope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   litter intercept_deviation
-1       4          -3.3153226
-2      15           2.5372557
-3       1           2.3926675
-4      12          -2.3074285
-5       2          -2.3019586
-6       7           1.6134291
-7       9           1.5290153
-8       5           1.2001486
-9       8           1.1108563
-10     11           0.9691370
-11      3          -0.9275326
-12     13          -0.8832617
-13     14          -0.8510648
-14      6          -0.6168742
-15     10          -0.1490666</code></pre>
+<pre><code>          df      AIC
+fit_level 10 5508.017
+fit_slope 12 4824.232</code></pre>
 </div>
 </div>
+<p>Lower is better, and it falls by nearly 700. That is an enormous difference. The chicks really have their own slopes.</p>
+<section id="which-diet-is-the-best" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="which-diet-is-the-best"><span class="header-section-number">16.4.1</span> Which Diet Is the Best?</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_slope, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 4
+  term        estimate conf.low conf.high
+  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)    33.7    28.2       39.1 
+2 day             6.28    4.85       7.71
+3 diet2          -5.02  -14.4        4.40
+4 diet3         -15.4   -24.8       -5.98
+5 diet4          -1.75  -11.2        7.69
+6 day:diet2       2.33   -0.122      4.78
+7 day:diet3       5.14    2.69       7.59
+8 day:diet4       3.25    0.800      5.71</code></pre>
+</div>
+</div>
+<p>Diet 1 is the reference. Look at the row <code>day</code>. What does the 6.28 mean? And what does the row <code>day:diet3</code> mean?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see 15 rows, one per litter, sorted by the size of their deviation from the grand mean. The largest deviations are litter 4 (-3.32), litter 15 (+2.54), litter 1 (+2.39), litter 12 (-2.31), and litter 2 (-2.30); the smallest is litter 10 (-0.15, essentially average).</p>
-<p>These numbers are on the same scale as <code>weight_g</code>: litter 4’s pups are, on average, about 3.3g lighter than the population mean (after accounting for treatment), and litter 15’s are about 2.5g heavier. With <code>litter_re</code> simulated as <code>rnorm(15, 0, 1.8)</code>, deviations of this magnitude are entirely expected—this is the random variation the model is designed to soak up.</p>
-</div>
-</div>
-<p>Each row is one litter’s deviation from the grand mean. Large deviations flag litters with unusual genetics, housing, or batch effects.</p>
-</section>
-</section>
-<section id="example-3-yesno-outcomes-repeated-infection-tests-in-children" class="level2" data-number="16.7">
-<h2 data-number="16.7" class="anchored" data-anchor-id="example-3-yesno-outcomes-repeated-infection-tests-in-children"><span class="header-section-number">16.7</span> Example 3: Yes/No Outcomes – Repeated Infection Tests in Children</h2>
-<p><em>Estimated time: ~20 minutes (Walkthrough)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Learners already know both parts of this example: logistic regression (yes/no outcome) and random intercepts (repeated measures). <code>glmer()</code> is simply the two together. Before running the models, ask: “we have 170 tests, but only 50 children. Which number tells you how much information we have?” The honest answer is “something in between”. Do not let the discussion become “significant or not”: the p-values move from 0.013 to 0.060, and the lesson is that the first model <em>overstated</em> the evidence.</p>
+<p>On diet 1, a chick gains on average 6.28 g each day. On diet 3 it gains 5.14 g <strong>more</strong> each day, so it is about 11.4 g.</p>
+<p>The rows <code>diet2</code>, <code>diet3</code> and <code>diet4</code> compare the lines on day 0. All chicks weigh about the same when they hatch, so these rows aren’t interesting here.</p>
 </div>
 </div>
 </div>
-<p><code>lmer()</code> is for continuous outcomes. For a yes/no outcome, use <code>glmer(..., family = binomial)</code>: a logistic regression with random effects.</p>
-<p>The <code>MASS::bacteria</code> dataset comes from a study of 50 children with a history of ear infections. They were randomised to a drug or a placebo, and tested for the bacterium <em>H. influenzae</em> at weeks 0, 2, 4, 6 and 11. The outcome is whether the bacterium was found. Each child was tested several times, so the tests are not independent. We use only the tests after week 0, because week 0 was before the treatment could work.</p>
+<blockquote class="blockquote">
+<p>Chicks on diet 3 gained 5.1 g more each day than chicks on diet 1 (95% CI 2.7 to 7.6, 50 chicks, mixed model with a random intercept and slope for each chick).</p>
+</blockquote>
+<p>What about diet 2? It is 2.3 g more each day, but the interval goes from -0.1 to 4.8, so we can’t be sure.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>What would the model without own slopes say? Click to open
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>bacteria <span class="ot">&lt;-</span> MASS<span class="sc">::</span>bacteria <span class="sc">%&gt;%</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(week <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">infected  =</span> <span class="fu">as.integer</span>(y <span class="sc">==</span> <span class="st">"y"</span>),</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">treatment =</span> <span class="fu">factor</span>(ap, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"p"</span>, <span class="st">"a"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug"</span>))</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>bacteria <span class="sc">%&gt;%</span></span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">children =</span> <span class="fu">n_distinct</span>(ID), <span class="at">tests =</span> <span class="fu">n</span>(),</span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">proportion_infected =</span> <span class="fu">round</span>(<span class="fu">mean</span>(infected), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(fit_level, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"day:diet2"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  term      estimate conf.low conf.high
+  &lt;chr&gt;        &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 day:diet2     1.90     1.06      2.73</code></pre>
+</div>
+</div>
+<p>It says 1.9 g, with an interval from 1.1 to 2.7. So here diet 2 looks clearly better than diet 1. This model is too sure of itself, because it doesn’t know that each chick grows at its own speed.</p>
+</div>
+</div>
+</div>
+<p>One warning. Look at the thin lines again. Many of them bend, because chicks grow faster when they get older. A straight line is a simple first model, and not the last word about these chicks.</p>
+</section>
+</section>
+<section id="example-3-yes-or-no-again-and-again" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="example-3-yes-or-no-again-and-again"><span class="header-section-number">16.5</span> Example 3: Yes or No, Again and Again</h2>
+<p>A study tested 50 children with ear infections. They got a drug or a placebo, and they were tested for a bacterium again and again. The outcome is “yes” or “no” at each visit.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>bacteria <span class="ot">&lt;-</span> MASS<span class="sc">::</span>bacteria <span class="sc">%&gt;%</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(week <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">infected  =</span> <span class="fu">as.integer</span>(y <span class="sc">==</span> <span class="st">"y"</span>),</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">treatment =</span> <span class="fu">factor</span>(ap, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"p"</span>, <span class="st">"a"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Drug"</span>))</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>bacteria <span class="sc">%&gt;%</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">%&gt;%</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">children =</span> <span class="fu">n_distinct</span>(ID), <span class="at">tests =</span> <span class="fu">n</span>(),</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">proportion_infected =</span> <span class="fu">round</span>(<span class="fu">mean</span>(infected), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   treatment children tests proportion_infected
@@ -1072,23 +787,24 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 2 Drug            29    95                0.71</code></pre>
 </div>
 </div>
-<p>Now we fit two models: an ordinary logistic regression that treats all 170 tests as independent, and a mixed model with a random intercept for each child.</p>
+<p>There are 170 tests, but only 50 children. In the drug group 71% of the tests were positive, and in the placebo group 87%.</p>
+<p>For “yes” and “no” you use <code>glmer()</code>. It is logistic regression and a mixed model in one. Again we compare it with the model that doesn’t know about the children.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>fit_glm   <span class="ot">&lt;-</span> <span class="fu">glm</span>(infected <span class="sc">~</span> treatment <span class="sc">+</span> week, <span class="at">data =</span> bacteria, <span class="at">family =</span> binomial)</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># nAGQ = 10 asks for a more accurate calculation than the default (nAGQ = 1)</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>fit_glmer <span class="ot">&lt;-</span> <span class="fu">glmer</span>(infected <span class="sc">~</span> treatment <span class="sc">+</span> week <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> ID),</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">data =</span> bacteria, <span class="at">family =</span> binomial, <span class="at">nAGQ =</span> <span class="dv">10</span>)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit_glm, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Logistic"</span>),</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_glmer, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Mixed logistic"</span>)</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, term, <span class="at">OR =</span> estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>fit_glm   <span class="ot">&lt;-</span> <span class="fu">glm</span>(infected <span class="sc">~</span> treatment <span class="sc">+</span> week, <span class="at">data =</span> bacteria, <span class="at">family =</span> binomial)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="co"># nAGQ = 10 asks for a more accurate calculation than the default (nAGQ = 1)</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>fit_glmer <span class="ot">&lt;-</span> <span class="fu">glmer</span>(infected <span class="sc">~</span> treatment <span class="sc">+</span> week <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> ID),</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>                   <span class="at">data =</span> bacteria, <span class="at">family =</span> binomial, <span class="at">nAGQ =</span> <span class="dv">10</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(fit_glm, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Logistic"</span>),</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(fit_glmer, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Mixed logistic"</span>)</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, term, <span class="at">OR =</span> estimate, conf.low, conf.high, p.value) <span class="sc">%&gt;%</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), \(x) <span class="fu">round</span>(x, <span class="dv">3</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 6
   model          term             OR conf.low conf.high p.value
@@ -1098,7 +814,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 3 Mixed logistic treatmentDrug 0.285    0.077     1.05    0.06 
 4 Mixed logistic week          0.878    0.773     0.997   0.045</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">icc</span>(fit_glmer)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">icc</span>(fit_glmer)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># Intraclass Correlation Coefficient
 
@@ -1106,79 +822,23 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
   Unadjusted ICC: 0.348</code></pre>
 </div>
 </div>
+<p>Look at the two rows for the drug. In the first model, the odds ratio is 0.36 and p is 0.013. In the mixed model it is 0.28 and p is 0.060, with an interval from 0.08 to 1.05.</p>
+<p>What should you believe? The first model thinks it has 170 different children, so it is too sure. The drug may well help, but the evidence is weaker than it looked. Don’t write that the drug “doesn’t work”. Both a large effect and almost no effect fit these data.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+<span class="screen-reader-only">Tip</span>Why is the odds ratio different too? Click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Run the two chunks above. The bacterium was found in 87% of tests in the placebo group (21 children, 75 tests) and 71% in the drug group (29 children, 95 tests). The models give, for drug versus placebo:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Model</th>
-<th>OR</th>
-<th>95% CI</th>
-<th>p-value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Logistic, ignores child</td>
-<td>0.36</td>
-<td>0.15 to 0.78</td>
-<td>0.013</td>
-</tr>
-<tr class="even">
-<td>Mixed logistic</td>
-<td>0.28</td>
-<td>0.08 to 1.05</td>
-<td>0.060</td>
-</tr>
-</tbody>
-</table>
-<p>Two things to notice:</p>
-<ol type="1">
-<li><strong>The CI is much wider in the mixed model.</strong> The ordinary model counts 170 independent tests and is too confident. The mixed model knows there are only 50 children. The direction is the same (fewer infections with the drug), but the evidence is weaker than the first model claims: the data are compatible with a large benefit and with almost no effect.</li>
-<li><strong>The OR is further from 1 in the mixed model.</strong> This is not a mistake. The two ORs answer different questions, as explained below.</li>
-</ol>
-<p>The adjusted ICC is 0.39: tests from the same child are clearly similar.</p>
+<p>The two models answer different questions. The first one compares a <strong>group</strong> of children with the drug to a group without it. The mixed model asks what happens to <strong>one child</strong> with and without the drug. When children differ a lot from each other, the second odds ratio is further from 1.</p>
+<p>Both are correct. If you need the first kind with an honest interval, look at a method called GEE, in the <code>geepack</code> package.</p>
 </div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>What does the OR from <code>glmer()</code> mean?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The OR from <code>glmer()</code> compares the odds for <strong>the same child</strong> (or two children with the same underlying tendency) with and without the drug. It is called a <em>conditional</em> or <em>subject-specific</em> OR. The OR from an ordinary logistic regression compares <strong>groups of children</strong>, and is called <em>population-average</em>. When children differ a lot from each other, the subject-specific OR is further from 1.</p>
-<p>If you want the population-average effect, for example for a public health decision, use generalised estimating equations (GEE; <code>geepack</code> package). Say in your paper which of the two you report.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong><code>ChickWeight</code></strong> (base R, used in Example 1): Repeated body weight measurements in 50 chicks across four diets. The definitive beginner repeated-measures dataset: genuinely longitudinal, biologically intuitive, no extra packages required.</p>
-<p><strong><code>lme4::sleepstudy</code>:</strong> Reaction time measured on 18 subjects over 10 days of sleep deprivation: the canonical random-slope example. Use it for Exercise 3.</p>
-<p><strong><code>nlme::Orthodont</code>:</strong> Jaw growth measurements in 27 children over four time points: classic clinical repeated-measures dataset with mixed sex groups.</p>
-<p><strong><code>survival::pbcseq</code>:</strong> The real longitudinal extension of the PBC trial: lab values measured at multiple visits per patient. More complex than <code>ChickWeight</code> but clinically authentic.</p>
-<p><strong><code>MASS::bacteria</code></strong> (used in Example 3): Repeated yes/no infection tests in 50 children. Good for <code>glmer()</code>.</p>
-<p><strong>Your own data:</strong> Any experiment with repeated measures per subject (cell line, animal, patient) or a hierarchy (animals within litters, patients within clinics) is a candidate for a mixed model.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -1187,256 +847,203 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>What Can Go Wrong
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>Estimated time: ~10 minutes (Reading)</em></p>
-<p><strong>Using a paired t-test or repeated-measures ANOVA when you have covariates.</strong> These simpler methods cannot adjust for continuous covariates or handle unbalanced time points. A mixed model does both.</p>
-<p><strong>Over-complex random effects structures.</strong> Fitting a random slope for every predictor often leads to singular fits (variance estimate collapses to zero) or convergence failures. Start with a random intercept and add random slopes only if theoretically motivated and if the model converges.</p>
-<p><strong>Singular fit warning.</strong> <code>lmer()</code> warns “singular fit” when the random effects variance is estimated as zero or the correlation between random effects is ±1. This usually means the model is overparameterised for your data. Simplify the random effects structure.</p>
-<p><strong>Interpreting the ICC as a nuisance.</strong> High ICC is not a problem to solve; it is a finding. It tells you there is substantial patient-level (or litter-level) variation that your predictors do not explain. Report it and consider whether it has scientific meaning.</p>
+<ul>
+<li><strong>Counting rows and not patients.</strong> Report both numbers, for example “170 tests from 50 children”.</li>
+<li><strong>Taking the mean and forgetting that you did.</strong> It is fine to use one mean for each litter. But then your n is the number of litters.</li>
+<li><strong>Making the random part too complicated.</strong> Start with <code>(1 | id)</code>. Add a slope for time when you follow people over time.</li>
+<li><strong>Asking for a slope that can’t exist.</strong> Each litter got only one diet, so the diet can’t have a different effect in each litter. <code>(1 + treatment | litter)</code> makes no sense there.</li>
+<li><strong>Ignoring a warning such as “singular fit”.</strong> It means that the random part is too complicated for your data. Make it simpler.</li>
+<li><strong>Using it with very few groups.</strong> With 3 hospitals, R can’t learn how much hospitals differ. Put the hospital in as a normal variable.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="16.8">
-<h2 data-number="16.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.8</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before learners run Exercise 1, ask them to predict whether adding <code>diet</code> to the random-intercept model will improve the AIC by a little or a lot, given that <code>fit_ri</code> (which already includes <code>diet</code>) had AIC = 5619.2. After they run it, point out that <code>m1</code> in Exercise 1 <em>is</em> <code>fit_ri</code> from Example 1—so its ICC will reproduce the same Adjusted/Unadjusted values (0.375 / 0.095) discussed earlier.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-fit-a-random-intercept-model" class="level3" data-number="16.8.1">
-<h3 data-number="16.8.1" class="anchored" data-anchor-id="exercise-1-guided-fit-a-random-intercept-model"><span class="header-section-number">16.8.1</span> Exercise 1 (Guided): Fit a Random-Intercept Model</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
-<p>Using the <code>chicks</code> dataset from Example 1:</p>
+<section id="exercises" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.6</span> Exercises</h2>
+<section id="exercise-1-tired-drivers" class="level3" data-number="16.6.1">
+<h3 data-number="16.6.1" class="anchored" data-anchor-id="exercise-1-tired-drivers"><span class="header-section-number">16.6.1</span> Exercise 1: Tired Drivers</h3>
+<p>In the data <code>sleepstudy</code>, 18 people got only 3 hours of sleep each night. Each day their reaction time was measured in milliseconds.</p>
 <ol type="1">
-<li>Fit a random-intercept model with only <code>day</code> as a fixed effect: <code>lmer(weight ~ day + (1 | chick), data = chicks, REML = FALSE)</code>.</li>
-<li>Add <code>diet</code> as a fixed effect. Compare AIC of the two models.</li>
-<li>Report the fixed-effect coefficient for Diet 4 versus Diet 1 with 95% CI.</li>
-<li>Calculate the ICC.</li>
+<li>Make a spaghetti plot. Do all the people react in the same way?</li>
+<li>Fit a model with an own level for each person, and one with an own slope too. Which is better?</li>
+<li>How much slower do people get with each day?</li>
+<li>Compare the interval with the one from <code>lm()</code>.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight <span class="sc">~</span> day        <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> chick), <span class="at">data =</span> chicks, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight <span class="sc">~</span> day <span class="sc">+</span> diet <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> chick), <span class="at">data =</span> chicks, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m0, m1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sleepstudy, <span class="fu">aes</span>(<span class="at">x =</span> Days, <span class="at">y =</span> Reaction, <span class="at">group =</span> Subject)) <span class="sc">+</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Days with little sleep"</span>, <span class="at">y =</span> <span class="st">"Reaction time (ms)"</span>) <span class="sc">+</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mixed-models_files/figure-html/ex1-sleep-1.png" class="img-fluid figure-img" alt="Reaction time over ten days for 18 people. Most lines go up, some of them steeply, and a few stay flat" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>sleep_level <span class="ot">&lt;-</span> <span class="fu">lmer</span>(Reaction <span class="sc">~</span> Days <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> Subject), <span class="at">data =</span> sleepstudy, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>sleep_slope <span class="ot">&lt;-</span> <span class="fu">lmer</span>(Reaction <span class="sc">~</span> Days <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> Days <span class="sc">|</span> Subject), <span class="at">data =</span> sleepstudy, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(sleep_level, sleep_slope)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   df      AIC
-m0  4 5630.344
-m1  7 5619.201</code></pre>
+<pre><code>            df      AIC
+sleep_level  4 1802.079
+sleep_slope  6 1763.939</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(m1, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(sleep_slope, <span class="at">conf.int =</span> <span class="cn">TRUE</span>, <span class="at">effects =</span> <span class="st">"fixed"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 5 × 7
-  effect term        estimate std.error statistic conf.low conf.high
-  &lt;chr&gt;  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 fixed  (Intercept)    11.2      5.58       2.01    0.298     22.2 
-2 fixed  day             8.72     0.175     49.7     8.37       9.06
-3 fixed  diet2          16.2      9.08       1.79   -1.57      34.0 
-4 fixed  diet3          36.6      9.08       4.03   18.8       54.3 
-5 fixed  diet4          30.0      9.09       3.30   12.2       47.8 </code></pre>
+<pre><code># A tibble: 2 × 4
+  term        estimate conf.low conf.high
+  &lt;chr&gt;          &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)    251.    238.       264. 
+2 Days            10.5     7.52      13.4</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">icc</span>(m1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(<span class="fu">lm</span>(Reaction <span class="sc">~</span> Days, <span class="at">data =</span> sleepstudy))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># Intraclass Correlation Coefficient
-
-    Adjusted ICC: 0.375
-  Unadjusted ICC: 0.095</code></pre>
+<pre><code>                 2.5 %    97.5 %
+(Intercept) 238.360753 264.44946
+Days          8.023855  12.91072</code></pre>
 </div>
 </div>
-<p><code>AIC(m0, m1)</code> gives <code>m0</code> AIC = 5630.34 (4 parameters, <code>day</code> only) versus <code>m1</code> AIC = 5619.20 (7 parameters, <code>day</code> + <code>diet</code>)—adding <code>diet</code> improves the AIC by about 11 points for 3 extra parameters, a modest but real improvement. (<code>m1</code> is identical to <code>fit_ri</code> from Example 1.)</p>
-<p>For Diet 4 vs.&nbsp;Diet 1: <code>diet4</code> = 30.03, 95% CI 12.2 to 47.8—a clear, statistically significant difference. <code>icc(m1)</code> reproduces Example 1’s result: <strong>Adjusted ICC = 0.375, Unadjusted ICC = 0.095</strong>.</p>
+<p><strong>1.</strong> No.&nbsp;Some people get much slower, and a few stay nearly the same.</p>
+<p><strong>2.</strong> The one with own slopes. The AIC goes from 1802 to 1764.</p>
+<p><strong>3.</strong> They get 10.5 ms slower with each day (95% CI 7.5 to 13.4, 18 people with 10 measurements each).</p>
+<p><strong>4.</strong> With <code>lm()</code> the interval goes from 8.0 to 12.9. It is narrower than it should be.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-random-slope-in-the-mouse-data" class="level3" data-number="16.8.2">
-<h3 data-number="16.8.2" class="anchored" data-anchor-id="exercise-2-semi-guided-random-slope-in-the-mouse-data"><span class="header-section-number">16.8.2</span> Exercise 2 (Semi-guided): Random Slope in the Mouse Data</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
-<p>Using <code>mouse_data</code>:</p>
+<section id="exercise-2-write-the-random-part" class="level3" data-number="16.6.2">
+<h3 data-number="16.6.2" class="anchored" data-anchor-id="exercise-2-write-the-random-part"><span class="header-section-number">16.6.2</span> Exercise 2: Write the Random Part</h3>
+<p>No data this time. What would you write in the brackets?</p>
 <ol type="1">
-<li>Fit a random-intercept model for weight by treatment.</li>
-<li>Try adding a random slope for treatment within litter: <code>(1 + treatment | litter)</code>. Does it converge?</li>
-<li>Compare AIC of the two models.</li>
-<li>Examine the random effects. Which litters deviate most from the mean?</li>
+<li>You measure the pain of 60 patients once a month for a year. You want to know if the pain falls faster with a new treatment.</li>
+<li>You have 400 patients from 25 hospitals, and each patient was measured once.</li>
+<li>You count the cells in 6 pictures from each of 12 mice. Six of the mice got a drug.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>ml1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight_g <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> litter),             <span class="at">data =</span> mouse_data, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>ml2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(weight_g <span class="sc">~</span> treatment <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> treatment <span class="sc">|</span> litter), <span class="at">data =</span> mouse_data, <span class="at">REML =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv, :
-unable to evaluate scaled gradient</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning in checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv, :
-Model failed to converge: degenerate Hessian with 1 negative eigenvalues</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(ml1, ml2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    df      AIC
-ml1  4 295.3920
-ml2  6 297.9186</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ranef</span>(ml1)<span class="sc">$</span>litter <span class="sc">%&gt;%</span></span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  tibble<span class="sc">::</span><span class="fu">rownames_to_column</span>(<span class="st">"litter"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(<span class="st">`</span><span class="at">(Intercept)</span><span class="st">`</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   litter (Intercept)
-1       4  -3.2698135
-2      15   2.5024270
-3       1   2.3598236
-4      12  -2.2757547
-5       2  -2.2703598
-6       7   1.5912817
-7       9   1.5080267
-8       5   1.1836743
-9       8   1.0956077
-10     11   0.9558338
-11      3  -0.9148005
-12     13  -0.8711373
-13     14  -0.8393823
-14      6  -0.6084064
-15     10  -0.1470204</code></pre>
-</div>
-</div>
-<p>Fitting <code>ml2</code> produces a convergence warning (“Model failed to converge: degenerate Hessian with 1 negative eigenvalue”)—a direct illustration of the “Over-complex random effects structures” warning above. <code>AIC(ml1, ml2)</code> gives <code>ml1</code> AIC = 295.39 (4 parameters) versus <code>ml2</code> AIC = 297.92 (6 parameters): <code>ml2</code> is <em>worse</em> despite having 2 extra parameters to play with. The deeper reason: in this experiment, treatment was assigned to <em>whole litters</em>. Every mouse in a litter got the same treatment, so no litter contains both Control and HFD mice. A “treatment effect that varies by litter” therefore cannot be estimated at all. There is no within-litter treatment contrast to vary. A random slope only makes sense for a predictor that varies <em>within</em> the grouping unit (like <code>day</code> within chick in Example 1).</p>
-<p><code>ranef(ml1)$litter</code> shows the same litters at the top as <code>fit_litter</code> in Example 2 (litter 4 = -3.27, litter 15 = +2.50, litter 1 = +2.36, …). The values are slightly closer to zero because <code>ml1</code> is fitted with ML and <code>fit_litter</code> with REML. The conclusion: a random intercept alone is the right level of complexity for this dataset; the random slope is not supported by the data.</p>
+<p><strong>1.</strong> <code>pain ~ month * treatment + (1 + month | patient)</code>. Each patient has an own level and an own slope. The answer to your question is in the row for <code>month:treatment</code>.</p>
+<p><strong>2.</strong> <code>outcome ~ ... + (1 | hospital)</code>. Patients from the same hospital are treated by the same people.</p>
+<p><strong>3.</strong> <code>cells ~ drug + (1 | mouse)</code>. You have 72 pictures, but only 12 mice. This one is easy to get wrong.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="16.8.3">
-<h3 data-number="16.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">16.8.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes (Practice)</em></p>
-<p>Using <code>lme4::sleepstudy</code>, fit a random-intercept and then a random-slope model for reaction time as a function of days of sleep deprivation. Report:</p>
-<ol type="1">
-<li>The population-average slope for days (fixed effect).</li>
-<li>The between-subject SD for slope (random effect).</li>
-<li>Whether the random slope significantly improves fit (LRT).</li>
-<li>A “spaghetti plot” of individual trajectories.</li>
-</ol>
-<p>Write a Methods paragraph as you would in a neuroscience paper.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="16.6.3">
+<h3 data-number="16.6.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">16.6.3</span> Exercise 3: Your Own Data</h3>
+<p>What is a row in your data? What do rows share, such as a patient, a cage, a plate or a clinic? Write the model with the right random part. Then compare the confidence interval with the one from <code>lm()</code>.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="16.9">
-<h2 data-number="16.9" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">16.9</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (Self-test)</em></p>
-<ol type="1">
-<li>You have 50 mice from 10 litters (5 per litter). Your outcome is tumour volume and your predictor is drug dose. Why should you use a mixed model rather than simple regression?</li>
-<li>The ICC in your model is 0.55. What does this mean?</li>
-<li><code>lmer()</code> gives a “singular fit” warning. What should you do?</li>
-<li>In a mixed model of serum albumin (g/dL) over time (months), adjusted for treatment, the fixed effect for time is -0.015 (SE = 0.004). Interpret this estimate.</li>
-<li>You want to know whether the <em>slope</em> of albumin over time differs by treatment. How would you specify this model?</li>
-<li>Your outcome is “relapse: yes/no”, recorded at four visits per patient. Which function do you use, and what does the OR for treatment mean?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">16.7</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>Rows that belong together tell you less than independent rows.</li>
+<li>If you ignore it, your p-values are too small.</li>
+<li><code>(1 | id)</code> gives each patient an own level. <code>(1 + time | id)</code> also gives each one an own slope.</li>
+<li>Read the fixed effects as in any other regression.</li>
+<li>Report the number of patients and also the number of measurements.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>You take 4 blood samples from each of 25 patients. How many independent patients do you have? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;25&quot;]"></p>
+<p>You ignore that the mice come from litters. What happens to the p-value? <select class="webex-select"><option value="blank"></option><option value="answer">It is usually too small</option><option value="">It is usually too large</option><option value="">Nothing</option></select></p>
+<p>What does <code>(1 | clinic)</code> mean? <select class="webex-select"><option value="blank"></option><option value="">Only one clinic is used</option><option value="answer">Each clinic has its own level</option><option value="">Each clinic has its own slope</option></select></p>
+<p>You follow patients over two years, and some get worse much faster than others. Which random part do you choose? <select class="webex-select"><option value="blank"></option><option value="">(1 | patient)</option><option value="answer">(1 + time | patient)</option></select></p>
+<p>True or false? If the mixed model gives a wider interval than <code>lm()</code>, the mixed model is worse. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Mice from the same litter share genetic background and early environment, making their tumour volumes correlated within litter. Ignoring this within-litter correlation treats 50 mice as 50 independent observations, but the effective sample size is closer to 10 (litters). Simple regression will produce standard errors that are too small, inflating Type I error. A random intercept per litter accounts for this correlation.</li>
-<li>ICC = 0.55 means 55% of the total outcome variance is explained by between-patient (or between-litter) differences. 45% is within-patient noise. High ICC indicates substantial clustering - the random effect is important and cannot be ignored.</li>
-<li>Singular fit means one variance component is estimated as zero or a correlation is ±1; the model is too complex for your data. First, check whether the random slope or random correlation term is the issue (<code>isSingular(fit)</code> details). Simplify the random effects structure: remove random slopes, drop the intercept–slope correlation with <code>(1 + time || id)</code> (equivalent to <code>(1 | id) + (0 + time | id)</code>), or use only a random intercept. (Note: <code>(0 + time | id)</code> on its own removes the random <em>intercept</em>, not the correlation.)</li>
-<li>Holding treatment constant, albumin declines by 0.015 g/dL per month on average across patients. This is the population-average rate of decline (fixed effect), not the rate for any individual patient.</li>
-<li>Specify a treatment × time interaction in the fixed effects and a random slope for time: <code>lmer(albumin ~ time * trt + (1 + time | id), data = ..., REML = FALSE)</code>. The interaction term <code>time:trtDrug</code> gives the difference in slope between Drug and Placebo. The random slope <code>(1 + time | id)</code> allows individual patients to have their own rate of change.</li>
-<li>Use <code>glmer(relapse ~ treatment + visit + (1 | patient), family = binomial)</code>. The OR is subject-specific: it compares the odds of relapse with and without treatment for the same patient, or for patients with the same underlying tendency to relapse.</li>
+<li>Samples from the same patient belong together. You have 100 samples but only 25 patients.</li>
+<li>R thinks that you have more information than you really have.</li>
+<li>Some clinics have higher values than others, and the model allows for it.</li>
+<li>The patients differ in how fast they change, so each one needs an own slope.</li>
+<li>The wide interval is honest, and the narrow one is too sure of itself.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="16.10">
-<h2 data-number="16.10" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">16.10</span> How to Report</h2>
-<section id="reporting-mixed-model-results" class="level3" data-number="16.10.1">
-<h3 data-number="16.10.1" class="anchored" data-anchor-id="reporting-mixed-model-results"><span class="header-section-number">16.10.1</span> Reporting Mixed Model Results</h3>
+<section id="how-to-report" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">16.8</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Note</span>Reporting a Mixed Model
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a methods section:</strong> “Linear mixed models were fitted with [outcome] as the dependent variable and [fixed effects] as fixed effects. A random intercept for [grouping variable] was included to account for [repeated measurements / clustering]. Models were fitted using restricted maximum likelihood (REML) with the <code>lme4</code> package; models differing in fixed effects were compared using maximum likelihood (ML) and likelihood ratio tests. P-values for fixed effects used Satterthwaite degrees of freedom (<code>lmerTest</code>).”</p>
-<p><strong>In results:</strong> “After accounting for individual variation, [predictor] was significantly associated with [outcome] (β = X, 95% CI [L, U], p = Y). The intraclass correlation coefficient (ICC) was X, indicating that X% of the total variance was attributable to between-[subject/litter] differences.”</p>
-<p><strong>For a yes/no outcome:</strong> “We used a mixed-effects logistic regression with a random intercept for each [patient], fitted with adaptive Gauss-Hermite quadrature (10 points). Odds ratios are subject-specific.”</p>
-<p><strong>What to always include:</strong></p>
+<p><strong>In the methods section</strong></p>
+<blockquote class="blockquote">
+<p>“Each [patient] was measured several times, so we used a linear mixed model with a random intercept [and a random slope for time] for each [patient]. The fixed effects were [variables]. We used the package <code>lme4</code> in R.”</p>
+</blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“[Outcome] was X.X [unit] higher with [treatment] (95% CI L to U, N measurements from N patients).”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Fixed-effect estimates with 95% CI and p-values</li>
-<li>Random effects structure (intercept only, or intercept + slope)</li>
-<li>The grouping variable (subject ID, litter, site)</li>
-<li>ICC or variance components</li>
-<li>How p-values were obtained (Satterthwaite degrees of freedom or likelihood ratio test)</li>
+<li>the number of patients (or litters, or clinics) <strong>and</strong> the number of measurements</li>
+<li>the random part in words, with or without own slopes</li>
+<li>the fixed effects with their 95% confidence intervals</li>
+<li>how you got the p-value, if you report one (for example with <code>lmerTest</code>)</li>
 </ul>
 </div>
 </div>
 </section>
-</section>
-<section id="further-reading" class="level2" data-number="16.11">
-<h2 data-number="16.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">16.11</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">16.9</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Bates-2015">Bates et al. (<a href="#ref-Bates-2015" role="doc-biblioref">2015</a>)</span>: <em>Fitting Linear Mixed-Effects Models Using lme4</em> (JSS paper, free online)</li>
-<li><span class="citation" data-cites="Zuur-2009">Zuur et al. (<a href="#ref-Zuur-2009" role="doc-biblioref">2009</a>)</span>: <em>Mixed Effects Models and Extensions in Ecology with R</em></li>
-<li><code>?lmer</code>, <code>?glmer</code> in R</li>
-<li><code>broom.mixed</code> package for tidy output from mixed models</li>
-<li><code>performance::icc()</code> documentation</li>
+<li><ol class="example" type="1">
+<li>The article about <code>lme4</code>, by the people who made it. It is free online.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>A friendly book with many examples from animals and nature.</li>
+</ol></li>
+<li><code>?lmer</code> and <code>?glmer</code> show you all the options in R.</li>
 </ul>
+<p><strong>What’s next.</strong> You have finished Part 2! You can now build a model, check it, and use it when the data have holes or belong together. In Part 3 you meet a new kind of question. Not only “did it happen?” but “<strong>when</strong> did it happen?” Go on with <a href="../sessions/survival-and-time-to-event.html">Survival Analysis</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bates-2015" class="csl-entry" role="listitem">
-Bates, Douglas, Martin Maechler, Ben Bolker, and Steve Walker. 2015. <span>“Fitting Linear Mixed-Effects Models Using Lme4.”</span> <em>Journal of Statistical Software</em> 67 (1): 1–48.
-</div>
-<div id="ref-Zuur-2009" class="csl-entry" role="listitem">
-Zuur, Alain F., Elena N. Ieno, Neil J. Walker, Anatoly A. Saveliev, and Graham M. Smith. 2009. <em>Mixed Effects Models and Extensions in Ecology with r</em>. Springer.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
