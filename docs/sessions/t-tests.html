@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -166,6 +147,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -401,34 +383,26 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-t-tests" id="toc-sec-t-tests" class="nav-link active" data-scroll-target="#sec-t-tests"><span class="header-section-number">5.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">5.2</span> Learning Objectives</a></li>
-  <li><a href="#background-the-one-idea-behind-all-three-tests" id="toc-background-the-one-idea-behind-all-three-tests" class="nav-link" data-scroll-target="#background-the-one-idea-behind-all-three-tests"><span class="header-section-number">5.3</span> Background: The One Idea Behind All Three Tests</a>
+  <li><a href="#one-idea-three-tests" id="toc-one-idea-three-tests" class="nav-link" data-scroll-target="#one-idea-three-tests"><span class="header-section-number">5.2</span> One Idea, Three Tests</a>
   <ul class="collapse">
-  <li><a href="#choosing-the-right-variant" id="toc-choosing-the-right-variant" class="nav-link" data-scroll-target="#choosing-the-right-variant"><span class="header-section-number">5.3.1</span> Choosing the right variant</a></li>
-  <li><a href="#welchs-vs-students-always-use-welchs" id="toc-welchs-vs-students-always-use-welchs" class="nav-link" data-scroll-target="#welchs-vs-students-always-use-welchs"><span class="header-section-number">5.3.2</span> Welch’s vs Student’s: always use Welch’s</a></li>
-  <li><a href="#normality-what-the-assumption-actually-means" id="toc-normality-what-the-assumption-actually-means" class="nav-link" data-scroll-target="#normality-what-the-assumption-actually-means"><span class="header-section-number">5.3.3</span> Normality: what the assumption actually means</a></li>
+  <li><a href="#is-the-difference-larger-than-the-noise" id="toc-is-the-difference-larger-than-the-noise" class="nav-link" data-scroll-target="#is-the-difference-larger-than-the-noise"><span class="header-section-number">5.2.1</span> Is the Difference Larger than the Noise?</a></li>
+  <li><a href="#which-test-do-you-need" id="toc-which-test-do-you-need" class="nav-link" data-scroll-target="#which-test-do-you-need"><span class="header-section-number">5.2.2</span> Which Test Do You Need?</a></li>
+  <li><a href="#welch-or-student" id="toc-welch-or-student" class="nav-link" data-scroll-target="#welch-or-student"><span class="header-section-number">5.2.3</span> Welch or Student?</a></li>
+  <li><a href="#do-the-data-have-to-be-normal" id="toc-do-the-data-have-to-be-normal" class="nav-link" data-scroll-target="#do-the-data-have-to-be-normal"><span class="header-section-number">5.2.4</span> Do the Data Have to Be Normal?</a></li>
   </ul></li>
-  <li><a href="#example-1-animal-and-lab-data" id="toc-example-1-animal-and-lab-data" class="nav-link" data-scroll-target="#example-1-animal-and-lab-data"><span class="header-section-number">5.4</span> Example 1: Animal and Lab Data</a>
+  <li><a href="#example-1-does-orange-juice-make-teeth-grow-more" id="toc-example-1-does-orange-juice-make-teeth-grow-more" class="nav-link" data-scroll-target="#example-1-does-orange-juice-make-teeth-grow-more"><span class="header-section-number">5.3</span> Example 1: Does Orange Juice Make Teeth Grow More?</a></li>
+  <li><a href="#example-2-which-sleeping-drug-works-better" id="toc-example-2-which-sleeping-drug-works-better" class="nav-link" data-scroll-target="#example-2-which-sleeping-drug-works-better"><span class="header-section-number">5.4</span> Example 2: Which Sleeping Drug Works Better?</a></li>
+  <li><a href="#example-3-is-albumin-too-low" id="toc-example-3-is-albumin-too-low" class="nav-link" data-scroll-target="#example-3-is-albumin-too-low"><span class="header-section-number">5.5</span> Example 3: Is Albumin Too Low?</a></li>
+  <li><a href="#does-the-test-fit-your-data" id="toc-does-the-test-fit-your-data" class="nav-link" data-scroll-target="#does-the-test-fit-your-data"><span class="header-section-number">5.6</span> Does the Test Fit Your Data?</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.7</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#two-sample-does-supplement-type-affect-tooth-growth" id="toc-two-sample-does-supplement-type-affect-tooth-growth" class="nav-link" data-scroll-target="#two-sample-does-supplement-type-affect-tooth-growth"><span class="header-section-number">5.4.1</span> Two-sample: does supplement type affect tooth growth?</a></li>
-  <li><a href="#paired-do-two-sleep-drugs-differ" id="toc-paired-do-two-sleep-drugs-differ" class="nav-link" data-scroll-target="#paired-do-two-sleep-drugs-differ"><span class="header-section-number">5.4.2</span> Paired: do two sleep drugs differ?</a></li>
+  <li><a href="#exercise-1-the-lowest-dose" id="toc-exercise-1-the-lowest-dose" class="nav-link" data-scroll-target="#exercise-1-the-lowest-dose"><span class="header-section-number">5.7.1</span> Exercise 1: The Lowest Dose</a></li>
+  <li><a href="#exercise-2-is-bilirubin-too-high" id="toc-exercise-2-is-bilirubin-too-high" class="nav-link" data-scroll-target="#exercise-2-is-bilirubin-too-high"><span class="header-section-number">5.7.2</span> Exercise 2: Is Bilirubin Too High?</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">5.7.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#example-2-clinical-data-pbc" id="toc-example-2-clinical-data-pbc" class="nav-link" data-scroll-target="#example-2-clinical-data-pbc"><span class="header-section-number">5.5</span> Example 2: Clinical Data (PBC)</a>
-  <ul class="collapse">
-  <li><a href="#one-sample-is-mean-albumin-different-from-the-clinical-threshold" id="toc-one-sample-is-mean-albumin-different-from-the-clinical-threshold" class="nav-link" data-scroll-target="#one-sample-is-mean-albumin-different-from-the-clinical-threshold"><span class="header-section-number">5.5.1</span> One-sample: is mean albumin different from the clinical threshold?</a></li>
-  <li><a href="#two-sample-does-albumin-differ-between-treatment-groups" id="toc-two-sample-does-albumin-differ-between-treatment-groups" class="nav-link" data-scroll-target="#two-sample-does-albumin-differ-between-treatment-groups"><span class="header-section-number">5.5.2</span> Two-sample: does albumin differ between treatment groups?</a></li>
-  </ul></li>
-  <li><a href="#checking-assumptions-qq-plots" id="toc-checking-assumptions-qq-plots" class="nav-link" data-scroll-target="#checking-assumptions-qq-plots"><span class="header-section-number">5.6</span> Checking Assumptions: QQ-plots</a></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">5.7</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.8</span> Exercises</a>
-  <ul class="collapse">
-  <li><a href="#exercise-1-guided-two-sample-test-at-a-different-dose" id="toc-exercise-1-guided-two-sample-test-at-a-different-dose" class="nav-link" data-scroll-target="#exercise-1-guided-two-sample-test-at-a-different-dose"><span class="header-section-number">5.8.1</span> Exercise 1 (Guided): Two-Sample Test at a Different Dose</a></li>
-  <li><a href="#exercise-2-semi-guided-one-sample-test-for-bilirubin" id="toc-exercise-2-semi-guided-one-sample-test-for-bilirubin" class="nav-link" data-scroll-target="#exercise-2-semi-guided-one-sample-test-for-bilirubin"><span class="header-section-number">5.8.2</span> Exercise 2 (Semi-guided): One-Sample Test for Bilirubin</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">5.8.3</span> Exercise 3 (Open-ended)</a></li>
-  </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">5.9</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">5.10</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">5.11</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">5.8</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">5.9</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">5.10</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -454,285 +428,215 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Note</span>Session Overview
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 115 minutes (~2 hours).</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Background</td>
-<td>15 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Example 1: Animal and Lab Data</td>
-<td>20 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="even">
-<td>Example 2: Clinical Data (PBC)</td>
-<td>15 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="odd">
-<td>Checking Assumptions: QQ-plots</td>
-<td>10 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="even">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Exercises 1 &amp; 2</td>
-<td>30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
-</tr>
-</tbody>
-</table>
-<p>In a taught course, this session fits one teaching block. For self-paced study, it splits naturally into two sittings, e.g. Background and Example 1 first, the rest later. Exercise 3 is open-ended and works best as a follow-up using your own data.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
-<section id="sec-t-tests" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="sec-t-tests"><span class="header-section-number">5.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You measured haemoglobin before and after treatment in 30 patients. Or you measured body weight in 20 control mice and 20 treated mice. Or you want to know whether the mean platelet count in your patient group is below the clinical reference value. In each case, a t-test answers the same question: <strong>is this difference bigger than what I would expect from sampling variation alone?</strong></p>
-<p>This session is the first place you will apply the framework from <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>. If hypothesis testing is the logic, t-tests are one of its most common tools.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Open by asking the room for a “before vs after” or “treated vs control” comparison from their own work. Use one of those examples, rather than the textbook ones, to motivate the one-sample / two-sample / paired distinction in the Background section before any formula appears.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">5.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
+<p><strong>Estimated time.</strong> About 1.5 hours. A good place to stop for the day is after Example 2.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
 <ul>
-<li>Choose the correct t-test variant for your study design (one-sample, two-sample, paired)</li>
-<li>Understand why Welch’s t-test should be your default</li>
-<li>Check the normality assumption and know when it matters</li>
-<li>Run all three variants in R and read the output line by line</li>
-<li>Report t-test results correctly in a manuscript</li>
+<li>Choose between the three kinds of t-test.</li>
+<li>Explain what the t-value tells you.</li>
+<li>Run each test in R and read the output.</li>
+<li>Check if a t-test fits your data.</li>
+<li>Write the result in a sentence for your paper.</li>
 </ul>
-</section>
-<section id="background-the-one-idea-behind-all-three-tests" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="background-the-one-idea-behind-all-three-tests"><span class="header-section-number">5.3</span> Background: The One Idea Behind All Three Tests</h2>
-<p><em>Estimated time: ~15 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<p><strong>Before you start.</strong> Complete <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>. You need to know what a p-value and a confidence interval are.</p>
+<p><strong>Self-paced tip.</strong> Look at the plot before each test and guess the result. You learn most when your guess is wrong.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The signal-to-noise framing below is the single most important idea in this session, arguably in the whole course. A useful board exercise: write <span class="math inline">\(t = \text{signal} / \text{noise}\)</span> and ask what happens to <span class="math inline">\(t\)</span> if (a) the sample size doubles, (b) the measurement becomes noisier, (c) the true effect gets bigger. Work through all three before moving on to which test variant to use; the variant choice is comparatively mechanical once this idea is solid.</p>
-</div>
-</div>
-</div>
-<p>Before the three variants, here is the single idea that ties them all together. A t-test answers one question: <strong>is the difference I measured bigger than the noise?</strong> It takes the difference between means (the <em>signal</em>) and divides by the standard error (the <em>noise</em>: how much that difference would vary if you ran the study again on a new sample). That ratio is the <strong>t-statistic</strong>:</p>
-<p><span class="math display">\[t = \frac{\text{difference between means}}{\text{standard error of that difference}} = \frac{\text{signal}}{\text{noise}}\]</span></p>
-<p>A large <span class="math inline">\(|t|\)</span> means the difference stands out against background variability: chance is an unlikely explanation. A small <span class="math inline">\(|t|\)</span> means the difference could easily be noise. Everything below (which variant to pick, Welch versus Student, checking normality) is just this one idea adapted to your specific study design.</p>
-<section id="choosing-the-right-variant" class="level3" data-number="5.3.1">
-<h3 data-number="5.3.1" class="anchored" data-anchor-id="choosing-the-right-variant"><span class="header-section-number">5.3.1</span> Choosing the right variant</h3>
-<p>Ask yourself two questions before running anything:</p>
-<ol type="1">
-<li><p><strong>Am I comparing to a fixed value, or to another group?</strong> If comparing to a fixed value (a clinical threshold, a known reference), use a <strong>one-sample</strong> t-test. If comparing two groups, continue to question 2.</p></li>
-<li><p><strong>Are the two measurements on the same subjects, or on different subjects?</strong> If the same subjects appear in both groups (before/after, matched pairs, crossover trial), use a <strong>paired</strong> t-test. If different subjects are in each group, use a <strong>two-sample</strong> t-test.</p></li>
-</ol>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 45%">
+<col style="width: 55%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Situation</th>
-<th>Test</th>
-<th>R syntax</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Compare sample mean to a known value</td>
-<td>One-sample</td>
-<td><code>t.test(x, mu = value)</code></td>
+<td><code>t.test(x, mu = 3.5)</code></td>
+<td>Compares one mean with a fixed value</td>
 </tr>
 <tr class="even">
-<td>Compare means of two independent groups</td>
-<td>Two-sample (Welch’s)</td>
+<td><code>t.test(y ~ group, data = df)</code></td>
+<td>Compares the means of two groups</td>
+</tr>
+<tr class="odd">
+<td><code>t.test(x, y, paired = TRUE)</code></td>
+<td>Compares two measurements on the same patients</td>
+</tr>
+<tr class="even">
+<td><code>tidy()</code></td>
+<td>Turns the output into a table. It is in the <code>broom</code> package.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="sec-t-tests" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-t-tests"><span class="header-section-number">5.1</span> When Do You Use This?</h2>
+<p>Here are three questions from three different projects.</p>
+<ol type="1">
+<li>Is the mean albumin in my patients lower than the normal limit of 3.5 g/dL?</li>
+<li>Do treated mice weigh less than control mice?</li>
+<li>Did the blood pressure of my patients fall from the first visit to the second?</li>
+</ol>
+<p>All three are about a mean, and all three need a t-test. But they don’t need the same one. Can you see what is different between question 2 and question 3?</p>
+<p>Which of the three looks most like your own project? Remember it, because soon you will choose the test for it.</p>
+</section>
+<section id="one-idea-three-tests" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="one-idea-three-tests"><span class="header-section-number">5.2</span> One Idea, Three Tests</h2>
+<section id="is-the-difference-larger-than-the-noise" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="is-the-difference-larger-than-the-noise"><span class="header-section-number">5.2.1</span> Is the Difference Larger than the Noise?</h3>
+<p>Your friend says something to you in a quiet library, and you hear every word. Then they say the same thing at a concert. The voice is just as loud, but now you can’t hear it.</p>
+<p>A t-test works in the same way. The difference between the groups is the voice, and the variation between the patients is the noise.</p>
+<p><span class="math display">\[t = \frac{\text{the difference between the means}}{\text{the standard error of the difference}} = \frac{\text{signal}}{\text{noise}}\]</span></p>
+<p>If t is far from 0, the difference stands out from the noise. If t is close to 0, it could easily be luck.</p>
+<p>What happens to t in these three cases? Does it move away from 0, or closer to it?</p>
+<ol type="1">
+<li>You measure more patients.</li>
+<li>Your instrument is less precise.</li>
+<li>The drug has a larger effect.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Click to see the answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Away from 0. With more patients the standard error is smaller, so there is less noise.</li>
+<li>Closer to 0. There is more noise.</li>
+<li>Away from 0. The signal is stronger.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="which-test-do-you-need" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="which-test-do-you-need"><span class="header-section-number">5.2.2</span> Which Test Do You Need?</h3>
+<p>Ask two questions.</p>
+<p><strong>Do you compare with a fixed number?</strong> Then you need a <strong>one-sample</strong> t-test. The number could be a normal limit from a textbook.</p>
+<p><strong>If you have two sets of measurements, are they from the same patients?</strong> If they are, use a <strong>paired</strong> t-test. If they are from different patients, use a <strong>two-sample</strong> t-test.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 20%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your data</th>
+<th>The test</th>
+<th>In R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One group and a fixed number</td>
+<td>One-sample</td>
+<td><code>t.test(x, mu = 3.5)</code></td>
+</tr>
+<tr class="even">
+<td>Two groups with different patients</td>
+<td>Two-sample</td>
 <td><code>t.test(y ~ group, data = df)</code></td>
 </tr>
 <tr class="odd">
-<td>Compare two measurements on the same subjects</td>
+<td>The same patients, measured twice</td>
 <td>Paired</td>
 <td><code>t.test(x, y, paired = TRUE)</code></td>
 </tr>
 </tbody>
 </table>
+<p>Go back to the three questions at the top. Which test does each one need? Number 1 is one-sample, number 2 is two-sample, and number 3 is paired.</p>
 </section>
-<section id="welchs-vs-students-always-use-welchs" class="level3" data-number="5.3.2">
-<h3 data-number="5.3.2" class="anchored" data-anchor-id="welchs-vs-students-always-use-welchs"><span class="header-section-number">5.3.2</span> Welch’s vs Student’s: always use Welch’s</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>A common question here is “then why does Student’s t-test still get taught at all?” The short, honest answer is history, plus a handful of specialised designs that assume equal variances by construction. For everything in this course, Welch’s is the right default; treat this as a one-minute aside, not a detour.</p>
-</div>
-</div>
-</div>
-<p>Welch’s t-test (R default: <code>var.equal = FALSE</code>) does not assume the two groups have equal variances. Student’s t-test does. Since you usually cannot know in advance whether variances are equal, Welch’s is safer. The cost in power is negligible when variances <em>are</em> equal, but the cost of using Student’s when they are not is inflated Type I error. There is no good reason to use <code>var.equal = TRUE</code>.</p>
+<section id="welch-or-student" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="welch-or-student"><span class="header-section-number">5.2.3</span> Welch or Student?</h3>
+<p>You may have heard of Student’s t-test. It assumes that the spread is the same in both groups. But how would you know that? <strong>Welch’s t-test</strong> doesn’t need it, and you lose almost nothing by using it. R uses Welch’s test unless you ask for something else. So leave the setting as it is.</p>
 </section>
-<section id="normality-what-the-assumption-actually-means" class="level3" data-number="5.3.3">
-<h3 data-number="5.3.3" class="anchored" data-anchor-id="normality-what-the-assumption-actually-means"><span class="header-section-number">5.3.3</span> Normality: what the assumption actually means</h3>
-<p>The t-test does not require your raw data to be normally distributed. It requires the <em>sampling distribution of the mean</em> to be normal. By the Central Limit Theorem, this usually holds well enough for <span class="math inline">\(n \geq 30\)</span> per group with moderately skewed data. Heavier skew or outliers need larger samples. For small samples (<span class="math inline">\(n &lt; 30\)</span>) with obviously non-normal distributions, check a QQ-plot. If the data are heavily skewed or have extreme outliers, use a nonparametric test (see <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>). For how to <em>assess</em> normality with Q-Q plots and the Shapiro–Wilk test – and why the test alone can mislead you at large sample sizes – see <a href="describing-data.html#sec-describing-data" class="quarto-xref"><span>Section 2.1</span></a>.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>The one thing to remember
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A t-test is <strong>signal ÷ noise</strong>. A small p-value means your signal is loud relative to the noise: it does not tell you the difference is large or clinically important. Always read the p-value alongside the effect size (the mean difference) and its 95% CI.</p>
-</div>
-</div>
+<section id="do-the-data-have-to-be-normal" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="do-the-data-have-to-be-normal"><span class="header-section-number">5.2.4</span> Do the Data Have to Be Normal?</h3>
+<p>Not quite. The <strong>mean</strong> should behave normally, and in the last sessions you saw that it does when the sample is large enough. So ask yourself how many patients you have.</p>
+<ul>
+<li><strong>With large groups</strong> you can use a t-test, unless the data are very skewed.</li>
+<li><strong>With small groups</strong> you should look at a Q-Q plot first. If the points are far from the line, try the logarithm, or use a test from <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>.</li>
+</ul>
 </section>
 </section>
-<section id="example-1-animal-and-lab-data" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="example-1-animal-and-lab-data"><span class="header-section-number">5.4</span> Example 1: Animal and Lab Data</h2>
-<p><em>Estimated time: ~20 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Live-session idea: before showing the boxplot below, ask students to predict which delivery method will show higher tooth growth, and by roughly how much. Many will expect orange juice to win. At this dose the two means are almost identical (p = 0.96). Then ask: “so have we shown that the delivery method makes no difference?” The 95% CI (−3.64 to 3.80) says no: it still allows a difference of almost 4 in either direction. That gap between “not significant” and “no difference” is the core lesson of this example and is worth dwelling on.</p>
-</div>
-</div>
-</div>
-<section id="two-sample-does-supplement-type-affect-tooth-growth" class="level3" data-number="5.4.1">
-<h3 data-number="5.4.1" class="anchored" data-anchor-id="two-sample-does-supplement-type-affect-tooth-growth"><span class="header-section-number">5.4.1</span> Two-sample: does supplement type affect tooth growth?</h3>
-<p>The <code>ToothGrowth</code> dataset records the length of odontoblast cells in 60 guinea pigs given Vitamin C either as ascorbic acid (VC) or orange juice (OJ) at three doses. At the highest dose, 2 mg/day, does the delivery method change tooth-cell growth? (R’s help page does not state the unit of length, so we report the numbers without one.)</p>
-<p>Before running any test, look at the data. As you study the plot below, compare two things: how far apart the centres of the two groups are, and how widely the points spread within each group. The t-test weighs the first against the second.</p>
+<section id="example-1-does-orange-juice-make-teeth-grow-more" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="example-1-does-orange-juice-make-teeth-grow-more"><span class="header-section-number">5.3</span> Example 1: Does Orange Juice Make Teeth Grow More?</h2>
+<p>The <code>ToothGrowth</code> data come from an experiment with 60 guinea pigs. They got vitamin C, either as orange juice or as pure ascorbic acid, in three different doses. Then somebody measured the cells that make the teeth grow.</p>
+<p>We look at the highest dose, 2 mg a day. There are 10 animals in each group. Are they the same animals in both groups? No, so we need a two-sample test.</p>
+<p>What do you think? Will orange juice be better, worse or the same?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> ToothGrowth <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">supp =</span> <span class="fu">factor</span>(supp, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"VC"</span>, <span class="st">"OJ"</span>),</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Ascorbic acid"</span>, <span class="st">"Orange juice"</span>)),</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">dose =</span> <span class="fu">factor</span>(dose)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="ot">&lt;-</span> tg <span class="sc">%&gt;%</span> <span class="fu">filter</span>(dose <span class="sc">==</span> <span class="st">"2"</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="sc">%&gt;%</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> supp, <span class="at">y =</span> len, <span class="at">fill =</span> supp)) <span class="sc">+</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Tooth length by supplement type (2.0 mg/day)"</span>,</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Odontoblast length"</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> ToothGrowth <span class="sc">%&gt;%</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">supp =</span> <span class="fu">factor</span>(supp, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"VC"</span>, <span class="st">"OJ"</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Ascorbic acid"</span>, <span class="st">"Orange juice"</span>)),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">dose =</span> <span class="fu">factor</span>(dose)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="ot">&lt;-</span> tg <span class="sc">%&gt;%</span> <span class="fu">filter</span>(dose <span class="sc">==</span> <span class="st">"2"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="sc">%&gt;%</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> supp, <span class="at">y =</span> len, <span class="at">fill =</span> supp)) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Tooth length by supplement type (2.0 mg/day)"</span>,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Odontoblast length"</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="t-tests_files/figure-html/toothgrowth-setup-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="t-tests_files/figure-html/toothgrowth-setup-1.png" class="img-fluid figure-img" alt="Boxplots with points of tooth length for ascorbic acid and orange juice at 2 mg a day. The centres are at the same height and ascorbic acid is more spread out" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The two groups are centred at about the same length, but the ascorbic acid values are much more spread out. Welch’s test does not assume equal spread, so it is the right choice here:</p>
+<p>Look for two things. How far apart are the centres? And how spread out are the points?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>res_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_2mg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res_tg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>res_tg <span class="ot">&lt;-</span> <span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_2mg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res_tg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 10
   estimate estimate1 estimate2 statistic p.value parameter conf.low conf.high
@@ -741,108 +645,109 @@ Tip
 # ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
 </div>
 </div>
+<p>Find the p-value and the interval in the output before you open the box.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Execute the two chunks above. Your plot should show orange juice (OJ) and ascorbic acid (VC) at a similar level, with a wider spread for ascorbic acid. Your table should match: <code>t ≈ 0.05</code>, <code>p.value ≈ 0.96</code>, <code>conf.low ≈ -3.64</code>, <code>conf.high ≈ 3.80</code>. Before reading the table below, decide for yourself: do these numbers show that the delivery method makes no difference at this dose?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the Output Line by Line
-</div>
-</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 30%">
+<col style="width: 70%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Column</th>
+<th>Output</th>
 <th>What it means</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>statistic (t = 0.05)</strong></td>
-<td>The means differ by only 0.05 standard errors: the signal is tiny compared with the noise. The sign is positive because the VC mean is (very slightly) above the OJ mean.</td>
+<td><code>estimate</code></td>
+<td>The difference between the two means, 0.08.</td>
 </tr>
 <tr class="even">
-<td><strong>parameter (df = 14.04)</strong></td>
-<td>Welch’s degrees of freedom. Not a whole number: this is expected and correct. It is below the 18 that Student’s test would use because the two groups have unequal spread.</td>
+<td><code>estimate1</code>, <code>estimate2</code></td>
+<td>The mean of each group. Both are 26.1.</td>
 </tr>
 <tr class="odd">
-<td><strong>p.value (0.96)</strong></td>
-<td>If there were truly no difference, we would see a gap at least this large about 96% of the time. Not significant.</td>
+<td><code>statistic</code></td>
+<td>The t-value, 0.05. The difference is tiny compared with the noise.</td>
 </tr>
 <tr class="even">
-<td><strong>conf.low / conf.high (−3.64 to 3.80)</strong></td>
-<td>The data are compatible with OJ being up to 3.64 longer or VC being up to 3.80 longer. The CI contains zero, but it also contains differences that could matter.</td>
+<td><code>p.value</code></td>
+<td>0.96. If there was no real difference, we would nearly always see one at least this large.</td>
 </tr>
 <tr class="odd">
-<td><strong>estimate1 / estimate2</strong></td>
-<td>VC mean = 26.14; OJ mean = 26.06. The raw difference is 0.08: always report this and its CI, not just p.</td>
+<td><code>parameter</code></td>
+<td>The degrees of freedom.</td>
+</tr>
+<tr class="even">
+<td><code>conf.low</code>, <code>conf.high</code></td>
+<td>The 95% confidence interval, from -3.64 to 3.80.</td>
 </tr>
 </tbody>
 </table>
-<p>The difference is not significant at 2 mg/day. This is <strong>not</strong> proof that the delivery method has no effect at this dose. With 10 animals per group, the CI is too wide to rule out a difference of 3 or more. At the lowest dose the picture is different: try it in Exercise 1.</p>
 </div>
 </div>
+</div>
+<p>So have we shown that orange juice and ascorbic acid work equally well?</p>
+<p>No, and the interval tells us why. Orange juice could be better by almost 4, or worse by almost 4. With 10 animals in each group we can’t say more than that. “We found no difference” and “there is no difference” are two very different sentences.</p>
+<blockquote class="blockquote">
+<p>At 2 mg a day, tooth length was similar with ascorbic acid and orange juice (mean 26.14 and 26.06, difference 0.08, 95% CI -3.64 to 3.80, Welch’s t-test, <em>t</em>(14.0) = 0.05, p = 0.96, n = 10 in each group).</p>
+</blockquote>
 </section>
-<section id="paired-do-two-sleep-drugs-differ" class="level3" data-number="5.4.2">
-<h3 data-number="5.4.2" class="anchored" data-anchor-id="paired-do-two-sleep-drugs-differ"><span class="header-section-number">5.4.2</span> Paired: do two sleep drugs differ?</h3>
-<p>The <code>sleep</code> dataset records <em>additional hours of sleep</em> for 10 patients under each of two drugs. Each patient received <strong>both</strong> drugs, making this a paired design. The key insight: some people simply sleep longer than others regardless of the drug. A two-sample test would treat that between-person variation as noise. The paired test removes it by focusing on each patient’s <em>within-person</em> difference.</p>
+<section id="example-2-which-sleeping-drug-works-better" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="example-2-which-sleeping-drug-works-better"><span class="header-section-number">5.4</span> Example 2: Which Sleeping Drug Works Better?</h2>
+<p>In the <code>sleep</code> data, 10 patients tried two drugs. For each drug we know how many <strong>extra</strong> hours they slept. All 10 patients got both drugs, so these are paired data.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sleepdat <span class="ot">&lt;-</span> sleep <span class="sc">%&gt;%</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">drug =</span> group, <span class="at">extra_hours =</span> extra) <span class="sc">%&gt;%</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">drug =</span> <span class="fu">factor</span>(drug, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Drug 1"</span>, <span class="st">"Drug 2"</span>)))</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>sleepdat <span class="sc">%&gt;%</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> drug, <span class="at">y =</span> extra_hours)) <span class="sc">+</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> ID), <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> drug), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Additional sleep hours per patient under each drug (n = 10)"</span>,</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Additional hours of sleep"</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sleepdat <span class="ot">&lt;-</span> sleep <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">drug =</span> group, <span class="at">extra_hours =</span> extra) <span class="sc">%&gt;%</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">drug =</span> <span class="fu">factor</span>(drug, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Drug 1"</span>, <span class="st">"Drug 2"</span>)))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>sleepdat <span class="sc">%&gt;%</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> drug, <span class="at">y =</span> extra_hours)) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> ID), <span class="at">alpha =</span> <span class="fl">0.4</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> drug), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Additional sleep hours per patient under each drug (n = 10)"</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Additional hours of sleep"</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="t-tests_files/figure-html/sleep-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="t-tests_files/figure-html/sleep-plot-1.png" class="img-fluid figure-img" alt="Extra hours of sleep for 10 patients under two drugs, with a line for each patient. Nearly all the lines go up from Drug 1 to Drug 2" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The connecting lines show each patient’s trajectory between drugs. Most lines slope upward from Drug 1 to Drug 2. The paired test uses exactly this information, the consistent direction of change across patients.</p>
+<p>Each line is one patient. How many of the lines go up?</p>
+<p>Nine of them do, and one is flat. Now look at the points without the lines. The two clouds overlap a lot, because some people simply sleep more than others. The lines help us to see past that.</p>
+<p>A paired t-test does the same thing. It takes the difference for each patient and forgets the rest.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sleep_wide <span class="ot">&lt;-</span> sleepdat <span class="sc">%&gt;%</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from  =</span> drug,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> extra_hours,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">id_cols     =</span> ID</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>res_sleep <span class="ot">&lt;-</span> <span class="fu">t.test</span>(sleep_wide[[<span class="st">"Drug 2"</span>]], sleep_wide[[<span class="st">"Drug 1"</span>]],</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">paired =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res_sleep)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sleep_wide <span class="ot">&lt;-</span> sleepdat <span class="sc">%&gt;%</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from  =</span> drug,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> extra_hours,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">id_cols     =</span> ID</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>res_sleep <span class="ot">&lt;-</span> <span class="fu">t.test</span>(sleep_wide[[<span class="st">"Drug 2"</span>]], sleep_wide[[<span class="st">"Drug 1"</span>]],</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>                    <span class="at">paired =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res_sleep)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 8
   estimate statistic p.value parameter conf.low conf.high method     alternative
@@ -850,28 +755,16 @@ Tip
 1     1.58      4.06 0.00283         9    0.700      2.46 Paired t-… two.sided  </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>estimate ≈ 1.58</code>, <code>statistic ≈ 4.06</code>, <code>p.value ≈ 0.0028</code>. Before reading on, predict: if you analysed these <em>same</em> sleep data with a two-sample test, ignoring the pairing, would the p-value be larger or smaller? The next chunk checks.</p>
-</div>
-</div>
-<p>To see exactly why using the paired test matters, run both on the same data and compare:</p>
+<p>With Drug 2 the patients slept 1.58 hours longer (95% CI 0.70 to 2.46, <em>t</em>(9) = 4.06, p = 0.003, n = 10).</p>
+<p>Now we make a mistake on purpose. What if we forget that these are the same patients, and use a two-sample test? Will the p-value be larger or smaller?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">t.test</span>(extra_hours <span class="sc">~</span> drug, <span class="at">data =</span> sleepdat, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">test =</span> <span class="st">"Two-sample (wrong for this design)"</span>),</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(res_sleep) <span class="sc">%&gt;%</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">test =</span> <span class="st">"Paired (correct)"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(test, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">t.test</span>(extra_hours <span class="sc">~</span> drug, <span class="at">data =</span> sleepdat, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">test =</span> <span class="st">"Two-sample (wrong for this design)"</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(res_sleep) <span class="sc">%&gt;%</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">test =</span> <span class="st">"Paired (correct)"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(test, estimate, conf.low, conf.high, p.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   test                               estimate conf.low conf.high p.value
@@ -880,41 +773,23 @@ Tip
 2 Paired (correct)                       1.58    0.700     2.46  0.00283</code></pre>
 </div>
 </div>
-<p>The paired test gives a much smaller p-value because it strips out the between-patient variability that inflates the noise estimate in the two-sample test. The same data, the same effect size, but the right design choice makes the difference detectable.</p>
+<p>Look at the column <code>estimate</code>. The difference is 1.58 hours in both tests. The minus is only there because the first test takes Drug 1 minus Drug 2. But the p-value goes from 0.003 to 0.08, and the interval gets much wider. The wrong test puts all the variation between people into the noise.</p>
+<p>This is a good place for a break.</p>
 </section>
-</section>
-<section id="example-2-clinical-data-pbc" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="example-2-clinical-data-pbc"><span class="header-section-number">5.5</span> Example 2: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~15 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example connects back to the Hypothesis Testing session’s discussion of baseline comparability in randomised trials. If the group has covered that session, ask them before the two-sample test below: in a randomised trial, what does a baseline p-value tell us, and why is the confidence interval more informative?</p>
-</div>
-</div>
-</div>
-<section id="one-sample-is-mean-albumin-different-from-the-clinical-threshold" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="one-sample-is-mean-albumin-different-from-the-clinical-threshold"><span class="header-section-number">5.5.1</span> One-sample: is mean albumin different from the clinical threshold?</h3>
-<p>The lower limit of normal serum albumin is 3.5 g/dL. PBC is a progressive liver disease that can impair the liver’s ability to synthesise albumin, so it is natural to ask: in this cohort, does the average patient sit below the normal range?</p>
+<section id="example-3-is-albumin-too-low" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="example-3-is-albumin-too-low"><span class="header-section-number">5.5</span> Example 3: Is Albumin Too Low?</h2>
+<p>Back to the liver patients in the <code>pbc</code> data. In healthy adults, albumin is at least about 3.5 g/dL. This disease can lower it. Is the mean in our patients different from 3.5?</p>
+<p>We compare one group with a fixed number, so this is a one-sample test.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">t.test</span>(pbc<span class="sc">$</span>albumin, <span class="at">mu =</span> <span class="fl">3.5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">t.test</span>(pbc<span class="sc">$</span>albumin, <span class="at">mu =</span> <span class="fl">3.5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 8
   estimate statistic p.value parameter conf.low conf.high method     alternative
@@ -922,236 +797,123 @@ Tip
 1     3.50    -0.123   0.902       417     3.46      3.54 One Sampl… two.sided  </code></pre>
 </div>
 </div>
+<p>The mean is 3.50, the interval goes from 3.46 to 3.54, and p = 0.90. So the mean fits very well with 3.5.</p>
+<p>Does this show that the disease has no effect on albumin? Think about who the patients are before you answer.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Click to see the answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;Some of the patients are at an early stage and others are very ill.&nbsp;The mean is 3.71 in stage 1 and 3.30 in stage 4. When we mix them, the high and the low values hide each other. In <a href="../sessions/anova.html">ANOVA</a> you will compare the four stages.</p>
+</div>
+</div>
+</div>
+<p>Compare this interval with the one from Example 1. Neither of the two tests is significant. But here the interval is very narrow, so we know quite well where the mean is. In Example 1 the interval was wide, and we knew very little. The p-value doesn’t show you this difference. The interval does.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>estimate ≈ 3.50</code>, <code>statistic ≈ -0.12</code>, <code>p.value ≈ 0.90</code>, with the 95% CI (3.46 to 3.54) sitting almost exactly on 3.5. Notice how close <code>estimate</code> is to <code>mu</code>: this is what a genuinely null result looks like.</p>
+<p>You could also compare albumin in the two treatment groups. We did that in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>, where you can also read why a paper about a randomised trial shouldn’t test it.</p>
 </div>
 </div>
-<p>Read across the row: <code>estimate</code> is the sample mean (3.50 g/dL); <code>statistic</code> is the t-value (−0.12); <code>p.value</code> (0.90) is how often a sample this far from 3.5 would arise by chance if the true population mean really were 3.5. The 95% CI (3.46 to 3.54) sits almost exactly on 3.5: this is a precise null result. Across the whole cohort, mean albumin is indistinguishable from the lower limit of normal.</p>
-<p>That does <strong>not</strong> mean PBC has no effect on albumin. PBC ranges from early, asymptomatic disease to advanced cirrhosis, and this cohort spans that whole spectrum. A cohort-wide average mixes patients whose albumin is still normal with patients whose albumin is severely depleted, and the two can cancel out. The next section asks a more useful question: does albumin differ between groups defined by something other than disease status, namely treatment arm at baseline.</p>
-<p>(<code>broom::tidy()</code> packs the output into a data frame rather than the default printed block. Both show the same numbers; <code>tidy()</code> is easier to work with in reports and pipelines.)</p>
 </section>
-<section id="two-sample-does-albumin-differ-between-treatment-groups" class="level3" data-number="5.5.2">
-<h3 data-number="5.5.2" class="anchored" data-anchor-id="two-sample-does-albumin-differ-between-treatment-groups"><span class="header-section-number">5.5.2</span> Two-sample: does albumin differ between treatment groups?</h3>
-<p>As discussed in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>, treatment in this trial was randomised, so any baseline difference in albumin between arms is a chance difference. Here we use the two-sample test to estimate the size of that difference and how precisely we can measure it:</p>
+<section id="does-the-test-fit-your-data" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="does-the-test-fit-your-data"><span class="header-section-number">5.6</span> Does the Test Fit Your Data?</h2>
+<p>With only 10 animals in each group in Example 1, we should have looked at a Q-Q plot. If the points follow the line, the data are close to normal.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>pbc_rand <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin))</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>pbc_rand <span class="sc">%&gt;%</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> albumin, <span class="at">fill =</span> trt)) <span class="sc">+</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Serum albumin by treatment group (baseline)"</span>,</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Albumin (g/dL)"</span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">sample =</span> len)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>supp) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"QQ-plot: tooth length by supplement (2.0 mg/day)"</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="t-tests_files/figure-html/pbc-two-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="t-tests_files/figure-html/qq-plot-1.png" class="img-fluid figure-img" alt="Q-Q plots of tooth length at 2 mg a day, one for each supplement. The points are close to the line with small bends" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">t.test</span>(albumin <span class="sc">~</span> trt, <span class="at">data =</span> pbc_rand, <span class="at">var.equal =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 10
-  estimate estimate1 estimate2 statistic p.value parameter conf.low conf.high
-     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
-1 -0.00757      3.52      3.52    -0.159   0.874      308.   -0.101    0.0860
-# ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>p.value ≈ 0.87</code> and a confidence interval for the difference that comfortably contains zero (about −0.10 to 0.09 g/dL). The p-value only tells you there is no evidence of a difference. The confidence interval tells you more: any true difference is at most about 0.1 g/dL, which is clinically negligible.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Putting the Two Results Together
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<blockquote class="blockquote">
-<p>“Mean serum albumin across the cohort was 3.50 g/dL (95% CI: 3.46–3.54), not significantly different from the lower limit of normal (3.5 g/dL; one-sample t-test: <em>t</em>(417) = −0.12, p = 0.90). Mean baseline albumin was 3.52 g/dL in both the D-penicillamine and placebo groups (difference −0.01 g/dL, 95% CI −0.10 to 0.09).”</p>
-</blockquote>
-<p>Two tests, two null results, but they answer different questions. The first tells you the cohort average sits right at the clinical threshold, which, given the spread of disease severity in PBC, is unsurprising and not very informative on its own. The second tells you that the arms happen to be closely matched on albumin: the CI rules out any difference larger than about 0.1 g/dL. Notice that the reporting sentence gives the means and the CI but no p-value. In a randomised trial, baseline differences are due to chance by design, so a significance test cannot “confirm” that randomisation worked (see the box at the end of the PBC example in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>). What matters is whether a difference is large enough to matter, and the CI answers that.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="checking-assumptions-qq-plots" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="checking-assumptions-qq-plots"><span class="header-section-number">5.6</span> Checking Assumptions: QQ-plots</h2>
-<p><em>Estimated time: ~10 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Students often expect QQ-plot points to fall in a perfectly straight line and worry when <span class="math inline">\(n = 10\)</span> produces visible wiggle. After showing the plot below, ask: “if I simulated 10 points from a true normal distribution and made this plot 20 times, would they all look identical?” Running <code>qqnorm(rnorm(10))</code> a few times live is a quick, memorable way to calibrate expectations for small-sample QQ-plots.</p>
-</div>
-</div>
-</div>
-<p>For small samples (<span class="math inline">\(n &lt; 30\)</span>), use a QQ-plot to check approximate normality. <code>ToothGrowth</code> has only 10 animals per group at each dose, exactly the situation where checking matters.</p>
-<p>A QQ-plot compares the quantiles of your data against the quantiles of a theoretical normal distribution. If the points fall roughly along the diagonal line, normality is a reasonable assumption. What to watch for:</p>
-<ul>
-<li><strong>Heavy tails</strong>: points curve away from the line at both ends, suggesting a distribution with more extreme values than normal</li>
-<li><strong>Right skew</strong>: points curve upward at the top right</li>
-<li><strong>Outliers</strong>: one or two points far off the line</li>
-</ul>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tg_2mg <span class="sc">%&gt;%</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">sample =</span> len)) <span class="sc">+</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>supp) <span class="sc">+</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"QQ-plot: tooth length by supplement (2.0 mg/day)"</span>) <span class="sc">+</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="t-tests_files/figure-html/qq-plot-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>With <span class="math inline">\(n = 10\)</span>, points roughly following the line are sufficient: you cannot expect perfection from ten observations. If you see a systematic curve or extreme departures, consider a Wilcoxon test (<a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>).</p>
-</section>
-<section id="what-can-go-wrong" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">5.7</span> What Can Go Wrong</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The “Common misinterpretations” callout below works well as a quick true/false round: read each statement aloud, ask for a show of hands before revealing why it is wrong. This surfaces misconceptions the group already holds rather than just presenting them.</p>
-</div>
-</div>
-</div>
-<p><strong>Using paired when data are independent, or vice versa</strong></p>
-<p>The paired t-test requires a genuine one-to-one link between observations. If you apply it to two independent groups, the degrees of freedom will be wrong and the p-value meaningless. If you apply a two-sample test to paired data, you throw away the within-subject information and lose statistical power. The design, not the software, determines which test is correct.</p>
-<p><strong>Relying on Shapiro-Wilk to decide whether to use a t-test</strong></p>
-<p><code>shapiro.test()</code> is the wrong tool for this decision. With small samples (where normality matters most), it has low power and will miss real non-normality. With large samples (where normality matters least, because the CLT takes over), it will flag trivially small departures as “significant.” Use a QQ-plot and think about whether your outcome could plausibly come from a normal distribution.</p>
-<p><strong>Reporting only the p-value</strong></p>
-<p>“p = 0.03” tells the reader almost nothing. How big is the difference? In what direction? How precise is the estimate? Always report the mean difference, SD or SE for each group, and the 95% CI.</p>
-<p><strong>Forgetting that the default is Welch’s, not Student’s</strong></p>
-<p><code>t.test()</code> in R uses <code>var.equal = FALSE</code> by default, which gives Welch’s test. This is the right choice. Do not override it with <code>var.equal = TRUE</code> unless you have a genuine scientific reason to assume equal variances, and there is rarely such a reason in biomedical research.</p>
+<p>The points aren’t exactly on the line. Is that a problem? Try this a few times.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">rnorm</span>(<span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These 10 numbers really come from a normal distribution, and the plot still looks a bit crooked each time. So don’t expect a perfect line with 10 values. Look for a clear curve, or for one point far away from the rest. We see nothing like that here, so the t-test is fine.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Common misinterpretations
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>“p = 0.04 means the difference is large”</strong> With 400 patients, even a 0.05 g/dL difference (clinically trivial) can produce p = 0.04. Always report the mean difference and CI.</p>
-<p><strong>“p = 0.07 means the groups are the same”</strong> It means the data are consistent with no difference at <span class="math inline">\(\alpha = 0.05\)</span>. With 20 patients, it may simply mean the study was underpowered. Never conclude “no difference” from a non-significant p-value alone.</p>
-<p><strong>“I used a one-sided test to get a smaller p-value”</strong> A one-sided test is only valid if you pre-specified the direction before collecting data. Using it because the data happened to go the right way is p-hacking.</p>
-<p><strong>“The paired t-test always gives a smaller p-value”</strong> Only when the within-subject measurements are positively correlated (which they usually are). If your data are genuinely independent, the paired test is simply wrong.</p>
+<ul>
+<li><strong>Using the wrong test for the design.</strong> If you measured the same patients twice, use the paired test. If the patients are different, you can’t pair them, even if the groups have the same size.</li>
+<li><strong>Letting the Shapiro-Wilk test decide.</strong> In a small study it misses real problems, and in a large study it finds problems that don’t matter. Use a Q-Q plot.</li>
+<li><strong>Reporting only the p-value.</strong> “p = 0.03” doesn’t say how large the difference is, or who had the higher value.</li>
+<li><strong>Saying that the groups are the same because p is above 0.05.</strong> Look at the interval first. How large could the difference still be?</li>
+<li><strong>Setting <code>var.equal = TRUE</code>.</strong> This gives you Student’s test. You almost never have a good reason for it.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.8</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>In a live session, have students attempt Exercise 1 in pairs (~10 minutes) before revealing the solution, then work Exercise 2 individually. Exercise 3 needs each student’s own data, so it works best as a take-home or end-of-day task rather than something to complete in the room.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-two-sample-test-at-a-different-dose" class="level3" data-number="5.8.1">
-<h3 data-number="5.8.1" class="anchored" data-anchor-id="exercise-1-guided-two-sample-test-at-a-different-dose"><span class="header-section-number">5.8.1</span> Exercise 1 (Guided): Two-Sample Test at a Different Dose</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Using <code>ToothGrowth</code>, test whether tooth length differs by supplement type at the <strong>0.5 mg/day</strong> dose (the lowest dose in the experiment).</p>
+<section id="exercises" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.7</span> Exercises</h2>
+<section id="exercise-1-the-lowest-dose" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="exercise-1-the-lowest-dose"><span class="header-section-number">5.7.1</span> Exercise 1: The Lowest Dose</h3>
+<p>In Example 1 there was no clear difference at 2 mg a day. What about 0.5 mg?</p>
 <ol type="1">
-<li>Filter to dose = 0.5, plot, then run a Welch’s two-sample t-test.</li>
-<li>Report the result: t-statistic, df, p-value, 95% CI, and group means.</li>
-<li>How does the conclusion change compared to the 2 mg/day result?</li>
+<li>Keep only the animals with the dose 0.5, and make a plot. What do you expect?</li>
+<li>Run Welch’s t-test.</li>
+<li>Write the result in one sentence.</li>
+<li>Can you now say that orange juice works better at a low dose than at a high dose?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>tg_0<span class="fl">.5</span>mg <span class="ot">&lt;-</span> tg <span class="sc">%&gt;%</span> <span class="fu">filter</span>(dose <span class="sc">==</span> <span class="st">"0.5"</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>tg_0<span class="fl">.5</span>mg <span class="sc">%&gt;%</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> supp, <span class="at">y =</span> len, <span class="at">fill =</span> supp)) <span class="sc">+</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Tooth length by supplement (0.5 mg/day)"</span>,</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Odontoblast length"</span>) <span class="sc">+</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tg_0<span class="fl">.5</span>mg <span class="ot">&lt;-</span> tg <span class="sc">%&gt;%</span> <span class="fu">filter</span>(dose <span class="sc">==</span> <span class="st">"0.5"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>tg_0<span class="fl">.5</span>mg <span class="sc">%&gt;%</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> supp, <span class="at">y =</span> len, <span class="at">fill =</span> supp)) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Tooth length by supplement (0.5 mg/day)"</span>,</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Odontoblast length"</span>) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="t-tests_files/figure-html/ex1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="t-tests_files/figure-html/ex1-1.png" class="img-fluid figure-img" alt="Boxplots with points of tooth length for ascorbic acid and orange juice at 0.5 mg a day. Orange juice is clearly higher" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_0<span class="fl">.5</span>mg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(<span class="fu">t.test</span>(len <span class="sc">~</span> supp, <span class="at">data =</span> tg_0<span class="fl">.5</span>mg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 10
   estimate estimate1 estimate2 statistic p.value parameter conf.low conf.high
@@ -1160,106 +922,114 @@ Tip
 # ℹ 2 more variables: method &lt;chr&gt;, alternative &lt;chr&gt;</code></pre>
 </div>
 </div>
-<p>At 0.5 mg/day the mean is 7.98 for ascorbic acid and 13.23 for orange juice: a difference of −5.25 (95% CI −8.78 to −1.72; t = −3.17, df = 14.97, p = 0.006; n = 10 per group). The difference is statistically significant and the CI excludes zero.</p>
-<p>Be careful with the next step. It is tempting to conclude “delivery method matters at 0.5 mg/day but not at 2 mg/day”. But <em>the difference between “significant” and “not significant” is not itself statistically significant</em>. Two separate tests never test whether the supplement effect <em>differs</em> between doses, and comparing the two CIs by eye (−8.78 to −1.72 and −3.64 to 3.80) is not a test either. To answer that question you need a formal test of the supplement × dose <strong>interaction</strong> (two-way ANOVA; see <a href="../sessions/anova.html">ANOVA</a>).</p>
+<p><strong>1 and 2.</strong> In the plot, orange juice is clearly higher, and the test agrees.</p>
+<p><strong>3.</strong> “At 0.5 mg a day, teeth were longer with orange juice than with ascorbic acid (mean 13.23 and 7.98, difference 5.25, 95% CI 1.72 to 8.78, Welch’s t-test, <em>t</em>(15.0) = 3.17, p = 0.006, n = 10 in each group).”</p>
+<p>R shows -5.25, because it takes ascorbic acid minus orange juice. You can turn it around, as long as you turn the interval around too.</p>
+<p><strong>4.</strong> Not yet. It is tempting, because one test is significant and the other isn’t. But we never tested if the <strong>effect</strong> is different at the two doses. For that you need one test with both doses in it. You will do it in <a href="../sessions/anova.html">ANOVA</a>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-one-sample-test-for-bilirubin" class="level3" data-number="5.8.2">
-<h3 data-number="5.8.2" class="anchored" data-anchor-id="exercise-2-semi-guided-one-sample-test-for-bilirubin"><span class="header-section-number">5.8.2</span> Exercise 2 (Semi-guided): One-Sample Test for Bilirubin</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>The upper limit of normal for bilirubin is approximately 1.2 mg/dL.</p>
+<section id="exercise-2-is-bilirubin-too-high" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="exercise-2-is-bilirubin-too-high"><span class="header-section-number">5.7.2</span> Exercise 2: Is Bilirubin Too High?</h3>
+<p>In healthy adults, bilirubin is at most about 1.2 mg/dL. Use the <code>pbc</code> data.</p>
 <ol type="1">
-<li>Plot the bilirubin distribution in <code>survival::pbc</code>. Is it symmetric?</li>
-<li>Log-transform bilirubin. Test whether mean <code>log(bili)</code> equals <code>log(1.2)</code>.</li>
-<li>Report the geometric mean (back-transform with <code>exp()</code>), the 95% CI, t-statistic, df, and p-value. Write one sentence of interpretation.</li>
+<li>Plot the bilirubin. Is it symmetric?</li>
+<li>Test if the mean of <code>log(bili)</code> is different from <code>log(1.2)</code>.</li>
+<li>Go back to mg/dL with <code>exp()</code>, and write one sentence.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">x =</span> bili)) <span class="sc">+</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bilirubin (mg/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">x =</span> bili)) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bilirubin (mg/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="t-tests_files/figure-html/ex2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="t-tests_files/figure-html/ex2-1.png" class="img-fluid figure-img" alt="Histogram of bilirubin. Most patients have low values and a long tail goes to the right" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="fu">log</span>(pbc<span class="sc">$</span>bili), <span class="at">mu =</span> <span class="fu">log</span>(<span class="fl">1.2</span>))</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="fu">log</span>(pbc<span class="sc">$</span>bili), <span class="at">mu =</span> <span class="fu">log</span>(<span class="fl">1.2</span>))</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(res)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 8
   estimate statistic  p.value parameter conf.low conf.high method    alternative
      &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;     &lt;chr&gt;      
 1    0.571      7.77 6.10e-14       417    0.473     0.670 One Samp… two.sided  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(res<span class="sc">$</span>conf.int)  <span class="co"># geometric mean CI on original scale</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(res<span class="sc">$</span>conf.int)  <span class="co"># geometric mean CI on original scale</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.604900 1.954091
 attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
 </div>
-<p>Bilirubin is strongly right-skewed, so the log scale is appropriate. The geometric mean bilirubin in PBC patients is well above 1.2 mg/dL and the difference is highly significant (p &lt; 0.001), consistent with cholestatic liver disease.</p>
+<p><strong>1.</strong> No, there is a long tail to the right. That is why we use the logarithm.</p>
+<p><strong>2.</strong> The p-value is far below 0.001.</p>
+<p><strong>3.</strong> The estimate on the log scale is 0.571, and <code>exp(0.571)</code> is 1.77. So we write “The geometric mean of bilirubin was 1.77 mg/dL (95% CI 1.60 to 1.95, n = 418), which is higher than the upper normal limit of 1.2 (one-sample t-test on the log scale, <em>t</em>(417) = 7.77, p &lt; 0.001).”</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="5.8.3">
-<h3 data-number="5.8.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">5.8.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes, depending on your data</em></p>
-<p>Using a dataset from your own research, identify a comparison where a t-test is appropriate. Decide which variant (one-sample, two-sample, or paired) fits your design. Run the test, check assumptions with a QQ-plot, and write a complete Methods and Results paragraph as you would for a journal submission.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">5.7.3</span> Exercise 3: Your Own Data</h3>
+<p>Find a comparison in your own project that needs a t-test. Which of the three do you need, and why? Make a plot, run the test, and write the sentence for your paper.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="5.9">
-<h2 data-number="5.9" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">5.9</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes</em></p>
-<ol type="1">
-<li>What is the difference between a one-sample, two-sample, and paired t-test? Give a concrete biomedical example for each.</li>
-<li>Why is Welch’s t-test preferred over Student’s t-test in practice?</li>
-<li>A QQ-plot shows points deviating from the diagonal at the upper tail. The sample size is n = 12. What should you do?</li>
-<li>You run a two-sample t-test and get p = 0.04, 95% CI for the difference: (0.01 to 2.1 g/dL). Is this a convincing, informative result? What would you report?</li>
-<li>A colleague says: “I ran Shapiro-Wilk and got p = 0.06, so the data are normal enough for a t-test.” What is wrong with this reasoning?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">5.8</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>A t-test compares the difference with the noise.</li>
+<li>Use the one-sample test for a fixed number, the two-sample test for different patients, and the paired test for the same patients.</li>
+<li>Leave R’s setting alone, and you get Welch’s test.</li>
+<li>In small groups, look at a Q-Q plot first.</li>
+<li>Report the difference and its confidence interval, and not only the p-value.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>You measure the weight of 25 patients before and after a diet. Which test do you use? <select class="webex-select"><option value="blank"></option><option value="">One-sample</option><option value="">Two-sample</option><option value="answer">Paired</option></select></p>
+<p>You compare the weight of 20 treated mice with the weight of 20 other mice. Which test do you use? <select class="webex-select"><option value="blank"></option><option value="">One-sample</option><option value="answer">Two-sample</option><option value="">Paired</option></select></p>
+<p>You have 12 patients and the Q-Q plot shows a strong curve. What is a good next step? <select class="webex-select"><option value="blank"></option><option value="">Use the t-test anyway</option><option value="answer">Try the logarithm or a nonparametric test</option><option value="">Remove the highest values</option></select></p>
+<p>The difference is 1.0 g/dL, with p = 0.04 and a 95% CI from 0.01 to 2.1. What do you know? <select class="webex-select"><option value="blank"></option><option value="">The effect is large</option><option value="">There is no effect</option><option value="answer">There may be an effect, but it could be tiny or large</option></select></p>
+<p>True or false? The Shapiro-Wilk test gives p = 0.06 with 12 patients, so the data are normal. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><p><strong>One-sample:</strong> compare a sample mean to a fixed reference value (e.g., “Is mean haemoglobin in my patients below 12 g/dL?”). <strong>Two-sample:</strong> compare means of two independent groups (e.g., “Does albumin differ between treated and untreated mice?”). <strong>Paired:</strong> compare two measurements on the same subjects (e.g., “Did blood pressure change from baseline to 6 weeks in the same patients?”).</p></li>
-<li><p>Welch’s test does not assume equal group variances, making it more robust. The cost in statistical power when variances are equal is negligible. Using Student’s test when variances differ inflates the Type I error rate. Welch’s is the R default and should stay that way.</p></li>
-<li><p>With n = 12 and visible non-normality, the sample is too small for the CLT to rescue you reliably. Options: if the outcome is positive and right-skewed, analyse it on the log scale (you then compare geometric means), or use a Wilcoxon rank-sum test. Note that the Wilcoxon test answers a different question. It does not compare means (see <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>).</p></li>
-<li><p>The result is statistically significant (p = 0.04) and the CI excludes zero, but the CI is very wide: the true difference could be as small as 0.01 g/dL (negligible) or as large as 2.1 g/dL (potentially important). A barely significant result with a wide CI tells you almost nothing about the size of the effect. Report both the p-value and the CI, and note that the estimate is imprecise.</p></li>
-<li><p>Shapiro-Wilk with p = 0.06 does not mean the data are normal: it means non-normality was not detected at <span class="math inline">\(\alpha = 0.05\)</span>. With n = 12 the test has very low power; it would miss moderate non- normality routinely. Use a QQ-plot and domain knowledge to assess whether the normal distribution is a plausible model for your data.</p></li>
+<li>The same patients are measured twice, so each patient is their own control.</li>
+<li>They are different mice, so there is nothing to pair.</li>
+<li>With 12 patients the mean may not behave normally yet. For values that are always positive, the logarithm often helps. Never remove values only because they are high.</li>
+<li>The interval goes from almost nothing to a very large difference. The study is too small to say more.</li>
+<li>The test didn’t find a problem, but with 12 patients it often misses one. Use the Q-Q plot, and what you know about the variable.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="5.10">
-<h2 data-number="5.10" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">5.10</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">5.9</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1270,51 +1040,247 @@ attr(,"conf.level")
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a Methods section:</strong></p>
+<p><strong>In the methods section</strong></p>
 <blockquote class="blockquote">
-<p>“Differences in [outcome] between [group A] and [group B] were compared using an independent-samples Welch’s t-test. A paired t-test was used for [paired outcome] because measurements were taken on the same subjects at two time points.”</p>
+<p>“We compared [outcome] between [group A] and [group B] with Welch’s t-test. Measurements from the same patients at two time points were compared with a paired t-test. All tests were two-sided.”</p>
 </blockquote>
-<p><strong>In a Results section:</strong></p>
+<p><strong>In the results section</strong></p>
 <blockquote class="blockquote">
-<p>“[Outcome] was higher in [group A] (mean X.XX, SD Y.YY) than in [group B] (mean X.XX, SD Y.YY; <em>t</em>(df) = X.XX, p = .YYY, 95% CI for difference: L.LL to U.UU).”</p>
+<p>“[Outcome] was higher in [group A] (mean X.XX, SD Y.YY, n = N) than in [group B] (mean X.XX, SD Y.YY, n = N), with a difference of X.XX (95% CI L.LL to U.UU, <em>t</em>(df) = X.XX, p = 0.XXX).”</p>
 </blockquote>
-<p><strong>Always include:</strong></p>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Means and SDs for both groups</li>
-<li>Test statistic (<em>t</em>) and degrees of freedom (df)</li>
-<li>Exact p-value (write p &lt; 0.001 when very small; never p = 0.000)</li>
-<li>95% CI for the mean difference</li>
-<li>Whether the test was one- or two-sided (two-sided is standard)</li>
-</ul>
-<p><strong>Common reporting errors:</strong></p>
-<ul>
-<li>Reporting only “p &lt; 0.05” without the actual value or the effect size</li>
-<li>Omitting the 95% CI for the difference</li>
-<li>Writing “mean ± SEM” in the text but calling it “mean ± SD”</li>
+<li>the number, the mean and the SD for each group</li>
+<li>the difference with its 95% confidence interval</li>
+<li>the exact p-value. Write “p &lt; 0.001” when it is very small.</li>
+<li>the kind of t-test you used</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="5.11">
-<h2 data-number="5.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">5.11</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">5.10</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Welch-1947">Welch (<a href="#ref-Welch-1947" role="doc-biblioref">1947</a>)</span>: the original Welch t-test paper</li>
-<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: <em>An Introduction to Medical Statistics</em>, chapter on t-tests; written for clinicians</li>
-<li><code>?t.test</code> in R: the built-in help page covers all options clearly</li>
+<li><ol class="example" type="1">
+<li>The chapter about comparing means is written for people who work in medicine.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>The first paper about Welch’s test. It is only for you if you like mathematics.</li>
+</ol></li>
+<li><code>?t.test</code> shows you all the options in R.</li>
 </ul>
+<p><strong>What’s next.</strong> What do you do when the groups are small and one mouse has a value ten times higher than the others? You will see in <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bland-2015" class="csl-entry" role="listitem">
-Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
-</div>
-<div id="ref-Welch-1947" class="csl-entry" role="listitem">
-Welch, B. L. 1947. <span>“The Generalization of ’Student’s’ Problem When Several Different Population Variances Are Involved.”</span> <em>Biometrika</em> 34 (1–2): 28–35.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

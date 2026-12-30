@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -166,6 +147,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -401,34 +383,35 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-hypothesis-testing" id="toc-sec-hypothesis-testing" class="nav-link active" data-scroll-target="#sec-hypothesis-testing"><span class="header-section-number">4.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">4.2</span> Learning Objectives</a></li>
-  <li><a href="#background-the-logic-of-hypothesis-testing" id="toc-background-the-logic-of-hypothesis-testing" class="nav-link" data-scroll-target="#background-the-logic-of-hypothesis-testing"><span class="header-section-number">4.3</span> Background: The Logic of Hypothesis Testing</a>
+  <li><a href="#the-idea-behind-a-test" id="toc-the-idea-behind-a-test" class="nav-link" data-scroll-target="#the-idea-behind-a-test"><span class="header-section-number">4.2</span> The Idea behind a Test</a>
   <ul class="collapse">
-  <li><a href="#the-criminal-trial-analogy" id="toc-the-criminal-trial-analogy" class="nav-link" data-scroll-target="#the-criminal-trial-analogy"><span class="header-section-number">4.3.1</span> The criminal trial analogy</a></li>
-  <li><a href="#the-five-steps" id="toc-the-five-steps" class="nav-link" data-scroll-target="#the-five-steps"><span class="header-section-number">4.3.2</span> The five steps</a></li>
-  <li><a href="#what-a-p-value-is-and-is-not" id="toc-what-a-p-value-is-and-is-not" class="nav-link" data-scroll-target="#what-a-p-value-is-and-is-not"><span class="header-section-number">4.3.3</span> What a p-value is, and is not</a></li>
-  <li><a href="#type-i-and-type-ii-errors" id="toc-type-i-and-type-ii-errors" class="nav-link" data-scroll-target="#type-i-and-type-ii-errors"><span class="header-section-number">4.3.4</span> Type I and Type II errors</a></li>
-  <li><a href="#the-connection-to-confidence-intervals" id="toc-the-connection-to-confidence-intervals" class="nav-link" data-scroll-target="#the-connection-to-confidence-intervals"><span class="header-section-number">4.3.5</span> The connection to confidence intervals</a></li>
+  <li><a href="#it-works-like-a-court" id="toc-it-works-like-a-court" class="nav-link" data-scroll-target="#it-works-like-a-court"><span class="header-section-number">4.2.1</span> It Works Like a Court</a></li>
+  <li><a href="#what-a-p-value-tells-you" id="toc-what-a-p-value-tells-you" class="nav-link" data-scroll-target="#what-a-p-value-tells-you"><span class="header-section-number">4.2.2</span> What a P-value Tells You</a></li>
+  <li><a href="#two-ways-to-be-wrong" id="toc-two-ways-to-be-wrong" class="nav-link" data-scroll-target="#two-ways-to-be-wrong"><span class="header-section-number">4.2.3</span> Two Ways to Be Wrong</a></li>
+  <li><a href="#the-confidence-interval-says-more" id="toc-the-confidence-interval-says-more" class="nav-link" data-scroll-target="#the-confidence-interval-says-more"><span class="header-section-number">4.2.4</span> The Confidence Interval Says More</a></li>
+  <li><a href="#five-steps" id="toc-five-steps" class="nav-link" data-scroll-target="#five-steps"><span class="header-section-number">4.2.5</span> Five Steps</a></li>
   </ul></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">4.4</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#example-1-is-albumin-different-in-the-two-groups" id="toc-example-1-is-albumin-different-in-the-two-groups" class="nav-link" data-scroll-target="#example-1-is-albumin-different-in-the-two-groups"><span class="header-section-number">4.3</span> Example 1: Is Albumin Different in the Two Groups?</a>
   <ul class="collapse">
-  <li><a href="#step-1-state-the-hypotheses" id="toc-step-1-state-the-hypotheses" class="nav-link" data-scroll-target="#step-1-state-the-hypotheses"><span class="header-section-number">4.4.1</span> Step 1: State the hypotheses</a></li>
-  <li><a href="#step-2-explore-the-data" id="toc-step-2-explore-the-data" class="nav-link" data-scroll-target="#step-2-explore-the-data"><span class="header-section-number">4.4.2</span> Step 2: Explore the data</a></li>
-  <li><a href="#step-3-check-assumptions-and-choose-the-test" id="toc-step-3-check-assumptions-and-choose-the-test" class="nav-link" data-scroll-target="#step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">4.4.3</span> Step 3: Check assumptions and choose the test</a></li>
-  <li><a href="#step-4-perform-the-test" id="toc-step-4-perform-the-test" class="nav-link" data-scroll-target="#step-4-perform-the-test"><span class="header-section-number">4.4.4</span> Step 4: Perform the test</a></li>
-  <li><a href="#step-5-interpret" id="toc-step-5-interpret" class="nav-link" data-scroll-target="#step-5-interpret"><span class="header-section-number">4.4.5</span> Step 5: Interpret</a></li>
+  <li><a href="#step-1-state-the-hypotheses" id="toc-step-1-state-the-hypotheses" class="nav-link" data-scroll-target="#step-1-state-the-hypotheses"><span class="header-section-number">4.3.1</span> Step 1, State the Hypotheses</a></li>
+  <li><a href="#step-2-look-at-the-data" id="toc-step-2-look-at-the-data" class="nav-link" data-scroll-target="#step-2-look-at-the-data"><span class="header-section-number">4.3.2</span> Step 2, Look at the Data</a></li>
+  <li><a href="#step-3-choose-the-test" id="toc-step-3-choose-the-test" class="nav-link" data-scroll-target="#step-3-choose-the-test"><span class="header-section-number">4.3.3</span> Step 3, Choose the Test</a></li>
+  <li><a href="#step-4-run-the-test" id="toc-step-4-run-the-test" class="nav-link" data-scroll-target="#step-4-run-the-test"><span class="header-section-number">4.3.4</span> Step 4, Run the Test</a></li>
+  <li><a href="#step-5-say-what-it-means" id="toc-step-5-say-what-it-means" class="nav-link" data-scroll-target="#step-5-say-what-it-means"><span class="header-section-number">4.3.5</span> Step 5, Say What It Means</a></li>
   </ul></li>
-  <li><a href="#example-2-multiple-testing" id="toc-example-2-multiple-testing" class="nav-link" data-scroll-target="#example-2-multiple-testing"><span class="header-section-number">4.5</span> Example 2: Multiple Testing</a></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">4.6</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.7</span> Exercises</a>
+  <li><a href="#example-2-twenty-tests-at-once" id="toc-example-2-twenty-tests-at-once" class="nav-link" data-scroll-target="#example-2-twenty-tests-at-once"><span class="header-section-number">4.4</span> Example 2: Twenty Tests at Once</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-hypothesis-test-for-bilirubin" id="toc-exercise-1-guided-hypothesis-test-for-bilirubin" class="nav-link" data-scroll-target="#exercise-1-guided-hypothesis-test-for-bilirubin"><span class="header-section-number">4.7.1</span> Exercise 1 (Guided): Hypothesis Test for Bilirubin</a></li>
-  <li><a href="#exercise-2-semi-guided-the-multiple-testing-problem-in-practice" id="toc-exercise-2-semi-guided-the-multiple-testing-problem-in-practice" class="nav-link" data-scroll-target="#exercise-2-semi-guided-the-multiple-testing-problem-in-practice"><span class="header-section-number">4.7.2</span> Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">4.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#which-correction-should-you-use" id="toc-which-correction-should-you-use" class="nav-link" data-scroll-target="#which-correction-should-you-use"><span class="header-section-number">4.4.1</span> Which Correction Should You Use?</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">4.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">4.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">4.10</span> Further Reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.5</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-test-the-bilirubin" id="toc-exercise-1-test-the-bilirubin" class="nav-link" data-scroll-target="#exercise-1-test-the-bilirubin"><span class="header-section-number">4.5.1</span> Exercise 1: Test the Bilirubin</a></li>
+  <li><a href="#exercise-2-find-the-ten-real-effects" id="toc-exercise-2-find-the-ten-real-effects" class="nav-link" data-scroll-target="#exercise-2-find-the-ten-real-effects"><span class="header-section-number">4.5.2</span> Exercise 2: Find the Ten Real Effects</a></li>
+  <li><a href="#exercise-3-a-paper-from-your-own-field" id="toc-exercise-3-a-paper-from-your-own-field" class="nav-link" data-scroll-target="#exercise-3-a-paper-from-your-own-field"><span class="header-section-number">4.5.3</span> Exercise 3: A Paper from Your Own Field</a></li>
+  </ul></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">4.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">4.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">4.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -454,211 +437,183 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>State the null hypothesis and the alternative hypothesis for a comparison.</li>
+<li>Explain what a p-value tells you, and what it doesn’t.</li>
+<li>Describe the two ways a test can be wrong, and what power is.</li>
+<li>Read the output of a t-test and write the result in a sentence.</li>
+<li>Correct for many tests, and know when you need to.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a>. You need the packages from <a href="../sessions/setup.html">Before You Begin</a>.</p>
+<p><strong>Self-paced tip.</strong> There is more to think about here than to type. When the text asks you something, stop and answer before you read on. Run the code in the order you see it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 115 minutes (~2 hours).</strong></p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
+<td><code>t.test()</code></td>
+<td>Compares two means</td>
 </tr>
 <tr class="even">
-<td>Background: The Logic of Hypothesis Testing</td>
-<td>25 min</td>
-<td>Reading</td>
+<td><code>runif()</code></td>
+<td>Makes random numbers between 0 and 1</td>
 </tr>
 <tr class="odd">
-<td>Example 1: Clinical Data (PBC)</td>
-<td>20 min</td>
-<td>Worked example</td>
+<td><code>p.adjust()</code></td>
+<td>Corrects p-values when you do many tests</td>
 </tr>
 <tr class="even">
-<td>Example 2: Multiple Testing</td>
-<td>15 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="odd">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercises 1 &amp; 2</td>
-<td>30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
+<td><code>replicate()</code></td>
+<td>Does the same thing several times</td>
 </tr>
 </tbody>
 </table>
-<p>In a taught course, this session fits one teaching block. For self-paced study, split it into two sittings, e.g.&nbsp;Background and Example 1 first, Example 2 onward later. Exercise 3 is open-ended and works best as a follow-up using a paper from your own field.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-hypothesis-testing" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-hypothesis-testing"><span class="header-section-number">4.1</span> When Do You Use This?</h2>
+<p>You give a new drug to half of your patients and a placebo to the other half. After a year, the drug group is doing a little better. Is it the drug? Or did some of the healthier patients just happen to end up in that group?</p>
+<p>You meet this problem each time you compare groups, because two groups are never exactly alike. A hypothesis test helps you here. It asks how surprising your data would be if nothing was going on.</p>
+<p>Have you ever seen a result and thought “is this real, or is it only noise?” Find one example from your own work, and keep it in mind while you read.</p>
+<p>In <a href="../sessions/sampling-and-estimation.html">the last session</a> you estimated a value and said how uncertain it was. Now we go one step further and ask if the data fit with “no effect”. That is a smaller question than “is the effect real?”, and you will soon see why.</p>
+</section>
+<section id="the-idea-behind-a-test" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="the-idea-behind-a-test"><span class="header-section-number">4.2</span> The Idea behind a Test</h2>
+<section id="it-works-like-a-court" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="it-works-like-a-court"><span class="header-section-number">4.2.1</span> It Works Like a Court</h3>
+<p>Let’s leave the data for a moment and go to court. A person is innocent until the evidence says something else. So the court doesn’t start with “is this person guilty?”. It asks “if this person is innocent, how strange would this evidence be?”. If it would be very strange, the person is convicted.</p>
+<p>Now a question for you. The court says “not guilty”. Does that mean the person is innocent?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You have data from two groups of patients and you want to know whether they genuinely differ, or whether the difference you observe could simply be due to the luck of which patients ended up in each group. Or you have a new treatment and you want to know whether its effect is real or just noise. Hypothesis testing gives you a principled, reproducible framework for making these decisions from data, while keeping the rate of false positives under control.</p>
-<p>This session builds directly on the previous one. In <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a> you learned how to estimate a population quantity and quantify your uncertainty. Hypothesis testing is the next step: instead of just estimating, you ask whether the data are compatible with “no effect”. That is a weaker question than “is the effect real?”, as this session will show.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Open by asking the room for a time they made an informal “is this real or just noise?” judgement: a slightly higher reading on a second measurement, a colleague’s result that didn’t replicate, a small change between two runs of an experiment. Use one of those examples to motivate the criminal-trial analogy below before any formula appears.</p>
+<p>No.&nbsp;It only means that the evidence wasn’t strong enough. Remember this answer. You will need it each time you see a large p-value.</p>
 </div>
 </div>
 </div>
+<p>A hypothesis test works in the same way.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>In court</th>
+<th>In your study</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The person is innocent.</td>
+<td>There is no difference. This is the <strong>null hypothesis</strong>, <span class="math inline">\(H_0\)</span>.</td>
+</tr>
+<tr class="even">
+<td>The person is guilty.</td>
+<td>There is a difference. This is the <strong>alternative hypothesis</strong>, <span class="math inline">\(H_1\)</span>.</td>
+</tr>
+<tr class="odd">
+<td>How strange is the evidence if the person is innocent?</td>
+<td>How strange are the data if there is no difference? This is the <strong>p-value</strong>.</td>
+</tr>
+<tr class="even">
+<td>The evidence is strong enough, so the person is convicted.</td>
+<td>The p-value is below a limit, so you reject <span class="math inline">\(H_0\)</span>.</td>
+</tr>
+<tr class="odd">
+<td>“Not guilty” doesn’t mean innocent.</td>
+<td>A large p-value doesn’t mean “no effect”.</td>
+</tr>
+</tbody>
+</table>
+<p>The limit is called <span class="math inline">\(\alpha\)</span> (alpha). Most people use 0.05. You choose it before you look at the data.</p>
 </section>
-<section id="learning-objectives" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">4.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>State null and alternative hypotheses for a comparison</li>
-<li>Explain what a p-value means, and what it does not mean</li>
-<li>Describe Type I and Type II errors and how they relate to <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span></li>
-<li>Explain statistical power and the factors that determine it</li>
-<li>Apply multiple testing corrections and explain when each is appropriate</li>
-<li>Relate hypothesis tests to confidence intervals</li>
-</ul>
+<section id="what-a-p-value-tells-you" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="what-a-p-value-tells-you"><span class="header-section-number">4.2.2</span> What a P-value Tells You</h3>
+<p>The p-value answers one question. <strong>If there was no real difference, how often would we get a result at least as extreme as ours?</strong></p>
+<p>It sounds simple, but many people get it wrong, also in published papers. Here is what you may hear. What would you answer?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Someone says</th>
+<th>You can answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“p = 0.03, so there is a 3% chance that the result is a fluke.”</td>
+<td>No.&nbsp;The p-value is calculated <strong>as if</strong> there is no effect. So it can’t also tell you how likely that is.</td>
+</tr>
+<tr class="even">
+<td>“The p-value is tiny, so the effect is large.”</td>
+<td>No.&nbsp;In a very large study, a tiny effect also gets a tiny p-value.</td>
+</tr>
+<tr class="odd">
+<td>“p = 0.60, so there is no effect.”</td>
+<td>No.&nbsp;The study may have been too small to find it.</td>
+</tr>
+<tr class="even">
+<td>“p is 0.049 here and 0.051 there, so the two studies disagree.”</td>
+<td>No.&nbsp;They say almost the same thing. The limit of 0.05 is only a habit.</td>
+</tr>
+</tbody>
+</table>
+<p>So what <strong>can</strong> you say when p = 0.03? You can say this. “If there was no real effect, a result at least as extreme as ours would turn up in about 3 of 100 studies like this one.” It is a long sentence, but it is the right one.</p>
 </section>
-<section id="background-the-logic-of-hypothesis-testing" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="background-the-logic-of-hypothesis-testing"><span class="header-section-number">4.3</span> Background: The Logic of Hypothesis Testing</h2>
-<p><em>Estimated time: ~25 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>The criminal trial analogy below is the single most useful framing in this session: almost every later confusion about p-values traces back to forgetting that a hypothesis test starts by <em>assuming</em> <span class="math inline">\(H_0\)</span> is true. Before reading on, ask the room: “in a criminal trial, does ‘not guilty’ mean the jury believes the defendant is innocent?” The answer (“no, it means the evidence wasn’t strong enough to convict”) is exactly the relationship between “p &gt; 0.05” and “no effect” that comes up later in this session.</p>
-</div>
-</div>
-</div>
-<section id="the-criminal-trial-analogy" class="level3" data-number="4.3.1">
-<h3 data-number="4.3.1" class="anchored" data-anchor-id="the-criminal-trial-analogy"><span class="header-section-number">4.3.1</span> The criminal trial analogy</h3>
-<p>Before any formulas, here is the underlying logic in a context you already understand.</p>
-<p>In a criminal trial, the defendant is presumed innocent until proven guilty. The court does not ask “is this person guilty?”; it asks “is the evidence against an innocent person this damning, or more so?” If the answer is yes (the evidence would be very unlikely if the person were truly innocent), you reject the presumption of innocence and convict.</p>
-<p>Hypothesis testing follows the exact same logic:</p>
-<ul>
-<li>The <strong>null hypothesis</strong> (<span class="math inline">\(H_0\)</span>) is the default position: usually “there is no effect” or “the groups are the same.” This is the presumption of innocence.</li>
-<li>You do not ask “is the effect real?” You ask: “How likely is it that I would observe data <em>this extreme or more extreme</em> if the null hypothesis were actually true?”</li>
-<li>If that probability is very small (below your threshold <span class="math inline">\(\alpha\)</span>), you reject the null hypothesis.</li>
-</ul>
-<p>That probability is the <strong>p-value</strong>. And just as a conviction does not prove guilt beyond all doubt (only beyond a reasonable doubt), a small p-value does not prove your hypothesis is true. It only says the data are sufficiently inconsistent with the null.</p>
-</section>
-<section id="the-five-steps" class="level3" data-number="4.3.2">
-<h3 data-number="4.3.2" class="anchored" data-anchor-id="the-five-steps"><span class="header-section-number">4.3.2</span> The five steps</h3>
-<p>Every hypothesis test follows the same sequence:</p>
-<ol type="1">
-<li><strong>State hypotheses</strong>: define <span class="math inline">\(H_0\)</span> (null) and <span class="math inline">\(H_1\)</span> (alternative) before looking at the data.</li>
-<li><strong>Explore the data</strong>: plot first. Always. You may find obvious violations of assumptions, unexpected outliers, or a result that clearly does not need a test.</li>
-<li><strong>Check assumptions and choose the test</strong>: select the test appropriate for your data type, design, and sample size.</li>
-<li><strong>Compute the test statistic and p-value</strong>: run the test in R, read the output line by line.</li>
-<li><strong>Interpret</strong>: report the test statistic, p-value, effect size, and confidence interval. State your conclusion in plain language.</li>
-</ol>
-</section>
-<section id="what-a-p-value-is-and-is-not" class="level3" data-number="4.3.3">
-<h3 data-number="4.3.3" class="anchored" data-anchor-id="what-a-p-value-is-and-is-not"><span class="header-section-number">4.3.3</span> What a p-value is, and is not</h3>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>The most important thing to understand about p-values
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>What a p-value IS:</strong> The probability of observing a test statistic as extreme as (or more extreme than) the one you got, <em>assuming the null hypothesis is true</em>.</p>
-<p><strong>What a p-value is NOT:</strong></p>
-<ul>
-<li>The probability the null hypothesis is true</li>
-<li>The probability your result is due to chance</li>
-<li>A measure of the size or importance of the effect</li>
-<li>A pass/fail grade for your study</li>
-</ul>
-<p>The most common misstatement in science is: “p = 0.03 means there is a 3% chance the result is a fluke.” This is wrong. The p-value is computed <em>under the assumption</em> that the null is true. It cannot tell you the probability that the null is true: that requires Bayesian reasoning.</p>
-<p><strong>The correct statement:</strong> “If the null hypothesis were true, the probability of observing a test statistic this extreme or more extreme is 3%.”</p>
-</div>
-</div>
-<p>A large p-value (say, p = 0.6) does not mean there is no effect. It means your data are consistent with the null hypothesis. There may be a real effect that your study was too small to detect. This is why “p &gt; 0.05” and “no effect” are not the same thing.</p>
-</section>
-<section id="type-i-and-type-ii-errors" class="level3" data-number="4.3.4">
-<h3 data-number="4.3.4" class="anchored" data-anchor-id="type-i-and-type-ii-errors"><span class="header-section-number">4.3.4</span> Type I and Type II errors</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Board exercise: draw the 2x2 table below empty, then describe a diagnostic test scenario (e.g.&nbsp;a screening test for a disease) and ask the room to fill in each cell with a concrete consequence (“patient told they have the disease but does not”, etc.). Once the table is filled, introduce the smoke-alarm analogy and ask students to map it onto their own diagnostic-test table. Connecting the abstract 2x2 table to two concrete scenarios in succession is what makes <span class="math inline">\(\alpha\)</span>, power, and <span class="math inline">\(\beta\)</span> stick.</p>
-</div>
-</div>
-</div>
-<p>Every decision rule makes errors. Here are the two kinds:</p>
+<section id="two-ways-to-be-wrong" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="two-ways-to-be-wrong"><span class="header-section-number">4.2.3</span> Two Ways to Be Wrong</h3>
+<p>Think of a smoke alarm. What can go wrong with it?</p>
+<p>It can make a noise when somebody has burnt the toast. Or it can stay silent when there is a fire. A test can go wrong in the same two ways.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -668,93 +623,103 @@ Tip
 <thead>
 <tr class="header">
 <th></th>
-<th><span class="math inline">\(H_0\)</span> is true</th>
-<th><span class="math inline">\(H_0\)</span> is false</th>
+<th>There is no effect</th>
+<th>There is an effect</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Reject <span class="math inline">\(H_0\)</span></strong></td>
-<td><strong>Type I error</strong> (false positive): probability <span class="math inline">\(= \alpha\)</span></td>
-<td>Correct (true positive): probability <span class="math inline">\(= \text{power}\)</span></td>
+<td><strong>You reject <span class="math inline">\(H_0\)</span></strong></td>
+<td><strong>Type I error</strong>, a false alarm. The probability is <span class="math inline">\(\alpha\)</span>.</td>
+<td>Correct. The probability is called <strong>power</strong>.</td>
 </tr>
 <tr class="even">
-<td><strong>Fail to reject <span class="math inline">\(H_0\)</span></strong></td>
-<td>Correct (true negative)</td>
-<td><strong>Type II error</strong> (false negative): probability <span class="math inline">\(= \beta\)</span></td>
+<td><strong>You don’t reject <span class="math inline">\(H_0\)</span></strong></td>
+<td>Correct</td>
+<td><strong>Type II error</strong>, a missed fire. The probability is <span class="math inline">\(\beta\)</span> (beta).</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Power</strong> <span class="math inline">\(= 1 - \beta\)</span> is the probability of detecting a real effect of a given size. A study with 80% power has a 20% chance of missing a real effect.</p>
-<p>Think of a smoke alarm. A Type I error is the alarm going off when there is no fire (someone burnt toast). A Type II error is the alarm staying silent when there actually is a fire. Lowering the sensitivity of the alarm (<span class="math inline">\(\alpha\)</span>) reduces false positives but increases missed fires.</p>
-<p>Power increases when:</p>
+<p>Power is <span class="math inline">\(1 - \beta\)</span>. Say that a study has 80% power for an effect of a certain size. If the effect is really there, the study finds it 8 times out of 10 and misses it 2 times out of 10.</p>
+<p>Can’t we just make the alarm less sensitive? Then you get fewer false alarms, but you also miss more fires. It is the same with <span class="math inline">\(\alpha\)</span>. A lower limit gives fewer false alarms and less power.</p>
+<p>There are better ways to get more power.</p>
 <ul>
-<li>Sample size increases: the most reliable lever</li>
-<li>Effect size is larger: big effects are easier to detect</li>
-<li>Variability is smaller: cleaner measurements help</li>
-<li><span class="math inline">\(\alpha\)</span> is larger, but this increases the Type I error rate</li>
+<li><strong>Use more samples.</strong> This is the one you can control best.</li>
+<li><strong>Measure more precisely.</strong> Less noise makes the effect easier to see.</li>
+<li><strong>Study a larger effect,</strong> if you can choose. A high dose is easier to tell from placebo than a low one.</li>
 </ul>
+<p>You will calculate this yourself in <a href="../sessions/power-and-sample-size.html">Power and Sample Size</a>.</p>
 </section>
-<section id="the-connection-to-confidence-intervals" class="level3" data-number="4.3.5">
-<h3 data-number="4.3.5" class="anchored" data-anchor-id="the-connection-to-confidence-intervals"><span class="header-section-number">4.3.5</span> The connection to confidence intervals</h3>
-<p>A 95% confidence interval and a two-sided hypothesis test at <span class="math inline">\(\alpha =
-0.05\)</span> are two ways of saying the same thing, provided both come from the same method. This holds exactly for t-tests and regression coefficients. It can disagree at the margin when the CI and the test are computed differently, e.g.&nbsp;a Wilson CI alongside a chi-square test:</p>
+<section id="the-confidence-interval-says-more" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="the-confidence-interval-says-more"><span class="header-section-number">4.2.4</span> The Confidence Interval Says More</h3>
+<p>You know the 95% confidence interval from the last session. It is closely connected to the test. Look at the interval for the difference between two means.</p>
 <ul>
-<li>If the 95% CI for a difference <strong>excludes</strong> zero, the test is significant at p &lt; 0.05.</li>
-<li>If the 95% CI <strong>includes</strong> zero, the test is not significant.</li>
+<li>If 0 is <strong>outside</strong> the interval, p is below 0.05.</li>
+<li>If 0 is <strong>inside</strong> the interval, p is above 0.05.</li>
 </ul>
-<p>The CI is usually more informative than the p-value because it tells you both whether the effect is significant and <em>how large it plausibly is</em>. Report both.</p>
-</section>
-</section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">4.4</span> Example 1: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~20 minutes (worked example)</em></p>
+<p>Imagine you could only have one of them in a paper. Which would you choose? The p-value only tells you how well the data fit with zero. The interval tells you that too, and it also shows how large the difference may be. So always report the interval, and not only the p-value.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+Note
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before running anything, take a quick show-of-hands poll: “do you expect this baseline test to come out significant (p &lt; 0.05) or not?” Most students will correctly guess “not significant” once reminded that the groups were randomised, but the poll makes the prediction explicit and gives the eventual result more weight. The <a href="../sessions/sampling-and-estimation.html">Sampling and Estimation</a> session computed a CI for this same albumin variable; if the group covered that session, this is a natural callback.</p>
+<p>This rule is exact for t-tests and for the coefficients in a regression. In some other tests, such as those for proportions, the interval and the p-value are calculated in two different ways. Then they can disagree when p is close to 0.05.</p>
 </div>
 </div>
-</div>
-<p>The question: does serum albumin differ between patients who received D-penicillamine versus those who received placebo?</p>
-<p>This is a clinical trial, so the groups were randomised. That makes baseline albumin a useful practice case: because treatment was assigned by chance, any difference between the arms at baseline is, by construction, a chance difference. We know in advance that the null hypothesis is true, so we can see what a test does when there is nothing to find.</p>
-<p>(This is a teaching device. In a real trial report you would <em>describe</em> baseline characteristics by arm rather than test them; see the box at the end of this example.)</p>
-<p>Think about this for a moment before running the test: what result do you <em>expect</em> to find when testing baseline albumin in a well-randomised trial?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<section id="step-1-state-the-hypotheses" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="step-1-state-the-hypotheses"><span class="header-section-number">4.4.1</span> Step 1: State the hypotheses</h3>
-<p><span class="math display">\[H_0: \mu_{\text{D-pen}} = \mu_{\text{placebo}}\]</span> <span class="math display">\[H_1: \mu_{\text{D-pen}} \neq \mu_{\text{placebo}}\]</span></p>
-<p>Two-sided, because we have no reason to expect a specific direction. The groups were randomly assigned.</p>
 </section>
-<section id="step-2-explore-the-data" class="level3" data-number="4.4.2">
-<h3 data-number="4.4.2" class="anchored" data-anchor-id="step-2-explore-the-data"><span class="header-section-number">4.4.2</span> Step 2: Explore the data</h3>
-<p>Always plot before testing. Look at the distribution and ask: are there obvious outliers? Does the spread look similar between groups?</p>
+<section id="five-steps" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="five-steps"><span class="header-section-number">4.2.5</span> Five Steps</h3>
+<p>Every test in this course follows the same five steps.</p>
+<ol type="1">
+<li><strong>State the hypotheses.</strong> Do it before you look at the data.</li>
+<li><strong>Look at the data.</strong> Always make a plot first.</li>
+<li><strong>Choose the test.</strong> Check that it fits your data.</li>
+<li><strong>Run the test.</strong></li>
+<li><strong>Say what it means.</strong> Give the size of the effect and its confidence interval.</li>
+</ol>
+<p>Let’s take them one at a time, with real patients.</p>
+</section>
+</section>
+<section id="example-1-is-albumin-different-in-the-two-groups" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="example-1-is-albumin-different-in-the-two-groups"><span class="header-section-number">4.3</span> Example 1: Is Albumin Different in the Two Groups?</h2>
+<p>We use the <code>pbc</code> data from the last session. In this trial, patients with a liver disease got either a drug called D-penicillamine or a placebo. Albumin is a protein that the liver makes.</p>
+<p>Here is our question. <strong>Before the treatment started, was albumin different in the two groups?</strong></p>
+<p>Stop and think. The patients were put in the groups by chance. What do you expect to find?</p>
+<p>Since chance made the groups, we already know the answer. Any difference we see is luck, so <span class="math inline">\(H_0\)</span> is true. That makes this a good place to practise. We can see what a test does when there is nothing to find.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(trt) <span class="sc">%&gt;%</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n      =</span> <span class="fu">n</span>(),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean   =</span> <span class="fu">mean</span>(albumin),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd     =</span> <span class="fu">sd</span>(albumin),</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(albumin)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="step-1-state-the-hypotheses" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="step-1-state-the-hypotheses"><span class="header-section-number">4.3.1</span> Step 1, State the Hypotheses</h3>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: the mean albumin is the same in the two groups.</li>
+<li><span class="math inline">\(H_1\)</span>: the mean albumin is not the same.</li>
+</ul>
+<p>We don’t say which group is higher, so this is a <strong>two-sided</strong> test. That is nearly always the right choice.</p>
+</section>
+<section id="step-2-look-at-the-data" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="step-2-look-at-the-data"><span class="header-section-number">4.3.2</span> Step 2, Look at the Data</h3>
+<p>Look for two things in the plot. Are there values far away from the others? And are the points spread out about the same in both groups?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(trt) <span class="sc">%&gt;%</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n      =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean   =</span> <span class="fu">mean</span>(albumin),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd     =</span> <span class="fu">sd</span>(albumin),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(albumin)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 5
   trt                 n  mean    sd median
@@ -762,57 +727,44 @@ Tip
 1 D-penicillamine   158  3.52 0.443   3.56
 2 Placebo           154  3.52 0.396   3.54</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> albumin, <span class="at">fill =</span> trt)) <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Serum albumin by treatment group (baseline)"</span>,</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Albumin (g/dL)"</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> albumin, <span class="at">fill =</span> trt)) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Serum albumin by treatment group (baseline)"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Albumin (g/dL)"</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="hypothesis-testing_files/figure-html/explore-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="hypothesis-testing_files/figure-html/explore-1.png" class="img-fluid figure-img" alt="Boxplots with points of serum albumin for D-penicillamine and placebo. The two boxes are at the same height and the points overlap" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Both groups should show <code>mean ≈ 3.52</code>, with similar SDs (0.44 vs 0.40) and medians (3.56 vs 3.54). The boxplot should show two distributions that look almost identical, heavily overlapping. Based on this, what would you predict for the t-test p-value in the next chunk: small (&lt; 0.05) or large (&gt; 0.05)?</p>
-</div>
-</div>
-<p>The two groups look nearly identical. The means differ by less than 0.05 g/dL. Before even running the test, the plot strongly suggests a null result, which is what randomisation leads us to expect for a baseline variable.</p>
+<p>The two groups look nearly the same. Now make a guess before you go on. Will the p-value be small, below 0.05, or large? Write it down.</p>
 </section>
-<section id="step-3-check-assumptions-and-choose-the-test" class="level3" data-number="4.4.3">
-<h3 data-number="4.4.3" class="anchored" data-anchor-id="step-3-check-assumptions-and-choose-the-test"><span class="header-section-number">4.4.3</span> Step 3: Check assumptions and choose the test</h3>
-<p>The two-sample t-test assumes:</p>
-<ol type="1">
-<li>Observations are independent (patients are not paired or related)</li>
-<li>The sampling distribution of the mean is approximately normal (CLT holds with ~150 patients per group)</li>
-<li>Welch’s t-test (the R default) relaxes the equal-variance assumption, so we do not need to test for that</li>
-</ol>
+<section id="step-3-choose-the-test" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="step-3-choose-the-test"><span class="header-section-number">4.3.3</span> Step 3, Choose the Test</h3>
+<p>We want to compare the means of two separate groups, so we use a two-sample t-test. Does it fit our data?</p>
+<ul>
+<li><strong>Is each patient there only once?</strong> Yes. Each patient is in one group and has one value.</li>
+<li><strong>Are the groups large enough?</strong> Yes. With about 150 patients in each group, the test works even if the values are a little skewed. This is the Central Limit Theorem from the last session.</li>
+<li><strong>Must the spread be the same in both groups?</strong> No.&nbsp;R uses Welch’s t-test, which doesn’t need that.</li>
+</ul>
 </section>
-<section id="step-4-perform-the-test" class="level3" data-number="4.4.4">
-<h3 data-number="4.4.4" class="anchored" data-anchor-id="step-4-perform-the-test"><span class="header-section-number">4.4.4</span> Step 4: Perform the test</h3>
+<section id="step-4-run-the-test" class="level3" data-number="4.3.4">
+<h3 data-number="4.3.4" class="anchored" data-anchor-id="step-4-run-the-test"><span class="header-section-number">4.3.4</span> Step 4, Run the Test</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(albumin <span class="sc">~</span> trt,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">data      =</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)),</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">var.equal =</span> <span class="cn">FALSE</span>)   <span class="co"># Welch's t-test (default; always use this)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(albumin <span class="sc">~</span> trt,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">data      =</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)),</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">var.equal =</span> <span class="cn">FALSE</span>)   <span class="co"># Welch's t-test (default; always use this)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -827,33 +779,23 @@ mean in group D-penicillamine         mean in group Placebo
                      3.516266                      3.523831 </code></pre>
 </div>
 </div>
+<p>That is a lot of text for one small question. Before you open the box, find three things yourself. Where is the p-value? Where is the confidence interval? And where are the two means?</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>t ≈ -0.16</code>, <code>df ≈ 307.7</code>, <code>p ≈ 0.87</code>, and a 95% CI for the difference of about (-0.10, 0.09). The group means are about 3.516 (D-pen) and 3.524 (Placebo), both rounding to 3.52. Does this match your prediction from the plot?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the Output Line by Line
-</div>
-</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 35%">
+<col style="width: 65%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -863,34 +805,41 @@ mean in group D-penicillamine         mean in group Placebo
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>t = −0.16</strong></td>
-<td>Test statistic: the difference between means divided by the standard error. A value near zero means the difference is about the size we would expect from random sampling alone.</td>
+<td><code>t = -0.15909</code></td>
+<td>The difference divided by its standard error. It is close to 0, so the difference is small compared with the noise.</td>
 </tr>
 <tr class="even">
-<td><strong>df = 307.7</strong></td>
-<td>Welch’s degrees of freedom. Not simply n₁ + n₂ − 2 because it accounts for the possibility of unequal variances.</td>
+<td><code>df = 307.66</code></td>
+<td>The degrees of freedom. In Welch’s test this is often not a whole number, so nothing is wrong.</td>
 </tr>
 <tr class="odd">
-<td><strong>p-value = 0.87</strong></td>
-<td>If there were truly no difference in albumin, we would see a gap this large or larger 87% of the time just from sampling variation. The data are entirely compatible with no difference. This is <strong>not</strong> evidence that the groups are the same: a large p-value is an absence of evidence against <span class="math inline">\(H_0\)</span>, not evidence for it.</td>
+<td><code>p-value = 0.8737</code></td>
+<td>If there was no real difference, we would see one at least this large in about 87 of 100 studies like this one.</td>
 </tr>
 <tr class="even">
-<td><strong>95% CI: −0.10 to 0.09</strong></td>
-<td>The difference in means (D-pen minus placebo) is plausibly between −0.10 and +0.09 g/dL. Because the interval contains zero, the difference is not statistically significant.</td>
+<td><code>-0.1011356 0.0860049</code></td>
+<td>The 95% confidence interval for the difference, D-penicillamine minus placebo. It contains 0.</td>
 </tr>
 <tr class="odd">
-<td><strong>Means: 3.52 vs 3.52</strong></td>
-<td>The actual values (3.516 vs 3.524 to three decimals). A ~0.01 g/dL gap is both statistically and clinically negligible.</td>
+<td><code>3.516266</code> and <code>3.523831</code></td>
+<td>The mean of each group, in g/dL.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+</div>
+<p>Was your guess right?</p>
 </section>
-<section id="step-5-interpret" class="level3" data-number="4.4.5">
-<h3 data-number="4.4.5" class="anchored" data-anchor-id="step-5-interpret"><span class="header-section-number">4.4.5</span> Step 5: Interpret</h3>
-<p>There is no statistically significant difference in baseline albumin between groups (p = 0.87). On its own, that statement is weak: a non-significant p-value cannot show that two groups are the same. The more informative number is the confidence interval. The data are compatible with a true difference anywhere from −0.10 to +0.09 g/dL, and a difference of that size is clinically negligible, so on albumin the two arms are close.</p>
-<p>Note what this does <em>not</em> tell us. It does not “confirm” that randomisation worked. Whether randomisation was done properly depends on how the trial was run (concealed allocation, a proper random sequence), not on a p-value calculated afterwards.</p>
+<section id="step-5-say-what-it-means" class="level3" data-number="4.3.5">
+<h3 data-number="4.3.5" class="anchored" data-anchor-id="step-5-say-what-it-means"><span class="header-section-number">4.3.5</span> Step 5, Say What It Means</h3>
+<p>It is tempting to write “there was no difference”. Can we say that? Remember the court. A large p-value doesn’t show that two groups are the same.</p>
+<p>Look at the interval instead. It goes from -0.10 to 0.09 g/dL. Albumin is normally between 3.5 and 5.0, so a difference of 0.1 is very small. Now we can say something useful. If there is a difference, it is probably too small to matter for a patient. The p-value alone could not tell us that.</p>
+<p>This is how you can write it.</p>
+<blockquote class="blockquote">
+<p>Serum albumin at baseline was similar in the two groups (mean 3.52 g/dL in both, difference -0.01 g/dL, 95% CI -0.10 to 0.09, Welch’s t-test, <em>t</em>(307.7) = -0.16, p = 0.87).</p>
+</blockquote>
+<p>The reader gets the means, the difference with its interval, the test and the exact p-value. What would they learn from “p = 0.87” alone? Almost nothing.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -901,236 +850,157 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In a properly randomised trial, every baseline difference between arms is due to chance, so the null hypothesis of a baseline test is true by design. A p-value then answers a question whose answer we already know. With many baseline variables, some will come out “significant” purely by chance (see <a href="../sessions/clinical-research-methods.html">Clinical Research Methods</a>). For these reasons the CONSORT reporting guideline advises against significance tests in the baseline table of a randomised trial.</p>
-<p>What matters instead is whether any imbalance is <strong>large enough</strong> and on a variable that is <strong>prognostic enough</strong> to affect the outcome. Judge that from the size of the difference, not from its p-value. The usual safeguard is to pre-specify in the protocol adjustment for strongly prognostic baseline variables, regardless of how balanced they turn out to be.</p>
+<p>We did this test to practise. <strong>In a paper about a randomised trial, you shouldn’t do it.</strong> Chance made the groups, so we know that <span class="math inline">\(H_0\)</span> is true before we start. The p-value can’t tell us anything new, and it can’t show that the randomisation was done well. If you test many baseline variables, some of them will even look “significant” by luck. This is why the CONSORT guideline for reporting trials advises against it.</p>
+<p>Describe the groups instead, and look at the size of each difference. Is it large, in a variable that is important for the outcome? The best protection is to decide <strong>before</strong> the trial which baseline variables you will adjust for. You can read more in <a href="../sessions/clinical-research-methods.html">Clinical Research Methods</a>.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Writing the result
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<blockquote class="blockquote">
-<p>“Serum albumin at baseline was similar between the D-penicillamine group (mean 3.52 g/dL) and placebo group (mean 3.52 g/dL; Welch’s t-test: <em>t</em>(307.7) = −0.16, p = 0.87, mean difference −0.01 g/dL, 95% CI: −0.10 to 0.09).”</p>
-</blockquote>
-<p>Note: always report the means for both groups, the test statistic with degrees of freedom, the exact p-value, and the 95% CI for the difference. “p = 0.87” alone tells the reader almost nothing.</p>
-<p>This is the general format for reporting any two-sample comparison. For <em>baseline</em> variables in a real trial report, you would give the means by arm without the test (see the box above).</p>
-</div>
-</div>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-2-multiple-testing" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="example-2-multiple-testing"><span class="header-section-number">4.5</span> Example 2: Multiple Testing</h2>
-<p><em>Estimated time: ~15 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Live activity: ask everyone in the room to silently pick a random number between 0 and 1 (or generate one on their phone/laptop). Then ask everyone whose number is below 0.05 to raise their hand. With a class of 20, you would expect about 1 hand. This makes the “1 false positive per 20 tests” arithmetic concrete before the simulation below runs the same idea computationally.</p>
-</div>
-</div>
-</div>
-<p>When you run many tests at once, the p &lt; 0.05 threshold becomes dangerous. If you test 20 genes and none are truly differentially expressed, you still expect <span class="math inline">\(20 \times 0.05 = 1\)</span> false positive by chance alone. This is not a statistical quirk; it is a direct consequence of the definition of <span class="math inline">\(\alpha\)</span>.</p>
-<p>Imagine you are testing 20 different drugs against placebo. All 20 are inert sugar pills. If you declare victory whenever p &lt; 0.05, you would on average find one “effective” drug per batch of 20 comparisons just by luck. The chance of at least one false positive is <span class="math inline">\(1 - 0.95^{20} \approx 64\%\)</span> (if the tests are independent). This is the multiple testing problem.</p>
+<section id="example-2-twenty-tests-at-once" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="example-2-twenty-tests-at-once"><span class="header-section-number">4.4</span> Example 2: Twenty Tests at Once</h2>
+<p>Imagine that you test 20 new drugs, and all of them are sugar pills. You do one test for each drug and use 0.05 as the limit. How many of them will look as if they work? Write down a number before you read on.</p>
+<p>On average it is one, because <span class="math inline">\(20 \times 0.05 = 1\)</span>. And how often do you get <strong>at least</strong> one? The answer is <span class="math inline">\(1 - 0.95^{20}\)</span>, which is about 64%. So most of the time you would find a drug that “works”, and it is only sugar.</p>
+<p>Let’s see it happen. When there is no effect, every p-value between 0 and 1 is equally likely. So we can let <code>runif()</code> make 20 of them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate 20 p-values where the null is true for every test</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">20</span>, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">1</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># How many look "significant" by chance?</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_values <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate 20 p-values where the null is true for every test</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>p_values <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">20</span>, <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">1</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># How many look "significant" by chance?</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_values <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bonferroni: divide alpha by the number of tests</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>p_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(p_values, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_bonf <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bonferroni: divide alpha by the number of tests</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>p_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(p_values, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_bonf <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Benjamini-Hochberg FDR: controls proportion of false discoveries</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>p_bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(p_values, <span class="at">method =</span> <span class="st">"BH"</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_bh <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Benjamini-Hochberg FDR: controls proportion of false discoveries</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>p_bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(p_values, <span class="at">method =</span> <span class="st">"BH"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p_bh <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above with <code>set.seed(2025)</code>. The three lines should print <code>1</code>, <code>0</code> and <code>0</code>: one of the 20 raw p-values is below 0.05 (it is 0.024), but it does not survive Bonferroni or BH correction. Every one of these 20 tests is testing a true null, so that one “significant” result is a false positive. It is also what you should expect on average: <span class="math inline">\(20 \times 0.05 = 1\)</span>. Try removing <code>set.seed(2025)</code> and re-running a few times. How often do you see 1 or more raw p-values below 0.05?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Which correction to use?
-</div>
-</div>
-<div class="callout-body-container callout-body">
+<p>The first number is 1. One of our sugar pills “works”. The next two numbers are 0. When we correct for the 20 tests, the false alarm is gone.</p>
+<p>Now remove the line with <code>set.seed(2025)</code> and run the code ten times. How often is the first number 1 or more?</p>
+<section id="which-correction-should-you-use" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="which-correction-should-you-use"><span class="header-section-number">4.4.1</span> Which Correction Should You Use?</h3>
+<p>It depends on how bad a false alarm would be.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 45%">
+<col style="width: 25%">
+<col style="width: 30%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Method</th>
-<th>Controls</th>
-<th>Use when</th>
+<th>Your situation</th>
+<th>Use</th>
+<th>In R</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Bonferroni</strong></td>
-<td>Family-wise error rate (probability of <em>any</em> false positive)</td>
-<td>False positives are very costly: clinical decisions, regulatory submissions, few pre-specified tests</td>
+<td>One main question that you planned</td>
+<td>No correction</td>
+<td></td>
 </tr>
 <tr class="even">
-<td><strong>Holm</strong></td>
-<td>Family-wise error rate, like Bonferroni</td>
-<td>Same situations as Bonferroni. Holm is always at least as powerful, so there is rarely a reason to prefer plain Bonferroni (<code>p.adjust(p, "holm")</code>)</td>
+<td>A few planned tests, and a false alarm would be serious</td>
+<td>Holm</td>
+<td><code>p.adjust(p, "holm")</code></td>
 </tr>
 <tr class="odd">
-<td><strong>Benjamini–Hochberg (FDR)</strong></td>
-<td>False discovery rate (expected proportion of discoveries that are false)</td>
-<td>Screening many hypotheses where some false leads are acceptable: transcriptomics, proteomics, metabolomics</td>
-</tr>
-<tr class="even">
-<td><strong>None</strong></td>
-<td>Nothing</td>
-<td>Single pre-specified primary hypothesis only</td>
+<td>Hundreds or thousands of tests, to find candidates for the next study</td>
+<td>Benjamini-Hochberg</td>
+<td><code>p.adjust(p, "BH")</code></td>
 </tr>
 </tbody>
 </table>
-<p>Bonferroni is conservative: it will miss real effects when you run many tests. For screening studies with thousands of tests, FDR is usually more appropriate. GWAS are the main exception: by convention they use a fixed family-wise threshold of <span class="math inline">\(p &lt; 5 \times 10^{-8}\)</span> (roughly a Bonferroni correction for about one million independent common variants). For a clinical trial with several endpoints, the best approach is to specify one primary endpoint in your protocol. Failing that, use Holm, or a pre-specified hierarchical (gatekeeping) testing order.</p>
-</div>
-</div>
-</section>
-<section id="what-can-go-wrong" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">4.6</span> What Can Go Wrong</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
+<p><strong>Holm</strong> protects you against even one false alarm. <strong>Bonferroni</strong> does the same, and you will see it in many papers. But Holm finds at least as many real effects, so there is rarely a reason to choose Bonferroni.</p>
+<p><strong>Benjamini-Hochberg</strong> works in another way. It accepts a few false alarms and keeps their share low. With a limit of 0.05, about 5% of your findings or fewer are false on average. This share is called the <strong>false discovery rate</strong>, FDR. In a study of 20,000 genes that is often a fair price, because you will test the best candidates again anyway.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+Note
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The “Common misinterpretations” callout below works well as a quick true/false round: read each statement aloud, ask for a show of hands before revealing why it is wrong. This surfaces misconceptions the group already holds rather than just presenting them.</p>
+<p>Genome-wide studies (GWAS) use a fixed limit, <span class="math inline">\(p &lt; 5 \times 10^{-8}\)</span>. It is close to a Bonferroni correction for one million independent variants.</p>
+<p>In a clinical trial, the best solution is to choose <strong>one</strong> primary outcome in the protocol. If you need more, use Holm, or test them in an order that you planned.</p>
 </div>
 </div>
-</div>
-<p><strong>P-hacking: running tests until something is significant</strong></p>
-<p>Every additional test you run on the same data increases the false positive rate. If you test all 50 variables in your dataset and report only the five that came out significant, your Type I error rate is no longer 5%: it is much higher. This is p-hacking, even when done unintentionally. Specify your primary analysis in advance and treat everything else as exploratory.</p>
-<p><strong>Confusing statistical and clinical significance</strong></p>
-<p>A study of 50,000 patients could detect a 0.1 mmHg reduction in blood pressure as statistically significant (p &lt; 0.001). That would not make it clinically meaningful. Typical antihypertensive treatments aim for reductions of 5–10 mmHg. Statistical significance tells you the effect is distinguishable from zero. Clinical significance tells you whether the effect is large enough to matter. Always report the effect size and CI, not just the p-value.</p>
-<p><strong>Using one-sided tests opportunistically</strong></p>
-<p>A one-sided test is more powerful but only valid when you specified the direction of the effect <em>before collecting data</em>. Using a one-sided test because the data happened to go the expected way is p-hacking: it halves the p-value without any legitimate justification.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Common misinterpretations
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>“p = 0.049 and p = 0.051 are meaningfully different results”</strong> They are not. Both represent essentially the same strength of evidence. The 0.05 threshold is a convention, not a natural boundary. Report exact p-values and let readers draw their own conclusions.</p>
-<p><strong>“p &gt; 0.05 means no effect”</strong> It means your sample did not provide enough evidence to reject the null at the chosen threshold. An underpowered study will produce p &gt; 0.05 even when a real effect exists. “No significant effect” and “no effect” are not the same statement.</p>
-<p><strong>“Wide confidence intervals make a result non-significant”</strong> A CI that excludes zero is significant regardless of width. A narrow CI that includes zero is not significant. Width reflects precision; significance reflects where the interval sits relative to zero.</p>
-<p><strong>“A non-significant result is not worth reporting”</strong> A well-powered null result is scientifically valuable: it provides an upper bound on how large a real effect could plausibly be. Non- significant results from adequately powered studies should be reported.</p>
+<ul>
+<li><strong>Testing until something is significant.</strong> You test 50 variables and report the five that came out. Now the risk of a false alarm is much higher than 5%. This is called <strong>p-hacking</strong>, and it also happens to people who mean well. Choose your main analysis before you see the data, and call the rest exploratory.</li>
+<li><strong>Thinking that significant means important.</strong> With 50,000 patients, a fall of 0.1 mmHg in blood pressure can give p &lt; 0.001. No patient would notice it. Look at the size of the effect.</li>
+<li><strong>Choosing a one-sided test afterwards.</strong> It halves the p-value, so it is tempting. It is only allowed if you chose the direction before you collected the data.</li>
+<li><strong>Thinking that a wide interval is never significant.</strong> A wide interval means that the estimate is uncertain. What decides is whether 0 is inside it.</li>
+<li><strong>Hiding a result that isn’t significant.</strong> A large study that finds little is useful. It shows how large the effect could be at most.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>In a live session, have students attempt Exercise 1 in pairs (~15 minutes) before revealing the solution, then work Exercise 2 individually. Exercise 3 needs a paper from the student’s own field, so it works best as a take-home or end-of-day task rather than something to complete in the room.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-hypothesis-test-for-bilirubin" class="level3" data-number="4.7.1">
-<h3 data-number="4.7.1" class="anchored" data-anchor-id="exercise-1-guided-hypothesis-test-for-bilirubin"><span class="header-section-number">4.7.1</span> Exercise 1 (Guided): Hypothesis Test for Bilirubin</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Using <code>survival::pbc</code>, test whether bilirubin (<code>bili</code>) differs between the D-penicillamine and placebo groups at baseline.</p>
+</section>
+<section id="exercises" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.5</span> Exercises</h2>
+<section id="exercise-1-test-the-bilirubin" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="exercise-1-test-the-bilirubin"><span class="header-section-number">4.5.1</span> Exercise 1: Test the Bilirubin</h3>
+<p>Bilirubin is a waste product that rises in liver disease. Use the same <code>pbc</code> data and the same five steps.</p>
 <ol type="1">
-<li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span>.</li>
-<li>Plot bilirubin by group. Is the distribution symmetric? What transformation should you consider, and why?</li>
-<li>Run a Welch’s t-test on <code>log(bili)</code>. Report the result in one complete sentence including the test statistic, p-value, and 95% CI.</li>
-<li>Does the 95% CI include zero? Is this result expected for a baseline variable in a randomised trial?</li>
+<li>Write <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_1\)</span> in words.</li>
+<li>Make a plot of <code>bili</code> for each group. Are the values symmetric? If not, what can you do?</li>
+<li>Run Welch’s t-test on <code>log(bili)</code>. Write the result in one sentence.</li>
+<li>Is 0 inside the interval? Did you expect that?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p><strong>1.</strong> <span class="math inline">\(H_0\)</span> says that the mean log-bilirubin is the same in the two groups. <span class="math inline">\(H_1\)</span> says that it is not.</p>
+<p><strong>2.</strong> Most patients have a low value and a few have a very high one, so there is a long tail to the right. The logarithm pulls the tail in. This is the plot after we take the log.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)) <span class="sc">%&gt;%</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> <span class="fu">log</span>(bili), <span class="at">fill =</span> trt)) <span class="sc">+</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"log(Bilirubin)"</span>) <span class="sc">+</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)) <span class="sc">%&gt;%</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> <span class="fu">log</span>(bili), <span class="at">fill =</span> trt)) <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"log(Bilirubin)"</span>) <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="hypothesis-testing_files/figure-html/ex1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="hypothesis-testing_files/figure-html/ex1-1.png" class="img-fluid figure-img" alt="Boxplots of log bilirubin for D-penicillamine and placebo. The two boxes overlap almost completely" width="672"></p>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(<span class="fu">log</span>(bili) <span class="sc">~</span> trt,</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(<span class="fu">log</span>(bili) <span class="sc">~</span> trt,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -1145,108 +1015,117 @@ mean in group D-penicillamine         mean in group Placebo
                     0.5379485                     0.6143875 </code></pre>
 </div>
 </div>
-<p>The two groups have similar log-bilirubin at baseline. This is expected for a randomised trial: randomisation makes the groups comparable <em>in expectation</em> on all baseline characteristics, measured or not, though any single trial can show chance differences. As practice in the reporting format: “Mean log-bilirubin did not differ significantly between treatment groups (report t, df, p, and the CI from your output).” Because you analysed <code>log(bili)</code>, <code>exp()</code> of the CI limits gives a CI for the <em>ratio</em> of geometric means. In a real trial report, remember that baseline variables are described, not tested.</p>
+<p><strong>3.</strong> “Log-bilirubin at baseline was similar in the two groups (difference -0.08, 95% CI -0.31 to 0.15, Welch’s t-test, <em>t</em>(302.8) = -0.65, p = 0.51).”</p>
+<p>A difference on the log scale is hard to picture. Use <code>exp()</code> to turn it into a ratio. The bilirubin in the drug group was 0.93 times the level in the placebo group (95% CI 0.74 to 1.17). This compares the geometric means.</p>
+<p><strong>4.</strong> Yes, 0 is inside, and that is what we expect. The patients were put in the groups by chance. But look at the interval once more. The level could still be 26% lower or 17% higher in the drug group. So there is more room for a real difference here than there was for albumin.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-the-multiple-testing-problem-in-practice" class="level3" data-number="4.7.2">
-<h3 data-number="4.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-the-multiple-testing-problem-in-practice"><span class="header-section-number">4.7.2</span> Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Simulate 100 hypothesis tests: 90 where the null is true and 10 where there is a real effect.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>p_null <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">90</span>, <span class="fu">t.test</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>))<span class="sc">$</span>p.value)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>p_real <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10</span>, <span class="fu">t.test</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="fl">0.8</span>, <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>))<span class="sc">$</span>p.value)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>all_p   <span class="ot">&lt;-</span> <span class="fu">c</span>(p_null, p_real)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>is_real <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">FALSE</span>, <span class="dv">90</span>), <span class="fu">rep</span>(<span class="cn">TRUE</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<ol type="1">
-<li>How many raw p-values are &lt; 0.05? How many of those are true positives (from real effects) and how many are false positives?</li>
-<li>Apply Bonferroni correction. How many survive?</li>
-<li>Apply BH FDR. How many survive?</li>
-<li>Which correction would you use for a clinical trial with 5 pre-specified endpoints? For a GWAS?</li>
-</ol>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
+<section id="exercise-2-find-the-ten-real-effects" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="exercise-2-find-the-ten-real-effects"><span class="header-section-number">4.5.2</span> Exercise 2: Find the Ten Real Effects</h3>
+<p>Now we do 100 tests, and this time we know the truth. In 90 of them there is nothing to find. In the other 10 there is a real effect. Run this code first.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>p_null <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">90</span>, <span class="fu">t.test</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>))<span class="sc">$</span>p.value)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>p_real <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10</span>, <span class="fu">t.test</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="fl">0.8</span>, <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>))<span class="sc">$</span>p.value)</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>all_p   <span class="ot">&lt;-</span> <span class="fu">c</span>(p_null, p_real)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>is_real <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">FALSE</span>, <span class="dv">90</span>), <span class="fu">rep</span>(<span class="cn">TRUE</span>, <span class="dv">10</span>))</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Raw &lt; 0.05:"</span>, <span class="fu">sum</span>(all_p <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="st">"total ("</span>,</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(all_p <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> <span class="sc">!</span>is_real), <span class="st">"false positives,"</span>,</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(all_p <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span>  is_real), <span class="st">"true positives)</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Raw &lt; 0.05: 14 total ( 5 false positives, 9 true positives)</code></pre>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>is_real <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">FALSE</span>, <span class="dv">90</span>), <span class="fu">rep</span>(<span class="cn">TRUE</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bonferroni:"</span>, <span class="fu">sum</span>(<span class="fu">p.adjust</span>(all_p, <span class="st">"bonferroni"</span>) <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Bonferroni: 2 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"BH FDR:    "</span>, <span class="fu">sum</span>(<span class="fu">p.adjust</span>(all_p, <span class="st">"BH"</span>)         <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>BH FDR:     6 </code></pre>
-</div>
-</div>
-<p>Clinical trial (5 endpoints): Holm (or Bonferroni), or better, pre-specify one primary endpoint and treat the rest as secondary. GWAS: the conventional genome-wide significance threshold of 5 × 10⁻⁸, which is effectively a Bonferroni correction for ~1 million independent common SNPs. FDR is sometimes reported in GWAS as a secondary, exploratory threshold.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercise-3-open-ended" class="level3" data-number="4.7.3">
-<h3 data-number="4.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">4.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes, depending on your data</em></p>
-<p>Find a published paper in your field that reports multiple hypothesis tests. Does it apply any multiple testing correction? Is that correction appropriate for the study design? Write a short paragraph critique, noting what the authors did and what you would have done differently.</p>
-</section>
-</section>
-<section id="comprehension-check" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">4.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes</em></p>
 <ol type="1">
-<li>A study reports p = 0.04. State the correct interpretation of this value in one sentence.</li>
-<li>What is a Type I error? What probability does <span class="math inline">\(\alpha = 0.05\)</span> set for this error?</li>
-<li>A large clinical trial finds a statistically significant improvement in blood pressure (p = 0.001, mean difference = 0.5 mmHg). Is this finding clinically important? What additional information do you need to decide?</li>
-<li>You test 500 genes for differential expression. If none are truly differentially expressed, how many would you expect to pass a raw p &lt; 0.05 threshold by chance?</li>
-<li>When would you prefer Bonferroni over FDR correction, and vice versa?</li>
+<li>Before you count, guess how many of the 90 will be below 0.05.</li>
+<li>How many p-values are below 0.05 in total? How many of them are real effects?</li>
+<li>How many are left after Bonferroni? And after Benjamini-Hochberg?</li>
+<li>Which correction would you use in a trial with five planned outcomes? And in a GWAS?</li>
 </ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1.</strong> We expect <span class="math inline">\(90 \times 0.05 = 4.5\)</span>, so 4 or 5 is a good guess.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>p_null <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">90</span>, <span class="fu">t.test</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>))<span class="sc">$</span>p.value)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>p_real <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10</span>, <span class="fu">t.test</span>(<span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="fl">0.8</span>, <span class="dv">1</span>), <span class="fu">rnorm</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="dv">1</span>))<span class="sc">$</span>p.value)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>all_p   <span class="ot">&lt;-</span> <span class="fu">c</span>(p_null, p_real)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>is_real <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="cn">FALSE</span>, <span class="dv">90</span>), <span class="fu">rep</span>(<span class="cn">TRUE</span>, <span class="dv">10</span>))</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Raw &lt; 0.05:"</span>, <span class="fu">sum</span>(all_p <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="st">"total ("</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(all_p <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> <span class="sc">!</span>is_real), <span class="st">"false positives,"</span>,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(all_p <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span>  is_real), <span class="st">"true positives)</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Raw &lt; 0.05: 14 total ( 5 false positives, 9 true positives)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Bonferroni:"</span>, <span class="fu">sum</span>(<span class="fu">p.adjust</span>(all_p, <span class="st">"bonferroni"</span>) <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Bonferroni: 2 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"BH FDR:    "</span>, <span class="fu">sum</span>(<span class="fu">p.adjust</span>(all_p, <span class="st">"BH"</span>)         <span class="sc">&lt;</span> <span class="fl">0.05</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>BH FDR:     6 </code></pre>
+</div>
+</div>
+<p><strong>2.</strong> There are 14, and 9 of them are real. So without a correction, about one in three of your findings is false.</p>
+<p><strong>3.</strong> Bonferroni leaves 2 and Benjamini-Hochberg leaves 6. All of them are real effects. You pay for the safety, because Bonferroni now misses 8 of the 10 real effects and Benjamini-Hochberg misses 4.</p>
+<p><strong>4.</strong> In the trial, use Holm. It is even better to choose one primary outcome. In a GWAS, use the fixed limit of <span class="math inline">\(5 \times 10^{-8}\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-3-a-paper-from-your-own-field" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="exercise-3-a-paper-from-your-own-field"><span class="header-section-number">4.5.3</span> Exercise 3: A Paper from Your Own Field</h3>
+<p>Find a paper that reports many tests. Did the authors correct for them? Does the correction fit the study? Write a few sentences about what you would have done.</p>
+</section>
+</section>
+<section id="summary-self-check" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">4.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>A test starts with “there is no effect” and asks how strange the data would be then.</li>
+<li>The p-value doesn’t tell you how likely it is that the effect is real, or how large it is.</li>
+<li>A large p-value is not proof of “no effect”. Look at the confidence interval.</li>
+<li>A test can give a false alarm (type I error) or miss a real effect (type II error).</li>
+<li>When you do many tests, some are significant by chance. Correct for it.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>A study reports p = 0.04. What does it mean? <select class="webex-select"><option value="blank"></option><option value="">There is a 4% chance that there is no effect</option><option value="">The effect is small</option><option value="answer">If there was no effect, a result at least this extreme would be rare, about 4 in 100</option><option value="">The result is 96% certain</option></select></p>
+<p>Which one is a type I error? <select class="webex-select"><option value="blank"></option><option value="answer">You say there is an effect, but there isn’t</option><option value="">You miss an effect that is there</option><option value="">You use the wrong test</option><option value="">You have too few samples</option></select></p>
+<p>True or false? A very large trial finds that a drug lowers blood pressure by 0.5 mmHg, with p = 0.001. So the drug makes an important difference for the patients. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>You test 500 genes, and none of them is really different. How many p-values below 0.05 do you expect? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;25&quot;]"></p>
+<p>You screen 10,000 genes to find candidates for your next experiment. Which correction fits best? <select class="webex-select"><option value="blank"></option><option value="">No correction</option><option value="">Bonferroni</option><option value="answer">Benjamini-Hochberg</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><p>If the null hypothesis were true (no real effect), the probability of observing a test statistic as extreme as this one or more extreme is 0.04 (4%). It does not mean there is a 4% chance the null is true.</p></li>
-<li><p>A Type I error is incorrectly rejecting a null hypothesis that is actually true (a false positive). Setting <span class="math inline">\(\alpha = 0.05\)</span> means that, <em>when the null is true</em>, each test has a 5% chance of producing this error. (It is not the chance that a given significant result is a false positive. That depends also on power and on how many tested hypotheses are true.)</p></li>
-<li><p>Statistical significance does not equal clinical importance. A 0.5 mmHg reduction in blood pressure is almost certainly not clinically meaningful: typical antihypertensive treatments aim for 5–10 mmHg reductions. You need the 95% CI for the difference (to see the range of plausible effect sizes) and a clinical judgement about the minimum relevant effect in this context.</p></li>
-<li><p><span class="math inline">\(500 \times 0.05 = 25\)</span> false positives are expected by chance alone. This is why multiple testing corrections are essential in omics studies and anywhere you are testing hundreds or thousands of hypotheses simultaneously.</p></li>
-<li><p><strong>Bonferroni</strong>: when any false positive is very costly: clinical trial with pre-specified endpoints, regulatory decision-making, confirmatory studies (Holm controls the same error rate with more power). <strong>FDR (BH)</strong>: when you are screening many hypotheses and can tolerate some false discoveries in exchange for more power: genomics, proteomics, metabolomics, any exploratory high-dimensional study.</p></li>
+<li>The p-value is calculated as if there is no effect. So it can’t tell you how likely that is.</li>
+<li>A type I error is the smoke alarm that reacts to burnt toast. A missed effect is a type II error.</li>
+<li>The p-value only says that the effect is probably not zero. Blood pressure drugs usually aim for 5 to 10 mmHg, so 0.5 is very little. Look at the confidence interval too.</li>
+<li><span class="math inline">\(500 \times 0.05 = 25\)</span>. All of them are false alarms.</li>
+<li>You will test the candidates again, so a few false ones are fine. Bonferroni would hide many real ones. Without a correction you expect up to 500 false ones.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">4.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">4.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1257,51 +1136,246 @@ mean in group D-penicillamine         mean in group Placebo
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a Methods section:</strong></p>
+<p><strong>In the methods section</strong></p>
 <blockquote class="blockquote">
-<p>“A two-sample Welch’s <em>t</em>-test was used to compare [outcome] between [group A] and [group B]. The significance threshold was set at α = 0.05. Where multiple comparisons were made, p-values were adjusted using the Benjamini–Hochberg method to control the false discovery rate.”</p>
+<p>“We compared [outcome] between [group A] and [group B] with Welch’s two-sample <em>t</em>-test. The significance level was 0.05. P-values from multiple comparisons were adjusted with the Benjamini-Hochberg method.”</p>
 </blockquote>
-<p><strong>In a Results section:</strong></p>
+<p><strong>In the results section</strong></p>
 <blockquote class="blockquote">
-<p>“Mean [outcome] was X.XX (SD Y.YY) in [group A] and X.XX (SD Y.YY) in [group B]; the difference was [significant / not significant] (<em>t</em>(df) = X.XX, p = .YYY, 95% CI for difference: L.LL to U.UU).”</p>
+<p>“Mean [outcome] was X.XX (SD Y.YY) in [group A] and X.XX (SD Y.YY) in [group B] (difference X.XX, 95% CI L.LL to U.UU, <em>t</em>(df) = X.XX, p = 0.XXX).”</p>
 </blockquote>
-<p><strong>Always include:</strong></p>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>Means and SDs (or medians and IQRs) for both groups</li>
-<li>Test statistic with degrees of freedom (<em>t</em>(df) = …)</li>
-<li>Exact p-value (not “p &lt; 0.05”; use “p &lt; 0.001” when p is very small)</li>
-<li>95% CI for the difference</li>
-</ul>
-<p><strong>Common errors:</strong></p>
-<ul>
-<li>Writing “p = 0.000”; use “p &lt; 0.001” instead</li>
-<li>Reporting only “p &lt; 0.05” without the actual value</li>
-<li>Omitting the CI: this is often more informative than the p-value</li>
-<li>Writing “the result was significant” without giving the numbers</li>
+<li>the number of samples, the mean and the SD for each group</li>
+<li>the difference with its 95% confidence interval</li>
+<li>the exact p-value. Write “p &lt; 0.001” when it is very small, and never “p = 0.000”.</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">4.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">4.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Bland-Altman-1994">Bland and Altman (<a href="#ref-Bland-Altman-1994" role="doc-biblioref">1994</a>)</span>: BMJ “Statistics notes” series: short, accessible articles on hypothesis testing and p-values</li>
-<li><a href="https://www.nature.com/collections/qghhqm">Nature Methods Points of Significance</a>: authoritative short articles on p-values, power, and replication in biology</li>
-<li><span class="citation" data-cites="Benjamini-Hochberg-1995">Benjamini and Hochberg (<a href="#ref-Benjamini-Hochberg-1995" role="doc-biblioref">1995</a>)</span>: the original FDR paper; readable and worth understanding</li>
+<li><ol class="example" type="1">
+<li>Short articles from the BMJ about p-values and tests. They are easy to read.</li>
+</ol></li>
+<li><a href="https://www.nature.com/collections/qghhqm">Points of Significance</a> from Nature Methods. Short articles about p-values, power and replication.</li>
+<li><ol start="2" class="example" type="1">
+<li>The first paper about the false discovery rate.</li>
+</ol></li>
 </ul>
+<p><strong>What’s next.</strong> You know how a test works. In <a href="../sessions/t-tests.html">T-tests</a> you learn which t-test to use, and what to do when you measure the same patients twice.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Benjamini-Hochberg-1995" class="csl-entry" role="listitem">
-Benjamini, Yoav, and Yosef Hochberg. 1995. <span>“Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 57 (1): 289–300.
-</div>
-<div id="ref-Bland-Altman-1994" class="csl-entry" role="listitem">
-Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sided Tests of Significance.”</span> <em>BMJ</em> 309: 248.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

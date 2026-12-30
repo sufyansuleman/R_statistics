@@ -8,198 +8,144 @@ title: "Sampling, Estimation, and Confidence Intervals"
 library(tidyverse)
 library(survival)
 library(boot)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 120 minutes (~2 hours).**
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| Background: From Sample to Population | 25 min | Reading + simulation |
-| Example 1: Clinical Data (PBC) | 25 min | Worked example |
-| Example 2: Small Samples and Bootstrap CIs | 15 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block, possibly
-running slightly long. For self-paced study, split it into two
-sittings, e.g. Background and Example 1 first, Example 2 onward later.
-Exercise 3 is open-ended and works best as a follow-up using your own
-data.
+-   Explain why your result would change if you did the study again.
+-   Tell the standard deviation and the standard error apart.
+-   Calculate a 95% confidence interval for a mean and for a percentage.
+-   Say what a confidence interval means, and what it doesn't mean.
+-   Use the bootstrap when there is no simple formula.
+
+**Before you start.** Complete [Describing Data](describing-data.qmd). You need to know the
+mean, the median and the SD.
+
+**Self-paced tip.** The ideas here come back in every session that follows, so take your time.
+Run the code yourself, and guess the result before you look.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `replicate()` | Does the same thing many times |
+| `qt()` | Gives the number you multiply the standard error with |
+| `t.test()` | Gives a confidence interval for a mean |
+| `prop.test()` | Gives a confidence interval for a percentage |
+| `boot()`, `boot.ci()` | Make a confidence interval with the bootstrap |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[40,60]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(survival)
+library(boot)
+```
 
 ## When Do You Use This? {#sec-sampling}
 
-::: {.callout-tip}
+You measured albumin in 418 patients with a liver disease, and the mean was 3.50 g/dL. But you
+don't only care about these 418 people. You want to say something about **all** patients with the
+disease.
 
-You have measured something in a sample of patients, animals, or cells,
-and you want to say something about the broader population they came
-from. Estimation gives you a best guess for the population value, and a
-confidence interval tells you how precise that guess is. For example:
-you measure albumin in 418 patients with a liver disease and want to
-estimate the mean albumin in *all* patients with that disease, not just
-the ones in your clinic. Or you run a trial and want to report what
-proportion of patients responded, with an honest statement of how
-uncertain that proportion is.
+Now imagine that a colleague does the same study with 418 other patients. Will the mean also be
+3.50? Probably not exactly. Perhaps 3.48, or 3.53. So how sure can you be about your own number?
 
-This session covers the concepts that underpin almost everything else in
-this course. When you later read a t-test result or a regression
-coefficient, what you are really reading is an estimate with a
-confidence interval. Understanding this session well will make every
-session that follows easier to interpret.
+This session gives you an answer. Take a number you have reported yourself, such as a mean or a
+percentage. If you did the study again, how much could it change? Make a guess, and come back to
+it at the end.
+
+## From a Few People to Everybody
+
+### It Works Like an Election Poll
+
+Before an election, somebody calls 1,000 voters. The next day you read that 54% support a party,
+"with a margin of error of 3 percentage points". They didn't ask everybody. They asked a few
+people and used them to say something about all of them.
+
+Your study is the same.
+
+| In the poll | In your study | The name for it |
+|---|---|---|
+| All the voters | All patients with the disease | The **population** |
+| The 1,000 people they called | The 418 patients you measured | The **sample** |
+| 54% | A mean of 3.50 g/dL | The **estimate** |
+| From 51% to 57% | From 3.46 to 3.54 g/dL | The **confidence interval** |
+
+: {tbl-colwidths="[30,40,30]"}
+
+What if the poll only called people at home during the day? Then it would miss most people who
+work. A larger poll wouldn't help, because it would miss them too. The same is true for your
+study. No formula can repair a sample that isn't like the population.
+
+### SD or SE?
+
+These two are mixed up all the time, also in published papers.
+
+-   The **standard deviation** (SD) tells you how different the **patients** are from each other.
+-   The **standard error** (SE) tells you how much your **mean** would change if you did the study
+    again.
+
+You get the SE from the SD and the number of patients.
+
+$$SE = \frac{SD}{\sqrt{n}}$$
+
+A question for you. You measure 4 times as many patients. What happens to the SD? And to the SE?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+The SD stays about the same, because the patients are still just as different. The SE becomes
+half as large, because $\sqrt{4} = 2$. So you need 4 times as many patients to be twice as
+precise.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### The Confidence Interval
 
-This session sets the mental model for the entire course: estimate +
-uncertainty. Ask the room for an example from their own work where they
-report a single number (a mean, a proportion, a rate) and probe: "how
-sure are you about that number?" Most will not have a ready answer.
-That gap is exactly what this session fills, and it is worth dwelling
-on before moving to formulas.
+We go about 2 standard errors down from the mean, and about 2 up. This gives a **95% confidence
+interval**, or CI.
+
+$$\text{mean} \pm 1.96 \times SE$$
+
+In a small sample you need a number that is a little larger than 1.96. R finds it for you with
+`qt()`.
+
+Now the difficult part. The mean is 3.50 and the interval is 3.46 to 3.54. Your colleague says
+"so there is a 95% chance that the true mean is between 3.46 and 3.54". Is that right?
+
+Nearly everybody says so, but it isn't quite right. Think of a person who throws a net to catch a
+fish. They are good at it and catch the fish 95 times out of 100. Now look at one throw. The fish
+is in the net or it isn't. The 95% tells you how good the **method** is. It isn't the chance for
+this one net.
+
+::: {.callout-important}
+### What you can say
+
+"If we did the study many times and made an interval each time, about 95% of the intervals would
+contain the true mean."
+
+For everyday use, you can think of the interval as the values that fit well with your data.
 :::
 
-## Learning Objectives
+### Why It Works with Skewed Data
 
-After completing this session you will be able to:
+You saw in the last session that bilirubin is far from normal. Can we still make a confidence
+interval for the mean?
 
-- Explain what a sampling distribution and standard error are, and why
-  they matter
-- State the Central Limit Theorem and understand why it makes
-  confidence intervals valid even for skewed data
-- Compute confidence intervals for means and proportions in R
-- Interpret a 95% confidence interval correctly, and avoid the most
-  common misinterpretation
-- Use bootstrap resampling when distributional assumptions are uncertain
-
-
-## Background: From Sample to Population
-
-*Estimated time: ~25 minutes (reading + simulation)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before revealing the "most common CI misinterpretation" callout below,
-ask the room to write down, in their own words, what a "95% confidence
-interval" means. Collect a few answers on the board. Most will phrase
-it as a probability statement about the true value ("there's a 95%
-chance the true mean is in this range"), which is the exact
-misconception the callout addresses. Revisiting their own board answers
-after reading the callout makes the correction stick far better than
-presenting it cold.
-:::
-
-### The core problem
-
-You can never measure every patient, mouse, or cell in the world. You
-measure a **sample** and use it to estimate something about the
-**population** it came from. The key challenge is: your sample is just
-one of infinitely many samples you could have drawn. A different clinic,
-a different week, a different cohort, and you would have gotten
-slightly different numbers.
-
-Statistics gives you tools to say: "here is my best estimate, and here
-is a honest measure of how much it would have wobbled if I had drawn a
-different sample."
-
-### A concrete analogy
-
-Before any formulas: think of an election poll. A polling firm surveys
-1,000 voters and reports that 54% support Party A (95% CI: 51% to 57%).
-They did not survey every voter. They surveyed a sample and used it to
-estimate the population proportion, the share of all voters who
-support Party A. The confidence interval is their honest statement about
-how much that estimate could have moved if they had called a different
-1,000 people.
-
-That is exactly what you are doing in every study. Your sample is the
-poll. Your confidence interval is the margin of error. The only
-difference is that instead of voting preferences, you are measuring
-bilirubin, survival times, or gene expression.
-
-### Three numbers you need to know
-
-**Point estimate**: Your best single guess at the population value.
-For a mean, this is just the sample mean $\bar{x}$.
-
-**Standard error (SE)**: How much your point estimate would move if
-you repeated the study on a fresh sample of the same size. It is not the
-spread of your data (that is the standard deviation); it is the spread
-of your *estimate*:
-
-$$SE(\bar{x}) = \frac{s}{\sqrt{n}}$$
-
-Two things follow directly from this formula. First, larger samples give
-smaller SEs: your estimate gets more precise as $n$ grows. Second,
-more variable data (larger $s$) gives larger SEs: noisier
-measurements are harder to estimate precisely.
-
-**Confidence interval (CI)**: A range built around the point estimate
-so that, across many repetitions of the study, the specified fraction of
-intervals would contain the true population value:
-
-$$95\% \text{ CI for } \mu \approx \bar{x} \pm 1.96 \times SE(\bar{x})$$
-
-::: {.callout-warning}
-### The most common CI misinterpretation
-
-"There is a 95% probability that the true mean lies in this interval."
-
-This is wrong. The true mean is a fixed (unknown) number: it either
-is in your interval or it is not. The 95% refers to the *procedure*: if
-you repeated your study 100 times, approximately 95 of the resulting
-intervals would contain the true mean.
-
-Think of it as a fishing net, not a probability. The fish (true mean)
-is somewhere in the lake. Your CI is a single throw of the net. A
-"95% CI" means your net-throwing technique, if used repeatedly, catches
-the fish 95% of the time. On any single throw, you either caught it or
-you did not.
-:::
-
-### The Central Limit Theorem: why any of this works
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Live-demo idea: after running the chunk below, change
-`rexp(n, rate = 0.5)` to a different distribution, e.g.
-`runif(n, 0, 1)` or `rbinom(n, 1, 0.1)`, and re-run. The same pattern
-appears regardless of the starting shape. A good follow-up question:
-"what if we plotted the sampling distribution of the *maximum* instead
-of the *mean*?" (It does not become normal. This contrast sharpens what
-is special about the mean, and why the CLT is specifically a statement
-about averages.)
-:::
-
-Here is the remarkable fact at the heart of statistics: even if
-individual measurements are skewed, heavy-tailed, or oddly distributed,
-the *sampling distribution of the mean* becomes approximately normal as
-sample size increases. This is the **Central Limit Theorem (CLT)**. (If the
-normal distribution, variance, and skew are new to you, start with
-@sec-describing-data.)
-
-It is worth seeing rather than just reading about. Run this simulation
-and look at what happens:
+Yes, if the sample is large enough. Let's see why. We take values from a very skewed distribution
+and calculate the mean of 10 of them. We do it 2,000 times, so we get 2,000 means. Then we do the
+same with 30 values and with 100. What do you think the plots will look like?
 
 ```{r clt-simulation}
-#| eval: true
-
+#| fig-alt: "Three histograms of 2,000 sample means. With 10 values the histogram is slightly skewed. With 30 values it is close to a bell shape and with 100 values it is a bell"
 set.seed(42)
 
 # We start with a strongly right-skewed distribution (exponential).
@@ -227,54 +173,22 @@ ggplot(sim_means, aes(x = mean)) +
   theme_bw()
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+With 10 values there is still a small tail to the right. With 30 it looks nearly like a bell, and
+with 100 you can't see any skew. The single values are just as skewed as before. It is only the
+**means** that become normal. This is the **Central Limit Theorem**, and most of the methods in
+this course are built on it.
 
-Run the chunk above. You should see three histograms, labelled n = 10,
-n = 30, and n = 100. Even though every individual draw comes from a
-steeply right-skewed exponential distribution, the n = 10 panel is
-already roughly bell-shaped (with a slight right skew), n = 30 looks
-close to normal, and n = 100 is essentially indistinguishable from a
-normal curve. Before reading on: if you started from an even more
-skewed distribution, would you expect to need a larger or smaller sample
-size for the same effect? (Try replacing `rexp(n, rate = 0.5)` with
-`rlnorm(n, meanlog = 0, sdlog = 1.5)`, a much more skewed log-normal.
-Changing the exponential's `rate` will not work: it only rescales the
-values, and the skewness of an exponential is always 2.)
-:::
+How large is "large enough"? Many books say 30. That is fine when the data are only a little
+skewed, but it isn't magic. With data like these, a 95% interval from 10 values catches the true
+mean only about 90 times out of 100. With 100 values it is about 94.
 
-Each histogram shows 2,000 means, each computed from a fresh random
-sample of exponential (right-skewed) data. At $n = 10$ the distribution
-of means is already roughly bell-shaped. By $n = 30$ it is nearly
-normal. By $n = 100$ it is indistinguishable from a normal distribution,
-even though every single raw data point came from a skewed distribution.
+Do you want to see a harder case? Replace `rexp(10, rate = 0.5)` with
+`rlnorm(10, sdlog = 1.5)`, and do the same for 30 and 100. These data are much more skewed. How
+many values do you need now?
 
-This is why t-tests and confidence intervals work for most biomedical
-data: you do not need your raw measurements to be normal. You need
-your *sample size* to be large enough for the CLT to apply. As a rough
-guide, $n \geq 30$ is sufficient for mildly skewed data; heavier skew
-requires larger samples.
+## Example 1: Liver Patients
 
-
-## Example 1: Clinical Data (PBC)
-
-*Estimated time: ~25 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example revisits the `survival::pbc` dataset and the albumin
-variable used again in the [T-tests](t-tests.qmd) session. If the group
-has not reached that session yet, that is fine: everything here is
-estimation, no hypothesis tests. If they have, it is worth pointing out
-that the CI computed by hand below is the *same interval* that
-`t.test()` reports: estimation and testing share the same machinery,
-just with different questions attached.
-:::
-
-The `survival::pbc` dataset contains data on 418 patients with primary
-biliary cirrhosis (PBC), a chronic liver disease: 312 who took part in a
-randomised trial and 106 who were eligible but were not randomised. We will use it to estimate key population quantities.
+The `pbc` data have 418 patients with a liver disease. Of these, 312 took part in a trial.
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -286,13 +200,10 @@ pbc <- survival::pbc %>%
   )
 ```
 
-### Estimating mean albumin with a 95% CI
+### What Is the Mean Albumin?
 
-Serum albumin is a marker of liver function. Normal levels in healthy
-adults are roughly 3.5--5.0 g/dL. PBC impairs the liver's ability to
-synthesise albumin, so it is natural to ask: across this cohort, where
-does the average sit relative to that threshold? Let's estimate the
-mean albumin and quantify our uncertainty:
+Albumin is a protein that the liver makes. In healthy adults it is about 3.5 to 5.0 g/dL. First
+we calculate everything by hand, so you can see each step.
 
 ```{r albumin-ci}
 albumin_est <- pbc %>%
@@ -308,80 +219,44 @@ albumin_est <- pbc %>%
 albumin_est
 ```
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get `n = 418`, `mean ≈ 3.50`,
-`sd ≈ 0.425`, `se ≈ 0.0208`, and a 95% CI of about (3.46, 3.54). Before
-reading on: does this interval sit clearly below 3.5, clearly above it,
-or does it straddle 3.5? What would you conclude about this cohort's
-average albumin relative to the normal range?
-:::
-
-::: {.callout-note}
-### Reading the Output
-
-| Column | What it means |
+::: {.callout-tip collapse="true" title="How to read the output, click to open"}
+| Output | What it means |
 |---|---|
-| **n** | Sample size. More observations → smaller SE → narrower CI. |
-| **mean** | The point estimate: our best guess at the population mean. |
-| **sd** | Spread of individual albumin values. This is *not* the SE. |
-| **se** | How much our sample mean would vary across repeated studies. Equals sd / √n. |
-| **ci_lower / ci_upper** | The 95% confidence interval. The formula is mean ± qt(0.975, df=n−1) × se. |
+| `n` | The number of patients, 418. |
+| `mean` | Our best guess for all patients with the disease, 3.50 g/dL. |
+| `sd` | How different the patients are from each other, 0.425. |
+| `se` | How much the mean would change in a new study, 0.0208. |
+| `ci_lower`, `ci_upper` | The 95% confidence interval, from 3.46 to 3.54. |
 
-**In plain English:** We estimate that the mean albumin in PBC patients
-is `r round(albumin_est$mean, 2)` g/dL (95% CI:
-`r round(albumin_est$ci_lower, 2)` to
-`r round(albumin_est$ci_upper, 2)` g/dL). This interval straddles the
-lower limit of the normal range (3.5 g/dL): the point estimate sits
-just below 3.5, but the CI extends comfortably above it too. On
-average, this cohort is not clearly below the normal range.
-
-That might seem surprising for a disease that is supposed to reduce
-albumin. The explanation is that PBC spans a wide spectrum, from early,
-asymptomatic disease (near-normal albumin) to advanced cirrhosis
-(severely depleted albumin). A single cohort-wide mean blends both ends
-of that spectrum, and an estimate that sits right on the threshold, with
-a CI that straddles it, should make you cautious about summarising
-"PBC patients" with a single number. The cohort-wide mean cannot by
-itself show that albumin varies by disease stage. To check that, you
-would estimate the mean separately within each stage. The [T-tests](t-tests.qmd) session
-revisits this same number from a hypothesis-testing angle.
+: {tbl-colwidths="[30,70]"}
 :::
 
-### The fast way: using `t.test()`
+The lower limit for healthy people is 3.5. Can we say that these patients are below it on average?
 
-You do not need to write the formula manually. `t.test()` on a single
-vector gives you the same CI:
+No. The interval has 3.5 inside it, so the mean could be a little below or a little above. Does
+that surprise you? This disease should make albumin fall. But some of the patients are at an early
+stage and others are very ill. In stage 1 the mean is 3.71, and in stage 4 it is 3.30. One mean
+for everybody hides that.
+
+> Mean albumin was 3.50 g/dL (95% CI 3.46 to 3.54, n = 418).
+
+### The Fast Way
+
+You don't have to write the formula each time. `t.test()` gives you the same interval.
 
 ```{r albumin-ttest}
 t.test(pbc$albumin)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Find the interval in the output. Is it the same as before?
 
-Run the chunk above. The 95% CI (about 3.4566 to 3.5383) should match
-the `ci_lower`/`ci_upper` you computed by hand in the previous chunk
-almost exactly: same calculation, different packaging. Notice the
-tiny p-value (`< 2.2e-16`) and huge t-statistic (`t ≈ 168`): that is
-testing the default null `mu = 0` (zero albumin), which no real patient
-has. A tiny p-value here is meaningless; it is an artefact of testing an
-irrelevant hypothesis.
-:::
+You also see a very small p-value. What does it test? It asks if the mean albumin is **zero**, and
+nobody would expect that. So the p-value is right, but the question is silly. Here we only want the
+interval. This happens more often than you think, so always ask what a p-value is testing.
 
-The default null hypothesis ($\mu = 0$) is irrelevant here: we are
-only using the function to get the confidence interval. You can ignore
-the p-value in this context.
+### How Many Are Women?
 
-### Confidence interval for a proportion
-
-What proportion of the patients are female? Use `prop.test()`,
-which gives a Wilson score interval (with a continuity correction by
-default) rather than the simple Wald formula. The Wilson interval is
-more reliable than the Wald interval when the proportion is near 0 or 1
-or the sample is small. (`binom.test()` gives the exact Clopper-Pearson
-interval, which is more conservative.)
+Now we have a yes or no question, so we need a percentage. We use `prop.test()`.
 
 ```{r prop-ci}
 n_female <- sum(pbc$sex == "Female", na.rm = TRUE)
@@ -390,22 +265,13 @@ n_total  <- sum(!is.na(pbc$sex))
 prop.test(x = n_female, n = n_total, conf.level = 0.95)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The estimate is on the last line. 374 of the 418 patients are women, and that is 89.5% (95% CI
+86.0% to 92.2%). This disease is much more common in women, so it fits what we know.
 
-Run the chunk above. You should get `p ≈ 0.895` (about 89.5% of trial
-participants are female), with a 95% CI of about (0.860, 0.922). This
-fits what is known about PBC: it disproportionately affects women.
-Notice how narrow this CI is. That is partly n = 418 and partly the
-proportion itself: the SE of a proportion, $\sqrt{p(1-p)/n}$, is
-largest at p = 0.5 and shrinks as p moves towards 0 or 1.
-:::
+### Two Groups Next to Each Other
 
-### Comparing estimates across groups
-
-Now let's compute separate estimates for each treatment group. This is
-the first step before any formal test: look at the estimates and their
-intervals side by side.
+Is the mean albumin the same in the two treatment groups? We make one interval for each group and
+plot them.
 
 ```{r group-ci}
 group_est <- pbc %>%
@@ -422,6 +288,7 @@ group_est
 ```
 
 ```{r ci-plot}
+#| fig-alt: "Mean albumin with 95% confidence intervals for D-penicillamine and placebo. The two points are at nearly the same height and the intervals overlap"
 group_est %>%
   ggplot(aes(x = trt, y = mean, ymin = ci_lower, ymax = ci_upper)) +
   geom_point(size = 4, color = "steelblue") +
@@ -435,53 +302,20 @@ group_est %>%
   theme_bw()
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The means are both 3.52, and the intervals overlap almost completely. It looks as if there is no
+difference.
 
-Run both chunks above. You should get nearly identical group means
-(both `≈ 3.52`), with CIs of about (3.45, 3.59) for D-penicillamine and
-(3.46, 3.59) for Placebo. The plot should show two points at almost the
-same height, with heavily overlapping error bars. Before reading on:
-based on this plot alone, would you guess the treatment groups differ
-on baseline albumin?
-:::
+But be careful with this. Imagine two intervals that overlap only a little. Can you say that the
+groups are the same? No. There can still be a significant difference. If you want to compare two
+groups, make an interval for the **difference**. You will do that in [Hypothesis
+Testing](hypothesis-testing.qmd) and [T-tests](t-tests.qmd).
 
-The two CIs overlap substantially, a visual hint that the groups
-probably do not differ on albumin. But overlapping CIs are not a
-formal test. For a definitive answer you need a two-sample t-test,
-which is the subject of the next session.
+This is a good place for a break.
 
+## Example 2: A Small Study with Mice
 
-## Example 2: Small Samples and Bootstrap CIs
-
-*Estimated time: ~15 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Live activity: write 8-10 numbers on the board (e.g., a quick
-show-of-hands measurement from the room). Have a few students
-"resample with replacement" by picking indices at random (dice, or
-slips of paper) and recompute the mean each time. After 5-6 resamples,
-plot the means on the board. This hands-on version of the `boot()` call
-below demystifies what "resampling" actually does before R does it
-1,000 times in a fraction of a second.
-:::
-
-The formula-based CI assumes the sampling distribution of the mean is
-normal. The CLT guarantees this for large samples, but with small
-samples from skewed distributions that assumption can break down. The
-**bootstrap** is an alternative that does not assume a particular
-distributional shape. It still assumes the observations are independent
-and that your sample is a fair stand-in for the population, and it
-needs a reasonable sample size to work well.
-
-The idea is simple: if you had infinite money you could repeat your
-study thousands of times and directly observe the sampling distribution
-of your estimate. You do not have infinite money, but you do have your
-data. The bootstrap resamples *your data* (with replacement) thousands
-of times, treating it as a stand-in for the population. The spread of
-the resulting estimates becomes your confidence interval.
+Now we have only 20 mice in each group. We make up the data, so you know the truth. In the control
+group the true mean is 28 g, and in the treatment group it is 25 g.
 
 ```{r mouse-data}
 set.seed(2024)
@@ -503,6 +337,24 @@ mice %>%
   )
 ```
 
+Is the true mean inside the interval in both groups? Yes, 28 is between 25.4 and 28.8, and 25 is
+between 23.5 and 25.9. In a real study you never get to check this.
+
+### The Bootstrap
+
+Is there a way to make an interval without the formula? There is, and the idea is very simple.
+
+You would like to do the study 1,000 times, but you can't. So you let your sample play the role of
+the population.
+
+1.  Write the 20 weights on 20 pieces of paper and put them in a bag.
+2.  Take one, write down the weight, and **put it back**. Do this 20 times.
+3.  Calculate the mean of the 20 weights.
+4.  Do it all again, 1,000 times.
+
+Now you have 1,000 means. The middle 95% of them is your interval. This is called the
+**bootstrap**, and R does it in less than a second.
+
 ```{r bootstrap}
 ctrl_weights <- mice$weight[mice$group == "Control"]
 
@@ -515,127 +367,43 @@ boot_mean <- boot(
 boot.ci(boot_mean, type = "perc")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The formula gave 25.4 to 28.8 for the control group, and the bootstrap gives 25.5 to 28.6. They
+nearly agree. So why do we need the bootstrap?
 
-Run both chunks above. The `mice` summary table should show Control
-(n = 20, mean ≈ 27.1, CI ≈ 25.4 to 28.8) and Treatment (n = 20,
-mean ≈ 24.7, CI ≈ 23.5 to 25.9). The bootstrap percentile CI for the
-Control group's mean should come out close to (25.5, 28.6), very near
-the formula-based CI above. For a sample this size from roughly normal
-data, the bootstrap and the t-interval agree closely; the next callout
-explains when they would not.
+::: callout-note
+**Use the bootstrap when there is no simple formula.** This could be the interval for a median, or
+for the ratio between two numbers. It is also a nice way to check an interval from a formula.
+
+**Don't use it to save a very small sample.** With 10 mice you can only take out the 10 values that
+are in the bag. The bootstrap can't know about the mice you never saw, so the interval is often too
+narrow. For small samples, `boot.ci(boot_mean, type = "bca")` is usually a little better.
 :::
 
-::: {.callout-note}
-### When to use the bootstrap
-
-The bootstrap is worth reaching for when:
-
-- You are estimating something other than a mean (a median, a
-  correlation, a ratio) where no simple standard-error formula exists
-- You have a moderate sample with skewed data and want an interval that
-  can be asymmetric
-- You want a sanity check on a formula-based CI
-
-**The bootstrap is not a rescue for very small samples.** It treats
-your sample as the population, so with n = 10 or 15 it cannot know about
-values more extreme than the ones you happened to observe. Simple
-percentile intervals then tend to be *too narrow* and to cover the true
-value less than 95% of the time, sometimes worse than the t-interval.
-If you must bootstrap a small sample, prefer the BCa interval
-(`boot.ci(..., type = "bca")`). For skewed positive data, analysing on
-the log scale is often better than either. Neither method can create
-information that a tiny sample does not contain.
-
-For means from reasonably sized samples, the t-interval and the
-bootstrap give nearly identical results. If they diverge substantially,
-that is a signal your data are unusual enough to think carefully about.
+::: {.callout-warning title="Common Mistakes"}
+-   **Mixing up the SD and the SE.** The SE is always smaller, so the data look less spread out than
+    they are. Use the SD to describe the patients. Use the SE or the confidence interval to show how
+    precise the mean is. And always write which one you used.
+-   **Using 1.96 in a small sample.** The interval gets too narrow. Use `t.test()`, and R finds the
+    right number for you.
+-   **Just removing the missing values.** `na.rm = TRUE` removes the error, but not the problem. Why
+    are the values missing? If the most ill patients didn't get a blood test, your mean albumin is
+    too high.
+-   **Reading too much into two intervals that overlap.** If they don't overlap, the difference is
+    significant. If they do overlap, you don't know yet. Make an interval for the difference.
+-   **Believing that a large sample repairs a biased one.** A wrong answer just becomes very precise.
 :::
-
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Each bolded item below works well as a quick scenario quiz: read a
-short scenario aloud (e.g. "a colleague reports their result as
-'mean ± SD' to describe how precise their estimate is, is that
-correct?"), ask for a show of hands, then reveal the explanation. This
-surfaces misconceptions the group already holds rather than just
-presenting them.
-:::
-
-::: {.callout-warning}
-**Confusing standard deviation with standard error**
-
-The SD describes the spread of individual measurements in your sample.
-The SE describes how much your *sample mean* would vary across repeated
-studies. They answer different questions. A large SD can coexist with a
-very small SE if your sample is large. Always be explicit: report SD
-when describing the sample, SE (or CI) when describing the precision of
-an estimate.
-
-**Using 1.96 instead of a t-quantile for small samples**
-
-The formula $\bar{x} \pm 1.96 \times SE$ uses the normal distribution
-quantile, which is only valid for large samples. For $n < 100$ or so,
-use `qt(0.975, df = n - 1)`. The `t.test()` function does this
-automatically, which is one reason to prefer it over manual calculation.
-
-**Ignoring missing data**
-
-`mean(x)` returns `NA` if any values are missing. Use `na.rm = TRUE`
-or filter explicitly. More importantly, ask *why* values are missing.
-If sicker patients are more likely to have missing lab values, your
-estimate of the mean will be biased even after removing the missing
-observations. The direction depends on how the variable relates to
-illness: for albumin, which falls with severity, the mean would be
-biased upward.
-
-**Treating overlapping CIs as evidence of no difference**
-
-Non-overlapping 95% CIs do imply a statistically significant difference,
-and a conservative one: for two independent means with similar SEs,
-CIs that just touch correspond to p ≈ 0.006, not 0.05. But overlapping
-CIs do not imply no difference. The
-CI for each group mean is not the same as the CI for their *difference*.
-A visual overlap of ~25% of the CI length is roughly consistent with
-p = 0.05. For a definitive test, use a two-sample procedure.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: The Mean of Bilirubin
 
-In a live session, have students attempt Exercise 1 in pairs (~15
-minutes) before revealing the solution, then work Exercise 2
-individually. Exercise 3 needs each student's own data, so it works
-best as a take-home or end-of-day task rather than something to
-complete in the room.
-:::
+Use the `pbc` data again.
 
-### Exercise 1 (Guided): CI for Bilirubin
+1.  Calculate the mean of `bili` with its 95% confidence interval.
+2.  Do the same for `log(bili)`. Then go back with `exp()` to get the geometric mean.
+3.  Which of the two describes a typical patient better?
 
-*Estimated time: ~15 minutes*
-
-Using `survival::pbc`:
-
-1. Compute the sample mean, SD, SE, and 95% CI for serum bilirubin
-   (`bili`).
-2. Bilirubin is right-skewed. Repeat using `log(bili)`. Report the
-   geometric mean by back-transforming with `exp()`.
-3. Compare the raw mean and the geometric mean. Which better represents
-   the "typical" patient, and why?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r ex1-solution}
 # Raw bilirubin
 pbc %>%
@@ -664,18 +432,18 @@ log_est %>%
   mutate(across(c(log_mean, ci_lower, ci_upper), exp))
 ```
 
-The geometric mean is lower than the arithmetic mean because bilirubin
-is right-skewed: a small number of patients have very high values
-that pull the arithmetic mean upward. The geometric mean better
-represents the "typical" patient in a skewed distribution and is the
-correct summary to report alongside a log-transformed analysis.
+**1.** The mean is 3.22 mg/dL (95% CI 2.80 to 3.64).
+
+**2.** The geometric mean is 1.77 mg/dL (95% CI 1.60 to 1.95).
+
+**3.** The geometric mean. A few very ill patients pull the ordinary mean up, as you saw in [the last
+session](describing-data.qmd). Look at the two intervals. They don't even overlap, because they
+answer two different questions.
 :::
 
-### Exercise 2 (Semi-guided): Bootstrap vs t-interval
+### Exercise 2: The Formula or the Bootstrap?
 
-*Estimated time: ~15 minutes*
-
-Simulate 15 observations from a skewed distribution:
+Here are 15 values from a skewed distribution.
 
 ```{r ex2-setup}
 #| eval: false
@@ -683,15 +451,11 @@ set.seed(2024)
 skewed_data <- rexp(15, rate = 0.3)  # right-skewed
 ```
 
-1. Compute the t-interval for the mean using the formula, and verify it
-   matches `t.test()`.
-2. Compute a bootstrap percentile CI using `boot()`.
-3. Are the two intervals similar? What would happen if the distribution
-   were more skewed?
+1.  Make a 95% confidence interval for the mean with the formula. Check it with `t.test()`.
+2.  Make a new one with `boot()`, as in Example 2.
+3.  Are they the same? Which one would you trust?
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r ex2-solution}
 set.seed(2024)
 skewed_data <- rexp(15, rate = 0.3)
@@ -710,124 +474,85 @@ b <- boot(skewed_data, function(x, i) mean(x[i]), R = 2000)
 boot.ci(b, type = "perc")$percent[4:5]
 ```
 
-With n = 15 and moderate skew, the intervals are similar but not
-identical. The bootstrap CI will tend to be asymmetric when data are
-skewed, because the resampling captures the asymmetry it can see in the
-sample. With heavier skew or a smaller sample, the divergence grows,
-but that does **not** mean the bootstrap is right and the t-interval
-wrong. At n = 15, both are approximations, and the simple percentile
-bootstrap is known to undercover in small samples. Try
-`boot.ci(b, type = "bca")` as a better-calibrated alternative, and
-consider analysing `log(skewed_data)` instead.
+**1.** The interval goes from 1.26 to 4.57, and `t.test()` gives the same.
+
+**2.** The bootstrap interval goes from 1.69 to 4.46.
+
+**3.** They aren't the same. The bootstrap interval is narrower, but that doesn't make it better.
+With only 15 skewed values, both can be wrong. The true mean here is 1 / 0.3 = 3.33, and this time
+both intervals caught it. For data like these it often helps to work on the log scale, as in
+Exercise 1.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes, depending on your data*
+Choose the most important number in your own project. Calculate it with a 95% confidence interval, in
+each group if you have groups. Make a plot like the one in Example 1. Was the interval wider or
+narrower than you guessed at the start?
 
-Using a dataset from your own research, compute 95% confidence intervals
-for the key outcome variable, separately by group. Produce an error-bar
-plot. Write a one-paragraph interpretation as you would for a Results
-section in a journal article, reporting the point estimate, CI, and
-sample size for each group.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   Your sample is one of many you could have had. A new one would give a slightly different result.
+-   The SD describes the patients. The SE describes how precise your mean is.
+-   A 95% confidence interval shows the values that fit well with your data.
+-   The means of large samples are close to normal, even when the data are skewed.
+-   A large sample gives a precise answer. It doesn't repair a biased one.
 
-*Estimated time: ~10 minutes*
+**Check your understanding**
 
-1. What is the difference between a standard deviation and a standard
-   error? If you double the sample size, what happens to the SE?
-2. A study reports: "mean albumin 3.5 g/dL (95% CI: 3.3 to 3.7)."
-   What does this mean in plain language?
-3. Why does the Central Limit Theorem allow confidence intervals to work
-   even when the raw data are not normally distributed?
-4. You have 10 mice with right-skewed weight measurements. Should you
-   use a t-interval or a bootstrap CI? Why?
-5. Two groups have CIs of [10.0, 12.0] and [11.5, 13.5]. They overlap.
-   Can you conclude there is no statistically significant difference?
+You want to show how different your patients are from each other. What do you report?
+`r mcq(c(answer = "The SD", "The SE", "The confidence interval"))`
 
-::: {.callout-note collapse="true"}
-### Answers
+The SD is 10 and you have 25 patients. What is the SE? `r fitb(2)`
 
-1. The SD measures the spread of individual observations in your sample.
-   The SE measures how much your *sample mean* would vary if you repeated
-   the study with a new sample of the same size. SE = SD / √n. Doubling
-   the sample size reduces the SE by a factor of √2 ≈ 1.41 (not by 2).
+A paper says "mean albumin 3.5 g/dL, 95% CI 3.3 to 3.7". What does it mean?
+`r mcq(c("95% of the patients are between 3.3 and 3.7", "There is a 95% chance that the study is right", answer = "The method they used catches the true mean in about 95% of studies", "The next patient will be between 3.3 and 3.7"))`
 
-2. The best estimate of the population mean albumin is 3.5 g/dL. If
-   this study were repeated many times with samples of the same size,
-   95% of the resulting confidence intervals would contain the true
-   population mean. It does *not* mean there is a 95% probability the
-   true mean is in this specific interval.
+True or false? The confidence intervals of two groups overlap a little, so there is no difference.
+`r torf(FALSE)`
 
-3. The CLT states that the sampling distribution of the mean is
-   approximately normal for large enough samples, regardless of the
-   shape of the original data distribution. This means the
-   normal-distribution-based formula for CIs gives valid results even
-   for skewed or non-normal measurements, provided n is large enough
-   (roughly ≥ 30 for mildly skewed data).
+You want an interval that is half as wide. How many times as many patients do you need?
+`r fitb(4)`
 
-4. Neither is fully reliable. With only 10 mice and skewed data, the
-   sample is too small for the CLT to normalise the sampling
-   distribution, so the t-interval may be off. But a percentile
-   bootstrap from 10 values is also unreliable: it cannot see beyond the
-   observed range and tends to be too narrow. Better options are to
-   analyse on the log scale (weight-type data are often roughly
-   log-normal), to use a BCa bootstrap interval, and above all to be
-   honest that n = 10 gives limited precision whichever method you use.
-
-5. No. Overlapping CIs do not imply no statistically significant
-   difference. The 95% CI for each group mean is not the same as the
-   95% CI for their *difference*. Two groups can have overlapping
-   individual CIs and still differ significantly on a two-sample test.
-   Always run the formal test rather than judging from a visual overlap.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The SD is about the patients. The SE and the confidence interval are about the mean.
+2.  $10 / \sqrt{25} = 10 / 5 = 2$.
+3.  The 95% belongs to the method. The interval is also about the mean, and not about the single
+    patients. They vary much more.
+4.  Two groups can overlap and still be significantly different. Look at the interval for the
+    difference.
+5.  The SE has $\sqrt{n}$ in it, and $\sqrt{4} = 2$. This is why precise studies are so expensive.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
 ### Reporting Estimates and Confidence Intervals
 
-**In a Methods section:**
+**In the methods section**
 
-> "Continuous variables are summarised as mean (95% confidence
-> interval). Bias-corrected and accelerated (BCa) bootstrap confidence
-> intervals (2,000 resamples) were used for [variable] because its
-> distribution was markedly skewed."
+> "We report means and percentages with 95% confidence intervals. Confidence intervals for the median
+> were made with the bootstrap (2,000 samples)."
 
-**In a Results section:**
+**In the results section**
 
-> "The mean [outcome] was X.XX g/dL (95% CI: L.LL to U.UU; n = N)."
->
-> "The proportion of [characteristic] was XX.X% (95% CI: L.L% to
-> U.U%)."
+> "Mean albumin was 3.50 g/dL (95% CI 3.46 to 3.54, n = 418), and 89.5% of the patients were women (95%
+> CI 86.0% to 92.2%)."
 
-**Always include:**
+**Before you send it, check that you have**
 
-- The point estimate and its 95% CI, not just the estimate alone
-- The sample size $n$, so readers can judge precision
-- Whether the CI is a t-based interval, Wilson interval (for
-  proportions), or bootstrap interval
-
-**Common reporting errors:**
-
-- Writing "mean ± SD" when you mean "mean (95% CI)": they answer
-  different questions. SD describes your sample; CI describes your
-  estimate.
-- Saying "the true value lies in this interval": a 95% CI is a
-  statement about the procedure, not about this specific interval.
-- Reporting a CI without the point estimate, or vice versa.
+-   the estimate and its interval together
+-   the number of patients
+-   a clear label on each number. Is it an SD, an SE or a confidence interval? The same goes for the
+    error bars in your plots.
 :::
-
 
 ## Further Reading
 
-- @Bland-2015: *An Introduction to Medical Statistics*: the standard
-  reference for clinical researchers, with chapters on estimation and
-  CIs
-- [R for Data Science](https://r4ds.hadley.nz): Wickham & Grolemund:
-  excellent coverage of data wrangling and visualisation in R
-- @Efron-1993: *An Introduction to the Bootstrap*: the
-  original book on bootstrap methods, readable without heavy mathematics
+-   @Bland-2015. The chapters on samples and estimates are written for people who work in medicine.
+-   @Efron-1993. A whole book about the bootstrap, by one of the people who invented it.
+
+**What's next.** You can say how sure you are about one number. But is the difference between two
+groups real, or is it only luck? You find out in [Hypothesis Testing](hypothesis-testing.qmd).

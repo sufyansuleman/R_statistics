@@ -8,101 +8,68 @@ title: "Nonparametric Tests"
 library(tidyverse)
 library(survival)
 library(broom)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 125 minutes (~2 hours).**
+**Estimated time.** About 1.5 hours. A good place to stop for the day is after Example 2.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| Background: The Idea of Ranks | 20 min | Reading |
-| Example 1: Small Samples (Lab Data) | 25 min | Worked example |
-| Example 2: Clinical Data (PBC) | 25 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block. For
-self-paced study, split it into two sittings, e.g. Background and
-Example 1 first, Example 2 onward later. Exercise 3 is open-ended and
-works best as a follow-up using a dataset from your own field.
+-   Explain what a rank is, and why ranks help you with extreme values.
+-   Decide when to use a t-test, a logarithm or a test on ranks.
+-   Compare two groups with the Wilcoxon test.
+-   Compare three or more groups with the Kruskal-Wallis test.
+-   Report the result with medians.
+
+**Before you start.** Complete [T-tests and Group Comparisons](t-tests.qmd). We use the same data here, so
+you can compare the two kinds of test.
+
+**Self-paced tip.** Take a pen and paper for the first part. Ranks are easy to understand when you have made
+some yourself.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `wilcox.test(y ~ group, data = df)` | Compares two groups |
+| `wilcox.test(x, y, paired = TRUE)` | Compares two measurements on the same patients |
+| `kruskal.test(y ~ group, data = df)` | Compares three or more groups |
+| `pairwise.wilcox.test()` | Compares the groups two by two, and corrects the p-values |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[45,55]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(survival)
+library(broom)
+```
 
 ## When Do You Use This? {#sec-nonparametric}
 
-::: {.callout-tip}
-You have 8 mice per group and the outcome (tumour volume, cytokine
-concentration, cell count) is heavily right-skewed with a few extreme
-values. Or you are measuring pain on a 0--10 scale and the values clump
-at the low end. The t-tests from the previous session assume the
-sampling distribution of the mean is normal, and with small non-normal
-samples the Central Limit Theorem cannot guarantee that.
+You have 8 mice in each group. Seven of the tumours are small, and one is ten times larger than the rest. You
+have checked your notes, and it isn't a mistake. That mouse really had a large tumour.
 
-Nonparametric tests are the alternative. They work on the *ranks* of the
-data rather than the raw values. This makes them robust to skew and
-outliers. The trade-off: they are slightly less powerful than t-tests
-when the normality assumption genuinely holds.
-:::
+What will this one mouse do to your mean? And what will it do to a t-test?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Or you ask patients to score their pain from 0 to 10. Is the step from 1 to 2 just as large as the step from
+8 to 9? Nobody knows. So what does a mean pain score tell you?
 
-Ask the room for an outcome from their own research that is skewed or
-has extreme values: length of stay, cytokine levels, viral load, time
-to event. Use one of those examples throughout the session in place of
-(or alongside) the tumour-volume and bilirubin examples below — it
-makes the "ranks are robust to outliers" argument land harder when it's
-their own data.
-:::
+In both cases you can use the **ranks** instead of the values. Tests that do this are often called
+**nonparametric** tests. Do you have a variable in your own work that would fit here?
 
-## Learning Objectives
+## The Idea of Ranks
 
-After completing this session you will be able to:
+Five mice have tumours of 5, 1, 42, 3 and 7 mm³. Put them in order and give the smallest one number 1. Do it
+on paper first.
 
-- Decide when a nonparametric test is more appropriate than a t-test
-- Explain what "testing on ranks" means and why it helps with
-  non-normal data
-- Run the Wilcoxon rank-sum and signed-rank tests in R and read the
-  output
-- Run the Kruskal-Wallis test and appropriate post-hoc comparisons
-- Report nonparametric results correctly, including the right summary
-  statistics
-
-
-## Background: The Idea of Ranks
-
-*Estimated time: ~20 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Board exercise: write the five tumour volumes (5, 1, 42, 3, 7) on the
-board and ask the room to rank them by hand before revealing the table
-below. Then ask: "if 42 were actually 420, what would change?" Let
-someone answer "nothing" before you confirm it — the moment of
-realising that ranks are completely insensitive to *how* extreme an
-outlier is, only to its *order*, is the conceptual core of this whole
-session.
-:::
-
-### What ranks are and why they help
-
-Suppose five mice have tumour volumes of 5, 1, 42, 3, and 7 mm³. Their
-ranks are:
-
-| Volume | Rank |
+| Volume (mm³) | Rank |
 |---|---|
 | 1 | 1 |
 | 3 | 2 |
@@ -110,85 +77,57 @@ ranks are:
 | 7 | 4 |
 | 42 | 5 |
 
-Now suppose the outlier was a measurement error and the true value was
-420 instead of 42. The ranks do not change at all: 420 is still rank
-5. A t-test would give a very different answer; a Wilcoxon test would
-not. This is the core property: nonparametric tests are insensitive to
-the exact magnitude of extreme values.
+: {tbl-colwidths="[50,50]"}
 
-The Wilcoxon rank-sum test takes all observations from both groups,
-ranks them together from smallest to largest, and then checks whether
-one group's ranks are systematically higher than the other's. The null
-hypothesis is that the two groups are drawn from the same distribution.
-The test is designed to detect one group *tending to produce larger
-values* than the other: formally, that the probability a random value
-from group X exceeds a random value from group Y differs from 0.5.
+Now say that the largest tumour was 420 and not 42. What happens to the mean? And what happens to the ranks?
 
-This means the Wilcoxon test is **not** a rank-based version of "compare
-the means". It asks a different question. That matters when you choose
-between tests and when you decide what to report.
+The mean goes from 11.6 to 87.2. The ranks don't change at all, because 420 is still number 5. That is the
+whole idea. A rank only knows the order. It doesn't know how extreme a value is.
 
-### When to use nonparametric tests
+### What Does the Test Ask?
 
-Use a nonparametric test when:
+The **Wilcoxon test** puts all the values from both groups in one long line and gives them ranks. Then it asks
+if one group has higher ranks than the other. (For two separate groups it is also called the Mann-Whitney
+test.)
 
-1. **Sample size is small** ($n < 30$ per group) **and the data are
-   clearly non-normal**: check a QQ-plot; if points deviate
-   substantially from the line, switch to nonparametric
-2. **Extreme outliers** that reflect real biology (not data errors):
-   a mouse tumour genuinely 10× larger than the rest is real information
-   that should not drive your result
-3. **Ordinal outcomes**: pain scales, Likert items, disease stages;
-   the numeric labels do not have consistent spacing
+You can also think of it like this. Take one patient from each group by chance. How often does the patient from
+group A have the higher value? If the groups are alike, it is half of the time.
 
-When *not* to use them by default: if $n \geq 30$ and data are
-reasonably symmetric, the t-test is valid and estimates the quantity
-you usually care about (a difference in means, with a CI). The power
-cost of the Wilcoxon is actually small: with truly normal data it is
-about 95% as efficient as the t-test, and with heavy-tailed data it can
-be *more* powerful. The stronger reason not to switch by default is that
-it answers a different question and gives you no mean difference to
-report.
+Look closely at that question. Is it about the mean? No. Is it about the median? Not exactly, although many
+books say so. It asks if the values in one group **tend to be larger**.
 
-**Consider a transformation first.** For positive, right-skewed outcomes
-(concentrations, biomarkers, costs), a t-test on the log scale is often
-the better choice than a Wilcoxon. It keeps an interpretable effect
-estimate: the ratio of geometric means, with a CI.
+### Which Test Do You Need?
 
-| Parametric | Nonparametric equivalent | Use when |
+| Your data | The t-test family | The rank family |
 |---|---|---|
-| One-sample t-test | Wilcoxon signed-rank | Small n, symmetric but non-normal |
-| Two-sample t-test | Wilcoxon rank-sum (Mann-Whitney) | Two independent groups, small n or skewed |
-| Paired t-test | Wilcoxon signed-rank (paired) | Paired data, small n or non-normal differences |
-| One-way ANOVA | Kruskal-Wallis | Three or more groups, normality violated |
+| Two groups with different patients | Welch's t-test | Wilcoxon rank-sum test |
+| The same patients, measured twice | Paired t-test | Wilcoxon signed-rank test |
+| Three or more groups | ANOVA | Kruskal-Wallis test |
 
+: {tbl-colwidths="[36,30,34]"}
 
-## Example 1: Small Samples (Lab Data)
+Use the right side when
 
-*Estimated time: ~25 minutes (worked example)*
+-   the groups are small **and** the data are clearly skewed,
+-   there are extreme values that are real, or
+-   the outcome is a score, such as pain or a disease stage.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Why not always use ranks, to be safe? Because you pay a price. A t-test tells you how large the difference is, in
+mg/dL or in grams, and that is often what you want to know. A rank test mostly tells you that there is a
+difference.
 
-Before running the `tg-small` chunk, ask the room to predict (show of
-hands) whether the QQ-plots will look "normal enough" for a t-test with
-only n = 10 per group. Then run the chunk, look at the plots together,
-and connect this back to the QQ-plot discussion in
-[T-tests](t-tests.qmd): the decision to use a nonparametric test is made
-*before* seeing the test result, based on the plot and sample size, not
-by picking whichever test gives a smaller p-value.
-:::
+There is also a third way. If the values are always positive and skewed to the right, try a t-test on the
+logarithm. Then you can report a ratio, such as "20% higher", with a confidence interval.
 
-### Step 1: Check normality, then decide
+## Example 1: Teeth Again, at the Lowest Dose
 
-The decision between a t-test and a Wilcoxon test should be made *before*
-running the test, based on a QQ-plot and the sample size. Here we
-demonstrate this decision with `ToothGrowth` at the 0.5 mg/day dose
-where each group has only 10 guinea pigs.
+We use the guinea pigs from the last session. In Exercise 1 you compared orange juice with ascorbic acid at 0.5
+mg a day. The t-test gave p = 0.006. Will the Wilcoxon test agree?
+
+First we look at the data.
 
 ```{r tg-small}
-#| eval: true
-
+#| fig-alt: "Q-Q plots of tooth length at 0.5 mg a day for ascorbic acid and orange juice. The points move away from the line a little"
 tg_05 <- ToothGrowth %>%
   as_tibble() %>%
   mutate(
@@ -209,16 +148,13 @@ tg_05 %>%
   theme_bw()
 ```
 
-With n = 10 and some departure from the line, the Wilcoxon test is the
-safer choice here. The t-test would also be defensible (the deviations
-are not severe), but when in doubt with small samples, use the
-nonparametric option.
+Would you use a t-test here?
 
-### Two-sample Wilcoxon rank-sum test
+There is no single right answer. The points aren't far from the line, so a t-test is fine. But there are only 10
+animals in each group, so a rank test is also a good choice. The important thing is to choose **before** you see
+the p-value.
 
 ```{r tg-wilcox}
-#| eval: true
-
 res_wilcox <- wilcox.test(len ~ supp, data = tg_05, exact = FALSE)
 tidy(res_wilcox)
 
@@ -232,74 +168,70 @@ tg_05 %>%
   )
 ```
 
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get `W ≈ 19.5` and `p ≈ 0.023`. The
-group medians are 7.15 (IQR: 5.95--10.9) for ascorbic acid and 12.2
-(IQR: 9.7--16.2) for orange juice — orange juice produces longer teeth
-at this dose, and the gap is large relative to the spread. Before
-moving on, predict: will the t-test on the same data (next chunk) reach
-the same conclusion?
-:::
-
-::: {.callout-note}
-### Reading the Wilcoxon Output
-
+::: {.callout-tip collapse="true" title="How to read the output, click to open"}
 | Output | What it means |
 |---|---|
-| **statistic (W)** | R's W is the Mann-Whitney U statistic: the number of (first group, second group) pairs in which the first-group value is larger (ties count ½). Equivalently, the first group's rank sum minus $n_1(n_1+1)/2$. With $10 \times 10 = 100$ pairs, W = 19.5 means ascorbic acid was larger in only about 20% of pairs. |
-| **p.value** | The probability of observing a rank distribution this extreme if both groups came from the same population. |
+| `statistic` | W = 19.5. We can make 10 x 10 = 100 pairs with one animal from each group. In 19.5 of them, ascorbic acid had the longer teeth. A tie counts as a half. |
+| `p.value` | 0.023. If the groups were alike, a result at least this extreme would be rare. |
+| `median`, `q1`, `q3` | The middle value of each group, and the middle half of the data. |
 
-Describe each group with **medians and IQR** alongside a Wilcoxon test.
-For an effect estimate with a CI, add `conf.int = TRUE` to
-`wilcox.test()`. This gives the **Hodges-Lehmann estimate**: the median
-of all pairwise differences between the groups. Note that this is not
-the same as the difference between the two medians.
+: {tbl-colwidths="[30,70]"}
 :::
 
-How does this compare to using the t-test on the same data?
+If the groups were alike, W would be close to 50. Here it is 19.5, so orange juice had the longer teeth in about
+80 of the 100 pairs.
 
-```{r tg-compare}
-#| eval: true
+### How Large Is the Difference?
 
-bind_rows(
-  tidy(t.test(len ~ supp, data = tg_05)) %>%
-    mutate(test = "Welch t-test"),
-  tidy(wilcox.test(len ~ supp, data = tg_05, exact = FALSE)) %>%
-    mutate(test = "Wilcoxon rank-sum")
-) %>%
-  select(test, statistic, p.value)
+The table above doesn't tell you. Ask for it with `conf.int = TRUE`.
+
+```{r tg-effect}
+wilcox.test(len ~ supp, data = tg_05, exact = FALSE, conf.int = TRUE) %>%
+  tidy() %>%
+  select(estimate, conf.low, conf.high, p.value)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+R takes one animal from each group, finds the difference, and does this for all 100 pairs. The estimate is the
+median of these differences. It is called the **Hodges-Lehmann estimate**. It is close to the difference between
+the two medians, but it isn't the same number.
 
-Run the chunk above. The Welch t-test gives `t ≈ -3.17, p ≈ 0.006`, and
-the Wilcoxon gives `W ≈ 19.5, p ≈ 0.023`. Both are well below 0.05, so
-both tests agree: orange juice produces significantly longer teeth than
-ascorbic acid at this dose.
-:::
+> At 0.5 mg a day, teeth were longer with orange juice (median 12.2, IQR 9.7 to 16.2) than with ascorbic acid
+> (median 7.15, IQR 5.95 to 10.9). The estimated difference was 4.5 (95% CI 2.1 to 9.5, Wilcoxon test, W = 19.5,
+> p = 0.023, n = 10 in each group).
 
-Both reach the same conclusion here. They often agree. When they
-disagree, remember that they test different hypotheses (means versus
-"which group tends to be larger"), so neither is automatically "right".
-Investigate why they differ: often an outlier is driving the t-test, or
-the groups differ in spread or shape rather than location. Decide which
-question you actually care about, ideally before seeing either result.
+### Now Make a Typing Mistake
 
-### Paired Wilcoxon signed-rank test
+The longest tooth in the orange juice group was 21.5. Say that you typed 215 by mistake. What happens to the two
+tests? Make a guess for each one.
 
-The `sleep` dataset has 10 patients measured under two drugs: a paired
-design. Both paired tests work on the *within-patient differences*, not
-the raw values. The paired t-test needs those differences to be roughly
-normal (or n large enough). The Wilcoxon signed-rank test does not need
-normality, but it does assume the differences are roughly **symmetric**
-around their centre. The QQ-plot below lets you check both.
+```{r tg-typo}
+tg_typo <- tg_05 %>%
+  mutate(len = if_else(len == max(len), 215, len))
+
+bind_rows(
+  tidy(t.test(len ~ supp, data = tg_05)) %>% mutate(data = "Correct", test = "t-test"),
+  tidy(t.test(len ~ supp, data = tg_typo)) %>% mutate(data = "215 by mistake", test = "t-test"),
+  tidy(wilcox.test(len ~ supp, data = tg_05, exact = FALSE)) %>%
+    mutate(data = "Correct", test = "Wilcoxon"),
+  tidy(wilcox.test(len ~ supp, data = tg_typo, exact = FALSE)) %>%
+    mutate(data = "215 by mistake", test = "Wilcoxon")
+) %>%
+  select(test, data, p.value)
+```
+
+The Wilcoxon test doesn't even notice. The p-value of the t-test goes from 0.006 to 0.26. Are you surprised? One
+animal made the orange juice group look **better**, and still the t-test became less sure. The mean went up, but
+the noise went up much more.
+
+Of course, the right thing to do with a typing mistake is to correct it. So always plot your data first.
+
+## Example 2: The Two Sleeping Drugs
+
+Ten patients tried both drugs, so we need the paired version. It works with the **difference** for each patient.
+That is why we look at the differences in the Q-Q plot, and not at the hours themselves.
 
 ```{r sleep-wilcox}
-#| eval: true
-
+#| fig-alt: "Q-Q plot of the difference in sleep between the two drugs. Nine points are near the line and one is far above it"
 sleepdat <- sleep %>%
   as_tibble() %>%
   rename(drug = group, extra_hours = extra) %>%
@@ -325,9 +257,9 @@ tibble(diff = diffs) %>%
   theme_bw()
 ```
 
-```{r sleep-wilcox-test}
-#| eval: true
+One point is far above the line. This patient slept 4.6 hours longer with Drug 2. Will it change the conclusion?
 
+```{r sleep-wilcox-test}
 res_sleep <- wilcox.test(
   sleep_wide[["Drug 2"]], sleep_wide[["Drug 1"]],
   paired = TRUE
@@ -335,55 +267,21 @@ res_sleep <- wilcox.test(
 tidy(res_sleep)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+R gives two warnings. Two patients have the same difference, and one has a difference of zero. So R uses a good
+approximation instead of an exact p-value. You can go on.
 
-Run the chunk above (you'll see two warnings about ties and zeroes —
-one patient slept equally long on both drugs, and some differences are
-equal because sleep was rounded to 0.1 hours. R then uses an approximate
-p-value, which is acceptable here). You should get `V ≈ 45` and `p ≈ 0.009`. This is well below
-0.05: Drug 2 gives significantly more extra sleep than Drug 1.
-:::
+The p-value is 0.009, and the paired t-test gave 0.003. Both say that the patients slept longer with Drug 2. We
+can also see it without any test, because 9 of the 10 patients slept longer and nobody slept less. When different
+methods agree like this, you can be more sure. Mention the extreme patient in your paper, and don't remove them.
 
-Look again at the QQ-plot. Most differences follow the line, but one
-patient slept 4.6 hours longer on Drug 2, far above it. With only 10
-differences, one value like this can matter. It weakens the normality
-assumption of the paired t-test, and also the symmetry assumption of the
-Wilcoxon signed-rank test, so neither test is perfect here. The conclusion
-does not depend on that patient's exact value, though: 9 of the 10
-patients slept longer on Drug 2 and the tenth showed no difference. The
-paired t-test gives the same answer (p ≈ 0.003). When tests with different
-assumptions agree, you can be more confident in the result. Report the
-outlier rather than removing it.
+This is a good place for a break.
 
+## Example 3: Bilirubin in Four Disease Stages
 
-## Example 2: Clinical Data (PBC)
-
-*Estimated time: ~25 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The PBC dataset has been used for treatment-group comparisons in
-[T-tests](t-tests.qmd) and [Hypothesis Testing](hypothesis-testing.qmd)
-with `albumin` (a roughly symmetric variable, no significant
-difference between groups). Here we switch to `bilirubin`, which is
-heavily skewed in the opposite direction: ask the room why the same
-randomised comparison (D-penicillamine vs placebo) might call for a
-different test depending on which variable you look at.
-:::
-
-Bilirubin in the PBC dataset is heavily right-skewed with extreme
-values, so a t-test on the raw scale is a poor choice. There are two
-defensible options. A Wilcoxon test works on ranks. A t-test on
-`log(bili)` works because the log removes most of the skew (skewness
-drops from about 2.7 to 0.7; see [Describing Data](describing-data.qmd))
-and gives a ratio of geometric means as the effect estimate. Here we
-use the Wilcoxon. Exercise 1 compares the two.
+The liver patients in the `pbc` data are in four stages, from early (1) to late (4). Is bilirubin different between
+the stages? You know from [Describing Data](describing-data.qmd) that it is very skewed.
 
 ```{r pbc-setup}
-#| eval: true
-
 pbc <- survival::pbc %>%
   as_tibble() %>%
   janitor::clean_names() %>%
@@ -394,110 +292,15 @@ pbc <- survival::pbc %>%
   )
 ```
 
-### Wilcoxon rank-sum: bilirubin by treatment group
+Now there are four groups, so we use the **Kruskal-Wallis test**. It is the Wilcoxon idea for three or more groups.
+Look at the plot first. In which stage is bilirubin highest?
 
-```{r pbc-wilcox}
-#| eval: true
-
-pbc_rand <- pbc %>% filter(!is.na(trt), !is.na(bili))
-
-pbc_rand %>%
-  ggplot(aes(x = trt, y = bili, fill = trt)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +
-  scale_fill_manual(values = c("steelblue", "tomato")) +
-  scale_y_log10() +
-  labs(
-    title = "Bilirubin by treatment group (log scale)",
-    x     = NULL,
-    y     = "Bilirubin (mg/dL, log scale)"
-  ) +
-  theme_bw() +
-  theme(legend.position = "none")
-
-tidy(wilcox.test(bili ~ trt, data = pbc_rand))
-
-pbc_rand %>%
-  group_by(trt) %>%
-  summarise(
-    n      = n(),
-    median = median(bili),
-    q1     = quantile(bili, 0.25),
-    q3     = quantile(bili, 0.75)
-  )
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get `W ≈ 12007` and `p ≈ 0.84`. The
-medians are 1.4 mg/dL (IQR: 0.8--3.2, n = 158) for D-penicillamine and
-1.3 mg/dL (IQR: 0.725--3.6, n = 154) for placebo — very similar
-distributions, as expected for a randomised baseline comparison.
-:::
-
-Baseline bilirubin was similar in the two arms (median 1.4 mg/dL,
-IQR: 0.8--3.2, in the D-penicillamine group vs 1.3 mg/dL, IQR:
-0.725--3.6, in the placebo group). As discussed in [Hypothesis
-Testing](hypothesis-testing.qmd), the Wilcoxon p-value here (0.84) is a
-practice exercise. A baseline test in a randomised trial cannot
-"confirm" that randomisation worked, and a trial report would show the
-medians without it.
-
-### Kruskal-Wallis: three or more groups
-
-The Kruskal-Wallis test is the nonparametric analogue of one-way ANOVA.
-It tests whether at least one group differs from the others, but does
-not tell you which pairs differ. A significant result requires post-hoc
-pairwise comparisons with multiple testing correction.
-
-Does bilirubin differ across the four disease stages?
-
-```{r kruskal}
-#| eval: true
-
+```{r stage-data}
 pbc_stage <- pbc %>% filter(!is.na(stage), !is.na(bili))
-
-kruskal.test(bili ~ stage, data = pbc_stage)
 ```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get `chi-squared ≈ 46.6`, `df = 3`,
-and `p ≈ 4e-10` — a tiny p-value, far below 0.05. At least one disease
-stage differs from the others in bilirubin.
-:::
-
-The overall test is highly significant: bilirubin clearly rises with
-disease stage, as expected biologically. Now identify which specific
-stage pairs account for this:
-
-```{r kruskal-posthoc}
-#| eval: true
-
-pairwise.wilcox.test(
-  pbc_stage$bili,
-  pbc_stage$stage,
-  p.adjust.method = "bonferroni"
-)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get a table of pairwise p-values.
-Stage 1 vs Stage 2 (p = 1.000) and Stage 2 vs Stage 3 (p = 0.168) are
-not significant after Bonferroni correction, and Stage 1 vs Stage 3 is
-borderline (p = 0.029). Every comparison involving Stage 4 is highly
-significant (p < 0.0001). In words: bilirubin in Stage 4 is clearly
-different from every earlier stage, while the early stages are harder
-to tell apart from each other.
-:::
 
 ```{r kruskal-plot}
-#| eval: true
-
+#| fig-alt: "Boxplots with points of bilirubin on a log scale for the four disease stages. The level rises from stage 1 to stage 4"
 pbc_stage %>%
   ggplot(aes(x = stage, y = bili, fill = stage)) +
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
@@ -513,122 +316,66 @@ pbc_stage %>%
   theme(legend.position = "none")
 ```
 
-The post-hoc table shows which stage pairs are significantly different
-after Bonferroni correction. Stage 4 separates clearly from every other
-stage. The early stages (1 and 2) could not be distinguished from each
-other. That is not the same as showing they are equal, especially as
-Stage 1 has few patients.
+```{r kruskal}
+kruskal.test(bili ~ stage, data = pbc_stage)
+```
 
-::: {.callout-note}
-### After Kruskal-Wallis: what to report
+The p-value is far below 0.001. What do we know now? At least one stage is different from another one. But we don't
+know which.
 
-A significant Kruskal-Wallis result tells you "at least one group
-differs." To say more, you need post-hoc pairwise tests. Always apply a
-multiple testing correction (`"bonferroni"` is conservative but clear;
-`"holm"` is slightly more powerful). Report the overall test result and
-then summarise which pairs differed.
+### Which Stages Are Different?
+
+We compare the stages two by two. That gives six tests, so we have to correct for it. You know why from [Hypothesis
+Testing](hypothesis-testing.qmd).
+
+```{r kruskal-posthoc}
+pairwise.wilcox.test(
+  pbc_stage$bili,
+  pbc_stage$stage,
+  p.adjust.method = "bonferroni"
+)
+```
+
+Each number is the p-value for one pair, and it is already corrected. Find the row for Stage 4. What do you see?
+
+Stage 4 is different from all the others. Stage 1 and Stage 3 are just below the limit, with p = 0.029. For the
+other pairs we can't see a clear difference. Does that mean they are the same? No. There are only 21 patients in
+Stage 1, so we would easily miss one.
+
+> Bilirubin was different between the stages (Kruskal-Wallis test, H(3) = 46.6, p < 0.001, n = 412). The median
+> was 0.80, 0.95, 1.30 and 2.55 mg/dL in stages 1 to 4. Stage 4 was higher than each of the other stages (p < 0.001
+> for all three, Wilcoxon tests with Bonferroni correction).
+
+Here we used Bonferroni. You can write `p.adjust.method = "holm"` instead, and that is usually a better choice.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Always using ranks to be safe.** The t-test handles more than people think. And when the data are fine, it tells
+    you more, because you get the difference in real units.
+-   **Reporting the mean with a rank test.** If the data were too skewed for a t-test, they are also too skewed for the
+    mean. Report the median and the IQR.
+-   **Saying that the test compares medians.** This is only right if the two groups have the same shape. In general the
+    test asks if one group tends to have higher values.
+-   **Thinking that there are no assumptions.** The patients must still be independent of each other. The paired test
+    also expects that the differences are roughly symmetric.
+-   **Stopping after the Kruskal-Wallis test.** It only says that something is different. Compare the groups two by two,
+    and correct the p-values.
+-   **Running both tests and choosing the smaller p-value.** Decide on one before you start.
 :::
-
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Run a quick true/false round on the "Common misinterpretations" callout
-below: read each bold statement aloud and ask for a thumbs up/down
-before revealing the explanation. The "Wilcoxon makes no assumptions"
-one is usually the most surprising to students who learned it as "the
-test you use when you can't make assumptions."
-:::
-
-**Using nonparametric tests as the default "safe" choice**
-
-Nonparametric tests are not always better. When data are approximately
-normal, the t-test is slightly more powerful. More importantly, it
-estimates a mean difference with a CI, which is usually what you want
-to report. Switching to nonparametric by default changes the question
-you are answering, often without anyone noticing. Make the decision
-from the design and the data: the type of outcome, the QQ-plot, and the
-sample size.
-
-**Reporting means alongside a Wilcoxon result**
-
-If you chose a Wilcoxon test because the data are skewed, then means
-and SDs are a poor description of those data. Report medians and IQR to
-describe each group. If you want an effect estimate, report the
-Hodges-Lehmann estimate and its CI (`wilcox.test(..., conf.int = TRUE)`).
-
-**Skipping post-hoc correction after Kruskal-Wallis**
-
-Running six pairwise Wilcoxon tests without correction after a
-Kruskal-Wallis gives a false positive rate far above 5%. Always specify
-a correction method in `pairwise.wilcox.test()`.
-
-**Interpreting a non-significant result as "no difference"**
-
-With small samples, nonparametric tests have limited power. A p > 0.05
-from a Wilcoxon test with n = 8 per group means you could not detect a
-difference, not that no difference exists. Report the medians, IQR, and
-sample size so readers can judge whether the study was adequately powered.
-
-::: {.callout-warning}
-### Common misinterpretations
-
-**"Nonparametric tests make no assumptions"**
-They do. All of them assume independent observations. The signed-rank
-test assumes the differences are symmetric. The rank-sum test is a
-valid test of "same distribution" without further assumptions. But if
-you want to interpret it as a *shift in location* (e.g., "group A's
-values are 3 units higher"), you must also assume the two distributions
-have the same shape. If the groups differ in spread, the test can be
-significant even when the medians are equal.
-
-**"I used a Wilcoxon test because my data failed Shapiro-Wilk"**
-Shapiro-Wilk is a poor decision tool (see [T-tests](t-tests.qmd)). Use
-a QQ-plot and your knowledge of the outcome instead. If bilirubin is
-right-skewed in every study ever published, you do not need a formal
-normality test to justify a Wilcoxon.
-
-**"The Wilcoxon test compares medians"**
-Not exactly. It tests whether one group's values tend to be larger than
-the other's: technically, whether P(X > Y) = 0.5. This is close to
-comparing medians when the distributions have the same shape, but not
-in general.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Bilirubin in Women and Men
 
-Pair students for Exercises 1 and 2: one person runs the code while the
-other predicts the result before each output appears (medians, then
-test statistic, then p-value). Exercise 1 has a genuine surprise in
-store (see the solution), which works best if students commit to a
-prediction first.
-:::
+Use the `pbc` data. Is bilirubin different in women and men?
 
-### Exercise 1 (Guided): Wilcoxon Test for Bilirubin by Sex
+1.  Make a plot with a log scale. What do you expect?
+2.  Find the median and the IQR for each sex.
+3.  Run a Wilcoxon test.
+4.  Run a t-test on `log(bili)` too. Do the two tests agree?
 
-*Estimated time: ~15 minutes*
-
-Using `survival::pbc`, test whether bilirubin differs between male and
-female patients.
-
-1. Plot bilirubin by sex using a log scale on the y-axis.
-2. Compute medians and IQR for each sex.
-3. Run a Wilcoxon rank-sum test.
-4. For comparison, run a t-test on `log(bili)`. Do both tests reach
-   the same conclusion?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r ex1}
+#| fig-alt: "Boxplots with points of bilirubin on a log scale for women and men. Men are slightly higher"
 pbc_sex <- pbc %>% filter(!is.na(sex), !is.na(bili))
 
 pbc_sex %>%
@@ -655,165 +402,131 @@ tidy(wilcox.test(bili ~ sex, data = pbc_sex))
 tidy(t.test(log(bili) ~ sex, data = pbc_sex))
 ```
 
-Run the chunk above. Median bilirubin is 1.3 mg/dL (IQR: 0.7--3.4) for
-females (n = 374) and 2.05 mg/dL (IQR: 1.3--3.5) for males (n = 44).
-The Wilcoxon test gives `W ≈ 6574, p ≈ 0.029` — significant at the 0.05
-level. But the t-test on `log(bili)` gives `t ≈ -1.73, df ≈ 64,
-p ≈ 0.089` — *not* significant.
+**1 and 2.** Men are a little higher. The median is 2.05 mg/dL (IQR 1.3 to 3.5, n = 44), and for women it is 1.30
+(IQR 0.7 to 3.4, n = 374).
 
-One p-value is below 0.05 and the other is not. But look at what the
-two results actually say, not just which side of 0.05 they fall on.
-Both point in the same direction (males higher). Both p-values are
-modest (0.03 and 0.09), and the evidence is weak-to-moderate either
-way. The two tests also ask different questions. The Wilcoxon asks
-whether males tend to have higher values. The log-scale t-test compares
-geometric means, which it estimates with a CI (exponentiate the CI
-limits to get the ratio). With only 44 males, neither gives a precise
-answer. The right summary is "some evidence that bilirubin is higher in
-men, estimated imprecisely", not "the tests disagree". And never pick
-whichever test gives the answer you want. Choose the method in advance
-and report it.
+**3.** The Wilcoxon test gives p = 0.029.
+
+**4.** The t-test gives p = 0.089. So one p-value is below 0.05 and the other is above. Do the tests disagree?
+
+Not really. Both say that men are a little higher, and both say that we aren't very sure. They also ask two
+different questions. On the log scale we can turn the difference into a ratio. Bilirubin was 24% higher in men, but
+the 95% CI goes from 3% lower to 60% higher. With only 44 men we can't be more precise.
+
+A good conclusion is "there is some evidence that bilirubin is higher in men". And in a real study, choose one of the
+tests before you see the results.
 :::
 
-### Exercise 2 (Semi-guided): Kruskal-Wallis Across Disease Stages
+### Exercise 2: Copper in the Four Stages
 
-*Estimated time: ~15 minutes*
+This disease can make copper pile up in the body. The variable `copper` tells you how much copper there was in the
+urine in one day, in µg.
 
-Test whether bilirubin differs across disease stages 1--4 in `pbc`.
+1.  Plot `copper` in the four stages with a log scale. Remove the missing values first.
+2.  Run the Kruskal-Wallis test.
+3.  Compare the stages two by two. Use the Holm correction this time.
+4.  Which stage stands out?
 
-1. Run `kruskal.test()`. Is the overall test significant?
-2. Run `pairwise.wilcox.test()` with Bonferroni correction. Which stage
-   pairs are significantly different?
-3. Create a boxplot (log scale) to visualise the pattern.
-4. Does the pattern make biological sense? What would you expect for a
-   progressive disease?
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-copper}
+#| fig-alt: "Boxplots with points of copper in the urine on a log scale for the four disease stages. Stage 4 is highest"
+pbc_cu <- pbc %>% filter(!is.na(stage), !is.na(copper))
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
-```{r ex2}
-pbc_s <- pbc %>% filter(!is.na(stage), !is.na(bili))
-
-kruskal.test(bili ~ stage, data = pbc_s)
-
-pairwise.wilcox.test(pbc_s$bili, pbc_s$stage, p.adjust.method = "bonferroni")
-
-pbc_s %>%
-  ggplot(aes(x = stage, y = bili, fill = stage)) +
+pbc_cu %>%
+  ggplot(aes(x = stage, y = copper, fill = stage)) +
   geom_boxplot(alpha = 0.7, outlier.shape = NA) +
   geom_jitter(width = 0.15, alpha = 0.3, size = 1) +
   scale_fill_brewer(palette = "Blues") +
   scale_y_log10() +
-  labs(
-    title = "Bilirubin by disease stage (log scale)",
-    x = NULL, y = "Bilirubin (mg/dL)"
-  ) +
+  labs(x = NULL, y = "Copper in urine (µg/day)") +
   theme_bw() +
   theme(legend.position = "none")
+
+pbc_cu %>%
+  group_by(stage) %>%
+  summarise(n = n(), median = median(copper))
+
+kruskal.test(copper ~ stage, data = pbc_cu)
+
+pairwise.wilcox.test(pbc_cu$copper, pbc_cu$stage, p.adjust.method = "holm")
 ```
 
-For a progressive disease, we expect bilirubin to rise with stage,
-and it does. The pairwise tests show that adjacent early stages may not
-differ significantly, but the gap between early and late stages is
-substantial and highly significant.
+**2.** The test gives p < 0.001 (H(3) = 27.5, n = 310), so at least one stage is different.
+
+**3 and 4.** Stage 4 is higher than each of the others. Its median is 98.5 µg, and the others are between 49.5 and
+67.5. Stage 2 and Stage 3 are also just below the limit, with p = 0.036.
+
+Look at the medians once more. Stage 1 is higher than Stage 2, which looks strange. But only 16 patients in Stage 1
+have a copper value, so don't read too much into it.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes*
+Find a variable in your own data that is skewed or has extreme values. Run a t-test and a Wilcoxon test on the same
+comparison. Do they agree? If they don't, look at the plot and find out why.
 
-From your own data, find a continuous variable that is clearly
-non-normal (cytokine levels, viral load, cell counts, enzyme
-concentrations). Run both a t-test and a Wilcoxon test on the same
-comparison. Do they agree? If they disagree, investigate why: look
-at the data and identify what is driving the difference.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   A rank only knows the order, so an extreme value can't take over.
+-   Use rank tests for small and skewed groups, for real extreme values, and for scores.
+-   The test asks if one group tends to have higher values. It doesn't compare means.
+-   Report the median and IQR, and the estimated difference with its interval.
+-   After a Kruskal-Wallis test, compare the groups two by two and correct the p-values.
 
-*Estimated time: ~10 minutes (self-test)*
+**Check your understanding**
 
-1. In what two situations is a nonparametric test preferred over a
-   t-test?
-2. What does it mean to "test on ranks"? Give a concrete example of
-   why this makes a test robust to outliers.
-3. You run a Kruskal-Wallis test and get p = 0.02 across four groups.
-   What should you do next?
-4. You used a Wilcoxon test. Should you report means or medians in your
-   results table?
-5. A colleague says "I always use Wilcoxon because it doesn't assume
-   normality, so it's safer." Is this a good strategy?
+What is the rank of 42 in the values 5, 1, 42, 3 and 7? `r fitb(5)`
 
-::: {.callout-note collapse="true"}
-### Answers
+The value 42 should have been 420. What happens to the result of a Wilcoxon test?
+`r mcq(c("The p-value gets smaller", "The p-value gets larger", answer = "Nothing changes"))`
 
-1. When (1) sample size is small ($n < 30$ per group) and data are
-   visibly non-normal on a QQ-plot, or (2) the outcome has extreme
-   outliers that represent real biology rather than measurement error.
-   Also appropriate for ordinal outcomes.
+Patients score their pain from 0 to 10, and you have 9 patients in each of two groups. Which test fits best?
+`r mcq(c("Paired t-test", answer = "Wilcoxon rank-sum test", "Kruskal-Wallis test"))`
 
-2. All observations are ranked from smallest to largest, and the test
-   compares the distribution of ranks between groups rather than the
-   raw values. Example: values of 1, 3, 5, 7, 42 become ranks 1, 2,
-   3, 4, 5. Changing 42 to 420 does not change the ranks, so the test
-   result is unaffected by that extreme value.
+A Kruskal-Wallis test with four groups gives p = 0.02. What do you do next?
+`r mcq(c("Write that all four groups are different", answer = "Compare the groups two by two, with a correction", "Run an ANOVA to check"))`
 
-3. Follow up with pairwise Wilcoxon tests using `pairwise.wilcox.test()`
-   with a multiple testing correction (Bonferroni or Holm). The
-   Kruskal-Wallis result tells you "at least one group differs";
-   post-hoc tests identify which specific pairs.
+True or false? "I always use the Wilcoxon test, because then I don't have to think about assumptions."
+This is a good plan. `r torf(FALSE)`
 
-4. Medians and IQR to describe each group (you presumably chose the
-   Wilcoxon because the data are skewed, so means would mislead). For
-   the effect estimate, report the Hodges-Lehmann estimate with its CI.
-
-5. Not a good general strategy. The power cost is small, but the
-   Wilcoxon answers a different question from the t-test and gives you
-   no mean difference with a CI. Choose the method from the type of
-   outcome and the question you want answered. For skewed positive data,
-   a log-scale analysis is often the better alternative.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  In order the values are 1, 3, 5, 7 and 42, so 42 is number 5.
+2.  The value is still the largest, so the ranks are the same.
+3.  A pain score has an order, but the steps may not be equal. And there are two separate groups.
+4.  The test only says that at least one group is different. It doesn't say which one.
+5.  Rank tests have assumptions too. And you lose the difference in real units, which is often the most useful part.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
-### Reporting Nonparametric Results
+### Reporting Rank Tests
 
-**In a Methods section:**
+**In the methods section**
 
-> "Because [outcome] was markedly right-skewed with extreme outliers
-> (confirmed by QQ-plot), the Wilcoxon rank-sum test was used to
-> compare groups and results are presented as median (IQR). For
-> comparisons across three or more groups, the Kruskal-Wallis test was
-> used, followed by pairwise Wilcoxon tests with Bonferroni correction."
+> "[Outcome] was strongly skewed, so we report the median (IQR) and compared groups with the Wilcoxon rank-sum test.
+> Three or more groups were compared with the Kruskal-Wallis test, followed by pairwise Wilcoxon tests with Holm
+> correction."
 
-**In a Results section:**
+**In the results section**
 
-> "Median [outcome] was X (IQR: A--B) in [group 1] and Y (IQR: C--D)
-> in [group 2]; groups did not differ significantly (Wilcoxon
-> rank-sum: W = Z, p = P)."
->
-> "Bilirubin differed significantly across disease stages (Kruskal-
-> Wallis: H(3) = XX.X, p < 0.001). Post-hoc pairwise comparisons
-> with Bonferroni correction showed significant differences between
-> [Stage A] and [Stage B] (p = X.XXX) and [Stage C] and [Stage D]
-> (p = X.XXX)."
+> "Median [outcome] was X (IQR A to B, n = N) in [group 1] and Y (IQR C to D, n = N) in [group 2] (estimated difference
+> Z, 95% CI L to U, W = W, p = 0.XXX)."
 
-**Always include:**
+**Before you send it, check that you have**
 
-- Medians and IQR for each group (not means and SD)
-- Test statistic (W for Wilcoxon, H for Kruskal-Wallis with df)
-- Exact p-value
-- Post-hoc method and correction when multiple comparisons are made
+-   the number, the median and the IQR for each group
+-   the estimated difference with its 95% confidence interval, if you compare two groups
+-   the exact p-value, and the correction you used
 :::
-
 
 ## Further Reading
 
-- @Bland-2015: *An Introduction to Medical Statistics*: clear
-  chapters on nonparametric methods written for clinicians
-- @Hollander-1999: *Nonparametric Statistical Methods*: comprehensive
-  reference
-- `?wilcox.test` and `?kruskal.test` in R: built-in help with worked
-  examples
+-   @Bland-2015. The chapter about methods based on rank order is easy to follow.
+-   @Hollander-1999. A large book with all the details. Use it to look things up.
+-   `?wilcox.test` and `?kruskal.test` show you all the options in R.
+
+**What's next.** You compared four stages with ranks. When the data are close to normal, you can compare many means
+at once in a better way. That is [ANOVA](anova.qmd).

@@ -7,147 +7,117 @@ title: "Power Analysis and Sample Size"
 #| eval: true
 library(tidyverse)
 library(pwr)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 120 minutes (~2 hours).**
+**Estimated time.** About 1.5 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| The Key Idea: A Trade-Off You Cannot Escape | 10 min | Reading |
-| Background: Power and Its Components | 15 min | Reading |
-| Example 1: Mouse Experiment (Two-Sample t-test) | 25 min | Worked example |
-| Example 2: Clinical Trial (Two Proportions) | 15 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block. For
-self-paced study, split it into two sittings, e.g. the Key Idea,
-Background, and Example 1 first, Example 2 onward later. Exercise 3 is
-open-ended and works best as a follow-up using a study you are
-actually planning.
+-   Explain what power is, and why small studies often fail.
+-   Name the four numbers that decide how many samples you need.
+-   Calculate the number of samples for two means and for two percentages.
+-   Make a power curve and use it to plan.
+-   Write the paragraph about sample size for an ethics application.
+
+**Before you start.** Complete [Hypothesis Testing](hypothesis-testing.qmd) and [T-tests](t-tests.qmd). You need the two
+ways a test can be wrong.
+
+**Self-paced tip.** Have a real study in mind, one that you are planning or would like to do. At the end you can calculate
+the number of samples for it.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `power.t.test()` | Finds the number of samples for two means |
+| `power.prop.test()` | Finds the number of samples for two percentages |
+| `pwr.t.test()`, `pwr.2p.test()` | Do the same with a standard effect size. They are in the `pwr` package. |
+| `ES.h()` | Turns two percentages into an effect size |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[40,60]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(survival)
+library(pwr)
+```
 
 ## When Do You Use This? {#sec-power}
 
-::: {.callout-tip}
-You are designing a mouse experiment to test whether a new drug reduces tumour volume. You expect a 20% reduction and want to know: *how many mice do I need?* Power analysis answers this **before you collect a single data point**, and prevents you from running an underpowered study where a real effect would go undetected.
-:::
+You want to test a new drug in mice with a tumour. How many mice do you need?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Many people answer "we always use 8 in each group", or "as many as we can pay for". Have you heard one of these? Later in this
+session you will see how often such a study finds what it is looking for.
 
-Ask the room: has anyone designed an experiment or study and picked a
-sample size without a formal power calculation (e.g. "what we could
-afford" or "what the lab always uses")? Keep that example in mind --
-at the end of Example 1 you can return to it and ask whether a power
-calculation would have suggested a larger or smaller n.
-:::
+If you use too few mice, you can miss a drug that works. Then the animals, the time and the money are wasted. If you use too many,
+some of them were not needed. So calculate the number **before** you start. The ethics committee will ask for it too.
 
-## Learning Objectives
+## The Idea of Power
 
-After completing this session you will be able to:
+### Will You Find It?
 
-- Define statistical power and explain the relationship between power, sample size, effect size, and significance level
-- Calculate required sample sizes for t-tests and proportion comparisons in R
-- Compute Cohen's d and Cohen's h as standardised effect sizes
-- Produce a power curve and interpret it
-- Identify the key planning decisions and their consequences for study design
+Think of a person who looks for a key in the grass. When do they find it? It helps if the key is large, if the grass is short, and if
+they search for a long time.
 
+A study is the same. The key is the effect, the grass is the noise, and the time is the number of samples. **Power** is the probability
+that you find the effect when it is really there.
 
-## The Key Idea: A Trade-Off You Cannot Escape
+Most studies aim for 80%. So even in a well planned study, you miss a real effect 1 time out of 5. Did you think it was less?
 
-*Estimated time: ~10 minutes (reading)*
+### Four Numbers
 
-Before the formulas, here is the honest picture. You are designing a study where you will later run a hypothesis test. That test can make two kinds of mistakes (both discussed in the [hypothesis testing session](hypothesis-testing.qmd)):
+Four things belong together. If you know three of them, R can calculate the last one.
 
-- **False positive (Type I error):** You declare an effect when there isn't one. Controlled by α.
-- **False negative (Type II error):** You miss a real effect. Its probability is β. Power = 1 − β.
-
-The brutal reality: you cannot simultaneously make both errors rare without collecting more data. If you want to be very sure you won't miss a real effect (high power), you need a large sample. If your sample is small, you will miss real effects, no matter how sophisticated your analysis.
-
-Power analysis makes this trade-off explicit *before* you run the study, so you can make an informed decision about how many participants or animals to recruit.
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Put it to the room directly: "If I want α = 0.01 *and* power = 99%,
-what's the catch?" Lead them to the answer -- a much larger sample
-size than for α = 0.05 and power = 80%. There is no free lunch: the
-only lever that relaxes the trade-off without raising α or accepting
-lower power is collecting more data (or finding a way to reduce
-variability, e.g. a paired design).
-:::
-
-## Background: Power and Its Components
-
-*Estimated time: ~15 minutes (reading)*
-
-**Statistical power** ($1 - \beta$) is the probability of detecting a true effect when one exists. A study with 80% power will correctly reject $H_0$ in 80% of repeated experiments *if the true effect is exactly the size assumed in the calculation*. If the true effect is smaller, power is lower.
-
-Four quantities are connected; fix three and you can determine the fourth:
-
-| Quantity | Symbol | Typical choice |
+| The number | What it means | What people often use |
 |---|---|---|
-| Significance level | $\alpha$ | 0.05 |
-| Power | $1-\beta$ | 0.80 |
-| Effect size | $d$, $h$, etc. | From pilot data or literature |
-| Sample size | $n$ | **What you want to find** |
+| **Effect size** | How large is the difference you want to find? | You must decide this yourself. |
+| **Power** | How often do you want to find it? | 80% or 90% |
+| **Alpha** | How often do you accept a false alarm? | 5% |
+| **n** | How many samples do you need in each group? | This is what we calculate. |
 
-**Effect size:** The standardised difference between groups, removing units.
+: {tbl-colwidths="[20,50,30]"}
 
-For a two-sample t-test:
-$$d = \frac{\mu_1 - \mu_2}{\sigma_{\text{pooled}}}$$
+What happens to n in these cases? Does it go up or down?
 
-Cohen's rough benchmarks: small $d = 0.2$, medium $d = 0.5$, large $d = 0.8$.
+1.  You want 90% power and not 80%.
+2.  You want to find a smaller effect.
+3.  Your measurements get more precise.
 
-**What happens when you change each quantity:**
-
-| Change | Effect on required n |
-|---|---|
-| More stringent $\alpha$ (0.05 → 0.01) | ↑ n needed |
-| Higher power (80% → 90%) | ↑ n needed |
-| Smaller effect size | ↑ n needed |
-| One-sided vs two-sided test | ↓ n if one-sided |
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before moving to Example 1, ask students to predict: if the effect
-size is halved (e.g. d = 0.75 becomes d = 0.375), does the required n
-roughly double, or roughly quadruple? Because n is roughly
-proportional to $1/d^2$ for a two-sample t-test, halving d roughly
-quadruples n. This sets up the sensitivity analysis later in this
-example.
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+1.  Up. You want to be more sure to find it.
+2.  Up, and by a lot. If the effect is half as large, you need about 4 times as many samples.
+3.  Down. There is less noise.
 :::
 
-## Example 1: Mouse Experiment (Two-Sample t-test)
+### The Effect Size
 
-*Estimated time: ~25 minutes (worked example)*
+How large is a difference of 150 mm³? It depends on the noise. If the tumours vary very little, it is easy to see. If they vary a lot, it
+is hard. So we divide the difference by the SD. This is called **Cohen's d**.
 
-You are testing whether a new drug reduces tumour volume. From a pilot experiment
-(n = 5 per group), you estimate:
+$$d = \frac{\text{the difference between the means}}{\text{the SD}}$$
 
-- Expected reduction in mean tumour volume: **150 mm3**
-- Pooled SD from pilot data: **200 mm3** (so Cohen's d = 150/200 = 0.75)
-- alpha = 0.05, power = 0.80, two-sided
+You will read that 0.2 is small, 0.5 is medium and 0.8 is large. Don't use these numbers to plan your study. Ask yourself this. **What is
+the smallest difference that would matter for a patient, or for your research?** Use that one.
+
+## Example 1: How Many Mice?
+
+A new drug should make tumours smaller. You did a small pilot study with 5 mice in each group.
+
+-   You want to find a difference of **150 mm³**.
+-   The SD in the pilot study was **200 mm³**.
+-   You want 80% power, and alpha is 0.05.
+
+So d is 150 / 200 = 0.75. How many mice do you think you need in each group? Write down a number.
 
 ```{r power-ttest}
-#| eval: true
-
 # Base R
 power.t.test(
   delta     = 150,    # expected difference in means (mm3)
@@ -159,9 +129,12 @@ power.t.test(
 )
 ```
 
-```{r power-pwr}
-#| eval: true
+The answer is `n = 28.9`. You can't use 0.9 of a mouse, and you always round **up**. So you need 29 mice in each group, 58 in total. Was
+your guess lower? Most people's guess is.
 
+The `pwr` package gives the same answer. The only difference is that you give it d.
+
+```{r power-pwr}
 library(pwr)
 
 d <- 150 / 200   # Cohen's d
@@ -174,25 +147,20 @@ pwr.t.test(
 )
 ```
 
-Both functions agree: approximately **29 mice per group** (round up). Always round up.
+### "We Always Use 8"
 
-::: {.callout-tip}
-### Run It Yourself
+So what happens with 8 mice in each group? Now we know n, and we ask for the power.
 
-Run the two chunks above. Both `power.t.test()` and `pwr.t.test()`
-should give `n ≈ 28.9` for d = 0.75, α = 0.05, power = 0.80,
-two-sided -- agreement is expected, since `pwr.t.test()` is just
-another implementation of the same formula. Round up to **29 mice per
-group** (58 mice total).
-:::
+```{r power-eight}
+pwr.t.test(n = 8, d = 0.75, sig.level = 0.05)$power
+```
 
-### Power Curve: n vs Power
+The power is 29%. So the drug works, and still you would miss it in 7 of 10 studies. It would be better not to do the study at all.
 
-Plot power as a function of sample size to see the trade-off and justify your choice:
+Let's look at all the numbers from 5 to 80. Where will the line cross 80%?
 
 ```{r power-curve}
-#| eval: true
-
+#| fig-alt: "Power curve. The line rises quickly at first and then flattens. It crosses 80% at about 29 mice in each group"
 n_seq <- seq(5, 80, by = 2)
 
 power_vals <- map_dbl(n_seq, ~ pwr.t.test(
@@ -216,22 +184,17 @@ tibble(n = n_seq, power = power_vals) %>%
   theme_bw()
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It crosses at 29, as we expected. Look at the shape too. At first, each new mouse helps a lot. After about 50 it hardly matters. What does
+that tell you about a study with 80 mice in each group?
 
-Before running the chunk above, predict: at roughly what value of n
-will the curve cross the dashed 80% line? Then run it and check --
-it should cross at **n ≈ 29**, matching the result from `power.t.test()`
-and `pwr.t.test()` above.
-:::
+### What If the SD Is Wrong?
 
-### Sensitivity Analysis: What If the Pilot SD Was Underestimated?
+The SD of 200 came from a pilot study with only 5 mice in each group. How sure are we about it?
 
-Pilot studies often underestimate variability. Show how required n grows if SD is larger:
+Not very. With so few mice, the true SD could be anything from about 135 to 380. So we calculate n for many different SDs.
 
 ```{r sensitivity}
-#| eval: true
-
+#| fig-alt: "The number of mice in each group against the SD. The line rises faster and faster, from about 17 at an SD of 150 to about 87 at an SD of 350"
 # d decreases as SD grows (fixed delta = 150)
 sd_seq <- seq(150, 350, by = 25)
 
@@ -255,31 +218,35 @@ tibble(sd = sd_seq, n_per_group = n_required) %>%
   theme_bw()
 ```
 
-If the true SD is 300 (not 200), you need more than twice as many mice. **Be conservative with your SD estimate.**
+If the SD is 300 and not 200, you need 64 mice in each group. That is more than twice as many. So don't trust one number from a small pilot
+study. Show the ethics committee a plot like this one, and choose an SD that is a little on the high side.
 
+This is a good place for a break.
 
-## Example 2: Clinical Trial (Two Proportions)
+## Example 2: How Many Patients?
 
-*Estimated time: ~15 minutes (worked example)*
+Now you plan a clinical trial. With the usual treatment, 40% of the patients get better. You hope for 65% with the new one.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+This is a very large improvement. Will you need more or fewer patients than the 29 mice?
 
-This example switches from a continuous outcome (tumour volume) to a
-binary one (treatment response). Ask the room: do they expect the
-required sample size for a 40% vs 65% response rate to be smaller or
-larger than the 29 mice per group needed in Example 1? (It will turn
-out to be larger, simply because the standardised effect is smaller:
-h ≈ 0.51 versus d = 0.75. Required n scales with 1/effect², and
-(0.75/0.51)² ≈ 2.2, which predicts roughly 29 × 2.2 ≈ 63 per group.)
-:::
+```{r power-prop-base}
+# Cross-check with base R
+power.prop.test(
+  p1        = 0.40,
+  p2        = 0.65,
+  sig.level = 0.05,
+  power     = 0.80
+)
+```
 
-You are planning a clinical trial of a new treatment. The control response rate is 40%;
-you want to detect an increase to 65% with 80% power at alpha = 0.05.
+You need 62 patients in each group, 124 in total. That is more than twice as many as the mice, even though the effect is large. Why?
+
+A measurement tells you a lot about each patient. "Yes" or "no" tells you very little. So studies with yes and no outcomes need more
+patients.
+
+You can also use the `pwr` package. For percentages the effect size is called **Cohen's h**, and `ES.h()` calculates it for you.
 
 ```{r power-prop}
-#| eval: true
-
 # Cohen's h for proportions
 h <- ES.h(0.65, 0.40)
 cat("Cohen's h:", round(h, 3), "\n")
@@ -293,35 +260,10 @@ pwr.2p.test(
 )
 ```
 
-```{r power-prop-base}
-#| eval: true
-
-# Cross-check with base R
-power.prop.test(
-  p1        = 0.40,
-  p2        = 0.65,
-  sig.level = 0.05,
-  power     = 0.80
-)
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunks above. You should get `Cohen's h ≈ 0.506`, and both
-`pwr.2p.test()` and `power.prop.test()` give `n ≈ 61.3--61.4` per
-group -- round up to **62 per group (124 total)**. Notice this is
-more than double the 29 mice per group needed in Example 1. The reason
-is the effect size: h ≈ 0.51 is a smaller standardised effect than
-d = 0.75, and the required n grows with 1/effect². (Cohen's h is built
-to sit on roughly the same scale as d, so the two are comparable.)
-:::
-
-### Power Curve for Proportions
+The answer is the same, 62 when you round up. Now look at the curve.
 
 ```{r power-prop-curve}
-#| eval: true
-
+#| fig-alt: "Power curve for two percentages. The line crosses 80% at about 62 patients in each group"
 n_seq2 <- seq(5, 100, by = 5)
 
 pow2 <- map_dbl(n_seq2, ~ pwr.2p.test(
@@ -343,83 +285,35 @@ tibble(n = n_seq2, power = pow2) %>%
   theme_bw()
 ```
 
+What if the new treatment isn't that good, and the true number is 50% and not 65%? Try it in `power.prop.test()`. The answer is 388 in each
+group. This is why it is dangerous to be too optimistic.
 
-::: {.callout-note}
-## Where to Find Data Like This
-
-**Your own pilot data:** A good source for SD estimates, but small pilots give very imprecise SDs. With n = 5 per group, the true SD could easily be 1.5--2 times larger than the estimate. Use the upper confidence limit of the pilot SD, or a sensitivity analysis like the one above, rather than the point estimate.
-
-**`survival::pbc`:** A published clinical dataset: useful for deriving realistic SD and mean estimates for planning a new study in a similar patient population (see Exercise 1).
-
-**`pwr` package:** `pwr.t.test()`, `pwr.2p.test()`, `pwr.chisq.test()`, `pwr.anova.test()`: covers all common designs.
-
-**G\*Power software:** Free standalone tool (gpower.hhu.de): popular in clinical and behavioural research, good for cross-checking R results.
-:::
-
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-**Using a too-optimistic effect size.**
-Published effect sizes are often inflated by publication bias. If you power your study using an unrealistically large d, you will be underpowered when the true effect is smaller. Be conservative, or use the lower bound of a pilot confidence interval.
-
-**Powering for the wrong test.**
-If you plan to use a Wilcoxon test (because your data will be non-normal), power calculations based on `power.t.test()` are approximate. Simulation-based approaches are more accurate for nonparametric tests.
-
-**Forgetting to account for dropout or missing data.**
-Calculate the required $n$, then inflate by an expected dropout fraction. If you expect 15% dropout, divide your required $n$ by 0.85.
-
-**Multiple primary outcomes.**
-If you have several primary outcomes, adjust $\alpha$ (e.g., Bonferroni) before running the power calculation. Powering for each outcome at $\alpha = 0.05$ without correction is overly optimistic.
-
-**Confusing power for a one-sided vs two-sided test.**
-A one-sided test requires fewer participants for the same power. Only use a one-sided test if you have a strong, pre-registered directional hypothesis and would not care about an effect in the other direction.
-:::
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Quick true/false check, drawing on the points above:
-
-- "A Cohen's d of 1.2 reported in a single published paper with n = 10 per group is a safe basis for your power calculation." (**False** -- small studies tend to overestimate effect sizes; be conservative.)
-- "If your power calculation gives n = 25 per group and you expect 15% dropout, dividing 25 by 0.85 tells you how many to recruit per group." (**True** -- about 30 per group.)
-- "A one-sided test needs a larger sample size than a two-sided test for the same power." (**False** -- a one-sided test needs fewer, but is only valid with a strong, pre-registered directional hypothesis.)
+::: {.callout-warning title="Common Mistakes"}
+-   **Using the effect from a small published study.** Small studies often find an effect only when they were lucky, and then it looks too
+    large. Say that the true d is 0.75 and you use 10 mice in each group. The studies that find something will show about 1.2 on average.
+-   **Forgetting the patients who leave.** If you need 29 and expect that 15% leave, you need 29 / 0.85, which is 35 when you round up.
+-   **Rounding down.** Always round up.
+-   **Counting cells and not mice.** If you measure 100 cells from each of 3 mice, n is 3 and not 300.
+-   **Calculating the power after the study.** If the result wasn't significant, this power is always low. It tells you nothing new. Show
+    the confidence interval instead.
+-   **Changing the effect until n fits your budget.** If you can't get enough patients, say so, and think about another design.
 :::
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Use Data from Another Study
 
-Pair students up for these exercises. Exercise 1 uses the PBC dataset
-seen in earlier sessions to illustrate a common real-world situation:
-no pilot data of your own, but a published dataset from a similar
-population. Before running the solution, ask pairs to predict whether
-the required n will be closer to the 29 from Example 1 or the 62 from
-Example 2 -- it turns out to be larger than both, which is a useful
-surprise to discuss (smaller effect size on the log-bilirubin scale
-than either worked example).
-:::
+You plan a new study of liver patients, and you want to compare bilirubin in two groups. You have no pilot data. But you do have the `pbc`
+data, with patients like yours.
 
-### Exercise 1 (Guided): Using Existing Data to Plan a New Study
+1.  Calculate the SD of `log(bili)` in the two treatment groups, and combine them.
+2.  You want to find a difference of 0.4 on the log scale. What is Cohen's d?
+3.  How many patients do you need in each group?
+4.  Make a power curve.
 
-*Estimated time: ~15 minutes*
-
-A common situation: you want to plan a new clinical study but have no pilot data. You can use a published dataset with a similar patient population to estimate the pooled SD.
-
-Using `survival::pbc`, estimate the pooled SD of log(bilirubin) in the two treatment groups. Then calculate the sample size needed to detect a 0.4-unit difference on the log scale.
-
-1. Load `pbc`, filter to randomised patients, compute pooled SD of `log(bili)` by treatment group.
-2. Compute Cohen's d assuming delta = 0.4.
-3. Run `pwr.t.test()` at alpha = 0.05, power = 0.80.
-4. Plot the power curve. At what n does power first exceed 80%?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r}
+#| fig-alt: "Power curve for the bilirubin study. The line crosses 80% at about 106 patients in each group"
 pbc <- survival::pbc %>%
   as_tibble() %>%
   janitor::clean_names() %>%
@@ -454,27 +348,24 @@ tibble(n = n_seq, power = pw) %>%
   labs(x = "n per group", y = "Power") + theme_bw()
 ```
 
-Run the chunk above. You should get pooled SD ≈ 1.033 and Cohen's d
-≈ 0.387 -- a smaller effect size than either worked example, which is
-why `pwr.t.test()` returns `n ≈ 105.7`: about **106 per group**. The
-power curve (plotted up to n = 150 here, since the required n is
-above 100) crosses the 80% line at that same value, n ≈ 106.
+**1.** The SD is 1.033.
+
+**2.** d is 0.4 / 1.033 = 0.387. This is a rather small effect. On the normal scale, 0.4 means that bilirubin is about 1.5 times as high in one
+group, because `exp(0.4)` is 1.49.
+
+**3.** The answer is 105.7, so 106 patients in each group.
 :::
 
-### Exercise 2 (Semi-guided): Mouse Tumour Response Experiment
+### Exercise 2: Plan a Mouse Study
 
-*Estimated time: ~15 minutes*
+In your control group, about 30% of the tumours shrink without treatment. You hope for 55% with the drug.
 
-You are planning an in vivo experiment. The control group is expected to have a 30% tumour response rate; the treated group 55%.
+1.  Calculate Cohen's h.
+2.  How many mice do you need in each group with 80% power?
+3.  You expect to lose 20% of the mice. How many should you start with?
+4.  How many do you need with 90% power?
 
-1. Compute Cohen's h using `ES.h(0.55, 0.30)`.
-2. Calculate n per group at alpha = 0.05, power = 0.80 using `pwr.2p.test()`.
-3. You expect 20% cage dropout. How many mice should you enrol per group?
-4. How does the required n change if you increase power to 90%?
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r}
 h_mouse <- ES.h(0.55, 0.30)
 cat("Cohen's h:", round(h_mouse, 3), "\n")
@@ -491,66 +382,81 @@ cat("Enrol per group:", ceiling(n80 / 0.80), "\n")
 res90 <- pwr.2p.test(h = h_mouse, sig.level = 0.05, power = 0.90)
 cat("n per group (90% power):", ceiling(res90$n), "\n")
 ```
+
+**2.** You need 60 mice in each group.
+
+**3.** Start with 75, because 60 / 0.80 = 75. Did you calculate 60 x 1.20 = 72? Many people do. But 20% of 72 is 14, and then you only have 58 left.
+
+**4.** You need 81 in each group. That is 21 more mice in each group to go from 80% to 90%. Is it worth it? That is for you to decide.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Study
 
-*Estimated time: 15--30 minutes*
+Plan your next study.
 
-For your next planned experiment or study, define:
+1.  What is your main outcome, and which groups do you compare?
+2.  What is the smallest difference that matters? Why?
+3.  What SD do you expect, and where does the number come from?
+4.  Calculate n and make a power curve.
+5.  Write the paragraph for the ethics committee. You can use the text in "How to Report" below.
 
-1. The primary outcome and the comparison you will make
-2. Expected means/proportions and SD in each group (from pilot data or literature)
-3. $\alpha$ and desired power
+## Summary & Self-Check
 
-Run the power calculation and produce a power curve. Write one paragraph suitable for an ethics committee submission justifying your sample size.
+**Main points**
 
+-   Power is the probability that you find an effect that is really there.
+-   Calculate the number of samples before you start.
+-   Use the smallest difference that matters, and not the one you hope for.
+-   Half the effect needs about 4 times as many samples.
+-   Add extra patients for those who leave, and always round up.
 
-## Comprehension Check
+**Check your understanding**
 
-*Estimated time: ~10 minutes (self-test)*
+A study has 80% power for a certain effect, and the effect is real. What is the probability that the study misses it, in percent?
+`r fitb(20)`
 
-1. What is statistical power? What does "80% power" mean in plain language?
-2. You calculate that you need n = 25 per group. You expect 10% dropout. How many participants should you recruit?
-3. A researcher uses a Cohen's d of 1.2 from a single published paper with n = 10 per group to power their study. What is the concern?
-4. All else equal, does a one-sided test require more or fewer participants than a two-sided test for the same power?
-5. Your power calculation gives n = 12 per group, but you can only recruit n = 8. What are your options?
+You need 40 patients in each group, and 20% will leave. How many do you start with in each group? `r fitb(50)`
 
-::: {.callout-note collapse="true"}
-### Answers
-1. Statistical power is the probability of correctly rejecting the null hypothesis when the alternative is true. "80% power" means that if the true effect is as assumed, your study will detect it (i.e., return a significant result) in 80% of repeated experiments of the same design.
-2. Divide by the expected retention fraction: $25 / 0.90 = 28$, so recruit 28 per group (round up).
-3. Single small studies overestimate effect sizes due to sampling variability and publication bias. Using d = 1.2 from a study with n = 10 is likely to be inflated. The true d may be considerably smaller, and the actual study will be underpowered.
-4. A one-sided test requires fewer participants. It allocates the full α to one tail, making the critical threshold easier to reach - but only valid when you have a strong directional hypothesis and would not act on an effect in the opposite direction.
-5. Options: (1) Accept lower power (< 80%) and acknowledge the limitation; (2) increase the minimum effect size you are trying to detect, but only if that larger effect is still scientifically meaningful, not just to make the numbers work; (3) increase α (e.g., 0.05 → 0.10, a less stringent threshold, which increases power at the cost of more false positives, and must be justified in advance); (4) use a paired design or block on a covariate to reduce within-group variability; (5) pool data across experiments.
+You need 30 mice in each group to find a difference of 100 mm³. About how many do you need for 50 mm³?
+`r mcq(c("60", answer = "120", "15"))`
+
+A published study with 10 mice found d = 1.2. Is it safe to use this number for your own study?
+`r mcq(c("Yes, it is published", answer = "No, it is probably too large", "No, it is probably too small"))`
+
+True or false? The result wasn't significant, so you should calculate the power from the effect you found. `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  You find it 80 times out of 100, so you miss it 20 times.
+2.  40 / 0.80 = 50. If 20% of 50 leave, you have 40 left.
+3.  Half the effect needs about 4 times as many, and 4 x 30 = 120.
+4.  Small studies only find an effect when it looks large, so the number is often too high.
+5.  This power only repeats what the p-value already said. The confidence interval shows how large the effect could still be.
 :::
 
 ## How to Report
 
 ::: {.callout-note}
-### Reporting a Power Calculation
+### Reporting a Sample Size
 
-**In a Methods section (grant application or ethics submission):**
+**In the methods section or an ethics application**
 
-> "Sample size was calculated a priori using the `pwr` package in R. We aimed to detect a difference in mean [outcome] of [X units], judged to be the smallest clinically important difference [justification], assuming an SD of [Y units] based on [pilot data / prior literature (cite)] (Cohen's *d* = X/Y). With α = 0.05 (two-sided) and 80% power, a minimum of XX participants per group (YY total) is required. A 10% dropout allowance was added, giving a final target of ZZ participants per group."
+> "We calculated the sample size before the study with the `pwr` package in R. The smallest difference we consider important is X [unit], because
+> [reason]. We expect an SD of Y [unit], based on [source]. With a two-sided alpha of 0.05 and 80% power, we need N participants in each group. We
+> expect that 10% will leave the study, so we will include M in each group."
 
-**Key elements to include:**
-- Software or formula used for the calculation
-- Assumed effect size and its justification (pilot data or literature)
-- α level and whether one- or two-sided
-- Target power (usually 80% or 90%)
-- Any attrition/dropout allowance added
+**Before you send it, check that you have**
 
-**Common reporting errors:**
-- Using a "medium" Cohen's *d* = 0.5 without clinical justification: reviewers will question this
-- Reporting only the total N, not per-group N
-- Not reporting the assumed effect size  -  makes the calculation unverifiable
-- Post-hoc power calculations on observed effect sizes  -  these are misleading and now widely discouraged
+-   the difference you want to find, and why it matters
+-   where the SD or the percentages come from
+-   alpha, the power, and that the test is two-sided
+-   the number in **each group**, with the extra patients for those who leave
 :::
 
 ## Further Reading
 
-- @Cohen-1988: *Statistical Power Analysis for the Behavioral Sciences* - the original reference for effect sizes and power tables
-- @Bland-2015: Sample size chapters in *An Introduction to Medical Statistics*
-- `vignette("pwr-vignette", package = "pwr")` - comprehensive `pwr` package tutorial
-- G*Power manual at gpower.hhu.de
+-   @Cohen-1988. The book behind Cohen's d and h.
+-   @Bland-2015. The chapter about sample size has many examples from medicine.
+-   `vignette("pwr-vignette", package = "pwr")` shows how to do this for other tests, such as ANOVA.
+
+**What's next.** You have finished Part 1, well done! So far you have compared groups. In Part 2 you look at how one number changes with another,
+such as blood pressure and age. It begins with [Correlation and Association](correlation-and-association.qmd).

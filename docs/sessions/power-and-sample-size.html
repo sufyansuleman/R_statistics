@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -166,6 +147,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -401,27 +383,27 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-power" id="toc-sec-power" class="nav-link active" data-scroll-target="#sec-power"><span class="header-section-number">9.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">9.2</span> Learning Objectives</a></li>
-  <li><a href="#the-key-idea-a-trade-off-you-cannot-escape" id="toc-the-key-idea-a-trade-off-you-cannot-escape" class="nav-link" data-scroll-target="#the-key-idea-a-trade-off-you-cannot-escape"><span class="header-section-number">9.3</span> The Key Idea: A Trade-Off You Cannot Escape</a></li>
-  <li><a href="#background-power-and-its-components" id="toc-background-power-and-its-components" class="nav-link" data-scroll-target="#background-power-and-its-components"><span class="header-section-number">9.4</span> Background: Power and Its Components</a></li>
-  <li><a href="#example-1-mouse-experiment-two-sample-t-test" id="toc-example-1-mouse-experiment-two-sample-t-test" class="nav-link" data-scroll-target="#example-1-mouse-experiment-two-sample-t-test"><span class="header-section-number">9.5</span> Example 1: Mouse Experiment (Two-Sample t-test)</a>
+  <li><a href="#the-idea-of-power" id="toc-the-idea-of-power" class="nav-link" data-scroll-target="#the-idea-of-power"><span class="header-section-number">9.2</span> The Idea of Power</a>
   <ul class="collapse">
-  <li><a href="#power-curve-n-vs-power" id="toc-power-curve-n-vs-power" class="nav-link" data-scroll-target="#power-curve-n-vs-power"><span class="header-section-number">9.5.1</span> Power Curve: n vs Power</a></li>
-  <li><a href="#sensitivity-analysis-what-if-the-pilot-sd-was-underestimated" id="toc-sensitivity-analysis-what-if-the-pilot-sd-was-underestimated" class="nav-link" data-scroll-target="#sensitivity-analysis-what-if-the-pilot-sd-was-underestimated"><span class="header-section-number">9.5.2</span> Sensitivity Analysis: What If the Pilot SD Was Underestimated?</a></li>
+  <li><a href="#will-you-find-it" id="toc-will-you-find-it" class="nav-link" data-scroll-target="#will-you-find-it"><span class="header-section-number">9.2.1</span> Will You Find It?</a></li>
+  <li><a href="#four-numbers" id="toc-four-numbers" class="nav-link" data-scroll-target="#four-numbers"><span class="header-section-number">9.2.2</span> Four Numbers</a></li>
+  <li><a href="#the-effect-size" id="toc-the-effect-size" class="nav-link" data-scroll-target="#the-effect-size"><span class="header-section-number">9.2.3</span> The Effect Size</a></li>
   </ul></li>
-  <li><a href="#example-2-clinical-trial-two-proportions" id="toc-example-2-clinical-trial-two-proportions" class="nav-link" data-scroll-target="#example-2-clinical-trial-two-proportions"><span class="header-section-number">9.6</span> Example 2: Clinical Trial (Two Proportions)</a>
+  <li><a href="#example-1-how-many-mice" id="toc-example-1-how-many-mice" class="nav-link" data-scroll-target="#example-1-how-many-mice"><span class="header-section-number">9.3</span> Example 1: How Many Mice?</a>
   <ul class="collapse">
-  <li><a href="#power-curve-for-proportions" id="toc-power-curve-for-proportions" class="nav-link" data-scroll-target="#power-curve-for-proportions"><span class="header-section-number">9.6.1</span> Power Curve for Proportions</a></li>
+  <li><a href="#we-always-use-8" id="toc-we-always-use-8" class="nav-link" data-scroll-target="#we-always-use-8"><span class="header-section-number">9.3.1</span> “We Always Use 8”</a></li>
+  <li><a href="#what-if-the-sd-is-wrong" id="toc-what-if-the-sd-is-wrong" class="nav-link" data-scroll-target="#what-if-the-sd-is-wrong"><span class="header-section-number">9.3.2</span> What If the SD Is Wrong?</a></li>
   </ul></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.7</span> Exercises</a>
+  <li><a href="#example-2-how-many-patients" id="toc-example-2-how-many-patients" class="nav-link" data-scroll-target="#example-2-how-many-patients"><span class="header-section-number">9.4</span> Example 2: How Many Patients?</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.5</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-using-existing-data-to-plan-a-new-study" id="toc-exercise-1-guided-using-existing-data-to-plan-a-new-study" class="nav-link" data-scroll-target="#exercise-1-guided-using-existing-data-to-plan-a-new-study"><span class="header-section-number">9.7.1</span> Exercise 1 (Guided): Using Existing Data to Plan a New Study</a></li>
-  <li><a href="#exercise-2-semi-guided-mouse-tumour-response-experiment" id="toc-exercise-2-semi-guided-mouse-tumour-response-experiment" class="nav-link" data-scroll-target="#exercise-2-semi-guided-mouse-tumour-response-experiment"><span class="header-section-number">9.7.2</span> Exercise 2 (Semi-guided): Mouse Tumour Response Experiment</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">9.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-use-data-from-another-study" id="toc-exercise-1-use-data-from-another-study" class="nav-link" data-scroll-target="#exercise-1-use-data-from-another-study"><span class="header-section-number">9.5.1</span> Exercise 1: Use Data from Another Study</a></li>
+  <li><a href="#exercise-2-plan-a-mouse-study" id="toc-exercise-2-plan-a-mouse-study" class="nav-link" data-scroll-target="#exercise-2-plan-a-mouse-study"><span class="header-section-number">9.5.2</span> Exercise 2: Plan a Mouse Study</a></li>
+  <li><a href="#exercise-3-your-own-study" id="toc-exercise-3-your-own-study" class="nav-link" data-scroll-target="#exercise-3-your-own-study"><span class="header-section-number">9.5.3</span> Exercise 3: Your Own Study</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">9.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">9.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">9.10</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">9.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">9.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">9.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -447,261 +429,184 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 1.5 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Explain what power is, and why small studies often fail.</li>
+<li>Name the four numbers that decide how many samples you need.</li>
+<li>Calculate the number of samples for two means and for two percentages.</li>
+<li>Make a power curve and use it to plan.</li>
+<li>Write the paragraph about sample size for an ethics application.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a> and <a href="../sessions/t-tests.html">T-tests</a>. You need the two ways a test can be wrong.</p>
+<p><strong>Self-paced tip.</strong> Have a real study in mind, one that you are planning or would like to do. At the end you can calculate the number of samples for it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 120 minutes (~2 hours).</strong></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
+<td><code>power.t.test()</code></td>
+<td>Finds the number of samples for two means</td>
 </tr>
 <tr class="even">
-<td>The Key Idea: A Trade-Off You Cannot Escape</td>
-<td>10 min</td>
-<td>Reading</td>
+<td><code>power.prop.test()</code></td>
+<td>Finds the number of samples for two percentages</td>
 </tr>
 <tr class="odd">
-<td>Background: Power and Its Components</td>
-<td>15 min</td>
-<td>Reading</td>
+<td><code>pwr.t.test()</code>, <code>pwr.2p.test()</code></td>
+<td>Do the same with a standard effect size. They are in the <code>pwr</code> package.</td>
 </tr>
 <tr class="even">
-<td>Example 1: Mouse Experiment (Two-Sample t-test)</td>
-<td>25 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="odd">
-<td>Example 2: Clinical Trial (Two Proportions)</td>
-<td>15 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="even">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Exercises 1 &amp; 2</td>
-<td>30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="even">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
+<td><code>ES.h()</code></td>
+<td>Turns two percentages into an effect size</td>
 </tr>
 </tbody>
 </table>
-<p>In a taught course, this session fits one teaching block. For self-paced study, split it into two sittings, e.g.&nbsp;the Key Idea, Background, and Example 1 first, Example 2 onward later. Exercise 3 is open-ended and works best as a follow-up using a study you are actually planning.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-power" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="sec-power"><span class="header-section-number">9.1</span> When Do You Use This?</h2>
+<p>You want to test a new drug in mice with a tumour. How many mice do you need?</p>
+<p>Many people answer “we always use 8 in each group”, or “as many as we can pay for”. Have you heard one of these? Later in this session you will see how often such a study finds what it is looking for.</p>
+<p>If you use too few mice, you can miss a drug that works. Then the animals, the time and the money are wasted. If you use too many, some of them were not needed. So calculate the number <strong>before</strong> you start. The ethics committee will ask for it too.</p>
+</section>
+<section id="the-idea-of-power" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="the-idea-of-power"><span class="header-section-number">9.2</span> The Idea of Power</h2>
+<section id="will-you-find-it" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="will-you-find-it"><span class="header-section-number">9.2.1</span> Will You Find It?</h3>
+<p>Think of a person who looks for a key in the grass. When do they find it? It helps if the key is large, if the grass is short, and if they search for a long time.</p>
+<p>A study is the same. The key is the effect, the grass is the noise, and the time is the number of samples. <strong>Power</strong> is the probability that you find the effect when it is really there.</p>
+<p>Most studies aim for 80%. So even in a well planned study, you miss a real effect 1 time out of 5. Did you think it was less?</p>
+</section>
+<section id="four-numbers" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="four-numbers"><span class="header-section-number">9.2.2</span> Four Numbers</h3>
+<p>Four things belong together. If you know three of them, R can calculate the last one.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 50%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>The number</th>
+<th>What it means</th>
+<th>What people often use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Effect size</strong></td>
+<td>How large is the difference you want to find?</td>
+<td>You must decide this yourself.</td>
+</tr>
+<tr class="even">
+<td><strong>Power</strong></td>
+<td>How often do you want to find it?</td>
+<td>80% or 90%</td>
+</tr>
+<tr class="odd">
+<td><strong>Alpha</strong></td>
+<td>How often do you accept a false alarm?</td>
+<td>5%</td>
+</tr>
+<tr class="even">
+<td><strong>n</strong></td>
+<td>How many samples do you need in each group?</td>
+<td>This is what we calculate.</td>
+</tr>
+</tbody>
+</table>
+<p>What happens to n in these cases? Does it go up or down?</p>
+<ol type="1">
+<li>You want 90% power and not 80%.</li>
+<li>You want to find a smaller effect.</li>
+<li>Your measurements get more precise.</li>
+</ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You are designing a mouse experiment to test whether a new drug reduces tumour volume. You expect a 20% reduction and want to know: <em>how many mice do I need?</em> Power analysis answers this <strong>before you collect a single data point</strong>, and prevents you from running an underpowered study where a real effect would go undetected.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Ask the room: has anyone designed an experiment or study and picked a sample size without a formal power calculation (e.g.&nbsp;“what we could afford” or “what the lab always uses”)? Keep that example in mind – at the end of Example 1 you can return to it and ask whether a power calculation would have suggested a larger or smaller n.</p>
+<ol type="1">
+<li>Up. You want to be more sure to find it.</li>
+<li>Up, and by a lot. If the effect is half as large, you need about 4 times as many samples.</li>
+<li>Down. There is less noise.</li>
+</ol>
 </div>
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">9.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
+<section id="the-effect-size" class="level3" data-number="9.2.3">
+<h3 data-number="9.2.3" class="anchored" data-anchor-id="the-effect-size"><span class="header-section-number">9.2.3</span> The Effect Size</h3>
+<p>How large is a difference of 150 mm³? It depends on the noise. If the tumours vary very little, it is easy to see. If they vary a lot, it is hard. So we divide the difference by the SD. This is called <strong>Cohen’s d</strong>.</p>
+<p><span class="math display">\[d = \frac{\text{the difference between the means}}{\text{the SD}}\]</span></p>
+<p>You will read that 0.2 is small, 0.5 is medium and 0.8 is large. Don’t use these numbers to plan your study. Ask yourself this. <strong>What is the smallest difference that would matter for a patient, or for your research?</strong> Use that one.</p>
+</section>
+</section>
+<section id="example-1-how-many-mice" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="example-1-how-many-mice"><span class="header-section-number">9.3</span> Example 1: How Many Mice?</h2>
+<p>A new drug should make tumours smaller. You did a small pilot study with 5 mice in each group.</p>
 <ul>
-<li>Define statistical power and explain the relationship between power, sample size, effect size, and significance level</li>
-<li>Calculate required sample sizes for t-tests and proportion comparisons in R</li>
-<li>Compute Cohen’s d and Cohen’s h as standardised effect sizes</li>
-<li>Produce a power curve and interpret it</li>
-<li>Identify the key planning decisions and their consequences for study design</li>
+<li>You want to find a difference of <strong>150 mm³</strong>.</li>
+<li>The SD in the pilot study was <strong>200 mm³</strong>.</li>
+<li>You want 80% power, and alpha is 0.05.</li>
 </ul>
-</section>
-<section id="the-key-idea-a-trade-off-you-cannot-escape" class="level2" data-number="9.3">
-<h2 data-number="9.3" class="anchored" data-anchor-id="the-key-idea-a-trade-off-you-cannot-escape"><span class="header-section-number">9.3</span> The Key Idea: A Trade-Off You Cannot Escape</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<p>Before the formulas, here is the honest picture. You are designing a study where you will later run a hypothesis test. That test can make two kinds of mistakes (both discussed in the <a href="../sessions/hypothesis-testing.html">hypothesis testing session</a>):</p>
-<ul>
-<li><strong>False positive (Type I error):</strong> You declare an effect when there isn’t one. Controlled by α.</li>
-<li><strong>False negative (Type II error):</strong> You miss a real effect. Its probability is β. Power = 1 − β.</li>
-</ul>
-<p>The brutal reality: you cannot simultaneously make both errors rare without collecting more data. If you want to be very sure you won’t miss a real effect (high power), you need a large sample. If your sample is small, you will miss real effects, no matter how sophisticated your analysis.</p>
-<p>Power analysis makes this trade-off explicit <em>before</em> you run the study, so you can make an informed decision about how many participants or animals to recruit.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Put it to the room directly: “If I want α = 0.01 <em>and</em> power = 99%, what’s the catch?” Lead them to the answer – a much larger sample size than for α = 0.05 and power = 80%. There is no free lunch: the only lever that relaxes the trade-off without raising α or accepting lower power is collecting more data (or finding a way to reduce variability, e.g.&nbsp;a paired design).</p>
-</div>
-</div>
-</div>
-</section>
-<section id="background-power-and-its-components" class="level2" data-number="9.4">
-<h2 data-number="9.4" class="anchored" data-anchor-id="background-power-and-its-components"><span class="header-section-number">9.4</span> Background: Power and Its Components</h2>
-<p><em>Estimated time: ~15 minutes (reading)</em></p>
-<p><strong>Statistical power</strong> (<span class="math inline">\(1 - \beta\)</span>) is the probability of detecting a true effect when one exists. A study with 80% power will correctly reject <span class="math inline">\(H_0\)</span> in 80% of repeated experiments <em>if the true effect is exactly the size assumed in the calculation</em>. If the true effect is smaller, power is lower.</p>
-<p>Four quantities are connected; fix three and you can determine the fourth:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quantity</th>
-<th>Symbol</th>
-<th>Typical choice</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Significance level</td>
-<td><span class="math inline">\(\alpha\)</span></td>
-<td>0.05</td>
-</tr>
-<tr class="even">
-<td>Power</td>
-<td><span class="math inline">\(1-\beta\)</span></td>
-<td>0.80</td>
-</tr>
-<tr class="odd">
-<td>Effect size</td>
-<td><span class="math inline">\(d\)</span>, <span class="math inline">\(h\)</span>, etc.</td>
-<td>From pilot data or literature</td>
-</tr>
-<tr class="even">
-<td>Sample size</td>
-<td><span class="math inline">\(n\)</span></td>
-<td><strong>What you want to find</strong></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect size:</strong> The standardised difference between groups, removing units.</p>
-<p>For a two-sample t-test: <span class="math display">\[d = \frac{\mu_1 - \mu_2}{\sigma_{\text{pooled}}}\]</span></p>
-<p>Cohen’s rough benchmarks: small <span class="math inline">\(d = 0.2\)</span>, medium <span class="math inline">\(d = 0.5\)</span>, large <span class="math inline">\(d = 0.8\)</span>.</p>
-<p><strong>What happens when you change each quantity:</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Change</th>
-<th>Effect on required n</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>More stringent <span class="math inline">\(\alpha\)</span> (0.05 → 0.01)</td>
-<td>↑ n needed</td>
-</tr>
-<tr class="even">
-<td>Higher power (80% → 90%)</td>
-<td>↑ n needed</td>
-</tr>
-<tr class="odd">
-<td>Smaller effect size</td>
-<td>↑ n needed</td>
-</tr>
-<tr class="even">
-<td>One-sided vs two-sided test</td>
-<td>↓ n if one-sided</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Before moving to Example 1, ask students to predict: if the effect size is halved (e.g.&nbsp;d = 0.75 becomes d = 0.375), does the required n roughly double, or roughly quadruple? Because n is roughly proportional to <span class="math inline">\(1/d^2\)</span> for a two-sample t-test, halving d roughly quadruples n.&nbsp;This sets up the sensitivity analysis later in this example.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="example-1-mouse-experiment-two-sample-t-test" class="level2" data-number="9.5">
-<h2 data-number="9.5" class="anchored" data-anchor-id="example-1-mouse-experiment-two-sample-t-test"><span class="header-section-number">9.5</span> Example 1: Mouse Experiment (Two-Sample t-test)</h2>
-<p><em>Estimated time: ~25 minutes (worked example)</em></p>
-<p>You are testing whether a new drug reduces tumour volume. From a pilot experiment (n = 5 per group), you estimate:</p>
-<ul>
-<li>Expected reduction in mean tumour volume: <strong>150 mm3</strong></li>
-<li>Pooled SD from pilot data: <strong>200 mm3</strong> (so Cohen’s d = 150/200 = 0.75)</li>
-<li>alpha = 0.05, power = 0.80, two-sided</li>
-</ul>
+<p>So d is 150 / 200 = 0.75. How many mice do you think you need in each group? Write down a number.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Base R</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">power.t.test</span>(</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">delta     =</span> <span class="dv">150</span>,    <span class="co"># expected difference in means (mm3)</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd        =</span> <span class="dv">200</span>,    <span class="co"># pooled SD from pilot</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Base R</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">power.t.test</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">delta     =</span> <span class="dv">150</span>,    <span class="co"># expected difference in means (mm3)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd        =</span> <span class="dv">200</span>,    <span class="co"># pooled SD from pilot</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Two-sample t test power calculation 
@@ -716,17 +621,19 @@ Tip
 NOTE: n is number in *each* group</code></pre>
 </div>
 </div>
+<p>The answer is <code>n = 28.9</code>. You can’t use 0.9 of a mouse, and you always round <strong>up</strong>. So you need 29 mice in each group, 58 in total. Was your guess lower? Most people’s guess is.</p>
+<p>The <code>pwr</code> package gives the same answer. The only difference is that you give it d.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="dv">150</span> <span class="sc">/</span> <span class="dv">200</span>   <span class="co"># Cohen's d</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d         =</span> d,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span>,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="dv">150</span> <span class="sc">/</span> <span class="dv">200</span>   <span class="co"># Cohen's d</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d         =</span> d,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Two-sample t test power calculation 
@@ -740,158 +647,99 @@ NOTE: n is number in *each* group</code></pre>
 NOTE: n is number in *each* group</code></pre>
 </div>
 </div>
-<p>Both functions agree: approximately <strong>29 mice per group</strong> (round up). Always round up.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the two chunks above. Both <code>power.t.test()</code> and <code>pwr.t.test()</code> should give <code>n ≈ 28.9</code> for d = 0.75, α = 0.05, power = 0.80, two-sided – agreement is expected, since <code>pwr.t.test()</code> is just another implementation of the same formula. Round up to <strong>29 mice per group</strong> (58 mice total).</p>
-</div>
-</div>
-<section id="power-curve-n-vs-power" class="level3" data-number="9.5.1">
-<h3 data-number="9.5.1" class="anchored" data-anchor-id="power-curve-n-vs-power"><span class="header-section-number">9.5.1</span> Power Curve: n vs Power</h3>
-<p>Plot power as a function of sample size to see the trade-off and justify your choice:</p>
+<section id="we-always-use-8" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="we-always-use-8"><span class="header-section-number">9.3.1</span> “We Always Use 8”</h3>
+<p>So what happens with 8 mice in each group? Now we know n, and we ask for the power.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">80</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>power_vals <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(n_seq, <span class="sc">~</span> <span class="fu">pwr.t.test</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">n         =</span> .x,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d         =</span> d,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>power)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> n_seq, <span class="at">power =</span> power_vals) <span class="sc">%&gt;%</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> power)) <span class="sc">+</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.80</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">78</span>, <span class="at">y =</span> <span class="fl">0.81</span>, <span class="at">label =</span> <span class="st">"80% power"</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Power curve: two-sample t-test (d = 0.75, mouse tumour experiment)"</span>,</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"n per group"</span>, <span class="at">y =</span> <span class="st">"Power"</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">n =</span> <span class="dv">8</span>, <span class="at">d =</span> <span class="fl">0.75</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)<span class="sc">$</span>power</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2874477</code></pre>
+</div>
+</div>
+<p>The power is 29%. So the drug works, and still you would miss it in 7 of 10 studies. It would be better not to do the study at all.</p>
+<p>Let’s look at all the numbers from 5 to 80. Where will the line cross 80%?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">80</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>power_vals <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(n_seq, <span class="sc">~</span> <span class="fu">pwr.t.test</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">n         =</span> .x,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d         =</span> d,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>power)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> n_seq, <span class="at">power =</span> power_vals) <span class="sc">%&gt;%</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> power)) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.80</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">78</span>, <span class="at">y =</span> <span class="fl">0.81</span>, <span class="at">label =</span> <span class="st">"80% power"</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Power curve: two-sample t-test (d = 0.75, mouse tumour experiment)"</span>,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"n per group"</span>, <span class="at">y =</span> <span class="st">"Power"</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="power-and-sample-size_files/figure-html/power-curve-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="power-and-sample-size_files/figure-html/power-curve-1.png" class="img-fluid figure-img" alt="Power curve. The line rises quickly at first and then flattens. It crosses 80% at about 29 mice in each group" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Before running the chunk above, predict: at roughly what value of n will the curve cross the dashed 80% line? Then run it and check – it should cross at <strong>n ≈ 29</strong>, matching the result from <code>power.t.test()</code> and <code>pwr.t.test()</code> above.</p>
-</div>
-</div>
+<p>It crosses at 29, as we expected. Look at the shape too. At first, each new mouse helps a lot. After about 50 it hardly matters. What does that tell you about a study with 80 mice in each group?</p>
 </section>
-<section id="sensitivity-analysis-what-if-the-pilot-sd-was-underestimated" class="level3" data-number="9.5.2">
-<h3 data-number="9.5.2" class="anchored" data-anchor-id="sensitivity-analysis-what-if-the-pilot-sd-was-underestimated"><span class="header-section-number">9.5.2</span> Sensitivity Analysis: What If the Pilot SD Was Underestimated?</h3>
-<p>Pilot studies often underestimate variability. Show how required n grows if SD is larger:</p>
+<section id="what-if-the-sd-is-wrong" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="what-if-the-sd-is-wrong"><span class="header-section-number">9.3.2</span> What If the SD Is Wrong?</h3>
+<p>The SD of 200 came from a pilot study with only 5 mice in each group. How sure are we about it?</p>
+<p>Not very. With so few mice, the true SD could be anything from about 135 to 380. So we calculate n for many different SDs.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># d decreases as SD grows (fixed delta = 150)</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sd_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">150</span>, <span class="dv">350</span>, <span class="at">by =</span> <span class="dv">25</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>n_required <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(sd_seq, <span class="sc">~</span> <span class="fu">ceiling</span>(<span class="fu">pwr.t.test</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d         =</span> <span class="dv">150</span> <span class="sc">/</span> .x,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>n))</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">sd =</span> sd_seq, <span class="at">n_per_group =</span> n_required) <span class="sc">%&gt;%</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> sd, <span class="at">y =</span> n_per_group)) <span class="sc">+</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">200</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">202</span>, <span class="at">y =</span> <span class="dv">200</span>, <span class="at">label =</span> <span class="st">"Pilot estimate"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"n required as SD increases (delta = 150, alpha = 0.05, power = 80%)"</span>,</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Pooled SD (mm3)"</span>, <span class="at">y =</span> <span class="st">"n per group"</span></span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># d decreases as SD grows (fixed delta = 150)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sd_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">150</span>, <span class="dv">350</span>, <span class="at">by =</span> <span class="dv">25</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>n_required <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(sd_seq, <span class="sc">~</span> <span class="fu">ceiling</span>(<span class="fu">pwr.t.test</span>(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">d         =</span> <span class="dv">150</span> <span class="sc">/</span> .x,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"two.sample"</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>n))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">sd =</span> sd_seq, <span class="at">n_per_group =</span> n_required) <span class="sc">%&gt;%</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> sd, <span class="at">y =</span> n_per_group)) <span class="sc">+</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">200</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">202</span>, <span class="at">y =</span> <span class="dv">200</span>, <span class="at">label =</span> <span class="st">"Pilot estimate"</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"n required as SD increases (delta = 150, alpha = 0.05, power = 80%)"</span>,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Pooled SD (mm3)"</span>, <span class="at">y =</span> <span class="st">"n per group"</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="power-and-sample-size_files/figure-html/sensitivity-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="power-and-sample-size_files/figure-html/sensitivity-1.png" class="img-fluid figure-img" alt="The number of mice in each group against the SD. The line rises faster and faster, from about 17 at an SD of 150 to about 87 at an SD of 350" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>If the true SD is 300 (not 200), you need more than twice as many mice. <strong>Be conservative with your SD estimate.</strong></p>
+<p>If the SD is 300 and not 200, you need 64 mice in each group. That is more than twice as many. So don’t trust one number from a small pilot study. Show the ethics committee a plot like this one, and choose an SD that is a little on the high side.</p>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-2-clinical-trial-two-proportions" class="level2" data-number="9.6">
-<h2 data-number="9.6" class="anchored" data-anchor-id="example-2-clinical-trial-two-proportions"><span class="header-section-number">9.6</span> Example 2: Clinical Trial (Two Proportions)</h2>
-<p><em>Estimated time: ~15 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example switches from a continuous outcome (tumour volume) to a binary one (treatment response). Ask the room: do they expect the required sample size for a 40% vs 65% response rate to be smaller or larger than the 29 mice per group needed in Example 1? (It will turn out to be larger, simply because the standardised effect is smaller: h ≈ 0.51 versus d = 0.75. Required n scales with 1/effect², and (0.75/0.51)² ≈ 2.2, which predicts roughly 29 × 2.2 ≈ 63 per group.)</p>
-</div>
-</div>
-</div>
-<p>You are planning a clinical trial of a new treatment. The control response rate is 40%; you want to detect an increase to 65% with 80% power at alpha = 0.05.</p>
+<section id="example-2-how-many-patients" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="example-2-how-many-patients"><span class="header-section-number">9.4</span> Example 2: How Many Patients?</h2>
+<p>Now you plan a clinical trial. With the usual treatment, 40% of the patients get better. You hope for 65% with the new one.</p>
+<p>This is a very large improvement. Will you need more or fewer patients than the 29 mice?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cohen's h for proportions</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">ES.h</span>(<span class="fl">0.65</span>, <span class="fl">0.40</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Cohen's h:"</span>, <span class="fu">round</span>(h, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Cohen's h: 0.506 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample size</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.2p.test</span>(</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">h         =</span> h,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-     Difference of proportion power calculation for binomial distribution (arcsine transformation) 
-
-              h = 0.5060506
-              n = 61.29835
-      sig.level = 0.05
-          power = 0.8
-    alternative = two.sided
-
-NOTE: same sample sizes</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-check with base R</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">power.prop.test</span>(</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">p1        =</span> <span class="fl">0.40</span>,</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">p2        =</span> <span class="fl">0.65</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-check with base R</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">power.prop.test</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">p1        =</span> <span class="fl">0.40</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">p2        =</span> <span class="fl">0.65</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Two-sample comparison of proportions power calculation 
@@ -906,159 +754,122 @@ NOTE: same sample sizes</code></pre>
 NOTE: n is number in *each* group</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunks above. You should get <code>Cohen's h ≈ 0.506</code>, and both <code>pwr.2p.test()</code> and <code>power.prop.test()</code> give <code>n ≈ 61.3--61.4</code> per group – round up to <strong>62 per group (124 total)</strong>. Notice this is more than double the 29 mice per group needed in Example 1. The reason is the effect size: h ≈ 0.51 is a smaller standardised effect than d = 0.75, and the required n grows with 1/effect². (Cohen’s h is built to sit on roughly the same scale as d, so the two are comparable.)</p>
-</div>
-</div>
-<section id="power-curve-for-proportions" class="level3" data-number="9.6.1">
-<h3 data-number="9.6.1" class="anchored" data-anchor-id="power-curve-for-proportions"><span class="header-section-number">9.6.1</span> Power Curve for Proportions</h3>
+<p>You need 62 patients in each group, 124 in total. That is more than twice as many as the mice, even though the effect is large. Why?</p>
+<p>A measurement tells you a lot about each patient. “Yes” or “no” tells you very little. So studies with yes and no outcomes need more patients.</p>
+<p>You can also use the <code>pwr</code> package. For percentages the effect size is called <strong>Cohen’s h</strong>, and <code>ES.h()</code> calculates it for you.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>n_seq2 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">5</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>pow2 <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(n_seq2, <span class="sc">~</span> <span class="fu">pwr.2p.test</span>(</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">n         =</span> .x,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">h         =</span> h,</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>power)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> n_seq2, <span class="at">power =</span> pow2) <span class="sc">%&gt;%</span></span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> power)) <span class="sc">+</span></span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.80</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Power curve: two-proportion test (h = 0.51, 40% vs 65% response)"</span>,</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"n per group"</span>, <span class="at">y =</span> <span class="st">"Power"</span></span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cohen's h for proportions</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">ES.h</span>(<span class="fl">0.65</span>, <span class="fl">0.40</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Cohen's h:"</span>, <span class="fu">round</span>(h, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cohen's h: 0.506 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample size</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.2p.test</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">h         =</span> h,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">power     =</span> <span class="fl">0.80</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+     Difference of proportion power calculation for binomial distribution (arcsine transformation) 
+
+              h = 0.5060506
+              n = 61.29835
+      sig.level = 0.05
+          power = 0.8
+    alternative = two.sided
+
+NOTE: same sample sizes</code></pre>
+</div>
+</div>
+<p>The answer is the same, 62 when you round up. Now look at the curve.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>n_seq2 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">5</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>pow2 <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(n_seq2, <span class="sc">~</span> <span class="fu">pwr.2p.test</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">n         =</span> .x,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">h         =</span> h,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">alternative =</span> <span class="st">"two.sided"</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>)<span class="sc">$</span>power)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> n_seq2, <span class="at">power =</span> pow2) <span class="sc">%&gt;%</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> power)) <span class="sc">+</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.80</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Power curve: two-proportion test (h = 0.51, 40% vs 65% response)"</span>,</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"n per group"</span>, <span class="at">y =</span> <span class="st">"Power"</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="power-and-sample-size_files/figure-html/power-prop-curve-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="power-and-sample-size_files/figure-html/power-prop-curve-1.png" class="img-fluid figure-img" alt="Power curve for two percentages. The line crosses 80% at about 62 patients in each group" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where to Find Data Like This
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Your own pilot data:</strong> A good source for SD estimates, but small pilots give very imprecise SDs. With n = 5 per group, the true SD could easily be 1.5–2 times larger than the estimate. Use the upper confidence limit of the pilot SD, or a sensitivity analysis like the one above, rather than the point estimate.</p>
-<p><strong><code>survival::pbc</code>:</strong> A published clinical dataset: useful for deriving realistic SD and mean estimates for planning a new study in a similar patient population (see Exercise 1).</p>
-<p><strong><code>pwr</code> package:</strong> <code>pwr.t.test()</code>, <code>pwr.2p.test()</code>, <code>pwr.chisq.test()</code>, <code>pwr.anova.test()</code>: covers all common designs.</p>
-<p><strong>G*Power software:</strong> Free standalone tool (gpower.hhu.de): popular in clinical and behavioural research, good for cross-checking R results.</p>
-</div>
-</div>
+<p>What if the new treatment isn’t that good, and the true number is 50% and not 65%? Try it in <code>power.prop.test()</code>. The answer is 388 in each group. This is why it is dangerous to be too optimistic.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>What Can Go Wrong
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<p><strong>Using a too-optimistic effect size.</strong> Published effect sizes are often inflated by publication bias. If you power your study using an unrealistically large d, you will be underpowered when the true effect is smaller. Be conservative, or use the lower bound of a pilot confidence interval.</p>
-<p><strong>Powering for the wrong test.</strong> If you plan to use a Wilcoxon test (because your data will be non-normal), power calculations based on <code>power.t.test()</code> are approximate. Simulation-based approaches are more accurate for nonparametric tests.</p>
-<p><strong>Forgetting to account for dropout or missing data.</strong> Calculate the required <span class="math inline">\(n\)</span>, then inflate by an expected dropout fraction. If you expect 15% dropout, divide your required <span class="math inline">\(n\)</span> by 0.85.</p>
-<p><strong>Multiple primary outcomes.</strong> If you have several primary outcomes, adjust <span class="math inline">\(\alpha\)</span> (e.g., Bonferroni) before running the power calculation. Powering for each outcome at <span class="math inline">\(\alpha = 0.05\)</span> without correction is overly optimistic.</p>
-<p><strong>Confusing power for a one-sided vs two-sided test.</strong> A one-sided test requires fewer participants for the same power. Only use a one-sided test if you have a strong, pre-registered directional hypothesis and would not care about an effect in the other direction.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Quick true/false check, drawing on the points above:</p>
 <ul>
-<li>“A Cohen’s d of 1.2 reported in a single published paper with n = 10 per group is a safe basis for your power calculation.” (<strong>False</strong> – small studies tend to overestimate effect sizes; be conservative.)</li>
-<li>“If your power calculation gives n = 25 per group and you expect 15% dropout, dividing 25 by 0.85 tells you how many to recruit per group.” (<strong>True</strong> – about 30 per group.)</li>
-<li>“A one-sided test needs a larger sample size than a two-sided test for the same power.” (<strong>False</strong> – a one-sided test needs fewer, but is only valid with a strong, pre-registered directional hypothesis.)</li>
+<li><strong>Using the effect from a small published study.</strong> Small studies often find an effect only when they were lucky, and then it looks too large. Say that the true d is 0.75 and you use 10 mice in each group. The studies that find something will show about 1.2 on average.</li>
+<li><strong>Forgetting the patients who leave.</strong> If you need 29 and expect that 15% leave, you need 29 / 0.85, which is 35 when you round up.</li>
+<li><strong>Rounding down.</strong> Always round up.</li>
+<li><strong>Counting cells and not mice.</strong> If you measure 100 cells from each of 3 mice, n is 3 and not 300.</li>
+<li><strong>Calculating the power after the study.</strong> If the result wasn’t significant, this power is always low. It tells you nothing new. Show the confidence interval instead.</li>
+<li><strong>Changing the effect until n fits your budget.</strong> If you can’t get enough patients, say so, and think about another design.</li>
 </ul>
 </div>
 </div>
-</div>
 </section>
-</section>
-<section id="exercises" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Pair students up for these exercises. Exercise 1 uses the PBC dataset seen in earlier sessions to illustrate a common real-world situation: no pilot data of your own, but a published dataset from a similar population. Before running the solution, ask pairs to predict whether the required n will be closer to the 29 from Example 1 or the 62 from Example 2 – it turns out to be larger than both, which is a useful surprise to discuss (smaller effect size on the log-bilirubin scale than either worked example).</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-using-existing-data-to-plan-a-new-study" class="level3" data-number="9.7.1">
-<h3 data-number="9.7.1" class="anchored" data-anchor-id="exercise-1-guided-using-existing-data-to-plan-a-new-study"><span class="header-section-number">9.7.1</span> Exercise 1 (Guided): Using Existing Data to Plan a New Study</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>A common situation: you want to plan a new clinical study but have no pilot data. You can use a published dataset with a similar patient population to estimate the pooled SD.</p>
-<p>Using <code>survival::pbc</code>, estimate the pooled SD of log(bilirubin) in the two treatment groups. Then calculate the sample size needed to detect a 0.4-unit difference on the log scale.</p>
+<section id="exercises" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.5</span> Exercises</h2>
+<section id="exercise-1-use-data-from-another-study" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="exercise-1-use-data-from-another-study"><span class="header-section-number">9.5.1</span> Exercise 1: Use Data from Another Study</h3>
+<p>You plan a new study of liver patients, and you want to compare bilirubin in two groups. You have no pilot data. But you do have the <code>pbc</code> data, with patients like yours.</p>
 <ol type="1">
-<li>Load <code>pbc</code>, filter to randomised patients, compute pooled SD of <code>log(bili)</code> by treatment group.</li>
-<li>Compute Cohen’s d assuming delta = 0.4.</li>
-<li>Run <code>pwr.t.test()</code> at alpha = 0.05, power = 0.80.</li>
-<li>Plot the power curve. At what n does power first exceed 80%?</li>
+<li>Calculate the SD of <code>log(bili)</code> in the two treatment groups, and combine them.</li>
+<li>You want to find a difference of 0.4 on the log scale. What is Cohen’s d?</li>
+<li>How many patients do you need in each group?</li>
+<li>Make a power curve.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">trt =</span> <span class="fu">factor</span>(trt))</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>pbc_rand <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(bili))</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>sd_vals <span class="ot">&lt;-</span> pbc_rand <span class="sc">%&gt;%</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(trt) <span class="sc">%&gt;%</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">sd =</span> <span class="fu">sd</span>(<span class="fu">log</span>(bili)), <span class="at">n =</span> <span class="fu">n</span>())</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(sd_vals)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">trt =</span> <span class="fu">factor</span>(trt))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>pbc_rand <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(bili))</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>sd_vals <span class="ot">&lt;-</span> pbc_rand <span class="sc">%&gt;%</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(trt) <span class="sc">%&gt;%</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">sd =</span> <span class="fu">sd</span>(<span class="fu">log</span>(bili)), <span class="at">n =</span> <span class="fu">n</span>())</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(sd_vals)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 3
   trt      sd     n
@@ -1066,17 +877,17 @@ NOTE: n is number in *each* group</code></pre>
 1 1     0.965   158
 2 2     1.10    154</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pooled SD</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>n[<span class="dv">1</span>]; s1 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>sd[<span class="dv">1</span>]</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>n[<span class="dv">2</span>]; s2 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>sd[<span class="dv">2</span>]</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>sd_pool <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(((n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (n2 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span>))</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>d_bili  <span class="ot">&lt;-</span> <span class="fl">0.4</span> <span class="sc">/</span> sd_pool</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Pooled SD:"</span>, <span class="fu">round</span>(sd_pool, <span class="dv">3</span>), <span class="st">" Cohen's d:"</span>, <span class="fu">round</span>(d_bili, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pooled SD</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>n[<span class="dv">1</span>]; s1 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>sd[<span class="dv">1</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>n[<span class="dv">2</span>]; s2 <span class="ot">&lt;-</span> sd_vals<span class="sc">$</span>sd[<span class="dv">2</span>]</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>sd_pool <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(((n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (n2 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span>))</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>d_bili  <span class="ot">&lt;-</span> <span class="fl">0.4</span> <span class="sc">/</span> sd_pool</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Pooled SD:"</span>, <span class="fu">round</span>(sd_pool, <span class="dv">3</span>), <span class="st">" Cohen's d:"</span>, <span class="fu">round</span>(d_bili, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Pooled SD: 1.033  Cohen's d: 0.387 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample size</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> d_bili, <span class="at">sig.level =</span> <span class="fl">0.05</span>, <span class="at">power =</span> <span class="fl">0.80</span>, <span class="at">type =</span> <span class="st">"two.sample"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample size</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> d_bili, <span class="at">sig.level =</span> <span class="fl">0.05</span>, <span class="at">power =</span> <span class="fl">0.80</span>, <span class="at">type =</span> <span class="st">"two.sample"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Two-sample t test power calculation 
@@ -1089,167 +900,384 @@ NOTE: n is number in *each* group</code></pre>
 
 NOTE: n is number in *each* group</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Power curve</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">150</span>, <span class="at">by =</span> <span class="dv">5</span>)</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(n_seq, <span class="sc">~</span> <span class="fu">pwr.t.test</span>(<span class="at">n =</span> .x, <span class="at">d =</span> d_bili, <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">type =</span> <span class="st">"two.sample"</span>)<span class="sc">$</span>power)</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> n_seq, <span class="at">power =</span> pw) <span class="sc">%&gt;%</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, power)) <span class="sc">+</span></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.8</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"n per group"</span>, <span class="at">y =</span> <span class="st">"Power"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Power curve</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>n_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">5</span>, <span class="dv">150</span>, <span class="at">by =</span> <span class="dv">5</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>pw <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(n_seq, <span class="sc">~</span> <span class="fu">pwr.t.test</span>(<span class="at">n =</span> .x, <span class="at">d =</span> d_bili, <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>                                   <span class="at">type =</span> <span class="st">"two.sample"</span>)<span class="sc">$</span>power)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> n_seq, <span class="at">power =</span> pw) <span class="sc">%&gt;%</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, power)) <span class="sc">+</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.8</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"n per group"</span>, <span class="at">y =</span> <span class="st">"Power"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="power-and-sample-size_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="power-and-sample-size_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Power curve for the bilirubin study. The line crosses 80% at about 106 patients in each group" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Run the chunk above. You should get pooled SD ≈ 1.033 and Cohen’s d ≈ 0.387 – a smaller effect size than either worked example, which is why <code>pwr.t.test()</code> returns <code>n ≈ 105.7</code>: about <strong>106 per group</strong>. The power curve (plotted up to n = 150 here, since the required n is above 100) crosses the 80% line at that same value, n ≈ 106.</p>
+<p><strong>1.</strong> The SD is 1.033.</p>
+<p><strong>2.</strong> d is 0.4 / 1.033 = 0.387. This is a rather small effect. On the normal scale, 0.4 means that bilirubin is about 1.5 times as high in one group, because <code>exp(0.4)</code> is 1.49.</p>
+<p><strong>3.</strong> The answer is 105.7, so 106 patients in each group.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-mouse-tumour-response-experiment" class="level3" data-number="9.7.2">
-<h3 data-number="9.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-mouse-tumour-response-experiment"><span class="header-section-number">9.7.2</span> Exercise 2 (Semi-guided): Mouse Tumour Response Experiment</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>You are planning an in vivo experiment. The control group is expected to have a 30% tumour response rate; the treated group 55%.</p>
+<section id="exercise-2-plan-a-mouse-study" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="exercise-2-plan-a-mouse-study"><span class="header-section-number">9.5.2</span> Exercise 2: Plan a Mouse Study</h3>
+<p>In your control group, about 30% of the tumours shrink without treatment. You hope for 55% with the drug.</p>
 <ol type="1">
-<li>Compute Cohen’s h using <code>ES.h(0.55, 0.30)</code>.</li>
-<li>Calculate n per group at alpha = 0.05, power = 0.80 using <code>pwr.2p.test()</code>.</li>
-<li>You expect 20% cage dropout. How many mice should you enrol per group?</li>
-<li>How does the required n change if you increase power to 90%?</li>
+<li>Calculate Cohen’s h.</li>
+<li>How many mice do you need in each group with 80% power?</li>
+<li>You expect to lose 20% of the mice. How many should you start with?</li>
+<li>How many do you need with 90% power?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>h_mouse <span class="ot">&lt;-</span> <span class="fu">ES.h</span>(<span class="fl">0.55</span>, <span class="fl">0.30</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Cohen's h:"</span>, <span class="fu">round</span>(h_mouse, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>h_mouse <span class="ot">&lt;-</span> <span class="fu">ES.h</span>(<span class="fl">0.55</span>, <span class="fl">0.30</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Cohen's h:"</span>, <span class="fu">round</span>(h_mouse, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Cohen's h: 0.512 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># n at 80%</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>res80 <span class="ot">&lt;-</span> <span class="fu">pwr.2p.test</span>(<span class="at">h =</span> h_mouse, <span class="at">sig.level =</span> <span class="fl">0.05</span>, <span class="at">power =</span> <span class="fl">0.80</span>)</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>n80 <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(res80<span class="sc">$</span>n)</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"n per group (80% power):"</span>, n80, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># n at 80%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>res80 <span class="ot">&lt;-</span> <span class="fu">pwr.2p.test</span>(<span class="at">h =</span> h_mouse, <span class="at">sig.level =</span> <span class="fl">0.05</span>, <span class="at">power =</span> <span class="fl">0.80</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>n80 <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(res80<span class="sc">$</span>n)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"n per group (80% power):"</span>, n80, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>n per group (80% power): 60 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># With 20% dropout</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Enrol per group:"</span>, <span class="fu">ceiling</span>(n80 <span class="sc">/</span> <span class="fl">0.80</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># With 20% dropout</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Enrol per group:"</span>, <span class="fu">ceiling</span>(n80 <span class="sc">/</span> <span class="fl">0.80</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Enrol per group: 75 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># At 90% power</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>res90 <span class="ot">&lt;-</span> <span class="fu">pwr.2p.test</span>(<span class="at">h =</span> h_mouse, <span class="at">sig.level =</span> <span class="fl">0.05</span>, <span class="at">power =</span> <span class="fl">0.90</span>)</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"n per group (90% power):"</span>, <span class="fu">ceiling</span>(res90<span class="sc">$</span>n), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># At 90% power</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>res90 <span class="ot">&lt;-</span> <span class="fu">pwr.2p.test</span>(<span class="at">h =</span> h_mouse, <span class="at">sig.level =</span> <span class="fl">0.05</span>, <span class="at">power =</span> <span class="fl">0.90</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"n per group (90% power):"</span>, <span class="fu">ceiling</span>(res90<span class="sc">$</span>n), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>n per group (90% power): 81 </code></pre>
 </div>
 </div>
+<p><strong>2.</strong> You need 60 mice in each group.</p>
+<p><strong>3.</strong> Start with 75, because 60 / 0.80 = 75. Did you calculate 60 x 1.20 = 72? Many people do. But 20% of 72 is 14, and then you only have 58 left.</p>
+<p><strong>4.</strong> You need 81 in each group. That is 21 more mice in each group to go from 80% to 90%. Is it worth it? That is for you to decide.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="9.7.3">
-<h3 data-number="9.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">9.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes</em></p>
-<p>For your next planned experiment or study, define:</p>
+<section id="exercise-3-your-own-study" class="level3" data-number="9.5.3">
+<h3 data-number="9.5.3" class="anchored" data-anchor-id="exercise-3-your-own-study"><span class="header-section-number">9.5.3</span> Exercise 3: Your Own Study</h3>
+<p>Plan your next study.</p>
 <ol type="1">
-<li>The primary outcome and the comparison you will make</li>
-<li>Expected means/proportions and SD in each group (from pilot data or literature)</li>
-<li><span class="math inline">\(\alpha\)</span> and desired power</li>
+<li>What is your main outcome, and which groups do you compare?</li>
+<li>What is the smallest difference that matters? Why?</li>
+<li>What SD do you expect, and where does the number come from?</li>
+<li>Calculate n and make a power curve.</li>
+<li>Write the paragraph for the ethics committee. You can use the text in “How to Report” below.</li>
 </ol>
-<p>Run the power calculation and produce a power curve. Write one paragraph suitable for an ethics committee submission justifying your sample size.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="9.8">
-<h2 data-number="9.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">9.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (self-test)</em></p>
-<ol type="1">
-<li>What is statistical power? What does “80% power” mean in plain language?</li>
-<li>You calculate that you need n = 25 per group. You expect 10% dropout. How many participants should you recruit?</li>
-<li>A researcher uses a Cohen’s d of 1.2 from a single published paper with n = 10 per group to power their study. What is the concern?</li>
-<li>All else equal, does a one-sided test require more or fewer participants than a two-sided test for the same power?</li>
-<li>Your power calculation gives n = 12 per group, but you can only recruit n = 8. What are your options?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">9.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>Power is the probability that you find an effect that is really there.</li>
+<li>Calculate the number of samples before you start.</li>
+<li>Use the smallest difference that matters, and not the one you hope for.</li>
+<li>Half the effect needs about 4 times as many samples.</li>
+<li>Add extra patients for those who leave, and always round up.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>A study has 80% power for a certain effect, and the effect is real. What is the probability that the study misses it, in percent? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;20&quot;]"></p>
+<p>You need 40 patients in each group, and 20% will leave. How many do you start with in each group? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;50&quot;]"></p>
+<p>You need 30 mice in each group to find a difference of 100 mm³. About how many do you need for 50 mm³? <select class="webex-select"><option value="blank"></option><option value="">60</option><option value="answer">120</option><option value="">15</option></select></p>
+<p>A published study with 10 mice found d = 1.2. Is it safe to use this number for your own study? <select class="webex-select"><option value="blank"></option><option value="">Yes, it is published</option><option value="answer">No, it is probably too large</option><option value="">No, it is probably too small</option></select></p>
+<p>True or false? The result wasn’t significant, so you should calculate the power from the effect you found. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Statistical power is the probability of correctly rejecting the null hypothesis when the alternative is true. “80% power” means that if the true effect is as assumed, your study will detect it (i.e., return a significant result) in 80% of repeated experiments of the same design.</li>
-<li>Divide by the expected retention fraction: <span class="math inline">\(25 / 0.90 = 28\)</span>, so recruit 28 per group (round up).</li>
-<li>Single small studies overestimate effect sizes due to sampling variability and publication bias. Using d = 1.2 from a study with n = 10 is likely to be inflated. The true d may be considerably smaller, and the actual study will be underpowered.</li>
-<li>A one-sided test requires fewer participants. It allocates the full α to one tail, making the critical threshold easier to reach - but only valid when you have a strong directional hypothesis and would not act on an effect in the opposite direction.</li>
-<li>Options: (1) Accept lower power (&lt; 80%) and acknowledge the limitation; (2) increase the minimum effect size you are trying to detect, but only if that larger effect is still scientifically meaningful, not just to make the numbers work; (3) increase α (e.g., 0.05 → 0.10, a less stringent threshold, which increases power at the cost of more false positives, and must be justified in advance); (4) use a paired design or block on a covariate to reduce within-group variability; (5) pool data across experiments.</li>
+<li>You find it 80 times out of 100, so you miss it 20 times.</li>
+<li>40 / 0.80 = 50. If 20% of 50 leave, you have 40 left.</li>
+<li>Half the effect needs about 4 times as many, and 4 x 30 = 120.</li>
+<li>Small studies only find an effect when it looks large, so the number is often too high.</li>
+<li>This power only repeats what the p-value already said. The confidence interval shows how large the effect could still be.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="9.9">
-<h2 data-number="9.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">9.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">9.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reporting a Power Calculation
+<span class="screen-reader-only">Note</span>Reporting a Sample Size
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a Methods section (grant application or ethics submission):</strong></p>
+<p><strong>In the methods section or an ethics application</strong></p>
 <blockquote class="blockquote">
-<p>“Sample size was calculated a priori using the <code>pwr</code> package in R. We aimed to detect a difference in mean [outcome] of [X units], judged to be the smallest clinically important difference [justification], assuming an SD of [Y units] based on [pilot data / prior literature (cite)] (Cohen’s <em>d</em> = X/Y). With α = 0.05 (two-sided) and 80% power, a minimum of XX participants per group (YY total) is required. A 10% dropout allowance was added, giving a final target of ZZ participants per group.”</p>
+<p>“We calculated the sample size before the study with the <code>pwr</code> package in R. The smallest difference we consider important is X [unit], because [reason]. We expect an SD of Y [unit], based on [source]. With a two-sided alpha of 0.05 and 80% power, we need N participants in each group. We expect that 10% will leave the study, so we will include M in each group.”</p>
 </blockquote>
-<p><strong>Key elements to include:</strong> - Software or formula used for the calculation - Assumed effect size and its justification (pilot data or literature) - α level and whether one- or two-sided - Target power (usually 80% or 90%) - Any attrition/dropout allowance added</p>
-<p><strong>Common reporting errors:</strong> - Using a “medium” Cohen’s <em>d</em> = 0.5 without clinical justification: reviewers will question this - Reporting only the total N, not per-group N - Not reporting the assumed effect size - makes the calculation unverifiable - Post-hoc power calculations on observed effect sizes - these are misleading and now widely discouraged</p>
+<p><strong>Before you send it, check that you have</strong></p>
+<ul>
+<li>the difference you want to find, and why it matters</li>
+<li>where the SD or the percentages come from</li>
+<li>alpha, the power, and that the test is two-sided</li>
+<li>the number in <strong>each group</strong>, with the extra patients for those who leave</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="9.10">
-<h2 data-number="9.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">9.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">9.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Cohen-1988">Cohen (<a href="#ref-Cohen-1988" role="doc-biblioref">1988</a>)</span>: <em>Statistical Power Analysis for the Behavioral Sciences</em> - the original reference for effect sizes and power tables</li>
-<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: Sample size chapters in <em>An Introduction to Medical Statistics</em></li>
-<li><code>vignette("pwr-vignette", package = "pwr")</code> - comprehensive <code>pwr</code> package tutorial</li>
-<li>G*Power manual at gpower.hhu.de</li>
+<li><ol class="example" type="1">
+<li>The book behind Cohen’s d and h.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>The chapter about sample size has many examples from medicine.</li>
+</ol></li>
+<li><code>vignette("pwr-vignette", package = "pwr")</code> shows how to do this for other tests, such as ANOVA.</li>
 </ul>
+<p><strong>What’s next.</strong> You have finished Part 1, well done! So far you have compared groups. In Part 2 you look at how one number changes with another, such as blood pressure and age. It begins with <a href="../sessions/correlation-and-association.html">Correlation and Association</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bland-2015" class="csl-entry" role="listitem">
-Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
-</div>
-<div id="ref-Cohen-1988" class="csl-entry" role="listitem">
-Cohen, Jacob. 1988. <em>Statistical Power Analysis for the Behavioral Sciences</em>. 2nd ed. Lawrence Erlbaum Associates.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

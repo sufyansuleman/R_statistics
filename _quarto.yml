@@ -64,6 +64,8 @@ editor:
 format:
   html:
     theme: "cosmo"
+    css: "includes/webex.css"
+    include-after-body: "includes/webex.js"
     number-sections: true
     include-in-header:
       - text: |

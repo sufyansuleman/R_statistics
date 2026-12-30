@@ -7,265 +7,195 @@ title: "Hypothesis Testing: Concepts and Framework"
 #| eval: true
 library(tidyverse)
 library(survival)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 115 minutes (~2 hours).**
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| Background: The Logic of Hypothesis Testing | 25 min | Reading |
-| Example 1: Clinical Data (PBC) | 20 min | Worked example |
-| Example 2: Multiple Testing | 15 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block. For
-self-paced study, split it into two sittings, e.g. Background and
-Example 1 first, Example 2 onward later. Exercise 3 is open-ended and
-works best as a follow-up using a paper from your own field.
+-   State the null hypothesis and the alternative hypothesis for a comparison.
+-   Explain what a p-value tells you, and what it doesn't.
+-   Describe the two ways a test can be wrong, and what power is.
+-   Read the output of a t-test and write the result in a sentence.
+-   Correct for many tests, and know when you need to.
+
+**Before you start.** Complete [Sampling, Estimation, and Confidence
+Intervals](sampling-and-estimation.qmd). You need the packages from [Before You
+Begin](setup.qmd).
+
+**Self-paced tip.** There is more to think about here than to type. When the text
+asks you something, stop and answer before you read on. Run the code in the order
+you see it.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `t.test()` | Compares two means |
+| `runif()` | Makes random numbers between 0 and 1 |
+| `p.adjust()` | Corrects p-values when you do many tests |
+| `replicate()` | Does the same thing several times |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[40,60]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(survival)
+```
 
 ## When Do You Use This? {#sec-hypothesis-testing}
 
-::: {.callout-tip}
-You have data from two groups of patients and you want to know whether
-they genuinely differ, or whether the difference you observe could
-simply be due to the luck of which patients ended up in each group. Or
-you have a new treatment and you want to know whether its effect is real
-or just noise. Hypothesis testing gives you a principled, reproducible
-framework for making these decisions from data, while keeping the rate
-of false positives under control.
+You give a new drug to half of your patients and a placebo to the other half. After a
+year, the drug group is doing a little better. Is it the drug? Or did some of the
+healthier patients just happen to end up in that group?
 
-This session builds directly on the previous one. In [Sampling,
-Estimation, and Confidence Intervals](sampling-and-estimation.qmd) you
-learned how to estimate a population quantity and quantify your
-uncertainty. Hypothesis testing is the next step: instead of just
-estimating, you ask whether the data are compatible with "no effect".
-That is a weaker question than "is the effect real?", as this session
-will show.
+You meet this problem each time you compare groups, because two groups are never
+exactly alike. A hypothesis test helps you here. It asks how surprising your data
+would be if nothing was going on.
+
+Have you ever seen a result and thought "is this real, or is it only noise?" Find one
+example from your own work, and keep it in mind while you read.
+
+In [the last session](sampling-and-estimation.qmd) you estimated a value and said how
+uncertain it was. Now we go one step further and ask if the data fit with "no effect".
+That is a smaller question than "is the effect real?", and you will soon see why.
+
+## The Idea behind a Test
+
+### It Works Like a Court
+
+Let's leave the data for a moment and go to court. A person is innocent until the
+evidence says something else. So the court doesn't start with "is this person guilty?".
+It asks "if this person is innocent, how strange would this evidence be?". If it would
+be very strange, the person is convicted.
+
+Now a question for you. The court says "not guilty". Does that mean the person is
+innocent?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+No. It only means that the evidence wasn't strong enough. Remember this answer. You will
+need it each time you see a large p-value.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+A hypothesis test works in the same way.
 
-Open by asking the room for a time they made an informal "is this real
-or just noise?" judgement: a slightly higher reading on a second
-measurement, a colleague's result that didn't replicate, a small change
-between two runs of an experiment. Use one of those examples to motivate
-the criminal-trial analogy below before any formula appears.
-:::
+| In court | In your study |
+|---|---|
+| The person is innocent. | There is no difference. This is the **null hypothesis**, $H_0$. |
+| The person is guilty. | There is a difference. This is the **alternative hypothesis**, $H_1$. |
+| How strange is the evidence if the person is innocent? | How strange are the data if there is no difference? This is the **p-value**. |
+| The evidence is strong enough, so the person is convicted. | The p-value is below a limit, so you reject $H_0$. |
+| "Not guilty" doesn't mean innocent. | A large p-value doesn't mean "no effect". |
 
-## Learning Objectives
+: {tbl-colwidths="[45,55]"}
 
-After completing this session you will be able to:
+The limit is called $\alpha$ (alpha). Most people use 0.05. You choose it before you look
+at the data.
 
-- State null and alternative hypotheses for a comparison
-- Explain what a p-value means, and what it does not mean
-- Describe Type I and Type II errors and how they relate to $\alpha$ and
-  $\beta$
-- Explain statistical power and the factors that determine it
-- Apply multiple testing corrections and explain when each is
-  appropriate
-- Relate hypothesis tests to confidence intervals
+### What a P-value Tells You
 
+The p-value answers one question. **If there was no real difference, how often would we
+get a result at least as extreme as ours?**
 
-## Background: The Logic of Hypothesis Testing
+It sounds simple, but many people get it wrong, also in published papers. Here is what
+you may hear. What would you answer?
 
-*Estimated time: ~25 minutes (reading)*
+| Someone says | You can answer |
+|---|---|
+| "p = 0.03, so there is a 3% chance that the result is a fluke." | No. The p-value is calculated **as if** there is no effect. So it can't also tell you how likely that is. |
+| "The p-value is tiny, so the effect is large." | No. In a very large study, a tiny effect also gets a tiny p-value. |
+| "p = 0.60, so there is no effect." | No. The study may have been too small to find it. |
+| "p is 0.049 here and 0.051 there, so the two studies disagree." | No. They say almost the same thing. The limit of 0.05 is only a habit. |
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+: {tbl-colwidths="[45,55]"}
 
-The criminal trial analogy below is the single most useful framing in
-this session: almost every later confusion about p-values traces back
-to forgetting that a hypothesis test starts by *assuming* $H_0$ is
-true. Before reading on, ask the room: "in a criminal trial, does 'not
-guilty' mean the jury believes the defendant is innocent?" The answer
-("no, it means the evidence wasn't strong enough to convict") is
-exactly the relationship between "p > 0.05" and "no effect" that comes
-up later in this session.
-:::
+So what **can** you say when p = 0.03? You can say this. "If there was no real effect, a
+result at least as extreme as ours would turn up in about 3 of 100 studies like this
+one." It is a long sentence, but it is the right one.
 
-### The criminal trial analogy
+### Two Ways to Be Wrong
 
-Before any formulas, here is the underlying logic in a context you
-already understand.
+Think of a smoke alarm. What can go wrong with it?
 
-In a criminal trial, the defendant is presumed innocent until proven
-guilty. The court does not ask "is this person guilty?"; it asks "is
-the evidence against an innocent person this damning, or more so?" If
-the answer is yes (the evidence would be very unlikely if the person
-were truly innocent), you reject the presumption of innocence and
-convict.
+It can make a noise when somebody has burnt the toast. Or it can stay silent when there
+is a fire. A test can go wrong in the same two ways.
 
-Hypothesis testing follows the exact same logic:
-
-- The **null hypothesis** ($H_0$) is the default position: usually
-  "there is no effect" or "the groups are the same." This is the
-  presumption of innocence.
-- You do not ask "is the effect real?" You ask: "How likely is it that
-  I would observe data *this extreme or more extreme* if the null
-  hypothesis were actually true?"
-- If that probability is very small (below your threshold $\alpha$),
-  you reject the null hypothesis.
-
-That probability is the **p-value**. And just as a conviction does not
-prove guilt beyond all doubt (only beyond a reasonable doubt), a
-small p-value does not prove your hypothesis is true. It only says the
-data are sufficiently inconsistent with the null.
-
-### The five steps
-
-Every hypothesis test follows the same sequence:
-
-1. **State hypotheses**: define $H_0$ (null) and $H_1$ (alternative)
-   before looking at the data.
-2. **Explore the data**: plot first. Always. You may find obvious
-   violations of assumptions, unexpected outliers, or a result that
-   clearly does not need a test.
-3. **Check assumptions and choose the test**: select the test
-   appropriate for your data type, design, and sample size.
-4. **Compute the test statistic and p-value**: run the test in R, read
-   the output line by line.
-5. **Interpret**: report the test statistic, p-value, effect size, and
-   confidence interval. State your conclusion in plain language.
-
-### What a p-value is, and is not
-
-::: {.callout-warning}
-### The most important thing to understand about p-values
-
-**What a p-value IS:**
-The probability of observing a test statistic as extreme as (or more
-extreme than) the one you got, *assuming the null hypothesis is true*.
-
-**What a p-value is NOT:**
-
-- The probability the null hypothesis is true
-- The probability your result is due to chance
-- A measure of the size or importance of the effect
-- A pass/fail grade for your study
-
-The most common misstatement in science is: "p = 0.03 means there is a
-3% chance the result is a fluke." This is wrong. The p-value is
-computed *under the assumption* that the null is true. It cannot tell
-you the probability that the null is true: that requires Bayesian
-reasoning.
-
-**The correct statement:** "If the null hypothesis were true, the
-probability of observing a test statistic this extreme or more extreme
-is 3%."
-:::
-
-A large p-value (say, p = 0.6) does not mean there is no effect. It
-means your data are consistent with the null hypothesis. There may be
-a real effect that your study was too small to detect. This is why
-"p > 0.05" and "no effect" are not the same thing.
-
-### Type I and Type II errors
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Board exercise: draw the 2x2 table below empty, then describe a
-diagnostic test scenario (e.g. a screening test for a disease) and ask
-the room to fill in each cell with a concrete consequence ("patient
-told they have the disease but does not", etc.). Once the table is
-filled, introduce the smoke-alarm analogy and ask students to map it
-onto their own diagnostic-test table. Connecting the abstract 2x2 table
-to two concrete scenarios in succession is what makes $\alpha$, power,
-and $\beta$ stick.
-:::
-
-Every decision rule makes errors. Here are the two kinds:
-
-|  | $H_0$ is true | $H_0$ is false |
+|  | There is no effect | There is an effect |
 |---|---|---|
-| **Reject $H_0$** | **Type I error** (false positive): probability $= \alpha$ | Correct (true positive): probability $= \text{power}$ |
-| **Fail to reject $H_0$** | Correct (true negative) | **Type II error** (false negative): probability $= \beta$ |
+| **You reject $H_0$** | **Type I error**, a false alarm. The probability is $\alpha$. | Correct. The probability is called **power**. |
+| **You don't reject $H_0$** | Correct | **Type II error**, a missed fire. The probability is $\beta$ (beta). |
 
-**Power** $= 1 - \beta$ is the probability of detecting a real effect
-of a given size. A study with 80% power has a 20% chance of missing a
-real effect.
+Power is $1 - \beta$. Say that a study has 80% power for an effect of a certain size. If
+the effect is really there, the study finds it 8 times out of 10 and misses it 2 times
+out of 10.
 
-Think of a smoke alarm. A Type I error is the alarm going off when
-there is no fire (someone burnt toast). A Type II error is the alarm
-staying silent when there actually is a fire. Lowering the
-sensitivity of the alarm ($\alpha$) reduces false positives but
-increases missed fires.
+Can't we just make the alarm less sensitive? Then you get fewer false alarms, but you
+also miss more fires. It is the same with $\alpha$. A lower limit gives fewer false
+alarms and less power.
 
-Power increases when:
+There are better ways to get more power.
 
-- Sample size increases: the most reliable lever
-- Effect size is larger: big effects are easier to detect
-- Variability is smaller: cleaner measurements help
-- $\alpha$ is larger, but this increases the Type I error rate
+-   **Use more samples.** This is the one you can control best.
+-   **Measure more precisely.** Less noise makes the effect easier to see.
+-   **Study a larger effect,** if you can choose. A high dose is easier to tell from
+    placebo than a low one.
 
-### The connection to confidence intervals
+You will calculate this yourself in [Power and Sample Size](power-and-sample-size.qmd).
 
-A 95% confidence interval and a two-sided hypothesis test at $\alpha =
-0.05$ are two ways of saying the same thing, provided both come from the
-same method. This holds exactly for t-tests and regression coefficients.
-It can disagree at the margin when the CI and the test are computed
-differently, e.g. a Wilson CI alongside a chi-square test:
+### The Confidence Interval Says More
 
-- If the 95% CI for a difference **excludes** zero, the test is
-  significant at p < 0.05.
-- If the 95% CI **includes** zero, the test is not significant.
+You know the 95% confidence interval from the last session. It is closely connected to
+the test. Look at the interval for the difference between two means.
 
-The CI is usually more informative than the p-value because it tells
-you both whether the effect is significant and *how large it plausibly
-is*. Report both.
+-   If 0 is **outside** the interval, p is below 0.05.
+-   If 0 is **inside** the interval, p is above 0.05.
 
+Imagine you could only have one of them in a paper. Which would you choose? The p-value
+only tells you how well the data fit with zero. The interval tells you that too, and it
+also shows how large the difference may be. So always report the interval, and not only
+the p-value.
 
-## Example 1: Clinical Data (PBC)
-
-*Estimated time: ~20 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before running anything, take a quick show-of-hands poll: "do you
-expect this baseline test to come out significant (p < 0.05) or not?"
-Most students will correctly guess "not significant" once reminded that
-the groups were randomised, but the poll makes the prediction explicit
-and gives the eventual result more weight. The
-[Sampling and Estimation](sampling-and-estimation.qmd) session computed
-a CI for this same albumin variable; if the group covered that session,
-this is a natural callback.
+::: callout-note
+This rule is exact for t-tests and for the coefficients in a regression. In some other
+tests, such as those for proportions, the interval and the p-value are calculated in two
+different ways. Then they can disagree when p is close to 0.05.
 :::
 
-The question: does serum albumin differ between patients who received
-D-penicillamine versus those who received placebo?
+### Five Steps
 
-This is a clinical trial, so the groups were randomised. That makes
-baseline albumin a useful practice case: because treatment was assigned
-by chance, any difference between the arms at baseline is, by
-construction, a chance difference. We know in advance that the null
-hypothesis is true, so we can see what a test does when there is
-nothing to find.
+Every test in this course follows the same five steps.
 
-(This is a teaching device. In a real trial report you would *describe*
-baseline characteristics by arm rather than test them; see the box at
-the end of this example.)
+1.  **State the hypotheses.** Do it before you look at the data.
+2.  **Look at the data.** Always make a plot first.
+3.  **Choose the test.** Check that it fits your data.
+4.  **Run the test.**
+5.  **Say what it means.** Give the size of the effect and its confidence interval.
 
-Think about this for a moment before running the test: what result do
-you *expect* to find when testing baseline albumin in a well-randomised
-trial?
+Let's take them one at a time, with real patients.
+
+## Example 1: Is Albumin Different in the Two Groups?
+
+We use the `pbc` data from the last session. In this trial, patients with a liver disease
+got either a drug called D-penicillamine or a placebo. Albumin is a protein that the
+liver makes.
+
+Here is our question. **Before the treatment started, was albumin different in the two
+groups?**
+
+Stop and think. The patients were put in the groups by chance. What do you expect to
+find?
+
+Since chance made the groups, we already know the answer. Any difference we see is luck,
+so $H_0$ is true. That makes this a good place to practise. We can see what a test does
+when there is nothing to find.
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -276,20 +206,21 @@ pbc <- survival::pbc %>%
   )
 ```
 
-### Step 1: State the hypotheses
+### Step 1, State the Hypotheses
 
-$$H_0: \mu_{\text{D-pen}} = \mu_{\text{placebo}}$$
-$$H_1: \mu_{\text{D-pen}} \neq \mu_{\text{placebo}}$$
+-   $H_0$: the mean albumin is the same in the two groups.
+-   $H_1$: the mean albumin is not the same.
 
-Two-sided, because we have no reason to expect a specific direction. The
-groups were randomly assigned.
+We don't say which group is higher, so this is a **two-sided** test. That is nearly
+always the right choice.
 
-### Step 2: Explore the data
+### Step 2, Look at the Data
 
-Always plot before testing. Look at the distribution and ask: are there
-obvious outliers? Does the spread look similar between groups?
+Look for two things in the plot. Are there values far away from the others? And are the
+points spread out about the same in both groups?
 
 ```{r explore}
+#| fig-alt: "Boxplots with points of serum albumin for D-penicillamine and placebo. The two boxes are at the same height and the points overlap"
 pbc %>%
   filter(!is.na(trt), !is.na(albumin)) %>%
   group_by(trt) %>%
@@ -315,32 +246,23 @@ pbc %>%
   theme(legend.position = "none")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The two groups look nearly the same. Now make a guess before you go on. Will the p-value
+be small, below 0.05, or large? Write it down.
 
-Run the chunk above. Both groups should show `mean ≈ 3.52`, with
-similar SDs (0.44 vs 0.40) and medians (3.56 vs 3.54). The boxplot
-should show two distributions that look almost identical, heavily
-overlapping. Based on this, what would you predict for the t-test
-p-value in the next chunk: small (< 0.05) or large (> 0.05)?
-:::
+### Step 3, Choose the Test
 
-The two groups look nearly identical. The means differ by less than
-0.05 g/dL. Before even running the test, the plot strongly suggests a
-null result, which is what randomisation leads us to expect for a
-baseline variable.
+We want to compare the means of two separate groups, so we use a two-sample t-test. Does
+it fit our data?
 
-### Step 3: Check assumptions and choose the test
+-   **Is each patient there only once?** Yes. Each patient is in one group and has one
+    value.
+-   **Are the groups large enough?** Yes. With about 150 patients in each group, the test
+    works even if the values are a little skewed. This is the Central Limit Theorem from
+    the last session.
+-   **Must the spread be the same in both groups?** No. R uses Welch's t-test, which
+    doesn't need that.
 
-The two-sample t-test assumes:
-
-1. Observations are independent (patients are not paired or related)
-2. The sampling distribution of the mean is approximately normal (CLT
-   holds with ~150 patients per group)
-3. Welch's t-test (the R default) relaxes the equal-variance
-   assumption, so we do not need to test for that
-
-### Step 4: Perform the test
+### Step 4, Run the Test
 
 ```{r ttest}
 t.test(albumin ~ trt,
@@ -348,106 +270,72 @@ t.test(albumin ~ trt,
        var.equal = FALSE)   # Welch's t-test (default; always use this)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+That is a lot of text for one small question. Before you open the box, find three things
+yourself. Where is the p-value? Where is the confidence interval? And where are the two
+means?
 
-Run the chunk above. You should get `t ≈ -0.16`, `df ≈ 307.7`,
-`p ≈ 0.87`, and a 95% CI for the difference of about (-0.10, 0.09). The
-group means are about 3.516 (D-pen) and 3.524 (Placebo), both rounding
-to 3.52. Does this match your prediction from the plot?
-:::
-
-::: {.callout-note}
-### Reading the Output Line by Line
-
+::: {.callout-tip collapse="true" title="How to read the output, click to open"}
 | Output | What it means |
 |---|---|
-| **t = −0.16** | Test statistic: the difference between means divided by the standard error. A value near zero means the difference is about the size we would expect from random sampling alone. |
-| **df = 307.7** | Welch's degrees of freedom. Not simply n₁ + n₂ − 2 because it accounts for the possibility of unequal variances. |
-| **p-value = 0.87** | If there were truly no difference in albumin, we would see a gap this large or larger 87% of the time just from sampling variation. The data are entirely compatible with no difference. This is **not** evidence that the groups are the same: a large p-value is an absence of evidence against $H_0$, not evidence for it. |
-| **95% CI: −0.10 to 0.09** | The difference in means (D-pen minus placebo) is plausibly between −0.10 and +0.09 g/dL. Because the interval contains zero, the difference is not statistically significant. |
-| **Means: 3.52 vs 3.52** | The actual values (3.516 vs 3.524 to three decimals). A ~0.01 g/dL gap is both statistically and clinically negligible. |
+| `t = -0.15909` | The difference divided by its standard error. It is close to 0, so the difference is small compared with the noise. |
+| `df = 307.66` | The degrees of freedom. In Welch's test this is often not a whole number, so nothing is wrong. |
+| `p-value = 0.8737` | If there was no real difference, we would see one at least this large in about 87 of 100 studies like this one. |
+| `-0.1011356 0.0860049` | The 95% confidence interval for the difference, D-penicillamine minus placebo. It contains 0. |
+| `3.516266` and `3.523831` | The mean of each group, in g/dL. |
+
+: {tbl-colwidths="[35,65]"}
 :::
 
-### Step 5: Interpret
+Was your guess right?
 
-There is no statistically significant difference in baseline albumin
-between groups (p = 0.87). On its own, that statement is weak: a
-non-significant p-value cannot show that two groups are the same. The
-more informative number is the confidence interval. The data are
-compatible with a true difference anywhere from −0.10 to +0.09 g/dL,
-and a difference of that size is clinically negligible, so on albumin
-the two arms are close.
+### Step 5, Say What It Means
 
-Note what this does *not* tell us. It does not "confirm" that
-randomisation worked. Whether randomisation was done properly depends on
-how the trial was run (concealed allocation, a proper random sequence),
-not on a p-value calculated afterwards.
+It is tempting to write "there was no difference". Can we say that? Remember the court. A
+large p-value doesn't show that two groups are the same.
+
+Look at the interval instead. It goes from -0.10 to 0.09 g/dL. Albumin is normally between
+3.5 and 5.0, so a difference of 0.1 is very small. Now we can say something useful. If
+there is a difference, it is probably too small to matter for a patient. The p-value alone
+could not tell us that.
+
+This is how you can write it.
+
+> Serum albumin at baseline was similar in the two groups (mean 3.52 g/dL in both,
+> difference -0.01 g/dL, 95% CI -0.10 to 0.09, Welch's t-test, *t*(307.7) = -0.16,
+> p = 0.87).
+
+The reader gets the means, the difference with its interval, the test and the exact
+p-value. What would they learn from "p = 0.87" alone? Almost nothing.
 
 ::: {.callout-warning}
 ### Why trials do not test baseline differences
 
-In a properly randomised trial, every baseline difference between arms
-is due to chance, so the null hypothesis of a baseline test is true by
-design. A p-value then answers a question whose answer we already know.
-With many baseline variables, some will come out "significant" purely
-by chance (see [Clinical Research Methods](clinical-research-methods.qmd)).
-For these reasons the CONSORT reporting guideline advises against
-significance tests in the baseline table of a randomised trial.
+We did this test to practise. **In a paper about a randomised trial, you shouldn't do
+it.** Chance made the groups, so we know that $H_0$ is true before we start. The p-value
+can't tell us anything new, and it can't show that the randomisation was done well. If you
+test many baseline variables, some of them will even look "significant" by luck. This is
+why the CONSORT guideline for reporting trials advises against it.
 
-What matters instead is whether any imbalance is **large enough** and
-on a variable that is **prognostic enough** to affect the outcome. Judge
-that from the size of the difference, not from its p-value. The usual
-safeguard is to pre-specify in the protocol adjustment for strongly
-prognostic baseline variables, regardless of how balanced they turn out
-to be.
+Describe the groups instead, and look at the size of each difference. Is it large, in a
+variable that is important for the outcome? The best protection is to decide **before**
+the trial which baseline variables you will adjust for. You can read more in [Clinical
+Research Methods](clinical-research-methods.qmd).
 :::
 
-::: {.callout-tip}
-### Writing the result
+This is a good place for a break.
 
-> "Serum albumin at baseline was similar between the D-penicillamine
-> group (mean 3.52 g/dL) and placebo group (mean 3.52 g/dL; Welch's
-> t-test: *t*(307.7) = −0.16, p = 0.87, mean difference −0.01 g/dL, 95%
-> CI: −0.10 to 0.09)."
+## Example 2: Twenty Tests at Once
 
-Note: always report the means for both groups, the test statistic with
-degrees of freedom, the exact p-value, and the 95% CI for the
-difference. "p = 0.87" alone tells the reader almost nothing.
+Imagine that you test 20 new drugs, and all of them are sugar pills. You do one test for
+each drug and use 0.05 as the limit. How many of them will look as if they work? Write
+down a number before you read on.
 
-This is the general format for reporting any two-sample comparison. For
-*baseline* variables in a real trial report, you would give the means
-by arm without the test (see the box above).
-:::
+On average it is one, because $20 \times 0.05 = 1$. And how often do you get **at least**
+one? The answer is $1 - 0.95^{20}$, which is about 64%. So most of the time you would find
+a drug that "works", and it is only sugar.
 
-
-## Example 2: Multiple Testing
-
-*Estimated time: ~15 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Live activity: ask everyone in the room to silently pick a random
-number between 0 and 1 (or generate one on their phone/laptop). Then
-ask everyone whose number is below 0.05 to raise their hand. With a
-class of 20, you would expect about 1 hand. This makes the "1 false
-positive per 20 tests" arithmetic concrete before the simulation below
-runs the same idea computationally.
-:::
-
-When you run many tests at once, the p < 0.05 threshold becomes
-dangerous. If you test 20 genes and none are truly differentially
-expressed, you still expect $20 \times 0.05 = 1$ false positive by
-chance alone. This is not a statistical quirk; it is a direct
-consequence of the definition of $\alpha$.
-
-Imagine you are testing 20 different drugs against placebo. All 20 are
-inert sugar pills. If you declare victory whenever p < 0.05, you would
-on average find one "effective" drug per batch of 20 comparisons just
-by luck. The chance of at least one false positive is
-$1 - 0.95^{20} \approx 64\%$ (if the tests are independent). This is the
-multiple testing problem.
+Let's see it happen. When there is no effect, every p-value between 0 and 1 is equally
+likely. So we can let `runif()` make 20 of them.
 
 ```{r multiple-testing}
 set.seed(2025)
@@ -467,136 +355,78 @@ p_bh <- p.adjust(p_values, method = "BH")
 sum(p_bh < 0.05)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The first number is 1. One of our sugar pills "works". The next two numbers are 0. When we
+correct for the 20 tests, the false alarm is gone.
 
-Run the chunk above with `set.seed(2025)`. The three lines should print
-`1`, `0` and `0`: one of the 20 raw p-values is below 0.05 (it is 0.024),
-but it does not survive Bonferroni or BH correction. Every one of these
-20 tests is testing a true null, so that one "significant" result is a
-false positive. It is also what you should expect on average:
-$20 \times 0.05 = 1$. Try removing `set.seed(2025)` and re-running a
-few times. How often do you see 1 or more raw p-values below 0.05?
-:::
+Now remove the line with `set.seed(2025)` and run the code ten times. How often is the
+first number 1 or more?
 
-::: {.callout-note}
-### Which correction to use?
+### Which Correction Should You Use?
 
-| Method | Controls | Use when |
+It depends on how bad a false alarm would be.
+
+| Your situation | Use | In R |
 |---|---|---|
-| **Bonferroni** | Family-wise error rate (probability of *any* false positive) | False positives are very costly: clinical decisions, regulatory submissions, few pre-specified tests |
-| **Holm** | Family-wise error rate, like Bonferroni | Same situations as Bonferroni. Holm is always at least as powerful, so there is rarely a reason to prefer plain Bonferroni (`p.adjust(p, "holm")`) |
-| **Benjamini–Hochberg (FDR)** | False discovery rate (expected proportion of discoveries that are false) | Screening many hypotheses where some false leads are acceptable: transcriptomics, proteomics, metabolomics |
-| **None** | Nothing | Single pre-specified primary hypothesis only |
+| One main question that you planned | No correction |  |
+| A few planned tests, and a false alarm would be serious | Holm | `p.adjust(p, "holm")` |
+| Hundreds or thousands of tests, to find candidates for the next study | Benjamini-Hochberg | `p.adjust(p, "BH")` |
 
-Bonferroni is conservative: it will miss real effects when you run
-many tests. For screening studies with thousands of tests, FDR is
-usually more appropriate. GWAS are the main exception: by convention
-they use a fixed family-wise threshold of $p < 5 \times 10^{-8}$
-(roughly a Bonferroni correction for about one million independent
-common variants). For a clinical trial with several endpoints, the
-best approach is to specify one primary endpoint in your protocol.
-Failing that, use Holm, or a pre-specified hierarchical (gatekeeping)
-testing order.
+: {tbl-colwidths="[45,25,30]"}
+
+**Holm** protects you against even one false alarm. **Bonferroni** does the same, and you
+will see it in many papers. But Holm finds at least as many real effects, so there is
+rarely a reason to choose Bonferroni.
+
+**Benjamini-Hochberg** works in another way. It accepts a few false alarms and keeps their
+share low. With a limit of 0.05, about 5% of your findings or fewer are false on average.
+This share is called the **false discovery rate**, FDR. In a study of 20,000 genes that is
+often a fair price, because you will test the best candidates again anyway.
+
+::: callout-note
+Genome-wide studies (GWAS) use a fixed limit, $p < 5 \times 10^{-8}$. It is close to a
+Bonferroni correction for one million independent variants.
+
+In a clinical trial, the best solution is to choose **one** primary outcome in the
+protocol. If you need more, use Holm, or test them in an order that you planned.
 :::
 
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The "Common misinterpretations" callout below works well as a quick
-true/false round: read each statement aloud, ask for a show of hands
-before revealing why it is wrong. This surfaces misconceptions the
-group already holds rather than just presenting them.
+::: {.callout-warning title="Common Mistakes"}
+-   **Testing until something is significant.** You test 50 variables and report the five
+    that came out. Now the risk of a false alarm is much higher than 5%. This is called
+    **p-hacking**, and it also happens to people who mean well. Choose your main analysis
+    before you see the data, and call the rest exploratory.
+-   **Thinking that significant means important.** With 50,000 patients, a fall of 0.1 mmHg
+    in blood pressure can give p < 0.001. No patient would notice it. Look at the size of
+    the effect.
+-   **Choosing a one-sided test afterwards.** It halves the p-value, so it is tempting. It
+    is only allowed if you chose the direction before you collected the data.
+-   **Thinking that a wide interval is never significant.** A wide interval means that the
+    estimate is uncertain. What decides is whether 0 is inside it.
+-   **Hiding a result that isn't significant.** A large study that finds little is useful.
+    It shows how large the effect could be at most.
 :::
-
-**P-hacking: running tests until something is significant**
-
-Every additional test you run on the same data increases the false
-positive rate. If you test all 50 variables in your dataset and report
-only the five that came out significant, your Type I error rate is no
-longer 5%: it is much higher. This is p-hacking, even when done
-unintentionally. Specify your primary analysis in advance and treat
-everything else as exploratory.
-
-**Confusing statistical and clinical significance**
-
-A study of 50,000 patients could detect a 0.1 mmHg reduction in blood
-pressure as statistically significant (p < 0.001). That would not make
-it clinically meaningful. Typical antihypertensive treatments aim for
-reductions of 5--10 mmHg. Statistical significance tells you the
-effect is distinguishable from zero. Clinical significance tells you
-whether the effect is large enough to matter. Always report the effect
-size and CI, not just the p-value.
-
-**Using one-sided tests opportunistically**
-
-A one-sided test is more powerful but only valid when you specified the
-direction of the effect *before collecting data*. Using a one-sided
-test because the data happened to go the expected way is p-hacking: it
-halves the p-value without any legitimate justification.
-
-::: {.callout-warning}
-### Common misinterpretations
-
-**"p = 0.049 and p = 0.051 are meaningfully different results"**
-They are not. Both represent essentially the same strength of evidence.
-The 0.05 threshold is a convention, not a natural boundary. Report
-exact p-values and let readers draw their own conclusions.
-
-**"p > 0.05 means no effect"**
-It means your sample did not provide enough evidence to reject the null
-at the chosen threshold. An underpowered study will produce p > 0.05
-even when a real effect exists. "No significant effect" and "no effect"
-are not the same statement.
-
-**"Wide confidence intervals make a result non-significant"**
-A CI that excludes zero is significant regardless of width. A narrow CI
-that includes zero is not significant. Width reflects precision;
-significance reflects where the interval sits relative to zero.
-
-**"A non-significant result is not worth reporting"**
-A well-powered null result is scientifically valuable: it provides
-an upper bound on how large a real effect could plausibly be. Non-
-significant results from adequately powered studies should be reported.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Test the Bilirubin
 
-In a live session, have students attempt Exercise 1 in pairs (~15
-minutes) before revealing the solution, then work Exercise 2
-individually. Exercise 3 needs a paper from the student's own field, so
-it works best as a take-home or end-of-day task rather than something
-to complete in the room.
-:::
+Bilirubin is a waste product that rises in liver disease. Use the same `pbc` data and the
+same five steps.
 
-### Exercise 1 (Guided): Hypothesis Test for Bilirubin
+1.  Write $H_0$ and $H_1$ in words.
+2.  Make a plot of `bili` for each group. Are the values symmetric? If not, what can you do?
+3.  Run Welch's t-test on `log(bili)`. Write the result in one sentence.
+4.  Is 0 inside the interval? Did you expect that?
 
-*Estimated time: ~15 minutes*
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
+**1.** $H_0$ says that the mean log-bilirubin is the same in the two groups. $H_1$ says that
+it is not.
 
-Using `survival::pbc`, test whether bilirubin (`bili`) differs between
-the D-penicillamine and placebo groups at baseline.
-
-1. State $H_0$ and $H_1$.
-2. Plot bilirubin by group. Is the distribution symmetric? What
-   transformation should you consider, and why?
-3. Run a Welch's t-test on `log(bili)`. Report the result in one
-   complete sentence including the test statistic, p-value, and 95% CI.
-4. Does the 95% CI include zero? Is this result expected for a baseline
-   variable in a randomised trial?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
+**2.** Most patients have a low value and a few have a very high one, so there is a long tail
+to the right. The logarithm pulls the tail in. This is the plot after we take the log.
 
 ```{r ex1}
+#| fig-alt: "Boxplots of log bilirubin for D-penicillamine and placebo. The two boxes overlap almost completely"
 pbc %>%
   filter(!is.na(trt)) %>%
   ggplot(aes(x = trt, y = log(bili), fill = trt)) +
@@ -609,23 +439,22 @@ t.test(log(bili) ~ trt,
        data = pbc %>% filter(!is.na(trt)))
 ```
 
-The two groups have similar log-bilirubin at baseline. This is expected
-for a randomised trial: randomisation makes the groups comparable *in
-expectation* on all baseline characteristics, measured or not, though
-any single trial can show chance differences. As practice in the
-reporting format: "Mean log-bilirubin did not differ significantly
-between treatment groups (report t, df, p, and the CI from your
-output)." Because you analysed `log(bili)`, `exp()` of the CI limits
-gives a CI for the *ratio* of geometric means. In a real trial report,
-remember that baseline variables are described, not tested.
+**3.** "Log-bilirubin at baseline was similar in the two groups (difference -0.08, 95% CI -0.31
+to 0.15, Welch's t-test, *t*(302.8) = -0.65, p = 0.51)."
+
+A difference on the log scale is hard to picture. Use `exp()` to turn it into a ratio. The
+bilirubin in the drug group was 0.93 times the level in the placebo group (95% CI 0.74 to
+1.17). This compares the geometric means.
+
+**4.** Yes, 0 is inside, and that is what we expect. The patients were put in the groups by
+chance. But look at the interval once more. The level could still be 26% lower or 17% higher
+in the drug group. So there is more room for a real difference here than there was for albumin.
 :::
 
-### Exercise 2 (Semi-guided): The Multiple Testing Problem in Practice
+### Exercise 2: Find the Ten Real Effects
 
-*Estimated time: ~15 minutes*
-
-Simulate 100 hypothesis tests: 90 where the null is true and 10 where
-there is a real effect.
+Now we do 100 tests, and this time we know the truth. In 90 of them there is nothing to find.
+In the other 10 there is a real effect. Run this code first.
 
 ```{r ex2-setup}
 #| eval: false
@@ -636,15 +465,13 @@ all_p   <- c(p_null, p_real)
 is_real <- c(rep(FALSE, 90), rep(TRUE, 10))
 ```
 
-1. How many raw p-values are < 0.05? How many of those are true
-   positives (from real effects) and how many are false positives?
-2. Apply Bonferroni correction. How many survive?
-3. Apply BH FDR. How many survive?
-4. Which correction would you use for a clinical trial with 5
-   pre-specified endpoints? For a GWAS?
+1.  Before you count, guess how many of the 90 will be below 0.05.
+2.  How many p-values are below 0.05 in total? How many of them are real effects?
+3.  How many are left after Bonferroni? And after Benjamini-Hochberg?
+4.  Which correction would you use in a trial with five planned outcomes? And in a GWAS?
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+**1.** We expect $90 \times 0.05 = 4.5$, so 4 or 5 is a good guess.
 
 ```{r ex2-solution}
 set.seed(42)
@@ -660,119 +487,90 @@ cat("Bonferroni:", sum(p.adjust(all_p, "bonferroni") < 0.05), "\n")
 cat("BH FDR:    ", sum(p.adjust(all_p, "BH")         < 0.05), "\n")
 ```
 
-Clinical trial (5 endpoints): Holm (or Bonferroni), or better,
-pre-specify one primary endpoint and treat the rest as secondary. GWAS:
-the conventional genome-wide significance threshold of 5 × 10⁻⁸, which
-is effectively a Bonferroni correction for ~1 million independent
-common SNPs. FDR is sometimes reported in GWAS as a secondary,
-exploratory threshold.
+**2.** There are 14, and 9 of them are real. So without a correction, about one in three of
+your findings is false.
+
+**3.** Bonferroni leaves 2 and Benjamini-Hochberg leaves 6. All of them are real effects. You
+pay for the safety, because Bonferroni now misses 8 of the 10 real effects and
+Benjamini-Hochberg misses 4.
+
+**4.** In the trial, use Holm. It is even better to choose one primary outcome. In a GWAS, use
+the fixed limit of $5 \times 10^{-8}$.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: A Paper from Your Own Field
 
-*Estimated time: 15--30 minutes, depending on your data*
+Find a paper that reports many tests. Did the authors correct for them? Does the correction
+fit the study? Write a few sentences about what you would have done.
 
-Find a published paper in your field that reports multiple hypothesis
-tests. Does it apply any multiple testing correction? Is that
-correction appropriate for the study design? Write a short paragraph
-critique, noting what the authors did and what you would have done
-differently.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   A test starts with "there is no effect" and asks how strange the data would be then.
+-   The p-value doesn't tell you how likely it is that the effect is real, or how large it is.
+-   A large p-value is not proof of "no effect". Look at the confidence interval.
+-   A test can give a false alarm (type I error) or miss a real effect (type II error).
+-   When you do many tests, some are significant by chance. Correct for it.
 
-*Estimated time: ~10 minutes*
+**Check your understanding**
 
-1. A study reports p = 0.04. State the correct interpretation of this
-   value in one sentence.
-2. What is a Type I error? What probability does $\alpha = 0.05$ set for
-   this error?
-3. A large clinical trial finds a statistically significant improvement
-   in blood pressure (p = 0.001, mean difference = 0.5 mmHg). Is this
-   finding clinically important? What additional information do you need
-   to decide?
-4. You test 500 genes for differential expression. If none are truly
-   differentially expressed, how many would you expect to pass a raw
-   p < 0.05 threshold by chance?
-5. When would you prefer Bonferroni over FDR correction, and vice versa?
+A study reports p = 0.04. What does it mean?
+`r mcq(c("There is a 4% chance that there is no effect", "The effect is small", answer = "If there was no effect, a result at least this extreme would be rare, about 4 in 100", "The result is 96% certain"))`
 
-::: {.callout-note collapse="true"}
-### Answers
+Which one is a type I error?
+`r mcq(c(answer = "You say there is an effect, but there isn't", "You miss an effect that is there", "You use the wrong test", "You have too few samples"))`
 
-1. If the null hypothesis were true (no real effect), the probability
-   of observing a test statistic as extreme as this one or more extreme
-   is 0.04 (4%). It does not mean there is a 4% chance the null is true.
+True or false? A very large trial finds that a drug lowers blood pressure by 0.5 mmHg, with
+p = 0.001. So the drug makes an important difference for the patients. `r torf(FALSE)`
 
-2. A Type I error is incorrectly rejecting a null hypothesis that is
-   actually true (a false positive). Setting $\alpha = 0.05$ means that,
-   *when the null is true*, each test has a 5% chance of producing this
-   error. (It is not the chance that a given significant result is a
-   false positive. That depends also on power and on how many tested
-   hypotheses are true.)
+You test 500 genes, and none of them is really different. How many p-values below 0.05 do you
+expect? `r fitb(25)`
 
-3. Statistical significance does not equal clinical importance. A 0.5
-   mmHg reduction in blood pressure is almost certainly not clinically
-   meaningful: typical antihypertensive treatments aim for 5--10 mmHg
-   reductions. You need the 95% CI for the difference (to see the range
-   of plausible effect sizes) and a clinical judgement about the minimum
-   relevant effect in this context.
+You screen 10,000 genes to find candidates for your next experiment. Which correction fits best?
+`r mcq(c("No correction", "Bonferroni", answer = "Benjamini-Hochberg"))`
 
-4. $500 \times 0.05 = 25$ false positives are expected by chance alone.
-   This is why multiple testing corrections are essential in omics
-   studies and anywhere you are testing hundreds or thousands of
-   hypotheses simultaneously.
-
-5. **Bonferroni**: when any false positive is very costly: clinical
-   trial with pre-specified endpoints, regulatory decision-making,
-   confirmatory studies (Holm controls the same error rate with more
-   power). **FDR (BH)**: when you are screening many
-   hypotheses and can tolerate some false discoveries in exchange for
-   more power: genomics, proteomics, metabolomics, any exploratory
-   high-dimensional study.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The p-value is calculated as if there is no effect. So it can't tell you how likely that is.
+2.  A type I error is the smoke alarm that reacts to burnt toast. A missed effect is a type II
+    error.
+3.  The p-value only says that the effect is probably not zero. Blood pressure drugs usually aim
+    for 5 to 10 mmHg, so 0.5 is very little. Look at the confidence interval too.
+4.  $500 \times 0.05 = 25$. All of them are false alarms.
+5.  You will test the candidates again, so a few false ones are fine. Bonferroni would hide many
+    real ones. Without a correction you expect up to 500 false ones.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
 ### Reporting Hypothesis Test Results
 
-**In a Methods section:**
+**In the methods section**
 
-> "A two-sample Welch's *t*-test was used to compare [outcome] between
-> [group A] and [group B]. The significance threshold was set at
-> α = 0.05. Where multiple comparisons were made, p-values were
-> adjusted using the Benjamini–Hochberg method to control the false
-> discovery rate."
+> "We compared [outcome] between [group A] and [group B] with Welch's two-sample *t*-test. The
+> significance level was 0.05. P-values from multiple comparisons were adjusted with the
+> Benjamini-Hochberg method."
 
-**In a Results section:**
+**In the results section**
 
-> "Mean [outcome] was X.XX (SD Y.YY) in [group A] and X.XX (SD Y.YY)
-> in [group B]; the difference was [significant / not significant]
-> (*t*(df) = X.XX, p = .YYY, 95% CI for difference: L.LL to U.UU)."
+> "Mean [outcome] was X.XX (SD Y.YY) in [group A] and X.XX (SD Y.YY) in [group B] (difference
+> X.XX, 95% CI L.LL to U.UU, *t*(df) = X.XX, p = 0.XXX)."
 
-**Always include:**
+**Before you send it, check that you have**
 
-- Means and SDs (or medians and IQRs) for both groups
-- Test statistic with degrees of freedom (*t*(df) = ...)
-- Exact p-value (not "p < 0.05"; use "p < 0.001" when p is very small)
-- 95% CI for the difference
-
-**Common errors:**
-
-- Writing "p = 0.000"; use "p < 0.001" instead
-- Reporting only "p < 0.05" without the actual value
-- Omitting the CI: this is often more informative than the p-value
-- Writing "the result was significant" without giving the numbers
+-   the number of samples, the mean and the SD for each group
+-   the difference with its 95% confidence interval
+-   the exact p-value. Write "p < 0.001" when it is very small, and never "p = 0.000".
 :::
-
 
 ## Further Reading
 
-- @Bland-Altman-1994: BMJ "Statistics notes" series: short,
-  accessible articles on hypothesis testing and p-values
-- [Nature Methods Points of Significance](https://www.nature.com/collections/qghhqm):
-  authoritative short articles on p-values, power, and replication
-  in biology
-- @Benjamini-Hochberg-1995: the original FDR paper; readable and
-  worth understanding
+-   @Bland-Altman-1994. Short articles from the BMJ about p-values and tests. They are easy to
+    read.
+-   [Points of Significance](https://www.nature.com/collections/qghhqm) from Nature Methods. Short
+    articles about p-values, power and replication.
+-   @Benjamini-Hochberg-1995. The first paper about the false discovery rate.
+
+**What's next.** You know how a test works. In [T-tests](t-tests.qmd) you learn which t-test to
+use, and what to do when you measure the same patients twice.

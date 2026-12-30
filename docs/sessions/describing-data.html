@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -137,6 +118,7 @@ div.csl-indent {
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
 
+<link rel="stylesheet" href="../includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -372,27 +354,35 @@ div.csl-indent {
    
   <ul>
   <li><a href="#sec-describing-data" id="toc-sec-describing-data" class="nav-link active" data-scroll-target="#sec-describing-data"><span class="header-section-number">2.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">2.2</span> Learning Objectives</a></li>
-  <li><a href="#central-tendency-mean-median-mode" id="toc-central-tendency-mean-median-mode" class="nav-link" data-scroll-target="#central-tendency-mean-median-mode"><span class="header-section-number">2.3</span> Central Tendency: Mean, Median, Mode</a></li>
-  <li><a href="#spread-range-iqr-variance-and-sd" id="toc-spread-range-iqr-variance-and-sd" class="nav-link" data-scroll-target="#spread-range-iqr-variance-and-sd"><span class="header-section-number">2.4</span> Spread: Range, IQR, Variance, and SD</a></li>
-  <li><a href="#the-normal-distribution-and-the-shape-of-data" id="toc-the-normal-distribution-and-the-shape-of-data" class="nav-link" data-scroll-target="#the-normal-distribution-and-the-shape-of-data"><span class="header-section-number">2.5</span> The Normal Distribution and the Shape of Data</a></li>
-  <li><a href="#assessing-normality" id="toc-assessing-normality" class="nav-link" data-scroll-target="#assessing-normality"><span class="header-section-number">2.6</span> Assessing Normality</a></li>
-  <li><a href="#normalize-demystified-transform-standardize-or-scale" id="toc-normalize-demystified-transform-standardize-or-scale" class="nav-link" data-scroll-target="#normalize-demystified-transform-standardize-or-scale"><span class="header-section-number">2.7</span> “Normalize” Demystified: Transform, Standardize, or Scale?</a>
+  <li><a href="#centre-spread-and-shape" id="toc-centre-spread-and-shape" class="nav-link" data-scroll-target="#centre-spread-and-shape"><span class="header-section-number">2.2</span> Centre, Spread and Shape</a>
   <ul class="collapse">
-  <li><a href="#transform-to-normality-e.g.-log" id="toc-transform-to-normality-e.g.-log" class="nav-link" data-scroll-target="#transform-to-normality-e.g.-log"><span class="header-section-number">2.7.1</span> 1. Transform to normality (e.g.&nbsp;log)</a></li>
-  <li><a href="#standardize-z-score" id="toc-standardize-z-score" class="nav-link" data-scroll-target="#standardize-z-score"><span class="header-section-number">2.7.2</span> 2. Standardize (z-score)</a></li>
-  <li><a href="#minmax-scaling-01" id="toc-minmax-scaling-01" class="nav-link" data-scroll-target="#minmax-scaling-01"><span class="header-section-number">2.7.3</span> 3. Min–max scaling (0–1)</a></li>
+  <li><a href="#the-centre" id="toc-the-centre" class="nav-link" data-scroll-target="#the-centre"><span class="header-section-number">2.2.1</span> The Centre</a></li>
+  <li><a href="#the-spread" id="toc-the-spread" class="nav-link" data-scroll-target="#the-spread"><span class="header-section-number">2.2.2</span> The Spread</a></li>
+  <li><a href="#the-shape" id="toc-the-shape" class="nav-link" data-scroll-target="#the-shape"><span class="header-section-number">2.2.3</span> The Shape</a></li>
   </ul></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">2.8</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">2.9</span> Exercises</a>
+  <li><a href="#example-1-what-is-a-typical-patient" id="toc-example-1-what-is-a-typical-patient" class="nav-link" data-scroll-target="#example-1-what-is-a-typical-patient"><span class="header-section-number">2.3</span> Example 1: What Is a Typical Patient?</a></li>
+  <li><a href="#example-2-are-the-data-close-to-normal" id="toc-example-2-are-the-data-close-to-normal" class="nav-link" data-scroll-target="#example-2-are-the-data-close-to-normal"><span class="header-section-number">2.4</span> Example 2: Are the Data Close to Normal?</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-describe-a-variable" id="toc-exercise-1-guided-describe-a-variable" class="nav-link" data-scroll-target="#exercise-1-guided-describe-a-variable"><span class="header-section-number">2.9.1</span> Exercise 1 (Guided): Describe a Variable</a></li>
-  <li><a href="#exercise-2-semi-guided-assess-normality-and-decide" id="toc-exercise-2-semi-guided-assess-normality-and-decide" class="nav-link" data-scroll-target="#exercise-2-semi-guided-assess-normality-and-decide"><span class="header-section-number">2.9.2</span> Exercise 2 (Semi-guided): Assess Normality and Decide</a></li>
-  <li><a href="#exercise-3-open-ended-your-own-data" id="toc-exercise-3-open-ended-your-own-data" class="nav-link" data-scroll-target="#exercise-3-open-ended-your-own-data"><span class="header-section-number">2.9.3</span> Exercise 3 (Open-ended): Your Own Data</a></li>
+  <li><a href="#start-with-a-histogram" id="toc-start-with-a-histogram" class="nav-link" data-scroll-target="#start-with-a-histogram"><span class="header-section-number">2.4.1</span> Start with a Histogram</a></li>
+  <li><a href="#then-make-a-q-q-plot" id="toc-then-make-a-q-q-plot" class="nav-link" data-scroll-target="#then-make-a-q-q-plot"><span class="header-section-number">2.4.2</span> Then Make a Q-Q Plot</a></li>
+  <li><a href="#and-the-shapiro-wilk-test" id="toc-and-the-shapiro-wilk-test" class="nav-link" data-scroll-target="#and-the-shapiro-wilk-test"><span class="header-section-number">2.4.3</span> And the Shapiro-Wilk Test?</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">2.10</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">2.11</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">2.12</span> Further Reading</a></li>
+  <li><a href="#example-3-three-things-people-call-normalising" id="toc-example-3-three-things-people-call-normalising" class="nav-link" data-scroll-target="#example-3-three-things-people-call-normalising"><span class="header-section-number">2.5</span> Example 3: Three Things People Call “Normalising”</a>
+  <ul class="collapse">
+  <li><a href="#transform-to-change-the-shape" id="toc-transform-to-change-the-shape" class="nav-link" data-scroll-target="#transform-to-change-the-shape"><span class="header-section-number">2.5.1</span> Transform, to Change the Shape</a></li>
+  <li><a href="#standardise-to-compare-different-units" id="toc-standardise-to-compare-different-units" class="nav-link" data-scroll-target="#standardise-to-compare-different-units"><span class="header-section-number">2.5.2</span> Standardise, to Compare Different Units</a></li>
+  <li><a href="#scale-to-get-values-from-0-to-1" id="toc-scale-to-get-values-from-0-to-1" class="nav-link" data-scroll-target="#scale-to-get-values-from-0-to-1"><span class="header-section-number">2.5.3</span> Scale, to Get Values from 0 to 1</a></li>
+  <li><a href="#which-one-do-you-need" id="toc-which-one-do-you-need" class="nav-link" data-scroll-target="#which-one-do-you-need"><span class="header-section-number">2.5.4</span> Which One Do You Need?</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">2.6</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-describe-the-cholesterol" id="toc-exercise-1-describe-the-cholesterol" class="nav-link" data-scroll-target="#exercise-1-describe-the-cholesterol"><span class="header-section-number">2.6.1</span> Exercise 1: Describe the Cholesterol</a></li>
+  <li><a href="#exercise-2-should-you-take-the-log" id="toc-exercise-2-should-you-take-the-log" class="nav-link" data-scroll-target="#exercise-2-should-you-take-the-log"><span class="header-section-number">2.6.2</span> Exercise 2: Should You Take the Log?</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">2.6.3</span> Exercise 3: Your Own Data</a></li>
+  </ul></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">2.7</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">2.8</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">2.9</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -418,156 +408,208 @@ div.csl-indent {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 1.5 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Choose between the mean and the median.</li>
+<li>Explain what the standard deviation tells you.</li>
+<li>Look at a plot and say if the data are close to a normal distribution.</li>
+<li>Decide when to use a log scale, and when to leave the data alone.</li>
+<li>Describe a variable in a paper in the right way.</li>
+</ul>
+<p><strong>Before you start.</strong> You need the packages from <a href="../sessions/setup.html">Before You Begin</a>. This is the first session, so you don’t need to know any statistics.</p>
+<p><strong>Self-paced tip.</strong> Open RStudio next to this page. Run each piece of code yourself, in the order you see it. When the text asks you something, answer before you read on.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 125 minutes (~2 hours).</strong></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
+<td><code>mean()</code>, <code>median()</code></td>
+<td>Find the centre of the data</td>
 </tr>
 <tr class="even">
-<td>Central Tendency: Mean, Median, Mode</td>
-<td>10 min</td>
-<td>Worked example</td>
+<td><code>sd()</code>, <code>var()</code>, <code>IQR()</code></td>
+<td>Measure how spread out the data are</td>
 </tr>
 <tr class="odd">
-<td>Spread: Range, IQR, Variance, and SD</td>
-<td>15 min</td>
-<td>Worked example</td>
+<td><code>geom_histogram()</code></td>
+<td>Shows the shape of the data</td>
 </tr>
 <tr class="even">
-<td>The Normal Distribution and the Shape of Data</td>
-<td>15 min</td>
-<td>Reading</td>
+<td><code>stat_qq()</code>, <code>stat_qq_line()</code></td>
+<td>Compare the data with a normal distribution</td>
 </tr>
 <tr class="odd">
-<td>Assessing Normality</td>
-<td>15 min</td>
-<td>Worked example</td>
+<td><code>shapiro.test()</code></td>
+<td>Tests if the data are normal. Be careful with this one.</td>
 </tr>
 <tr class="even">
-<td>“Normalize” Demystified: Transform, Standardize, or Scale?</td>
-<td>20 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="odd">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercises 1 &amp; 2</td>
-<td>25 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
+<td><code>log()</code>, <code>exp()</code></td>
+<td>Go to the log scale, and back again</td>
 </tr>
 </tbody>
 </table>
-<p>This is the <strong>foundation chapter</strong> for everything that follows. If you are short on time, the two sections that pay off most across the rest of the course are <strong>Spread: Variance and SD</strong> and <strong>“Normalize” Demystified</strong> – those concepts reappear in every inference and regression session. Exercise 3 is open-ended and works best later, using your own data.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-describing-data" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-describing-data"><span class="header-section-number">2.1</span> When Do You Use This?</h2>
+<p>You have measured bilirubin in 418 patients. Now you need one sentence about it in your paper. Do you write the mean or the median? Do you need the logarithm? And what do you answer when a reviewer asks “did you check for normality?”</p>
+<p>You meet these questions in every project, long before you run a test. It is tempting to skip them. But the answers decide which method you can use later, so let’s take them first.</p>
+<p>Think of one thing you measure in your own work. Can you say what a typical value is, and how much it varies? Keep it in mind while you read.</p>
+</section>
+<section id="centre-spread-and-shape" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="centre-spread-and-shape"><span class="header-section-number">2.2</span> Centre, Spread and Shape</h2>
+<section id="the-centre" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="the-centre"><span class="header-section-number">2.2.1</span> The Centre</h3>
+<p>Ten people sit in a room. Nine of them earn 30,000 a year. The last one earns 1,000,000.</p>
+<p>What is the mean income in the room? And what does a typical person earn? Try to answer both.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Tip
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before you run a single test, you have to <em>describe</em> your data: where is the centre, how spread out is it, what shape is it, and does that shape matter for the method you are about to use? Every later session – t-tests, ANOVA, regression – quietly assumes you can already do this. A reviewer asks “why did you report the median instead of the mean?” or “did you check normality?” or “why did you log-transform?” This session is where those answers come from.</p>
+<p>The mean is 127,000. Nobody in the room earns anything close to that. A typical person earns 30,000, and that is the <strong>median</strong>, the value in the middle when you put everybody in order.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
+</div>
+<p>One person pulled the mean far up. The median didn’t move at all. When a few values are much higher than the rest, we say that the data are <strong>skewed to the right</strong>. Many things we measure in biology look like this, such as bilirubin, hormones and the length of a hospital stay.</p>
+</section>
+<section id="the-spread" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="the-spread"><span class="header-section-number">2.2.2</span> The Spread</h3>
+<p>Here are two small groups. Group A has the values 4, 5 and 6. Group B has the values 1, 5 and 9. The mean is 5 in both. Are the groups alike?</p>
+<p>Not at all. So you also need a number for the spread. These are the ones you will meet.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 40%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>What it tells you</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Range</strong></td>
+<td>From the lowest to the highest value.</td>
+<td>To find strange values. One extreme value changes it completely.</td>
+</tr>
+<tr class="even">
+<td><strong>IQR</strong>, the interquartile range</td>
+<td>How wide the middle half of the data is.</td>
+<td>With the median, when the data are skewed.</td>
+</tr>
+<tr class="odd">
+<td><strong>SD</strong>, the standard deviation</td>
+<td>How far the values typically are from the mean.</td>
+<td>With the mean, when the data are symmetric.</td>
+</tr>
+<tr class="even">
+<td><strong>Variance</strong></td>
+<td>The SD multiplied by itself.</td>
+<td>In calculations. You rarely write it in a paper.</td>
+</tr>
+</tbody>
+</table>
+<p>Let’s calculate the SD of group B by hand. You only need to do it once in your life.</p>
+<ol type="1">
+<li>Subtract the mean from each value. We get -4, 0 and 4.</li>
+<li>Square them, so the minus disappears. We get 16, 0 and 16.</li>
+<li>Add them and divide by the number of values minus one. We get 32 / 2 = 16. This is the variance.</li>
+<li>Take the square root. The SD is 4.</li>
+</ol>
+<p>Now do the same for group A. What do you get? The answer is 1, and that fits what you can see.</p>
+<p>Why take the square root at all? If you measure in mg/dL, the variance is in “mg/dL squared”, and nobody can picture that. The SD is back in mg/dL.</p>
+</section>
+<section id="the-shape" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="the-shape"><span class="header-section-number">2.2.3</span> The Shape</h3>
+<p>Some variables pile up in the middle and fall off evenly on both sides, like a bell. This is the <strong>normal distribution</strong>. If your data have this shape, the SD becomes a very handy ruler.</p>
+<ul>
+<li>About 68% of the values are within 1 SD of the mean.</li>
+<li>About 95% are within 2 SD.</li>
+<li>Nearly all, 99.7%, are within 3 SD.</li>
+</ul>
+<p>Try it. The mean albumin in our patients is 3.50 g/dL and the SD is 0.43. One patient has 2.5. Is that unusual?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Ask the room what the “average” income of a country is, then what the “typical” person earns. The gap between those two questions – mean pulled up by a few billionaires, median describing the typical person – is the entire intuition behind skew, and it motivates everything in this session before any formula appears. Keep a right-skewed variable (here, bilirubin) and a roughly symmetric one (albumin) side by side throughout.</p>
+<p>Yes. The value is 1.0 below the mean, and that is a little more than 2 SD. Only about 1 in 40 values should be more than 2 SD below the mean.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="learning-objectives" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">2.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Choose between the mean and the median based on the shape of the data</li>
-<li>Explain what variance and standard deviation actually measure, and read them in the units of your data</li>
-<li>Recognise the normal distribution and use the 68–95–99.7 rule</li>
-<li>Assess normality with histograms, Q-Q plots, and the Shapiro–Wilk test – and know why the test alone can mislead you</li>
-<li>Tell apart the three things people call “normalising” – transforming, standardising, and min–max scaling – and decide when to do each (and when not to)</li>
-</ul>
 </section>
-<section id="central-tendency-mean-median-mode" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="central-tendency-mean-median-mode"><span class="header-section-number">2.3</span> Central Tendency: Mean, Median, Mode</h2>
-<p><em>Estimated time: ~10 minutes (worked example)</em></p>
-<p>Three numbers claim to describe “the centre”:</p>
+<section id="example-1-what-is-a-typical-patient" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="example-1-what-is-a-typical-patient"><span class="header-section-number">2.3</span> Example 1: What Is a Typical Patient?</h2>
+<p>We use the <code>pbc</code> data from the <code>survival</code> package. It has 418 patients with a liver disease, and you will see it many times in this course. We look at two blood values.</p>
 <ul>
-<li><strong>Mean</strong> – the arithmetic average. Uses every value, but a few extreme values drag it around.</li>
-<li><strong>Median</strong> – the middle value when sorted. Half the data sit below it. Unmoved by extreme values (it is <em>resistant</em>).</li>
-<li><strong>Mode</strong> – the most common value. Mostly useful for categories, rarely for continuous measurements.</li>
+<li><strong>Bilirubin</strong> is a waste product. It rises when the liver is ill.</li>
+<li><strong>Albumin</strong> is a protein that the liver makes. It falls when the liver is ill.</li>
 </ul>
-<p>We will use two variables from the PBC liver-disease dataset throughout: <strong>serum bilirubin</strong> (a waste product that rises in liver disease) and <strong>serum albumin</strong> (a protein that falls in liver disease).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_mean   =</span> <span class="fu">mean</span>(bili),</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_median =</span> <span class="fu">median</span>(bili),</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_mean    =</span> <span class="fu">mean</span>(albumin),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_median  =</span> <span class="fu">median</span>(albumin)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_mean   =</span> <span class="fu">mean</span>(bili),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_median =</span> <span class="fu">median</span>(bili),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_mean    =</span> <span class="fu">mean</span>(albumin),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_median  =</span> <span class="fu">median</span>(albumin)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   bili_mean bili_median alb_mean alb_median
@@ -575,37 +617,14 @@ Tip
 1      3.22         1.4     3.50       3.53</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. For <strong>bilirubin</strong>, the mean is about <strong>3.22 mg/dL</strong> but the median is only <strong>1.40</strong> – the mean is more than double the median. That gap is the signature of <strong>right skew</strong>: a long tail of high-bilirubin patients pulls the mean up, while the median stays put at the typical patient. For <strong>albumin</strong>, the mean (<strong>3.50 g/dL</strong>) and median (<strong>3.53</strong>) are almost identical – the hallmark of a roughly symmetric variable.</p>
-<p><strong>The rule:</strong> when mean and median disagree, the data are skewed and the <strong>median</strong> is the more honest summary of “typical”. When they agree, either is fine.</p>
-</div>
-</div>
-</section>
-<section id="spread-range-iqr-variance-and-sd" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="spread-range-iqr-variance-and-sd"><span class="header-section-number">2.4</span> Spread: Range, IQR, Variance, and SD</h2>
-<p><em>Estimated time: ~15 minutes (worked example)</em></p>
-<p>The centre is only half the story. Two groups can share a mean and look nothing alike if one is tightly clustered and the other widely scattered. Four measures of spread, from crudest to most useful:</p>
-<ul>
-<li><strong>Range</strong> = max − min. One outlier and it is meaningless.</li>
-<li><strong>IQR</strong> (interquartile range) = the spread of the middle 50% (75th − 25th percentile). Resistant, like the median.</li>
-<li><strong>Variance</strong> = the <em>average squared distance from the mean</em> (for a sample, the sum of squared distances is divided by n − 1 rather than n; R’s <code>var()</code> and <code>sd()</code> do this automatically).</li>
-<li><strong>Standard deviation (SD)</strong> = the square root of the variance.</li>
-</ul>
-<p><strong>What variance actually is.</strong> Take each value, subtract the mean to get its deviation, <strong>square</strong> that deviation (so positives and negatives do not cancel, and big deviations count for much more), then average those squared deviations. Squaring is what makes variance work – and also what makes it hard to read, because the units are <em>squared</em> (mg/dL² for bilirubin, which means nothing physical). The <strong>standard deviation</strong> fixes that by taking the square root, landing back in the original units. That is why you report SD, not variance: SD is “the typical distance of a value from the mean”, in the data’s own units.</p>
+<p>Look at the two numbers for bilirubin. Then look at the two for albumin. In which variable is the mean far from the median? What does that tell you about the shape?</p>
+<p>For bilirubin the mean is 3.22 mg/dL, but the median is only 1.40. The mean is more than twice as high. So it is like the room with ten people. A few very ill patients pull the mean up. For albumin the two numbers are nearly the same, 3.50 and 3.53, so the data are quite symmetric.</p>
+<p>What about the spread?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_var =</span> <span class="fu">var</span>(bili),  <span class="at">bili_sd =</span> <span class="fu">sd</span>(bili),  <span class="at">bili_iqr =</span> <span class="fu">IQR</span>(bili),</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_var  =</span> <span class="fu">var</span>(albumin), <span class="at">alb_sd =</span> <span class="fu">sd</span>(albumin), <span class="at">alb_iqr =</span> <span class="fu">IQR</span>(albumin)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">bili_var =</span> <span class="fu">var</span>(bili),  <span class="at">bili_sd =</span> <span class="fu">sd</span>(bili),  <span class="at">bili_iqr =</span> <span class="fu">IQR</span>(bili),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">alb_var  =</span> <span class="fu">var</span>(albumin), <span class="at">alb_sd =</span> <span class="fu">sd</span>(albumin), <span class="at">alb_iqr =</span> <span class="fu">IQR</span>(albumin)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 6
   bili_var bili_sd bili_iqr alb_var alb_sd alb_iqr
@@ -613,118 +632,100 @@ Tip
 1     19.4    4.41      2.6   0.181  0.425   0.527</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Bilirubin’s <strong>variance is about 19.4</strong> – but 19.4 <em>what</em>? Squared mg/dL, a unit with no physical meaning. Its <strong>SD is 4.41 mg/dL</strong>, which <em>does</em> mean something: bilirubin values typically sit about 4.4 mg/dL away from their mean. Albumin’s SD is just <strong>0.43 g/dL</strong> – a much tighter variable.</p>
-<p>Notice the SD (4.41) for bilirubin is actually <em>larger</em> than the mean (3.22). Bilirubin cannot be negative, yet “mean − 1 SD” is below zero. A normal distribution with this mean and SD would put many patients at impossible negative values. For a variable that can only be positive, SD &gt; mean is a red flag for strong right skew, and a sign that the mean and SD are a poor summary here. The IQR (<strong>2.60</strong>) and median describe it far better.</p>
-</div>
-</div>
+<p>Take the mean of bilirubin and go one SD down. What do you get?</p>
+<p>You get 3.22 - 4.41 = -1.19. Can a patient have a bilirubin below zero? Of course not. So “mean 3.22, SD 4.41” describes patients who can’t exist. When something can’t be negative and the SD is larger than the mean, the data are strongly skewed. Use the median and the IQR instead.</p>
+<p>This is how you can write it. The numbers in brackets are the 25th and the 75th percentile, so half of the patients are between them.</p>
+<blockquote class="blockquote">
+<p>Median bilirubin was 1.40 mg/dL (IQR 0.80 to 3.40), and mean albumin was 3.50 g/dL (SD 0.43), n = 418.</p>
+</blockquote>
+<p>This is a good place for a break.</p>
 </section>
-<section id="the-normal-distribution-and-the-shape-of-data" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="the-normal-distribution-and-the-shape-of-data"><span class="header-section-number">2.5</span> The Normal Distribution and the Shape of Data</h2>
-<p><em>Estimated time: ~15 minutes (reading)</em></p>
-<p>A histogram shows the <em>shape</em> of a variable – where values pile up and how the tails behave. The most important shape in statistics is the <strong>normal distribution</strong>: the symmetric “bell curve”. It matters not because real data are always normal (they often are not), but because the mathematics of many methods (t-tests, regression, confidence intervals) is built on it.</p>
+<section id="example-2-are-the-data-close-to-normal" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="example-2-are-the-data-close-to-normal"><span class="header-section-number">2.4</span> Example 2: Are the Data Close to Normal?</h2>
+<p>Many methods in this course work best when something is close to normal. How do you check it? The best tools are your own eyes and a plot.</p>
+<section id="start-with-a-histogram" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="start-with-a-histogram"><span class="header-section-number">2.4.1</span> Start with a Histogram</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(bili)) <span class="sc">+</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"tomato"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bilirubin: strongly right-skewed"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Serum bilirubin (mg/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="describing-data_files/figure-html/hist-bili-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(albumin)) <span class="sc">+</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin: roughly symmetric / bell-shaped"</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Serum albumin (g/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(bili)) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"tomato"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Bilirubin: strongly right-skewed"</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Serum bilirubin (mg/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="describing-data_files/figure-html/hist-albumin-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="describing-data_files/figure-html/hist-bili-1.png" class="img-fluid figure-img" alt="Histogram of serum bilirubin. Most patients are at the low values on the left and a long tail goes to the right" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>The 68–95–99.7 rule.</strong> For a normal distribution, about <strong>68%</strong> of values lie within 1 SD of the mean, <strong>95%</strong> within 2 SD, and <strong>99.7%</strong> within 3 SD. This is what makes the SD so useful: it is a ruler for “how unusual is this value?”</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>alb <span class="ot">&lt;-</span> pbc<span class="sc">$</span>albumin</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>within_1sd <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(alb <span class="sc">-</span> <span class="fu">mean</span>(alb)) <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">*</span> <span class="fu">sd</span>(alb)) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>within_2sd <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(alb <span class="sc">-</span> <span class="fu">mean</span>(alb)) <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sd</span>(alb)) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">within_1_SD =</span> within_1sd, <span class="at">within_2_SD =</span> within_2sd), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(albumin)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Albumin: roughly symmetric / bell-shaped"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Serum albumin (g/dL)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/hist-albumin-1.png" class="img-fluid figure-img" alt="Histogram of serum albumin. The bars form a bell shape around 3.5" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Which of the two looks like a bell? In which one do you see a long tail?</p>
+<p>Now we check the ruler. For a normal distribution, 68% of the values are within 1 SD and 95% within 2 SD. Do you think albumin fits?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>alb <span class="ot">&lt;-</span> pbc<span class="sc">$</span>albumin</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>within_1sd <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(alb <span class="sc">-</span> <span class="fu">mean</span>(alb)) <span class="sc">&lt;=</span> <span class="dv">1</span> <span class="sc">*</span> <span class="fu">sd</span>(alb)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>within_2sd <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(alb <span class="sc">-</span> <span class="fu">mean</span>(alb)) <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sd</span>(alb)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">within_1_SD =</span> within_1sd, <span class="at">within_2_SD =</span> within_2sd), <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>within_1_SD within_2_SD 
        68.4        94.7 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. For albumin, <strong>68.4%</strong> of patients fall within 1 SD of the mean and <strong>94.7%</strong> within 2 SD – almost exactly the 68% and 95% the rule predicts. That is consistent with albumin being close to normal, though not proof of it: many non-normal shapes also match these two percentages, which is why we look at the Q-Q plot next. Try the same two lines on <code>pbc$bili</code>: the percentages will <em>not</em> match, because the rule only holds for roughly normal data, and bilirubin is far from it.</p>
-<p><strong>Skewness</strong> is the one-number summary of asymmetry: 0 is symmetric, positive means a long right tail (bilirubin, skew ≈ 2.7), negative means a long left tail (albumin, skew ≈ −0.5, only mildly asymmetric).</p>
-</div>
-</div>
+<p>It fits very well, with 68.4% and 94.7%. Put <code>pbc$bili</code> in the first line and run it again. Now you get 89.7% within 1 SD. The ruler only works when the shape is close to normal.</p>
 </section>
-<section id="assessing-normality" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="assessing-normality"><span class="header-section-number">2.6</span> Assessing Normality</h2>
-<p><em>Estimated time: ~15 minutes (worked example)</em></p>
-<p>You have three tools, in order of usefulness:</p>
-<ol type="1">
-<li><strong>Histogram</strong> – is it roughly bell-shaped and symmetric?</li>
-<li><strong>Q-Q plot</strong> – the single best check. It plots your sorted data against the values a perfect normal distribution would produce. If the data are normal, the points fall on the straight diagonal line. Systematic curves away from the line – especially at the ends – reveal skew or heavy tails.</li>
-<li><strong>Shapiro–Wilk test</strong> – a formal hypothesis test where the null is “the data are normal”. A small p-value rejects normality.</li>
-</ol>
+<section id="then-make-a-q-q-plot" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="then-make-a-q-q-plot"><span class="header-section-number">2.4.2</span> Then Make a Q-Q Plot</h3>
+<p>A Q-Q plot answers one question. If the data were normal, where would each point be? The line shows the answer, and the points are your data. When the points follow the line, the data are close to normal.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">sample =</span> bili)) <span class="sc">+</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: bilirubin (curved = skewed)"</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Theoretical normal quantiles"</span>, <span class="at">y =</span> <span class="st">"Sample quantiles"</span>) <span class="sc">+</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="describing-data_files/figure-html/qq-bili-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">sample =</span> albumin)) <span class="sc">+</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: albumin (nearly straight)"</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">sample =</span> bili)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"tomato"</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: bilirubin (curved = skewed)"</span>,</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Theoretical normal quantiles"</span>, <span class="at">y =</span> <span class="st">"Sample quantiles"</span>) <span class="sc">+</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="describing-data_files/figure-html/qq-albumin-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="describing-data_files/figure-html/qq-bili-1.png" class="img-fluid figure-img" alt="Q-Q plot of bilirubin. The points bend far away from the line at the upper end" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pbc<span class="sc">$</span>bili)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pbc, <span class="fu">aes</span>(<span class="at">sample =</span> albumin)) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: albumin (nearly straight)"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Theoretical normal quantiles"</span>, <span class="at">y =</span> <span class="st">"Sample quantiles"</span>) <span class="sc">+</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/qq-albumin-1.png" class="img-fluid figure-img" alt="Q-Q plot of albumin. The points follow the line nearly all the way" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The points for bilirubin bend far away from the line. The points for albumin stay close to it, with a small bend at the ends. That is what we expected from the histograms.</p>
+</section>
+<section id="and-the-shapiro-wilk-test" class="level3" data-number="2.4.3">
+<h3 data-number="2.4.3" class="anchored" data-anchor-id="and-the-shapiro-wilk-test"><span class="header-section-number">2.4.3</span> And the Shapiro-Wilk Test?</h3>
+<p>There is also a test. It starts with “the data are normal” and gives a small p-value when they are not. You will learn all about p-values in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>. Here you only need to know that a value below 0.05 means “this doesn’t look normal”.</p>
+<p>You have seen both plots. What do you expect the test to say about albumin?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pbc<span class="sc">$</span>bili)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
@@ -732,7 +733,7 @@ Tip
 data:  pbc$bili
 W = 0.63197, p-value &lt; 2.2e-16</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pbc<span class="sc">$</span>albumin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pbc<span class="sc">$</span>albumin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
@@ -741,161 +742,151 @@ data:  pbc$albumin
 W = 0.98652, p-value = 0.0006387</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Run It Yourself – the most important caveat in this session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Bilirubin’s Q-Q plot curves dramatically away from the line and Shapiro–Wilk gives a vanishingly small p-value – both agree it is not normal. No surprise.</p>
-<p>But look at <strong>albumin</strong>: the histogram is bell-shaped, the Q-Q plot is nearly straight, and 68/95 held almost perfectly – yet Shapiro–Wilk returns <strong>p ≈ 0.0006 and “rejects” normality</strong>. Is albumin not normal after all? <em>It is normal enough for any practical purpose.</em> The catch is sample size: with <strong>418 patients</strong>, Shapiro–Wilk has so much statistical power that it detects the tiniest, harmless deviation (albumin’s mild −0.5 skew) and flags it as “significant”.</p>
-<p><strong>The lesson:</strong> at large n, Shapiro–Wilk almost always says “not normal”, and at small n it almost never does – so it is least useful exactly when you most want an answer. <strong>Judge normality by the Q-Q plot and whether the deviation is big enough to matter, not by the p-value.</strong> And remember <em>what</em> needs to be normal: for regression it is the <strong>residuals</strong>, not the raw outcome (see <a href="linear-regression.html#sec-linear-regression" class="quarto-xref"><span>Section 11.1</span></a>).</p>
-</div>
-</div>
+<p>Surprised? The p-value for albumin is 0.0006, so the test says that albumin is <strong>not</strong> normal. But the histogram looked fine, and the points followed the line. Who is right?</p>
+<p>Both are. Albumin is not perfectly normal, and with 418 patients the test finds even a tiny difference. But the difference is so small that it doesn’t matter. In a small study the opposite happens. The test finds nothing, even when the data are far from normal.</p>
+<p>So the test is least useful when you need it most. <strong>Trust the plot.</strong> Ask if the bend is large enough to matter, not if p is below 0.05.</p>
 </section>
-<section id="normalize-demystified-transform-standardize-or-scale" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="normalize-demystified-transform-standardize-or-scale"><span class="header-section-number">2.7</span> “Normalize” Demystified: Transform, Standardize, or Scale?</h2>
-<p><em>Estimated time: ~20 minutes (worked example)</em></p>
-<p>“You should normalise your data” is one of the most confusing pieces of advice in statistics, because <strong>the word means three completely different things</strong>. Sort out which one is meant before you touch your data.</p>
-<section id="transform-to-normality-e.g.-log" class="level3" data-number="2.7.1">
-<h3 data-number="2.7.1" class="anchored" data-anchor-id="transform-to-normality-e.g.-log"><span class="header-section-number">2.7.1</span> 1. Transform to normality (e.g.&nbsp;log)</h3>
-<p>Replace each value with its logarithm (or square root). This <strong>changes the shape</strong> – it pulls in a long right tail and can turn skewed, positive data into something roughly normal. Use it on right-skewed positive variables (concentrations, counts, biomarkers, costs).</p>
+</section>
+<section id="example-3-three-things-people-call-normalising" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="example-3-three-things-people-call-normalising"><span class="header-section-number">2.5</span> Example 3: Three Things People Call “Normalising”</h2>
+<p>Somebody tells you to “normalise the data”. Ask what they mean, because the word is used for three different things.</p>
+<section id="transform-to-change-the-shape" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="transform-to-change-the-shape"><span class="header-section-number">2.5.1</span> Transform, to Change the Shape</h3>
+<p>You take the logarithm of each value. A long tail to the right gets pulled in. This is useful for values that are always positive and skewed, such as concentrations.</p>
+<p>We measure the skew with a number. It is 0 when the data are symmetric, and it gets higher when the tail to the right gets longer.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>skewness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sd</span>(x))<span class="sc">^</span><span class="dv">3</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili))</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">skew_raw =</span> <span class="fu">skewness</span>(pbc<span class="sc">$</span>bili),</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">skew_logged =</span> <span class="fu">skewness</span>(pbc<span class="sc">$</span>log_bili)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>skewness <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(((x <span class="sc">-</span> <span class="fu">mean</span>(x)) <span class="sc">/</span> <span class="fu">sd</span>(x))<span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">log_bili =</span> <span class="fu">log</span>(bili))</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">skew_raw =</span> <span class="fu">skewness</span>(pbc<span class="sc">$</span>bili),</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">skew_logged =</span> <span class="fu">skewness</span>(pbc<span class="sc">$</span>log_bili)), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   skew_raw skew_logged 
        2.70        0.66 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">mean</span>(pbc<span class="sc">$</span>log_bili))   <span class="co"># geometric mean, back on the original scale</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">mean</span>(pbc<span class="sc">$</span>log_bili))   <span class="co"># geometric mean, back on the original scale</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.77091</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Logging bilirubin drops its skew from <strong>2.70 to 0.66</strong> – from severely skewed to nearly symmetric. But the transform <strong>changes the interpretation</strong>: the mean of the logs, back-transformed, is the <strong>geometric mean (≈ 1.77 mg/dL)</strong>, a multiplicative “typical value” close to the median, not the ordinary arithmetic mean. When you log-transform, you analyse and report on the multiplicative scale, and that is a feature, not a bug, for this kind of data.</p>
-</div>
-</div>
+<p>The skew falls from 2.70 to 0.66, so on the log scale bilirubin is much closer to normal.</p>
+<p>The last number is 1.77 mg/dL. We took the mean of the logarithms and went back with <code>exp()</code>. This is called the <strong>geometric mean</strong>. Compare it with the mean, 3.22, and the median, 1.40. Which one is it closest to? A few high values don’t pull it up very much, so it describes a typical patient much better than the mean does.</p>
 </section>
-<section id="standardize-z-score" class="level3" data-number="2.7.2">
-<h3 data-number="2.7.2" class="anchored" data-anchor-id="standardize-z-score"><span class="header-section-number">2.7.2</span> 2. Standardize (z-score)</h3>
-<p>Subtract the mean and divide by the SD. Every value becomes “how many SDs from the mean am I?” The result has <strong>mean 0 and SD 1</strong>. This does <strong>not</strong> change the shape at all – a skewed variable stays exactly as skewed – it only changes the <em>scale</em>.</p>
+<section id="standardise-to-compare-different-units" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="standardise-to-compare-different-units"><span class="header-section-number">2.5.2</span> Standardise, to Compare Different Units</h3>
+<p>You subtract the mean and divide by the SD. The result is called a <strong>z-score</strong>. It tells you how many SDs a value is from the mean.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">albumin_z =</span> (albumin <span class="sc">-</span> <span class="fu">mean</span>(albumin)) <span class="sc">/</span> <span class="fu">sd</span>(albumin))</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(pbc<span class="sc">$</span>albumin_z), <span class="at">sd =</span> <span class="fu">sd</span>(pbc<span class="sc">$</span>albumin_z)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">albumin_z =</span> (albumin <span class="sc">-</span> <span class="fu">mean</span>(albumin)) <span class="sc">/</span> <span class="fu">sd</span>(albumin))</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(pbc<span class="sc">$</span>albumin_z), <span class="at">sd =</span> <span class="fu">sd</span>(pbc<span class="sc">$</span>albumin_z)), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>mean   sd 
    0    1 </code></pre>
 </div>
 </div>
-<p>Use standardising when you need variables on a <strong>common scale</strong>: to compare regression coefficients of predictors measured in different units, for methods that are scale-sensitive (PCA, penalised regression such as <code>glmnet</code>, k-nearest neighbours), or to express a value as a z-score.</p>
+<p>Now the mean is 0 and the SD is 1. This is handy when you want to compare things with different units, such as age in years and albumin in g/dL. But look out. Does a z-score change the shape? No.&nbsp;Skewed data are just as skewed afterwards.</p>
 </section>
-<section id="minmax-scaling-01" class="level3" data-number="2.7.3">
-<h3 data-number="2.7.3" class="anchored" data-anchor-id="minmax-scaling-01"><span class="header-section-number">2.7.3</span> 3. Min–max scaling (0–1)</h3>
-<p>Rescale so the smallest value becomes 0 and the largest becomes 1. Common as a pre-processing step for some machine-learning inputs. Like standardising, it changes scale, not shape.</p>
+<section id="scale-to-get-values-from-0-to-1" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="scale-to-get-values-from-0-to-1"><span class="header-section-number">2.5.3</span> Scale, to Get Values from 0 to 1</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>minmax <span class="ot">&lt;-</span> <span class="cf">function</span>(x) (x <span class="sc">-</span> <span class="fu">min</span>(x)) <span class="sc">/</span> (<span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x))</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">minmax</span>(pbc<span class="sc">$</span>albumin))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>minmax <span class="ot">&lt;-</span> <span class="cf">function</span>(x) (x <span class="sc">-</span> <span class="fu">min</span>(x)) <span class="sc">/</span> (<span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">minmax</span>(pbc<span class="sc">$</span>albumin))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
  0.0000  0.4785  0.5858  0.5737  0.6754  1.0000 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>When NOT to “normalize”
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li><strong>Do not transform just because Shapiro–Wilk is significant.</strong> As we saw, at large n it flags harmless deviations. Transform only when the skew is real and large enough to distort your analysis.</li>
-<li><strong>The Central Limit Theorem often makes it unnecessary.</strong> Tests about <em>means</em> (t-tests, regression) rely on the sampling distribution of the mean being normal, which the CLT delivers in large samples <em>even when the raw data are skewed</em> (see <a href="sampling-and-estimation.html#sec-sampling" class="quarto-xref"><span>Section 3.1</span></a>). The raw variable does not have to be normal.</li>
-<li><strong>Standardising does not fix skew.</strong> If your problem is shape, a z-score will not help – only a transform changes shape.</li>
-<li><strong>Transforming costs interpretability.</strong> A coefficient “per mg/dL” becomes “per log-unit”. Only pay that price when you gain something real.</li>
-<li><strong>In regression, it is the residuals that must be normal</strong>, not the predictors or the raw outcome (<a href="linear-regression.html#sec-linear-regression" class="quarto-xref"><span>Section 11.1</span></a>). Don’t transform a predictor just because its own histogram is skewed.</li>
-</ul>
-</div>
-</div>
+<p>The lowest value becomes 0 and the highest becomes 1. Some methods in machine learning need this. It doesn’t change the shape either.</p>
 </section>
-</section>
-<section id="what-can-go-wrong" class="level2" data-number="2.8">
-<h2 data-number="2.8" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">2.8</span> What Can Go Wrong</h2>
+<section id="which-one-do-you-need" class="level3" data-number="2.5.4">
+<h3 data-number="2.5.4" class="anchored" data-anchor-id="which-one-do-you-need"><span class="header-section-number">2.5.4</span> Which One Do You Need?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 30%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You want to</th>
+<th>Use</th>
+<th>Does the shape change?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pull in a long tail to the right</td>
+<td><code>log()</code></td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Compare variables with different units</td>
+<td>A z-score</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Have all values between 0 and 1</td>
+<td>Min-max scaling</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Often the best answer is “none of them”. Many tests are about the mean of a group, and a mean behaves nicely in a large sample even if the data are skewed. You will see why in <a href="../sessions/sampling-and-estimation.html">the next session</a>. A log scale also has a price, because the results are harder to explain. So use it when it helps you, and not out of habit.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Reporting the mean for skewed data.</strong> A mean income, mean bilirubin, or mean length-of-stay can be wildly unrepresentative when the data are right-skewed. Report <strong>median [IQR]</strong> for skewed variables and <strong>mean (SD)</strong> for symmetric ones.</p>
-<p><strong>Confusing variance and SD.</strong> Variance is in squared units and is for calculation; SD is in the original units and is for interpretation and reporting.</p>
-<p><strong>Trusting a normality test over your eyes.</strong> A “significant” Shapiro–Wilk at large n does not mean your data are unusable, and a non-significant one at small n does not prove normality. The Q-Q plot is the better guide.</p>
-<p><strong>Calling everything “normalisation”.</strong> Transforming, standardising, and min–max scaling do different jobs. Saying “I normalised the data” tells a reader nothing – state exactly which one you did and why.</p>
-<p><strong>Standardising to fix skew.</strong> A z-score recentres and rescales but leaves the shape untouched. It is not a substitute for a transform.</p>
+<ul>
+<li><strong>Writing the mean and SD for skewed data.</strong> A mean hospital stay of 12 days says little if most people go home after 4. Use the median and the IQR.</li>
+<li><strong>Taking the log because the Shapiro-Wilk test said so.</strong> In a large study it nearly always says so. Look at the Q-Q plot first.</li>
+<li><strong>Using a z-score to remove skew.</strong> It only moves and shrinks the data. The shape stays the same.</li>
+<li><strong>Writing “we normalised the data”.</strong> Nobody knows what you did. Write “we log-transformed bilirubin” or “we standardised age”.</li>
+<li><strong>Checking the wrong thing in a regression.</strong> There the <strong>residuals</strong> should be close to normal, and not the variables themselves. You will learn this in <a href="../sessions/linear-regression.html">Linear Regression</a>.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.9</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+</section>
+<section id="exercises" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.6</span> Exercises</h2>
+<section id="exercise-1-describe-the-cholesterol" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="exercise-1-describe-the-cholesterol"><span class="header-section-number">2.6.1</span> Exercise 1: Describe the Cholesterol</h3>
+<p>Use the same <code>pbc</code> data. The variable <code>chol</code> is the cholesterol in the blood, in mg/dL.</p>
+<ol type="1">
+<li>Some values are missing. How many?</li>
+<li>Calculate the mean and the median. You need <code>na.rm = TRUE</code>.</li>
+<li>Is the variable skewed or symmetric? Answer before you make a plot.</li>
+<li>Write one sentence for a paper.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Exercise 1 builds the mean-vs-median intuition on a fresh variable; Exercise 2 forces the Q-Q-plot-vs-Shapiro judgement that trips up most learners. Encourage people to <em>predict</em> the shape from the mean/median gap before they plot, then check themselves.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-describe-a-variable" class="level3" data-number="2.9.1">
-<h3 data-number="2.9.1" class="anchored" data-anchor-id="exercise-1-guided-describe-a-variable"><span class="header-section-number">2.9.1</span> Exercise 1 (Guided): Describe a Variable</h3>
-<p><em>Estimated time: ~10 minutes (Practice)</em></p>
-<p>Using <code>pbc</code>, describe <strong>serum cholesterol</strong> (<code>chol</code>, which has some missing values).</p>
-<ol type="1">
-<li>Compute its mean and median (use <code>na.rm = TRUE</code>). Which is larger? What does that tell you about the shape?</li>
-<li>Compute its SD and IQR.</li>
-<li>Based only on the mean-vs-median gap, predict: skewed or symmetric?</li>
-</ol>
+<p><strong>1.</strong> <code>sum(is.na(pbc$chol))</code> gives 134, so 284 patients have a value.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean   =</span> <span class="fu">mean</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">median =</span> <span class="fu">median</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd     =</span> <span class="fu">sd</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">iqr    =</span> <span class="fu">IQR</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean   =</span> <span class="fu">mean</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">median =</span> <span class="fu">median</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">sd     =</span> <span class="fu">sd</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">iqr    =</span> <span class="fu">IQR</span>(chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
    mean median    sd   iqr
@@ -903,91 +894,134 @@ Warning
 1  370.   310.  232.  150.</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<p><strong>2.</strong> The mean is 370 and the median is 310.</p>
+<p><strong>3.</strong> The mean is much higher than the median, so there is a tail to the right.</p>
+<p><strong>4.</strong> “Median cholesterol was 310 mg/dL (IQR 250 to 400, n = 284).” You get the two numbers in the brackets with <code>quantile(pbc$chol, na.rm = TRUE)</code>.</p>
+<p>Did you mention the missing values? One in three patients has no cholesterol value, and the reader needs to know that.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise-2-should-you-take-the-log" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="exercise-2-should-you-take-the-log"><span class="header-section-number">2.6.2</span> Exercise 2: Should You Take the Log?</h3>
+<p>The variable <code>protime</code> tells you how many seconds the blood needs to clot.</p>
+<ol type="1">
+<li>Make a histogram and a Q-Q plot.</li>
+<li>Run <code>shapiro.test()</code>.</li>
+<li>Take the logarithm and make a new Q-Q plot. Did it help?</li>
+<li>You want to compare the mean of <code>protime</code> in two large groups. Do you need the logarithm?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The mean (≈ 370) is far above the median (≈ 310), so cholesterol is <strong>right-skewed</strong> – a long tail of high-cholesterol patients. The SD (≈ 230) is large relative to the IQR, confirming a few extreme values inflate the spread. For reporting, <strong>median [IQR]</strong> is the honest summary, and if you needed to model <code>chol</code> you would consider a log transform.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pt <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(protime))</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pt, <span class="fu">aes</span>(protime)) <span class="sc">+</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Prothrombin time (seconds)"</span>, <span class="at">y =</span> <span class="st">"Count"</span>) <span class="sc">+</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/ex2-solution-1.png" class="img-fluid figure-img" alt="Histogram of protime. Most values are between 9 and 12 seconds and a few are much higher" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pt, <span class="fu">aes</span>(<span class="at">sample =</span> protime)) <span class="sc">+</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: protime"</span>) <span class="sc">+</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/ex2-solution-2.png" class="img-fluid figure-img" alt="Q-Q plot of protime. Most points follow the line and the highest points are far above it" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(pt<span class="sc">$</span>protime)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  pt$protime
+W = 0.84943, p-value &lt; 2.2e-16</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(pt, <span class="fu">aes</span>(<span class="at">sample =</span> <span class="fu">log</span>(protime))) <span class="sc">+</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span> <span class="fu">stat_qq_line</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Q-Q plot: log(protime)"</span>) <span class="sc">+</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="describing-data_files/figure-html/ex2-solution-3.png" class="img-fluid figure-img" alt="Q-Q plot of log protime. The highest points are still far above the line" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>1.</strong> Most patients are close to 10 or 11 seconds. A few are much higher, up to 18.</p>
+<p><strong>2.</strong> The p-value is very small, so the test says “not normal”. With 416 patients that is no surprise.</p>
+<p><strong>3.</strong> Only a little. The highest points are still far from the line.</p>
+<p><strong>4.</strong> No.&nbsp;In large groups the mean works well anyway, and seconds are easier to explain than the logarithm of seconds. Compare this with bilirubin, where the skew was strong and the logarithm really helped. “The test said no” is not a reason to change your data.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-assess-normality-and-decide" class="level3" data-number="2.9.2">
-<h3 data-number="2.9.2" class="anchored" data-anchor-id="exercise-2-semi-guided-assess-normality-and-decide"><span class="header-section-number">2.9.2</span> Exercise 2 (Semi-guided): Assess Normality and Decide</h3>
-<p><em>Estimated time: ~15 minutes (Practice)</em></p>
-<p>The variable <code>protime</code> (prothrombin time) is mildly right-skewed.</p>
-<ol type="1">
-<li>Draw a histogram and a Q-Q plot of <code>protime</code>.</li>
-<li>Run <code>shapiro.test(pbc$protime)</code>.</li>
-<li>Create <code>log(protime)</code> and repeat the Q-Q plot.</li>
-<li><strong>Decide:</strong> does <code>protime</code> need transforming for a method that assumes normality? Justify your answer from the <em>plots</em>, not just the p-value.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<section id="exercise-3-your-own-data" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">2.6.3</span> Exercise 3: Your Own Data</h3>
+<p>Take one variable from your own work. Find the mean, the median, the SD and the IQR. Make a histogram and a Q-Q plot. Then write the sentence you would put in your paper. Did you choose the mean or the median, and why?</p>
+</section>
+</section>
+<section id="summary-self-check" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">2.7</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>Always make a plot first.</li>
+<li>Use the mean and SD for symmetric data, and the median and IQR for skewed data.</li>
+<li>The SD is in the same unit as your data. It says how far values typically are from the mean.</li>
+<li>Check for normality with a Q-Q plot, and not with a test alone.</li>
+<li>The logarithm changes the shape of the data. A z-score doesn’t.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>The mean of a variable is 50 and the median is 30. What does it look like? <select class="webex-select"><option value="blank"></option><option value="">Symmetric</option><option value="answer">Skewed, with a tail to the right</option><option value="">Skewed, with a tail to the left</option></select></p>
+<p>In a normal distribution the mean is 100 and the SD is 15. About how many percent of the values are between 70 and 130? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;95&quot;]"></p>
+<p>You have 2,000 patients. The Shapiro-Wilk test gives p &lt; 0.001, but the points in the Q-Q plot follow the line. What do you do? <select class="webex-select"><option value="blank"></option><option value="">Take the logarithm</option><option value="">Remove the extreme values</option><option value="answer">Go on, the data are close enough to normal</option><option value="">Collect more data</option></select></p>
+<p>True or false? A z-score makes skewed data symmetric. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>Which numbers do you report for the length of stay in a hospital, where most people stay a few days and some stay for months? <select class="webex-select"><option value="blank"></option><option value="">Mean and SD</option><option value="answer">Median and IQR</option><option value="">Mean and variance</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Shapiro–Wilk will reject normality for <code>protime</code> (n is large, and there is a real right skew plus a few high values). The Q-Q plot shows points lifting away from the line in the upper tail. Logging helps but does not fully straighten it, because a handful of very high values dominate. <strong>Judgement:</strong> the skew is modest; for a t-test or regression on a sample this size the CLT protects the inference, so transforming is optional and mostly cosmetic. This is the opposite of bilirubin, where the skew is severe enough that a transform genuinely matters. The point of the exercise is that “Shapiro said no” is not, by itself, a reason to transform.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercise-3-open-ended-your-own-data" class="level3" data-number="2.9.3">
-<h3 data-number="2.9.3" class="anchored" data-anchor-id="exercise-3-open-ended-your-own-data"><span class="header-section-number">2.9.3</span> Exercise 3 (Open-ended): Your Own Data</h3>
-<p><em>Estimated time: 15–30 minutes (Practice)</em></p>
-<p>Take a continuous variable from your own research. Report its mean, median, SD, and IQR; draw a histogram and Q-Q plot; decide whether it is close enough to normal for your planned analysis; and if not, decide whether to transform, standardise, both, or neither – and write one sentence justifying the choice.</p>
-</section>
-</section>
-<section id="comprehension-check" class="level2" data-number="2.10">
-<h2 data-number="2.10" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">2.10</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (Self-test)</em></p>
-<ol type="1">
-<li>A variable has mean 50 and median 30. Is it skewed, and if so, which way? Which would you report?</li>
-<li>Bilirubin’s variance is about 19.4 and its SD about 4.41. Which of these would you put in a results table, and why?</li>
-<li>You have 2,000 observations and Shapiro–Wilk gives p &lt; 0.001, but the Q-Q plot is almost perfectly straight. Are the data usable as “normal”? Explain.</li>
-<li>What is the difference between <em>standardising</em> (z-score) and <em>transforming</em> (log) a variable? Which one changes the shape of the distribution?</li>
-<li>A colleague log-transformed a right-skewed biomarker, then reports “the mean of the logged values was 0.57”. What is the more interpretable way to report the centre on the original scale?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><strong>Right-skewed</strong> (mean above median means a long right tail). Report the <strong>median</strong> – the mean is inflated by the tail.</li>
-<li>The <strong>SD (4.41 mg/dL)</strong>. Variance is in squared units (mg/dL²) with no physical meaning; SD is in the data’s own units and reads as “typical distance from the mean”.</li>
-<li><strong>Yes, treat them as normal.</strong> At n = 2,000 Shapiro–Wilk detects trivial deviations and will almost always be “significant”. A straight Q-Q plot is the stronger evidence; the p-value here reflects sample size, not a meaningful departure.</li>
-<li><strong>Standardising</strong> subtracts the mean and divides by the SD – it changes the <em>scale</em> (to mean 0, SD 1) but leaves the shape identical. <strong>Transforming</strong> (log) changes the <em>shape</em>, pulling in a skewed tail. Only the transform changes shape.</li>
-<li>Back-transform: <code>exp(0.57)</code> ≈ <strong>1.77</strong>, the <strong>geometric mean</strong>, on the original scale. It sits near the median and is a far more interpretable “typical value” than the mean of the logs.</li>
+<li>A few high values pull the mean up, and the median stays. So the tail is on the right.</li>
+<li>From 70 to 130 is 2 SD on each side of the mean, and that covers about 95%.</li>
+<li>In a large sample the test finds tiny differences that don’t matter. The plot shows you that the difference is small.</li>
+<li>A z-score moves and shrinks the data, but the shape stays the same. Only a transformation, such as the logarithm, changes the shape.</li>
+<li>The data are skewed. The long stays pull the mean up, so it doesn’t describe a typical patient.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="2.11">
-<h2 data-number="2.11" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">2.11</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">2.8</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -998,39 +1032,245 @@ Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong>Symmetric variable:</strong> report <strong>mean (SD)</strong> – e.g.&nbsp;“albumin 3.50 (0.43) g/dL”.</li>
-<li><strong>Skewed variable:</strong> report <strong>median [IQR]</strong> – e.g.&nbsp;“bilirubin 1.40 [0.80–3.40] mg/dL”. Reporting a mean (SD) here would mislead.</li>
-<li><strong>State any transformation and why</strong>, and report results on an interpretable scale: “Bilirubin was log-transformed for analysis because of strong right skew; results are presented as geometric means.”</li>
-<li><strong>Do not report a Shapiro–Wilk p-value as your sole justification</strong> for a transform. “We assessed normality with Q-Q plots” is the defensible phrasing.</li>
-</ul>
-<p><strong>In a Methods section:</strong></p>
+<p><strong>In the methods section</strong></p>
 <blockquote class="blockquote">
-<p>“Continuous variables are summarised as mean (SD) when approximately symmetric and median [IQR] when skewed. Normality was assessed visually with Q-Q plots. Serum bilirubin was log-transformed prior to analyses assuming normality.”</p>
+<p>“We report the mean (SD) for symmetric variables and the median (IQR) for skewed variables. We checked the distributions with histograms and Q-Q plots. Bilirubin was log-transformed before the analysis because it was strongly skewed.”</p>
 </blockquote>
+<p><strong>In the results section</strong></p>
+<blockquote class="blockquote">
+<p>“Median bilirubin was 1.40 mg/dL (IQR 0.80 to 3.40). Mean albumin was 3.50 g/dL (SD 0.43).”</p>
+</blockquote>
+<p><strong>Before you send it, check that you have</strong></p>
+<ul>
+<li>the number of samples, and how many values are missing</li>
+<li>the unit</li>
+<li>a note about each variable that you transformed, and why</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="2.12">
-<h2 data-number="2.12" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">2.12</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">2.9</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Spiegelhalter-2019">Spiegelhalter (<a href="#ref-Spiegelhalter-2019" role="doc-biblioref">2019</a>)</span>: <em>The Art of Statistics</em> – distributions, summaries, and what they hide, with no formulae</li>
-<li><span class="citation" data-cites="Wickham-2023">Wickham et al. (<a href="#ref-Wickham-2023" role="doc-biblioref">2023</a>)</span>: <em>R for Data Science (2nd ed.)</em> – the <a href="https://r4ds.hadley.nz/EDA.html">exploratory data analysis</a> chapter on describing distributions in R</li>
-<li>Next: <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a> (<a href="sampling-and-estimation.html#sec-sampling" class="quarto-xref"><span>Section 3.1</span></a>), where the Central Limit Theorem explains why the normal distribution matters even when your data are not normal</li>
+<li><ol class="example" type="1">
+<li>A very readable book about data and what the numbers hide. There are hardly any formulas in it.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>The chapter on <a href="https://r4ds.hadley.nz/EDA.html">exploratory data analysis</a> shows many ways to look at your data in R.</li>
+</ol></li>
 </ul>
+<p><strong>What’s next.</strong> You can describe the patients you have. But what can you say about all the patients you didn’t measure? That is the question in <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Spiegelhalter-2019" class="csl-entry" role="listitem">
-Spiegelhalter, David. 2019. <em>The Art of Statistics: How to Learn from Data</em>. Basic Books. <a href="https://dspiegel29.github.io/ArtofStatistics/">https://dspiegel29.github.io/ArtofStatistics/</a>.
-</div>
-<div id="ref-Wickham-2023" class="csl-entry" role="listitem">
-Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for Data Science: Import, Tidy, Transform, Visualize, and Model Data</em>. 2nd ed. O’Reilly Media, Inc. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -8,165 +8,110 @@ title: "ANOVA: Comparing Means Across Groups"
 library(tidyverse)
 library(survival)
 library(broom)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 120 minutes (~2 hours).**
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| Background: How ANOVA Works | 20 min | Reading |
-| Example 1: One-Way ANOVA (PlantGrowth) | 25 min | Worked example |
-| Example 2: Two-Way ANOVA (ToothGrowth) | 20 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block. For
-self-paced study, split it into two sittings, e.g. Background and
-Example 1 first, Example 2 onward later. Exercise 3 is open-ended and
-works best as a follow-up using a dataset from your own field.
+-   Explain why you shouldn't do many t-tests when you have many groups.
+-   Run an ANOVA and read the table.
+-   Find out which groups are different with Tukey's test.
+-   Study two things at once, and see if one depends on the other.
+-   Check if an ANOVA fits your data.
+
+**Before you start.** Complete [T-tests and Group Comparisons](t-tests.qmd). You need the idea of signal and
+noise from there.
+
+**Self-paced tip.** Most of the new words here have a simple idea behind them. When you meet one, look at the plot
+and find the idea there.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `aov(y ~ group, data = df)` | Runs an ANOVA. Use `summary()` to see the table. |
+| `TukeyHSD()` | Compares all the groups two by two |
+| `oneway.test()` | Runs an ANOVA when the spread is very different in the groups |
+| `augment()` | Adds the residuals to your data, so you can plot them |
+| `emmeans()` | Compares groups in a larger model |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[40,60]"}
 :::
 
-::: {.callout-important}
-## Before You Start
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
 
-ANOVA extends the t-test to three or more groups. Make sure you have
-completed [T-tests and Group Comparisons](t-tests.qmd) first: the
-logic here builds directly on the signal ÷ noise framework introduced
-there.
-:::
+```r
+library(tidyverse)
+library(survival)
+library(broom)
+```
 
 ## When Do You Use This? {#sec-anova}
 
-::: {.callout-tip}
-You have a continuous outcome in three or more groups and you want to
-know whether the group means differ. Maybe you are comparing a
-biomarker across four disease stages, or a drug response across a
-control and three dose levels. The temptation is to run all possible
-pairs of t-tests. The problem: with four groups there are six pairs,
-and at α = 0.05 the probability of at least one false positive from
-six tests is about 1 − 0.95⁶ = 26%. (This assumes the six tests are
-independent. They are not, because they share groups, so the true
-figure is a bit lower, but still far above 5%.) ANOVA tests all groups
-simultaneously in a single F-test at 5%, and a post-hoc method such as
-Tukey's HSD keeps the pairwise comparisons at 5% overall.
+You test three doses of a drug and a placebo, so you have four groups. You already know how to compare two groups. So
+why not just do a t-test for each pair?
+
+How many pairs are there with four groups? Count them before you read on.
+
+There are six. Say that the drug does nothing at all. Each test still has a 5% risk of a false alarm, so what is the risk
+when you do all six? It is about 20%. In one of five such studies you would find a "difference" that is only luck. This is the same problem as with the 20
+sugar pills in [Hypothesis Testing](hypothesis-testing.qmd).
+
+**ANOVA** solves it. It asks one question about all the groups at once, so there is only one test. If the answer is
+interesting, you go on and look at the pairs in a safe way.
+
+Do you have a project with three or more groups? Keep it in mind.
+
+## The Idea behind ANOVA
+
+### Signal and Noise Again
+
+A t-test compares the difference between two means with the noise. With four groups there isn't just one difference. So
+we ask how much **all** the means vary, and compare that with the noise.
+
+$$F = \frac{\text{how much the group means vary}}{\text{how much the values vary inside the groups}}$$
+
+This number is called **F**. If all the groups are alike, F is close to 1. If the means are far apart compared with the
+noise, F gets large and the p-value gets small.
+
+Think of three classes in a school. The mean height is 150, 151 and 152 cm, and inside each class the height goes from
+135 to 170. Is F large or small? And what if everybody in a class had almost the same height?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+In the first case F is small, because the means are close and the noise is large. In the second case the means are the
+same as before, but there is almost no noise. So F is large. It isn't enough to look at the means.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+ANOVA means "analysis of variance", and that name is confusing. The test isn't about the variances. It uses the
+variation to say something about the **means**.
 
-Have the room verify 1 − 0.95⁶ = 26% on a calculator before moving on
-— it is easy to nod along to "26%" without registering how large that
-is. This is the same multiple-testing logic as Example 2 in
-[Hypothesis Testing](hypothesis-testing.qmd); if you taught that
-session, ask the room to connect the two before you explain ANOVA's
-solution.
+### What It Tells You, and What It Doesn't
+
+A small p-value says that **at least one** group mean is different from another one. It doesn't say which one. So an
+ANOVA always comes in two steps.
+
+1.  Is there a difference at all? This is the F-test.
+2.  Where is it? For this you use **Tukey's test**. It compares all the pairs, and it keeps the total risk of a false
+    alarm at 5%.
+
+::: callout-note
+What if you only have two groups? Then an ANOVA gives the same answer as Student's t-test, and F is $t^2$. So ANOVA
+isn't a new idea. It is the t-test for more groups.
 :::
 
-## Learning Objectives
+## Example 1: Which Treatment Makes Plants Grow?
 
-After completing this session you will be able to:
-
-- Explain what the F-statistic is and how it relates to the t-statistic
-- Run a one-way ANOVA in R and interpret the output table
-- Run Tukey's HSD post-hoc test to identify which pairs differ
-- Fit a two-way ANOVA and interpret a significant interaction term
-- Check ANOVA assumptions using residual plots
-
-
-## Background: How ANOVA Works
-
-*Estimated time: ~20 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Connect this back to the t-statistic from [T-tests](t-tests.qmd):
-for exactly two groups, ANOVA's F-statistic equals the square of the
-two-sample t-statistic ($F = t^2$), and the ANOVA p-value equals the
-two-sided t-test p-value. ANOVA is the generalisation of the t-test to
-more than two groups, not a different idea.
-:::
-
-### The F-statistic is signal ÷ noise
-
-In the t-tests session, the t-statistic was signal ÷ noise: the
-difference between group means divided by the standard error of that
-difference. The F-statistic follows the same logic but for multiple
-groups simultaneously:
-
-$$F = \frac{\text{variance between group means (signal)}}{\text{variance within groups (noise)}}$$
-
-A large F means the group means spread out more than would be expected
-from the natural variation within groups. Under the null hypothesis that
-all group means are equal, F follows a known F-distribution. A small
-p-value means "an F this large would be rare if the groups truly had
-the same mean."
-
-ANOVA works by **partitioning total variation** into two parts:
-
-- **Between-group variation** (signal): how much the group means deviate
-  from the overall mean
-- **Within-group variation** (noise): how much individuals deviate from
-  their own group mean
-
-The ratio of these, after accounting for degrees of freedom, is the
-F-statistic.
-
-### The one thing ANOVA tells you, and the one thing it doesn't
-
-A significant ANOVA tells you **at least one group mean differs from at
-least one other**. It does not tell you which groups differ. That
-requires a post-hoc test (Tukey's HSD is standard for ANOVA).
-
-### ANOVA assumptions
-
-| Assumption | How to check |
-|---|---|
-| **Independence** | Study design: each observation from a different subject |
-| **Normality of residuals** | QQ-plot of model residuals (not raw data) |
-| **Equal variances** | Check group SDs; use Welch's ANOVA if unequal |
-
-ANOVA is reasonably robust to mild variance inequality, especially with
-balanced group sizes. With small, clearly non-normal groups, use
-Kruskal-Wallis instead (see [Nonparametric Tests](nonparametric-tests.qmd)).
-
-
-## Example 1: One-Way ANOVA (PlantGrowth)
-
-*Estimated time: ~25 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-After the boxplot (`pg-setup`), ask the room to predict, by eye, which
-of the three pairwise comparisons (ctrl vs trt1, ctrl vs trt2, trt1 vs
-trt2) will turn out significant in the Tukey output later. Most people
-correctly guess trt1 vs trt2 because that gap looks largest relative
-to the spread — a good opportunity to reinforce "signal relative to
-noise," not just "signal."
-:::
-
-The `PlantGrowth` dataset records dried plant weight under three
-conditions: a control and two experimental treatments, with 10 plants
-per group.
+The `PlantGrowth` data have 30 plants. Ten are controls, ten got treatment 1 and ten got treatment 2. After some time
+the plants were dried and weighed.
 
 ```{r pg-setup}
-#| eval: true
-
+#| fig-alt: "Boxplots with points of dried plant weight for the control and two treatments. Treatment 1 is lowest and treatment 2 is highest"
 pg <- PlantGrowth %>% as_tibble()
 
 pg %>%
@@ -183,84 +128,68 @@ pg %>%
   theme(legend.position = "none")
 ```
 
-Treatment 2 (trt2) looks higher and treatment 1 (trt1) looks lower than
-the control. Before running the test, notice this is the visual signal
-ANOVA will try to detect relative to the within-group scatter.
+There are three pairs here. Which pair do you think is really different? Write it down.
+
+### Step 1, Is There a Difference?
 
 ```{r pg-anova}
-#| eval: true
-
 fit_pg <- aov(weight ~ group, data = pg)
 summary(fit_pg)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+There are only two numbers you need at first. Find F and the p-value.
 
-Run the chunk above. You should get `F ≈ 4.85` on (2, 27) degrees of
-freedom, with `Pr(>F) ≈ 0.016`. Below 0.05, so at least one group mean
-differs. Which one(s)? The table alone cannot say — that is what
-Tukey's HSD is for, next.
-:::
-
-::: {.callout-note}
-### Reading the ANOVA Table
-
-```
-          Df  Sum Sq  Mean Sq  F value  Pr(>F)
-group      2   3.77    1.88    4.85     0.016 *
-Residuals 27  10.49    0.39
-```
-
-| Column | What it means |
+::: {.callout-tip collapse="true" title="How to read the output, click to open"}
+| Output | What it means |
 |---|---|
-| **Df (group = 2)** | Degrees of freedom for groups = number of groups − 1 = 3 − 1 = 2 |
-| **Df (Residuals = 27)** | Degrees of freedom for error = total n − groups = 30 − 3 = 27 |
-| **Sum Sq (group = 3.77)** | Total variation explained by group membership |
-| **Sum Sq (Residuals = 10.49)** | Remaining variation within groups (noise) |
-| **F = 4.85** | The between-group variance is 4.85× the within-group variance |
-| **Pr(>F) = 0.016** | If all groups had the same true mean, an F this large would occur 1.6% of the time |
+| `Df` | The degrees of freedom. There are 3 groups, so the first is 3 - 1 = 2. There are 30 plants, so the second is 30 - 3 = 27. |
+| `Sum Sq` | How much of the variation is between the groups (3.77), and how much is inside them (10.49). |
+| `Mean Sq` | `Sum Sq` divided by `Df`. |
+| `F value` | 1.88 / 0.39 = 4.85. The signal is almost five times the noise. |
+| `Pr(>F)` | The p-value, 0.016. |
 
-Conclusion: at least one group mean differs (p = 0.016). We do not yet
-know which pairs. That requires a post-hoc test.
+: {tbl-colwidths="[25,75]"}
 :::
 
-### Post-hoc comparisons: Tukey's HSD
+The p-value is 0.016, so at least one group is different. But which one?
 
-Tukey's Honestly Significant Difference test performs all pairwise
-comparisons while controlling the family-wise error rate.
+### Step 2, Where Is It?
 
 ```{r pg-tukey}
-#| eval: true
-
 TukeyHSD(fit_pg) %>%
   tidy() %>%
   select(contrast, estimate, conf.low, conf.high, adj.p.value) %>%
   arrange(adj.p.value)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Each row is one pair. `estimate` is the difference between the two means, and then you see its confidence interval. The
+p-values are already corrected for the three comparisons.
 
-Run the chunk above. Only `trt2-trt1` has `adj.p.value ≈ 0.012`, below
-0.05. The mean difference is about 0.865 g (95% CI: 0.17 to 1.56).
-`trt2-ctrl` (adj.p ≈ 0.198) and `trt1-ctrl` (adj.p ≈ 0.391) are not
-significant. Did this match your prediction?
-:::
+Was your guess right? Only one pair is clearly different. The plants with treatment 2 weighed 0.87 g more than the
+plants with treatment 1 (95% CI 0.17 to 1.56, p = 0.012).
 
-Read each row as a pairwise comparison: `estimate` is the mean
-difference, `conf.low`/`conf.high` is the 95% CI for that difference,
-and `adj.p.value` is the p-value adjusted for multiple comparisons.
-The trt1 vs trt2 contrast drives the overall significance.
+Now look at the other two rows. Did any of the treatments differ from the **control**? No. So we can't say that treatment
+2 makes plants grow, or that treatment 1 stops them. We only know that the two treatments differ from each other.
 
-### Checking assumptions
+### How Large Is the Effect?
 
-Check two things: (1) are residuals approximately normal? (2) are
-group variances similar?
+F and p don't tell you. A common number is **eta squared**, $\eta^2$. It tells you how much of the variation the groups
+explain, and you can take it from the table. It is $3.77 / (3.77 + 10.49) = 0.26$. So the treatment explains about 26% of
+the variation in weight.
+
+> Plant weight was different between the groups (F(2, 27) = 4.85, p = 0.016, η² = 0.26). Plants with treatment 2 weighed
+> more than plants with treatment 1 (difference 0.87 g, 95% CI 0.17 to 1.56, Tukey's test, p = 0.012, n = 10 in each
+> group).
+
+### Does ANOVA Fit These Data?
+
+We check two things. The spread should be about the same in all groups, and the **residuals** should be close to normal. A
+residual is the distance from a plant to the mean of its group.
 
 ```{r pg-diagnostics}
-#| eval: true
-
+#| fig-alt:
+#|   - "Residuals plotted against the fitted values. Treatment 1 is a little more spread out than the others"
+#|   - "Q-Q plot of the residuals. The points follow the line and the highest ones are a little above it"
 aug_pg <- augment(fit_pg)
 
 ggplot(aug_pg, aes(x = .fitted, y = .resid)) +
@@ -285,73 +214,45 @@ ggplot(aug_pg, aes(sample = .resid)) +
 ```
 
 ```{r pg-sd}
-#| eval: true
-
 pg %>%
   group_by(group) %>%
   summarise(n = n(), mean = mean(weight), sd = sd(weight))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+R may warn you about `augment()` and `aov`. You can ignore that here.
 
-Run the chunk above. Means are ctrl ≈ 5.03, trt1 ≈ 4.66, trt2 ≈ 5.53;
-SDs are ctrl ≈ 0.58, trt1 ≈ 0.79, trt2 ≈ 0.44. The largest SD (0.79) is
-less than twice the smallest (0.44), so the equal-variance assumption
-is reasonable.
-:::
+In the first plot, each column of points is one group. Are the columns about equally tall? Treatment 1, on the left, is a
+little taller. In the table its SD is 0.79, and the smallest SD is 0.44. Many people worry only when the largest is more than
+twice the smallest, so this is fine. In the second plot the points follow the line, and only the highest ones are a little
+above it.
 
-The residual plot shows no clear pattern, the QQ-plot shows approximate
-normality, and the group SDs are within a factor of 2 of each other.
-There is no evidence of a serious violation. With 10 plants per group,
-these checks can only detect gross problems, which is all we need from
-them.
-
-::: {.callout-tip}
-### What if variances are unequal?
-
-If group SDs differ markedly (roughly, if the largest SD is more than
-twice the smallest), use Welch's ANOVA:
+What if the spread is very different? Then use Welch's ANOVA. It is the same idea as Welch's t-test.
 
 ```r
-oneway.test(weight ~ group, data = pg, var.equal = FALSE)
+oneway.test(weight ~ group, data = pg)
 ```
 
-Follow this with Games-Howell post-hoc tests rather than Tukey's HSD.
-:::
+And if the groups are small and very skewed, try the logarithm first, or the Kruskal-Wallis test from [Nonparametric
+Tests](nonparametric-tests.qmd).
 
+This is a good place for a break.
 
-## Example 2: Two-Way ANOVA (ToothGrowth)
+## Example 2: Does the Dose Change the Answer?
 
-*Estimated time: ~20 minutes (worked example)*
+Remember the guinea pigs? At 2 mg a day, orange juice and ascorbic acid gave the same tooth length. At 0.5 mg, orange juice
+was better. In [T-tests](t-tests.qmd) you saw that two separate tests can't show that the effect is different at the
+two doses. Now we do it properly.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+We have two things that may matter, the supplement and the dose. So we use a **two-way ANOVA**. It can answer three
+questions at once.
 
-This dataset also appears in [Nonparametric Tests](nonparametric-tests.qmd)
-(comparing the two supplements at dose 0.5 only). Here the design is
-extended to all three doses, which lets the interaction term emerge.
-Before showing the interaction plot, ask the room what a "no
-interaction" plot would look like (two parallel lines), so the
-converging lines below stand out as a meaningful pattern rather than
-just "two lines that happen to be close."
-:::
+1.  Is there a difference between the two supplements?
+2.  Is there a difference between the three doses?
+3.  Does the difference between the supplements **depend on** the dose?
 
-The `ToothGrowth` dataset is a 2 × 3 factorial experiment: two Vitamin
-C delivery methods × three dose levels, 10 guinea pigs per cell. This
-design lets us ask three questions simultaneously:
-
-1. Does the supplement type affect tooth length? (main effect of `supp`)
-2. Does the dose level affect tooth length? (main effect of `dose`)
-3. Does the effect of dose *depend on* which supplement was used?
-   (interaction between `supp` and `dose`)
-
-The interaction question is the most interesting, and the most
-commonly misunderstood.
+The third one is called an **interaction**. It is the most interesting one, and also the one that people forget.
 
 ```{r tg-setup}
-#| eval: true
-
 tg <- ToothGrowth %>%
   as_tibble() %>%
   mutate(
@@ -361,16 +262,10 @@ tg <- ToothGrowth %>%
   )
 ```
 
-### Visualise before testing: the interaction plot
-
-An **interaction plot** shows the mean response at each dose level for
-each supplement. If the two lines are roughly parallel, the dose effect
-is similar for both supplements (no interaction). If the lines cross or
-converge, the dose effect differs by supplement, an interaction.
+### Look at the Plot First
 
 ```{r tg-interaction-plot}
-#| eval: true
-
+#| fig-alt: "Mean tooth length by dose, with one line for each supplement. Orange juice is higher at 0.5 and 1 mg and the lines meet at 2 mg"
 tg %>%
   group_by(supp, dose) %>%
   summarise(
@@ -396,178 +291,71 @@ tg %>%
   theme_bw()
 ```
 
-The lines are not parallel and converge at the highest dose. This
-suggests the benefit of orange juice over ascorbic acid is larger at
-lower doses, but the two supplements become similar at 2 mg/day. ANOVA
-will test whether this interaction is statistically meaningful.
+If the supplements had the same difference at each dose, what would the two lines look like?
+
+They would be **parallel**. Are they? No. Orange juice is higher at 0.5 and 1 mg, but at 2 mg the lines meet. That is what
+an interaction looks like.
+
+### Test It
 
 ```{r two-way-anova}
-#| eval: true
-
 fit2 <- aov(len ~ supp * dose, data = tg)
 summary(fit2)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Start at the bottom, with the row `supp:dose`. This is the interaction, and p = 0.022. So the difference between the
+supplements depends on the dose.
 
-Run the chunk above. All three rows are significant: `supp` (F ≈ 15.6,
-p ≈ 0.0002), `dose` (F ≈ 92.0, p < 2e-16), and `supp:dose` (F ≈ 4.11,
-p ≈ 0.022). Because the interaction term is significant, the two main
-effects cannot be interpreted on their own — see below.
+What about the first two rows? Both are significant, so you may want to write "orange juice is better than ascorbic
+acid". Is that true? It is true at two of the doses, but not at 2 mg. When there is an interaction, one sentence for all
+doses is misleading. So we compare the supplements at each dose instead.
 
-(This design is *balanced*, with 10 animals in every cell. `summary(aov())`
-uses sequential (Type I) sums of squares, so with *unbalanced* data the
-main-effect rows depend on the order of terms in the formula. For
-unbalanced designs, use `car::Anova(fit, type = 2)` or `type = 3`
-instead.)
-:::
-
-::: {.callout-note}
-### Reading the Two-Way ANOVA Table
-
-| Row | What it tests |
-|---|---|
-| **supp** | Main effect: does supplement type affect length, averaged across doses? |
-| **dose** | Main effect: does dose affect length, averaged across supplement types? |
-| **supp:dose** | Interaction: does the *effect of dose* differ between supplements? |
-
-When the **interaction is significant**, the main effects alone are
-misleading. The story is more subtle: the effect of dose depends on
-which supplement you use. Report the interaction and show the plot:
-do not summarise by "supplement A is better" if it is only better at
-certain doses.
-
-When the interaction is **not** significant, the main effects can be
-interpreted directly.
-:::
-
-```{r two-way-posthoc}
-#| eval: true
-
-TukeyHSD(fit2) %>%
-  tidy() %>%
-  arrange(adj.p.value) %>%
-  head(10)
+```{r two-way-simple}
+emmeans::emmeans(fit2, pairwise ~ supp | dose, infer = TRUE)$contrasts
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+R takes ascorbic acid minus orange juice, so a minus means that orange juice is better.
 
-Run the chunk above. `TukeyHSD()` on a two-way model returns 19 rows
-of three kinds: 1 contrast for `supp`, 3 for `dose`, and 15 for the six
-`supp:dose` cells. The ten shown are the most significant. The largest
-effect is `dose 2-0.5` (estimate ≈ 15.5, adj.p ≈ 4e-13): the dose
-effect dwarfs the supplement effect, consistent with `dose` having by
-far the largest F-statistic above.
+> The effect of the supplement depended on the dose (interaction F(2, 54) = 4.11, p = 0.022, n = 10 in each group). Teeth
+> were longer with orange juice at 0.5 mg (difference 5.25, 95% CI 1.99 to 8.51) and at 1 mg (5.93, 95% CI 2.67 to 9.19),
+> but we found no difference at 2 mg (-0.08, 95% CI -3.34 to 3.18).
 
-Be careful, though. The `supp` and `dose` rows are *main-effect*
-contrasts, averaged over the other factor. We have just said those
-cannot be interpreted on their own when the interaction is significant.
-For the question this design is really asking, use the `supp:dose` rows
-instead, or compute *simple effects* (e.g., the supplement difference
-within each dose) with the `emmeans` package:
-`emmeans::emmeans(fit2, pairwise ~ supp | dose)`.
+::: callout-note
+Here we have 10 animals in each group. If your groups have different sizes, the rows in `summary(aov())` depend on which
+variable you write first. Then use `car::Anova(fit, type = 2)` instead.
 :::
 
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Quick true/false round on the "Common misinterpretations" callout below
-— read each bold statement aloud and ask for a thumbs up/down before
-revealing the explanation. The "F = 12.4 means a large effect" item
-connects directly back to the η² discussion in "How to Report" later,
-so it's worth flagging that effect size is still to come.
+::: {.callout-warning title="Common Mistakes"}
+-   **Doing a t-test for each pair.** With four groups, the risk of a false alarm is about 20%. Use ANOVA and Tukey's
+    test.
+-   **Writing "all the groups were different".** A small p-value only says that at least one is. Look at the pairs.
+-   **Forgetting the interaction.** If the lines aren't parallel, the effect of one thing depends on the other. Show the
+    plot, and give the result for each group.
+-   **Thinking that a large F is a large effect.** F also grows when you have more samples. Report the differences, or
+    $\eta^2$.
+-   **Checking the raw data and not the residuals.** If the groups have different means, all the data together won't look
+    normal, and that is fine.
+-   **Thinking that there is no interaction because p is above 0.05.** You need many samples to find an interaction. Look
+    at the plot too.
 :::
-
-**Running multiple t-tests instead of ANOVA**
-
-With four groups and six pairwise t-tests at α = 0.05, the chance of
-at least one false positive, when no group truly differs, is roughly
-20--26%. (26% is the figure if the tests were independent. Pairwise
-tests that share groups are correlated, so the exact value is somewhat
-lower.) This is not a minor concern. Tukey's HSD keeps the family-wise
-error rate for all pairwise comparisons at 5%.
-
-**Ignoring a significant interaction in two-way ANOVA**
-
-If `supp:dose` is significant, reporting only the main effects is
-wrong. "Orange juice increases tooth length by 3.7 on average" is
-misleading if orange juice is only better at low doses. Always check
-the interaction term and plot the group means before summarising the
-results.
-
-**Claiming "all groups differ" after a significant ANOVA**
-
-A significant F-test means *at least one* pair differs. The post-hoc
-test identifies which ones. Stage 1 vs Stage 4 may differ significantly
-while Stage 1 vs Stage 2 may not.
-
-**Using ANOVA with very small, non-normal groups**
-
-With fewer than 10 observations per group and visibly non-normal
-residuals, use Kruskal-Wallis. ANOVA is robust to mild non-normality
-with larger samples but not with small, skewed groups.
-
-::: {.callout-warning}
-### Common misinterpretations
-
-**"F = 12.4 means a large effect"**
-The F-statistic is not an effect size and depends on sample size. A
-large F in a study of 500 subjects may reflect a trivially small
-difference. Report η² (eta-squared = SS_between / SS_total) as the
-effect size: η² < 0.06 is small, 0.06--0.14 is medium, > 0.14 is
-large.
-
-**"ANOVA tests variances (it says so in the name)"**
-ANOVA tests whether group *means* are equal by partitioning variance.
-It assumes equal within-group variances but does not test them. The
-name refers to the technique, not the hypothesis.
-
-**"A non-significant interaction means effects are purely additive"**
-A non-significant interaction p-value may reflect low power rather
-than true additivity. Always plot the group means to see whether the
-pattern is consistent with your scientific interpretation.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Bilirubin in Four Stages
 
-Pair students for Exercises 1 and 2: one runs the code while the other
-predicts each result (ANOVA significance, then which Tukey pairs will
-be significant) before it appears. Both exercises use the same `pbc`
-stage variable as [Nonparametric Tests](nonparametric-tests.qmd), so if
-you taught that session, ask the room to predict whether the ANOVA
-post-hoc pattern will look like the Kruskal-Wallis post-hoc pattern
-they already saw.
-:::
+In [Nonparametric Tests](nonparametric-tests.qmd) you compared bilirubin in the four stages with ranks. Now you use ANOVA
+on the log scale.
 
-### Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage
+1.  Plot `log(bili)` for the four stages.
+2.  Run the ANOVA. What are F and p?
+3.  Which stages are different? Use Tukey's test.
+4.  Make a Q-Q plot of the residuals. Is it fine?
 
-*Estimated time: ~20 minutes*
-
-Using `survival::pbc`, test whether log(bilirubin) differs across
-the four disease stages.
-
-1. Plot log(bilirubin) by stage (boxplot + jitter, using `scale_fill_brewer()`).
-2. Run `aov(log(bili) ~ stage, ...)`. Report F, degrees of freedom,
-   and p-value.
-3. Run Tukey's HSD. Which stage pairs differ significantly?
-4. Extract residuals with `augment()` and plot a QQ-plot. Is the
-   normality assumption met?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r ex1}
+#| fig-alt:
+#|   - "Boxplots of log bilirubin for the four disease stages, rising from stage 1 to stage 4"
+#|   - "Q-Q plot of the residuals. The points follow the line in the middle and bend up from it at both ends"
 pbc <- survival::pbc %>%
   as_tibble() %>%
   janitor::clean_names() %>%
@@ -596,39 +384,36 @@ augment(fit_bili) %>%
   theme_bw()
 ```
 
-Run the chunk above. The ANOVA is highly significant (`F(3, 408) ≈
-15.1, p ≈ 2.6e-09`). Tukey's HSD shows a pattern broadly similar to the
-Kruskal-Wallis post-hoc tests in
-[Nonparametric Tests](nonparametric-tests.qmd). Stage 4 differs
-significantly from every other stage (all adj.p < 0.0001). Stages 1, 2
-and 3 are not significantly different from each other here (adj.p from
-0.08 for Stage 3 vs 1 to 0.53 for Stage 2 vs 1). Note one difference:
-the Bonferroni-corrected Wilcoxon found Stage 1 vs Stage 3 significant
-(p ≈ 0.03), while Tukey on the log scale does not (adj.p ≈ 0.08). Two
-reasonable methods land on opposite sides of 0.05 for a borderline
-comparison. Stage 1 has only 21 patients, so this contrast is
-imprecise either way. The residuals look approximately normal on the
-log scale, so the log transformation has done its job.
+**2.** F(3, 408) = 15.1 and p < 0.001.
+
+**3.** Stage 4 is higher than each of the others. For the other pairs we can't see a clear difference.
+
+You can turn a difference on the log scale into a ratio with `exp()`. For Stage 4 and Stage 1 it is `exp(1.04)`, which is
+2.8. So bilirubin was almost three times as high in Stage 4.
+
+**4.** Not completely. The points follow the line in the middle, but they bend away at both ends. The logarithm removed most of
+the skew, but not all of it. Is that a problem here? Not much, because we have 412 patients, and the means behave well in large
+groups. The rank test in the last session also found that Stage 4 is higher than the others, so we can trust that part.
+
+Did you see that Stage 1 and Stage 3 were just significant with ranks (p = 0.029), but not here (p = 0.084)? The two methods
+say nearly the same thing. There are only 21 patients in Stage 1, so we aren't sure either way.
 :::
 
-### Exercise 2 (Semi-guided): ANOVA for Albumin by Stage
+### Exercise 2: Albumin in Four Stages
 
-*Estimated time: ~15 minutes*
+In [T-tests](t-tests.qmd) the mean albumin of all the patients was right at the normal limit. You suspected that the
+stages were hiding something.
 
-Using `survival::pbc`, test whether serum albumin differs across the
-four disease stages.
+1.  Plot `albumin` for the four stages. What do you expect?
+2.  Run the ANOVA and Tukey's test.
+3.  Check the residuals.
+4.  Write the result for a paper.
 
-1. Plot albumin by stage.
-2. Run `aov(albumin ~ stage, ...)` and report the key output numbers.
-3. Run Tukey's HSD. Which pairs are significantly different?
-4. Check the residual QQ-plot.
-5. Does the direction of the albumin effect make biological sense for a
-   disease where liver function progressively declines?
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r ex2}
+#| fig-alt:
+#|   - "Boxplots with points of albumin for the four disease stages. Stage 4 is lowest"
+#|   - "Q-Q plot of the residuals. The points follow the line, with a small bend at the lower end"
 pbc_s <- pbc %>% filter(!is.na(stage), !is.na(albumin))
 
 pbc_s %>%
@@ -654,109 +439,87 @@ augment(fit_alb) %>%
   theme_bw()
 ```
 
-Albumin falls with disease stage, consistent with declining liver
-synthetic function. The ANOVA is significant and post-hoc tests
-show early vs. late stage differences drive the result.
+**3.** The points follow the line nearly all the way, with a small bend at the lower end. That is fine.
+
+**4.** "Albumin was different between the stages (F(3, 408) = 18.6, p < 0.001, η² = 0.12, n = 412). It was lower in Stage 4
+than in Stage 1 (difference 0.40 g/dL, 95% CI 0.16 to 0.64), Stage 2 (0.30, 95% CI 0.17 to 0.44) and Stage 3 (0.29, 95% CI
+0.17 to 0.41)."
+
+So the disease does lower albumin, but we only see it clearly in the last stage. One mean for all the patients had hidden
+it. The liver makes albumin, so it fits with what we know.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes*
+Find a comparison with three or more groups in your own project. Make a plot, run the ANOVA, check the residuals and use
+Tukey's test. Then write the methods and the results, as you would in your paper.
 
-From your own data, identify a continuous outcome and a categorical
-grouping variable with three or more groups. Run a one-way ANOVA,
-check assumptions with residual plots, and run Tukey's HSD. Write a
-complete Methods and Results paragraph as you would for a journal paper,
-including the F-statistic, degrees of freedom, p-value, and the
-specific group pairs that differ.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   With three or more groups, start with one test for all of them.
+-   F compares how much the means vary with the noise inside the groups.
+-   A small p-value says that something is different. Tukey's test tells you what.
+-   With two factors, look at the interaction first.
+-   Check the residuals, and not the raw data.
 
-*Estimated time: ~10 minutes (self-test)*
+**Check your understanding**
 
-1. What is the null hypothesis in a one-way ANOVA? What does a
-   significant result tell you, and what does it not tell you?
-2. Why is running multiple pairwise t-tests not a valid substitute for
-   ANOVA?
-3. In a two-way ANOVA, the interaction term `supp:dose` is significant.
-   What does this mean, and how should you proceed?
-4. Your residual QQ-plot shows clear non-normality and you have n = 8
-   per group. What should you do?
-5. "ANOVA tests variances": true or false, and why?
+How many pairs can you make with 5 groups? `r fitb(10)`
 
-::: {.callout-note collapse="true"}
-### Answers
+An ANOVA with four groups gives p = 0.003. What do you know?
+`r mcq(c("All four groups are different", answer = "At least one group is different from another one", "The first group is different from the rest"))`
 
-1. The null hypothesis is $H_0: \mu_1 = \mu_2 = \ldots = \mu_k$:
-   all group population means are equal. A significant result means
-   *at least one* group mean differs from at least one other. It does
-   not identify which pairs differ: that requires a post-hoc test.
+The two lines in an interaction plot are parallel. What does it mean?
+`r mcq(c(answer = "The effect is about the same at all doses", "There is no effect at all", "There is a strong interaction"))`
 
-2. Running all $\binom{k}{2}$ pairwise t-tests inflates the family-wise
-   error rate. With k = 4 groups there are 6 comparisons. At α = 0.05,
-   the probability of at least one false positive is up to about
-   1 − 0.95⁶ = 26% (the independence approximation; the correlated tests
-   give somewhat less). ANOVA tests all groups simultaneously at 5%, and
-   Tukey's HSD controls the pairwise comparisons at 5% overall.
+True or false? F = 12, so the effect is large. `r torf(FALSE)`
 
-3. A significant interaction means the effect of one factor depends on
-   the level of the other. Reporting only main effects is misleading:
-   you must show the interaction plot and describe how the effect of
-   dose changes across supplement types (or vice versa).
+You have 8 values in each group and they are very skewed. What do you try first?
+`r mcq(c("Remove the highest values", answer = "The logarithm, or the Kruskal-Wallis test", "A t-test for each pair"))`
 
-4. First ask whether a transformation fixes it. For positive,
-   right-skewed outcomes, ANOVA on the log scale often works well (as in
-   Exercise 1). Otherwise use Kruskal-Wallis, a rank-based alternative
-   that does not require normality. Remember that it tests whether some
-   groups tend to have larger values, not whether the means differ.
-
-5. False. ANOVA tests whether group *means* are equal, using a technique
-   that partitions total variance into between-group and within-group
-   components. It assumes equal within-group variances, but the
-   hypothesis being tested is about means, not variances.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The first group can be paired with 4 others, the next with 3 new ones, then 2 and 1. That makes 10.
+2.  The F-test only says that there is a difference somewhere. Use Tukey's test to find it.
+3.  Parallel lines have the same distance everywhere, so the effect doesn't depend on the dose.
+4.  With many samples, even a small effect gives a large F. Look at the differences.
+5.  Skewed data often look normal on the log scale. If not, use ranks.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
 ### Reporting ANOVA Results
 
-**In a Methods section:**
+**In the methods section**
 
-> "Differences in [outcome] across [k] groups were tested using a
-> one-way ANOVA. Post-hoc pairwise comparisons were performed using
-> Tukey's honestly significant difference (HSD) test to control the
-> family-wise error rate at 5%."
+> "We compared [outcome] between the [k] groups with a one-way ANOVA, followed by Tukey's test for all pairs. We checked the
+> residuals with a Q-Q plot."
 
-**In a Results section:**
+**In the results section**
 
-> "[Outcome] differed significantly across groups (F(2, 27) = 4.85,
-> p = 0.016, η² = 0.26). Post-hoc comparisons showed that [group A]
-> had significantly lower [outcome] than [group B] (mean difference:
-> X.XX, 95% CI: L.L to U.U, adjusted p = 0.012)."
+> "[Outcome] was different between the groups (F(df1, df2) = X.XX, p = 0.XXX, η² = 0.XX). It was higher in [group A] than in
+> [group B] (difference X.XX, 95% CI L.LL to U.UU, p = 0.XXX)."
 
-**For two-way ANOVA with a significant interaction:**
+**If there is an interaction**
 
-> "There was a significant interaction between [factor 1] and
-> [factor 2] (F(df, df) = X, p = Y). The effect of [factor 1] on
-> [outcome] differed by level of [factor 2] (see Figure X)."
+> "The effect of [A] on [outcome] depended on [B] (interaction F(df1, df2) = X.XX, p = 0.XXX)." Then give the result for each
+> level of [B].
 
-**Always include:**
+**Before you send it, check that you have**
 
-- F-statistic with numerator and denominator df, e.g., F(2, 27)
-- Overall p-value
-- Effect size η² (SS_between / SS_total)
-- Post-hoc test used, adjusted p-values for significant pairs
-- Group means and SDs in a table or figure
+-   the number, the mean and the SD for each group
+-   F with both degrees of freedom, and the exact p-value
+-   the differences with their 95% confidence intervals
+-   the name of the test you used for the pairs
 :::
-
 
 ## Further Reading
 
-- @Bland-2015: *An Introduction to Medical Statistics*: clear
-  treatment of one-way and two-way ANOVA for clinical researchers
-- @Dalgaard-2008: *Introductory Statistics with R*: practical ANOVA
-  chapter with worked examples
-- `?aov`, `?TukeyHSD`, `?oneway.test` in R
+-   @Bland-2015. Clear chapters on ANOVA for people who work in medicine.
+-   @Dalgaard-2008. Shows ANOVA in R step by step.
+-   `?aov` and `?TukeyHSD` show you all the options in R.
+
+**What's next.** Until now the outcome was a number. But what if it is "yes" or "no"? Then you count patients, and you need
+[Categorical Data and Chi-Square Tests](categorical-data-and-chi-square.qmd).

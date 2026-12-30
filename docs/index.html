@@ -82,6 +82,7 @@ ul.task-list li input[type="checkbox"] {
 <script data-goatcounter="https://basicstats.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
 
+<link rel="stylesheet" href="includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -327,6 +328,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#part-3-advanced-methods" id="toc-part-3-advanced-methods" class="nav-link" data-scroll-target="#part-3-advanced-methods">Part 3: Advanced Methods</a></li>
   <li><a href="#part-4-reference-and-resources" id="toc-part-4-reference-and-resources" class="nav-link" data-scroll-target="#part-4-reference-and-resources">Part 4: Reference and Resources</a></li>
   </ul></li>
+  <li><a href="#four-courses" id="toc-four-courses" class="nav-link" data-scroll-target="#four-courses">Four Courses</a></li>
   <li><a href="#how-each-session-is-structured" id="toc-how-each-session-is-structured" class="nav-link" data-scroll-target="#how-each-session-is-structured">How Each Session Is Structured</a></li>
   </ul></li>
   </ul>
@@ -369,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Go to <a href="sessions/setup.html#sec-setup"><strong>Before You Begin: Setup</strong></a> and follow the steps there. You will install R, RStudio, and all the packages the course uses. This takes about 10–15 minutes and only needs to be done once. Nothing else in the course will work until you have done this.</p>
+<p>Go to <a href="sessions/setup.html#sec-setup"><strong>Before You Begin: Setup</strong></a> and follow the steps there. You will install R, RStudio, and all the packages the course uses. This takes about 20–35 minutes and only needs to be done once. Nothing else in the course will work until you have done this.</p>
 </div>
 </div>
 <section id="who-this-course-is-for" class="level2 unnumbered">
@@ -503,6 +505,40 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 </section>
+<section id="four-courses" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="four-courses">Four Courses</h2>
+<p>This is course 4 of four. Each one works on its own, and together they take you from zero to your own research.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Course</th>
+<th>For you if</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://sufyansuleman.github.io/R_basic/">1. Getting Started with R</a></td>
+<td>You have never used R</td>
+</tr>
+<tr class="even">
+<td><a href="https://sufyansuleman.github.io/R_analysis/">2. Data Analysis with R</a></td>
+<td>You know the basics and want to analyse your own data</td>
+</tr>
+<tr class="odd">
+<td><a href="https://sufyansuleman.github.io/R_research/">3. Research with R</a></td>
+<td>You want to see whole projects with real data in your field</td>
+</tr>
+<tr class="even">
+<td><a href="https://sufyansuleman.github.io/R_statistics/">4. Statistics with R</a></td>
+<td>You want to understand the statistics behind your analysis, from p-values to survival analysis</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="how-each-session-is-structured" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="how-each-session-is-structured">How Each Session Is Structured</h2>
 <p>Every session follows the same seven-part structure. Once you have been through one session you will know exactly where to look in every other.</p>
@@ -532,6 +568,212 @@ fetch("https://basicstats.goatcounter.com/counter/TOTAL.json")
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

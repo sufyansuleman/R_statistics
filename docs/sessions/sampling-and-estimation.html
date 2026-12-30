@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -166,6 +147,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -401,32 +383,33 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-sampling" id="toc-sec-sampling" class="nav-link active" data-scroll-target="#sec-sampling"><span class="header-section-number">3.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">3.2</span> Learning Objectives</a></li>
-  <li><a href="#background-from-sample-to-population" id="toc-background-from-sample-to-population" class="nav-link" data-scroll-target="#background-from-sample-to-population"><span class="header-section-number">3.3</span> Background: From Sample to Population</a>
+  <li><a href="#from-a-few-people-to-everybody" id="toc-from-a-few-people-to-everybody" class="nav-link" data-scroll-target="#from-a-few-people-to-everybody"><span class="header-section-number">3.2</span> From a Few People to Everybody</a>
   <ul class="collapse">
-  <li><a href="#the-core-problem" id="toc-the-core-problem" class="nav-link" data-scroll-target="#the-core-problem"><span class="header-section-number">3.3.1</span> The core problem</a></li>
-  <li><a href="#a-concrete-analogy" id="toc-a-concrete-analogy" class="nav-link" data-scroll-target="#a-concrete-analogy"><span class="header-section-number">3.3.2</span> A concrete analogy</a></li>
-  <li><a href="#three-numbers-you-need-to-know" id="toc-three-numbers-you-need-to-know" class="nav-link" data-scroll-target="#three-numbers-you-need-to-know"><span class="header-section-number">3.3.3</span> Three numbers you need to know</a></li>
-  <li><a href="#the-central-limit-theorem-why-any-of-this-works" id="toc-the-central-limit-theorem-why-any-of-this-works" class="nav-link" data-scroll-target="#the-central-limit-theorem-why-any-of-this-works"><span class="header-section-number">3.3.4</span> The Central Limit Theorem: why any of this works</a></li>
+  <li><a href="#it-works-like-an-election-poll" id="toc-it-works-like-an-election-poll" class="nav-link" data-scroll-target="#it-works-like-an-election-poll"><span class="header-section-number">3.2.1</span> It Works Like an Election Poll</a></li>
+  <li><a href="#sd-or-se" id="toc-sd-or-se" class="nav-link" data-scroll-target="#sd-or-se"><span class="header-section-number">3.2.2</span> SD or SE?</a></li>
+  <li><a href="#the-confidence-interval" id="toc-the-confidence-interval" class="nav-link" data-scroll-target="#the-confidence-interval"><span class="header-section-number">3.2.3</span> The Confidence Interval</a></li>
+  <li><a href="#why-it-works-with-skewed-data" id="toc-why-it-works-with-skewed-data" class="nav-link" data-scroll-target="#why-it-works-with-skewed-data"><span class="header-section-number">3.2.4</span> Why It Works with Skewed Data</a></li>
   </ul></li>
-  <li><a href="#example-1-clinical-data-pbc" id="toc-example-1-clinical-data-pbc" class="nav-link" data-scroll-target="#example-1-clinical-data-pbc"><span class="header-section-number">3.4</span> Example 1: Clinical Data (PBC)</a>
+  <li><a href="#example-1-liver-patients" id="toc-example-1-liver-patients" class="nav-link" data-scroll-target="#example-1-liver-patients"><span class="header-section-number">3.3</span> Example 1: Liver Patients</a>
   <ul class="collapse">
-  <li><a href="#estimating-mean-albumin-with-a-95-ci" id="toc-estimating-mean-albumin-with-a-95-ci" class="nav-link" data-scroll-target="#estimating-mean-albumin-with-a-95-ci"><span class="header-section-number">3.4.1</span> Estimating mean albumin with a 95% CI</a></li>
-  <li><a href="#the-fast-way-using-t.test" id="toc-the-fast-way-using-t.test" class="nav-link" data-scroll-target="#the-fast-way-using-t.test"><span class="header-section-number">3.4.2</span> The fast way: using <code>t.test()</code></a></li>
-  <li><a href="#confidence-interval-for-a-proportion" id="toc-confidence-interval-for-a-proportion" class="nav-link" data-scroll-target="#confidence-interval-for-a-proportion"><span class="header-section-number">3.4.3</span> Confidence interval for a proportion</a></li>
-  <li><a href="#comparing-estimates-across-groups" id="toc-comparing-estimates-across-groups" class="nav-link" data-scroll-target="#comparing-estimates-across-groups"><span class="header-section-number">3.4.4</span> Comparing estimates across groups</a></li>
+  <li><a href="#what-is-the-mean-albumin" id="toc-what-is-the-mean-albumin" class="nav-link" data-scroll-target="#what-is-the-mean-albumin"><span class="header-section-number">3.3.1</span> What Is the Mean Albumin?</a></li>
+  <li><a href="#the-fast-way" id="toc-the-fast-way" class="nav-link" data-scroll-target="#the-fast-way"><span class="header-section-number">3.3.2</span> The Fast Way</a></li>
+  <li><a href="#how-many-are-women" id="toc-how-many-are-women" class="nav-link" data-scroll-target="#how-many-are-women"><span class="header-section-number">3.3.3</span> How Many Are Women?</a></li>
+  <li><a href="#two-groups-next-to-each-other" id="toc-two-groups-next-to-each-other" class="nav-link" data-scroll-target="#two-groups-next-to-each-other"><span class="header-section-number">3.3.4</span> Two Groups Next to Each Other</a></li>
   </ul></li>
-  <li><a href="#example-2-small-samples-and-bootstrap-cis" id="toc-example-2-small-samples-and-bootstrap-cis" class="nav-link" data-scroll-target="#example-2-small-samples-and-bootstrap-cis"><span class="header-section-number">3.5</span> Example 2: Small Samples and Bootstrap CIs</a></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">3.6</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3.7</span> Exercises</a>
+  <li><a href="#example-2-a-small-study-with-mice" id="toc-example-2-a-small-study-with-mice" class="nav-link" data-scroll-target="#example-2-a-small-study-with-mice"><span class="header-section-number">3.4</span> Example 2: A Small Study with Mice</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-ci-for-bilirubin" id="toc-exercise-1-guided-ci-for-bilirubin" class="nav-link" data-scroll-target="#exercise-1-guided-ci-for-bilirubin"><span class="header-section-number">3.7.1</span> Exercise 1 (Guided): CI for Bilirubin</a></li>
-  <li><a href="#exercise-2-semi-guided-bootstrap-vs-t-interval" id="toc-exercise-2-semi-guided-bootstrap-vs-t-interval" class="nav-link" data-scroll-target="#exercise-2-semi-guided-bootstrap-vs-t-interval"><span class="header-section-number">3.7.2</span> Exercise 2 (Semi-guided): Bootstrap vs t-interval</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">3.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#the-bootstrap" id="toc-the-bootstrap" class="nav-link" data-scroll-target="#the-bootstrap"><span class="header-section-number">3.4.1</span> The Bootstrap</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">3.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">3.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">3.10</span> Further Reading</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3.5</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#exercise-1-the-mean-of-bilirubin" id="toc-exercise-1-the-mean-of-bilirubin" class="nav-link" data-scroll-target="#exercise-1-the-mean-of-bilirubin"><span class="header-section-number">3.5.1</span> Exercise 1: The Mean of Bilirubin</a></li>
+  <li><a href="#exercise-2-the-formula-or-the-bootstrap" id="toc-exercise-2-the-formula-or-the-bootstrap" class="nav-link" data-scroll-target="#exercise-2-the-formula-or-the-bootstrap"><span class="header-section-number">3.5.2</span> Exercise 2: The Formula or the Bootstrap?</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">3.5.3</span> Exercise 3: Your Own Data</a></li>
+  </ul></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">3.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">3.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">3.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -452,296 +435,251 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Session Overview
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Explain why your result would change if you did the study again.</li>
+<li>Tell the standard deviation and the standard error apart.</li>
+<li>Calculate a 95% confidence interval for a mean and for a percentage.</li>
+<li>Say what a confidence interval means, and what it doesn’t mean.</li>
+<li>Use the bootstrap when there is no simple formula.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/describing-data.html">Describing Data</a>. You need to know the mean, the median and the SD.</p>
+<p><strong>Self-paced tip.</strong> The ideas here come back in every session that follows, so take your time. Run the code yourself, and guess the result before you look.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 120 minutes (~2 hours).</strong></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
+<td><code>replicate()</code></td>
+<td>Does the same thing many times</td>
 </tr>
 <tr class="even">
-<td>Background: From Sample to Population</td>
-<td>25 min</td>
-<td>Reading + simulation</td>
+<td><code>qt()</code></td>
+<td>Gives the number you multiply the standard error with</td>
 </tr>
 <tr class="odd">
-<td>Example 1: Clinical Data (PBC)</td>
-<td>25 min</td>
-<td>Worked example</td>
+<td><code>t.test()</code></td>
+<td>Gives a confidence interval for a mean</td>
 </tr>
 <tr class="even">
-<td>Example 2: Small Samples and Bootstrap CIs</td>
-<td>15 min</td>
-<td>Worked example</td>
+<td><code>prop.test()</code></td>
+<td>Gives a confidence interval for a percentage</td>
 </tr>
 <tr class="odd">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercises 1 &amp; 2</td>
-<td>30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
+<td><code>boot()</code>, <code>boot.ci()</code></td>
+<td>Make a confidence interval with the bootstrap</td>
 </tr>
 </tbody>
 </table>
-<p>In a taught course, this session fits one teaching block, possibly running slightly long. For self-paced study, split it into two sittings, e.g.&nbsp;Background and Example 1 first, Example 2 onward later. Exercise 3 is open-ended and works best as a follow-up using your own data.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(boot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="sec-sampling" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-sampling"><span class="header-section-number">3.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You have measured something in a sample of patients, animals, or cells, and you want to say something about the broader population they came from. Estimation gives you a best guess for the population value, and a confidence interval tells you how precise that guess is. For example: you measure albumin in 418 patients with a liver disease and want to estimate the mean albumin in <em>all</em> patients with that disease, not just the ones in your clinic. Or you run a trial and want to report what proportion of patients responded, with an honest statement of how uncertain that proportion is.</p>
-<p>This session covers the concepts that underpin almost everything else in this course. When you later read a t-test result or a regression coefficient, what you are really reading is an estimate with a confidence interval. Understanding this session well will make every session that follows easier to interpret.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This session sets the mental model for the entire course: estimate + uncertainty. Ask the room for an example from their own work where they report a single number (a mean, a proportion, a rate) and probe: “how sure are you about that number?” Most will not have a ready answer. That gap is exactly what this session fills, and it is worth dwelling on before moving to formulas.</p>
-</div>
-</div>
-</div>
+<p>You measured albumin in 418 patients with a liver disease, and the mean was 3.50 g/dL. But you don’t only care about these 418 people. You want to say something about <strong>all</strong> patients with the disease.</p>
+<p>Now imagine that a colleague does the same study with 418 other patients. Will the mean also be 3.50? Probably not exactly. Perhaps 3.48, or 3.53. So how sure can you be about your own number?</p>
+<p>This session gives you an answer. Take a number you have reported yourself, such as a mean or a percentage. If you did the study again, how much could it change? Make a guess, and come back to it at the end.</p>
 </section>
-<section id="learning-objectives" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">3.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
+<section id="from-a-few-people-to-everybody" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="from-a-few-people-to-everybody"><span class="header-section-number">3.2</span> From a Few People to Everybody</h2>
+<section id="it-works-like-an-election-poll" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="it-works-like-an-election-poll"><span class="header-section-number">3.2.1</span> It Works Like an Election Poll</h3>
+<p>Before an election, somebody calls 1,000 voters. The next day you read that 54% support a party, “with a margin of error of 3 percentage points”. They didn’t ask everybody. They asked a few people and used them to say something about all of them.</p>
+<p>Your study is the same.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>In the poll</th>
+<th>In your study</th>
+<th>The name for it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All the voters</td>
+<td>All patients with the disease</td>
+<td>The <strong>population</strong></td>
+</tr>
+<tr class="even">
+<td>The 1,000 people they called</td>
+<td>The 418 patients you measured</td>
+<td>The <strong>sample</strong></td>
+</tr>
+<tr class="odd">
+<td>54%</td>
+<td>A mean of 3.50 g/dL</td>
+<td>The <strong>estimate</strong></td>
+</tr>
+<tr class="even">
+<td>From 51% to 57%</td>
+<td>From 3.46 to 3.54 g/dL</td>
+<td>The <strong>confidence interval</strong></td>
+</tr>
+</tbody>
+</table>
+<p>What if the poll only called people at home during the day? Then it would miss most people who work. A larger poll wouldn’t help, because it would miss them too. The same is true for your study. No formula can repair a sample that isn’t like the population.</p>
+</section>
+<section id="sd-or-se" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="sd-or-se"><span class="header-section-number">3.2.2</span> SD or SE?</h3>
+<p>These two are mixed up all the time, also in published papers.</p>
 <ul>
-<li>Explain what a sampling distribution and standard error are, and why they matter</li>
-<li>State the Central Limit Theorem and understand why it makes confidence intervals valid even for skewed data</li>
-<li>Compute confidence intervals for means and proportions in R</li>
-<li>Interpret a 95% confidence interval correctly, and avoid the most common misinterpretation</li>
-<li>Use bootstrap resampling when distributional assumptions are uncertain</li>
+<li>The <strong>standard deviation</strong> (SD) tells you how different the <strong>patients</strong> are from each other.</li>
+<li>The <strong>standard error</strong> (SE) tells you how much your <strong>mean</strong> would change if you did the study again.</li>
 </ul>
-</section>
-<section id="background-from-sample-to-population" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="background-from-sample-to-population"><span class="header-section-number">3.3</span> Background: From Sample to Population</h2>
-<p><em>Estimated time: ~25 minutes (reading + simulation)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<p>You get the SE from the SD and the number of patients.</p>
+<p><span class="math display">\[SE = \frac{SD}{\sqrt{n}}\]</span></p>
+<p>A question for you. You measure 4 times as many patients. What happens to the SD? And to the SE?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Before revealing the “most common CI misinterpretation” callout below, ask the room to write down, in their own words, what a “95% confidence interval” means. Collect a few answers on the board. Most will phrase it as a probability statement about the true value (“there’s a 95% chance the true mean is in this range”), which is the exact misconception the callout addresses. Revisiting their own board answers after reading the callout makes the correction stick far better than presenting it cold.</p>
+<p>The SD stays about the same, because the patients are still just as different. The SE becomes half as large, because <span class="math inline">\(\sqrt{4} = 2\)</span>. So you need 4 times as many patients to be twice as precise.</p>
 </div>
 </div>
 </div>
-<section id="the-core-problem" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="the-core-problem"><span class="header-section-number">3.3.1</span> The core problem</h3>
-<p>You can never measure every patient, mouse, or cell in the world. You measure a <strong>sample</strong> and use it to estimate something about the <strong>population</strong> it came from. The key challenge is: your sample is just one of infinitely many samples you could have drawn. A different clinic, a different week, a different cohort, and you would have gotten slightly different numbers.</p>
-<p>Statistics gives you tools to say: “here is my best estimate, and here is a honest measure of how much it would have wobbled if I had drawn a different sample.”</p>
 </section>
-<section id="a-concrete-analogy" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="a-concrete-analogy"><span class="header-section-number">3.3.2</span> A concrete analogy</h3>
-<p>Before any formulas: think of an election poll. A polling firm surveys 1,000 voters and reports that 54% support Party A (95% CI: 51% to 57%). They did not survey every voter. They surveyed a sample and used it to estimate the population proportion, the share of all voters who support Party A. The confidence interval is their honest statement about how much that estimate could have moved if they had called a different 1,000 people.</p>
-<p>That is exactly what you are doing in every study. Your sample is the poll. Your confidence interval is the margin of error. The only difference is that instead of voting preferences, you are measuring bilirubin, survival times, or gene expression.</p>
-</section>
-<section id="three-numbers-you-need-to-know" class="level3" data-number="3.3.3">
-<h3 data-number="3.3.3" class="anchored" data-anchor-id="three-numbers-you-need-to-know"><span class="header-section-number">3.3.3</span> Three numbers you need to know</h3>
-<p><strong>Point estimate</strong>: Your best single guess at the population value. For a mean, this is just the sample mean <span class="math inline">\(\bar{x}\)</span>.</p>
-<p><strong>Standard error (SE)</strong>: How much your point estimate would move if you repeated the study on a fresh sample of the same size. It is not the spread of your data (that is the standard deviation); it is the spread of your <em>estimate</em>:</p>
-<p><span class="math display">\[SE(\bar{x}) = \frac{s}{\sqrt{n}}\]</span></p>
-<p>Two things follow directly from this formula. First, larger samples give smaller SEs: your estimate gets more precise as <span class="math inline">\(n\)</span> grows. Second, more variable data (larger <span class="math inline">\(s\)</span>) gives larger SEs: noisier measurements are harder to estimate precisely.</p>
-<p><strong>Confidence interval (CI)</strong>: A range built around the point estimate so that, across many repetitions of the study, the specified fraction of intervals would contain the true population value:</p>
-<p><span class="math display">\[95\% \text{ CI for } \mu \approx \bar{x} \pm 1.96 \times SE(\bar{x})\]</span></p>
-<div class="callout callout-style-default callout-warning callout-titled">
+<section id="the-confidence-interval" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="the-confidence-interval"><span class="header-section-number">3.2.3</span> The Confidence Interval</h3>
+<p>We go about 2 standard errors down from the mean, and about 2 up. This gives a <strong>95% confidence interval</strong>, or CI.</p>
+<p><span class="math display">\[\text{mean} \pm 1.96 \times SE\]</span></p>
+<p>In a small sample you need a number that is a little larger than 1.96. R finds it for you with <code>qt()</code>.</p>
+<p>Now the difficult part. The mean is 3.50 and the interval is 3.46 to 3.54. Your colleague says “so there is a 95% chance that the true mean is between 3.46 and 3.54”. Is that right?</p>
+<p>Nearly everybody says so, but it isn’t quite right. Think of a person who throws a net to catch a fish. They are good at it and catch the fish 95 times out of 100. Now look at one throw. The fish is in the net or it isn’t. The 95% tells you how good the <strong>method</strong> is. It isn’t the chance for this one net.</p>
+<div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>The most common CI misinterpretation
+<span class="screen-reader-only">Important</span>What you can say
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>“There is a 95% probability that the true mean lies in this interval.”</p>
-<p>This is wrong. The true mean is a fixed (unknown) number: it either is in your interval or it is not. The 95% refers to the <em>procedure</em>: if you repeated your study 100 times, approximately 95 of the resulting intervals would contain the true mean.</p>
-<p>Think of it as a fishing net, not a probability. The fish (true mean) is somewhere in the lake. Your CI is a single throw of the net. A “95% CI” means your net-throwing technique, if used repeatedly, catches the fish 95% of the time. On any single throw, you either caught it or you did not.</p>
+<p>“If we did the study many times and made an interval each time, about 95% of the intervals would contain the true mean.”</p>
+<p>For everyday use, you can think of the interval as the values that fit well with your data.</p>
 </div>
 </div>
 </section>
-<section id="the-central-limit-theorem-why-any-of-this-works" class="level3" data-number="3.3.4">
-<h3 data-number="3.3.4" class="anchored" data-anchor-id="the-central-limit-theorem-why-any-of-this-works"><span class="header-section-number">3.3.4</span> The Central Limit Theorem: why any of this works</h3>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Live-demo idea: after running the chunk below, change <code>rexp(n, rate = 0.5)</code> to a different distribution, e.g. <code>runif(n, 0, 1)</code> or <code>rbinom(n, 1, 0.1)</code>, and re-run. The same pattern appears regardless of the starting shape. A good follow-up question: “what if we plotted the sampling distribution of the <em>maximum</em> instead of the <em>mean</em>?” (It does not become normal. This contrast sharpens what is special about the mean, and why the CLT is specifically a statement about averages.)</p>
-</div>
-</div>
-</div>
-<p>Here is the remarkable fact at the heart of statistics: even if individual measurements are skewed, heavy-tailed, or oddly distributed, the <em>sampling distribution of the mean</em> becomes approximately normal as sample size increases. This is the <strong>Central Limit Theorem (CLT)</strong>. (If the normal distribution, variance, and skew are new to you, start with <a href="describing-data.html#sec-describing-data" class="quarto-xref"><span>Section 2.1</span></a>.)</p>
-<p>It is worth seeing rather than just reading about. Run this simulation and look at what happens:</p>
+<section id="why-it-works-with-skewed-data" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="why-it-works-with-skewed-data"><span class="header-section-number">3.2.4</span> Why It Works with Skewed Data</h3>
+<p>You saw in the last session that bilirubin is far from normal. Can we still make a confidence interval for the mean?</p>
+<p>Yes, if the sample is large enough. Let’s see why. We take values from a very skewed distribution and calculate the mean of 10 of them. We do it 2,000 times, so we get 2,000 means. Then we do the same with 30 values and with 100. What do you think the plots will look like?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We start with a strongly right-skewed distribution (exponential).</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Individual values look nothing like a normal distribution.</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># But what does the distribution of *sample means* look like?</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sim_means <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_10  =</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rexp</span>(<span class="dv">10</span>,  <span class="at">rate =</span> <span class="fl">0.5</span>))),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_30  =</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rexp</span>(<span class="dv">30</span>,  <span class="at">rate =</span> <span class="fl">0.5</span>))),</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_100 =</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rexp</span>(<span class="dv">100</span>, <span class="at">rate =</span> <span class="fl">0.5</span>)))</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"sample_size"</span>, <span class="at">values_to =</span> <span class="st">"mean"</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sample_size =</span> <span class="fu">factor</span>(sample_size,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                              <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"n_10"</span>, <span class="st">"n_30"</span>, <span class="st">"n_100"</span>),</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                              <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"n = 10"</span>, <span class="st">"n = 30"</span>, <span class="st">"n = 100"</span>)))</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sim_means, <span class="fu">aes</span>(<span class="at">x =</span> mean)) <span class="sc">+</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> sample_size, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Sampling distribution of the mean: skewed data becoming normal"</span>,</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each histogram shows 2,000 sample means drawn from a right-skewed distribution"</span>,</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Sample mean"</span>, <span class="at">y =</span> <span class="st">"Count"</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We start with a strongly right-skewed distribution (exponential).</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Individual values look nothing like a normal distribution.</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># But what does the distribution of *sample means* look like?</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>sim_means <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_10  =</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rexp</span>(<span class="dv">10</span>,  <span class="at">rate =</span> <span class="fl">0.5</span>))),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_30  =</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rexp</span>(<span class="dv">30</span>,  <span class="at">rate =</span> <span class="fl">0.5</span>))),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_100 =</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rexp</span>(<span class="dv">100</span>, <span class="at">rate =</span> <span class="fl">0.5</span>)))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"sample_size"</span>, <span class="at">values_to =</span> <span class="st">"mean"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sample_size =</span> <span class="fu">factor</span>(sample_size,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                              <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"n_10"</span>, <span class="st">"n_30"</span>, <span class="st">"n_100"</span>),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                              <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"n = 10"</span>, <span class="st">"n = 30"</span>, <span class="st">"n = 100"</span>)))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sim_means, <span class="fu">aes</span>(<span class="at">x =</span> mean)) <span class="sc">+</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">50</span>, <span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> sample_size, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Sampling distribution of the mean: skewed data becoming normal"</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Each histogram shows 2,000 sample means drawn from a right-skewed distribution"</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Sample mean"</span>, <span class="at">y =</span> <span class="st">"Count"</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="sampling-and-estimation_files/figure-html/clt-simulation-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="sampling-and-estimation_files/figure-html/clt-simulation-1.png" class="img-fluid figure-img" alt="Three histograms of 2,000 sample means. With 10 values the histogram is slightly skewed. With 30 values it is close to a bell shape and with 100 values it is a bell" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should see three histograms, labelled n = 10, n = 30, and n = 100. Even though every individual draw comes from a steeply right-skewed exponential distribution, the n = 10 panel is already roughly bell-shaped (with a slight right skew), n = 30 looks close to normal, and n = 100 is essentially indistinguishable from a normal curve. Before reading on: if you started from an even more skewed distribution, would you expect to need a larger or smaller sample size for the same effect? (Try replacing <code>rexp(n, rate = 0.5)</code> with <code>rlnorm(n, meanlog = 0, sdlog = 1.5)</code>, a much more skewed log-normal. Changing the exponential’s <code>rate</code> will not work: it only rescales the values, and the skewness of an exponential is always 2.)</p>
-</div>
-</div>
-<p>Each histogram shows 2,000 means, each computed from a fresh random sample of exponential (right-skewed) data. At <span class="math inline">\(n = 10\)</span> the distribution of means is already roughly bell-shaped. By <span class="math inline">\(n = 30\)</span> it is nearly normal. By <span class="math inline">\(n = 100\)</span> it is indistinguishable from a normal distribution, even though every single raw data point came from a skewed distribution.</p>
-<p>This is why t-tests and confidence intervals work for most biomedical data: you do not need your raw measurements to be normal. You need your <em>sample size</em> to be large enough for the CLT to apply. As a rough guide, <span class="math inline">\(n \geq 30\)</span> is sufficient for mildly skewed data; heavier skew requires larger samples.</p>
+<p>With 10 values there is still a small tail to the right. With 30 it looks nearly like a bell, and with 100 you can’t see any skew. The single values are just as skewed as before. It is only the <strong>means</strong> that become normal. This is the <strong>Central Limit Theorem</strong>, and most of the methods in this course are built on it.</p>
+<p>How large is “large enough”? Many books say 30. That is fine when the data are only a little skewed, but it isn’t magic. With data like these, a 95% interval from 10 values catches the true mean only about 90 times out of 100. With 100 values it is about 94.</p>
+<p>Do you want to see a harder case? Replace <code>rexp(10, rate = 0.5)</code> with <code>rlnorm(10, sdlog = 1.5)</code>, and do the same for 30 and 100. These data are much more skewed. How many values do you need now?</p>
 </section>
 </section>
-<section id="example-1-clinical-data-pbc" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="example-1-clinical-data-pbc"><span class="header-section-number">3.4</span> Example 1: Clinical Data (PBC)</h2>
-<p><em>Estimated time: ~25 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This example revisits the <code>survival::pbc</code> dataset and the albumin variable used again in the <a href="../sessions/t-tests.html">T-tests</a> session. If the group has not reached that session yet, that is fine: everything here is estimation, no hypothesis tests. If they have, it is worth pointing out that the CI computed by hand below is the <em>same interval</em> that <code>t.test()</code> reports: estimation and testing share the same machinery, just with different questions attached.</p>
-</div>
-</div>
-</div>
-<p>The <code>survival::pbc</code> dataset contains data on 418 patients with primary biliary cirrhosis (PBC), a chronic liver disease: 312 who took part in a randomised trial and 106 who were eligible but were not randomised. We will use it to estimate key population quantities.</p>
+<section id="example-1-liver-patients" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="example-1-liver-patients"><span class="header-section-number">3.3</span> Example 1: Liver Patients</h2>
+<p>The <code>pbc</code> data have 418 patients with a liver disease. Of these, 312 took part in a trial.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> <span class="fu">factor</span>(sex, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"m"</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">trt =</span> <span class="fu">factor</span>(trt, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"D-penicillamine"</span>, <span class="st">"Placebo"</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="estimating-mean-albumin-with-a-95-ci" class="level3" data-number="3.4.1">
-<h3 data-number="3.4.1" class="anchored" data-anchor-id="estimating-mean-albumin-with-a-95-ci"><span class="header-section-number">3.4.1</span> Estimating mean albumin with a 95% CI</h3>
-<p>Serum albumin is a marker of liver function. Normal levels in healthy adults are roughly 3.5–5.0 g/dL. PBC impairs the liver’s ability to synthesise albumin, so it is natural to ask: across this cohort, where does the average sit relative to that threshold? Let’s estimate the mean albumin and quantify our uncertainty:</p>
+<section id="what-is-the-mean-albumin" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="what-is-the-mean-albumin"><span class="header-section-number">3.3.1</span> What Is the Mean Albumin?</h3>
+<p>Albumin is a protein that the liver makes. In healthy adults it is about 3.5 to 5.0 g/dL. First we calculate everything by hand, so you can see each step.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>albumin_est <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(albumin),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd       =</span> <span class="fu">sd</span>(albumin),</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> sd <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>albumin_est</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>albumin_est <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(albumin),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd       =</span> <span class="fu">sd</span>(albumin),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> sd <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>albumin_est</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 6
       n  mean    sd     se ci_lower ci_upper
@@ -750,72 +688,65 @@ Tip
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>n = 418</code>, <code>mean ≈ 3.50</code>, <code>sd ≈ 0.425</code>, <code>se ≈ 0.0208</code>, and a 95% CI of about (3.46, 3.54). Before reading on: does this interval sit clearly below 3.5, clearly above it, or does it straddle 3.5? What would you conclude about this cohort’s average albumin relative to the normal range?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the Output
-</div>
-</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 30%">
+<col style="width: 70%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Column</th>
+<th>Output</th>
 <th>What it means</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>n</strong></td>
-<td>Sample size. More observations → smaller SE → narrower CI.</td>
+<td><code>n</code></td>
+<td>The number of patients, 418.</td>
 </tr>
 <tr class="even">
-<td><strong>mean</strong></td>
-<td>The point estimate: our best guess at the population mean.</td>
+<td><code>mean</code></td>
+<td>Our best guess for all patients with the disease, 3.50 g/dL.</td>
 </tr>
 <tr class="odd">
-<td><strong>sd</strong></td>
-<td>Spread of individual albumin values. This is <em>not</em> the SE.</td>
+<td><code>sd</code></td>
+<td>How different the patients are from each other, 0.425.</td>
 </tr>
 <tr class="even">
-<td><strong>se</strong></td>
-<td>How much our sample mean would vary across repeated studies. Equals sd / √n.</td>
+<td><code>se</code></td>
+<td>How much the mean would change in a new study, 0.0208.</td>
 </tr>
 <tr class="odd">
-<td><strong>ci_lower / ci_upper</strong></td>
-<td>The 95% confidence interval. The formula is mean ± qt(0.975, df=n−1) × se.</td>
+<td><code>ci_lower</code>, <code>ci_upper</code></td>
+<td>The 95% confidence interval, from 3.46 to 3.54.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>In plain English:</strong> We estimate that the mean albumin in PBC patients is 3.5 g/dL (95% CI: 3.46 to 3.54 g/dL). This interval straddles the lower limit of the normal range (3.5 g/dL): the point estimate sits just below 3.5, but the CI extends comfortably above it too. On average, this cohort is not clearly below the normal range.</p>
-<p>That might seem surprising for a disease that is supposed to reduce albumin. The explanation is that PBC spans a wide spectrum, from early, asymptomatic disease (near-normal albumin) to advanced cirrhosis (severely depleted albumin). A single cohort-wide mean blends both ends of that spectrum, and an estimate that sits right on the threshold, with a CI that straddles it, should make you cautious about summarising “PBC patients” with a single number. The cohort-wide mean cannot by itself show that albumin varies by disease stage. To check that, you would estimate the mean separately within each stage. The <a href="../sessions/t-tests.html">T-tests</a> session revisits this same number from a hypothesis-testing angle.</p>
 </div>
 </div>
+</div>
+<p>The lower limit for healthy people is 3.5. Can we say that these patients are below it on average?</p>
+<p>No.&nbsp;The interval has 3.5 inside it, so the mean could be a little below or a little above. Does that surprise you? This disease should make albumin fall. But some of the patients are at an early stage and others are very ill.&nbsp;In stage 1 the mean is 3.71, and in stage 4 it is 3.30. One mean for everybody hides that.</p>
+<blockquote class="blockquote">
+<p>Mean albumin was 3.50 g/dL (95% CI 3.46 to 3.54, n = 418).</p>
+</blockquote>
 </section>
-<section id="the-fast-way-using-t.test" class="level3" data-number="3.4.2">
-<h3 data-number="3.4.2" class="anchored" data-anchor-id="the-fast-way-using-t.test"><span class="header-section-number">3.4.2</span> The fast way: using <code>t.test()</code></h3>
-<p>You do not need to write the formula manually. <code>t.test()</code> on a single vector gives you the same CI:</p>
+<section id="the-fast-way" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="the-fast-way"><span class="header-section-number">3.3.2</span> The Fast Way</h3>
+<p>You don’t have to write the formula each time. <code>t.test()</code> gives you the same interval.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(pbc<span class="sc">$</span>albumin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(pbc<span class="sc">$</span>albumin)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -830,29 +761,17 @@ mean of x
   3.49744 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. The 95% CI (about 3.4566 to 3.5383) should match the <code>ci_lower</code>/<code>ci_upper</code> you computed by hand in the previous chunk almost exactly: same calculation, different packaging. Notice the tiny p-value (<code>&lt; 2.2e-16</code>) and huge t-statistic (<code>t ≈ 168</code>): that is testing the default null <code>mu = 0</code> (zero albumin), which no real patient has. A tiny p-value here is meaningless; it is an artefact of testing an irrelevant hypothesis.</p>
-</div>
-</div>
-<p>The default null hypothesis (<span class="math inline">\(\mu = 0\)</span>) is irrelevant here: we are only using the function to get the confidence interval. You can ignore the p-value in this context.</p>
+<p>Find the interval in the output. Is it the same as before?</p>
+<p>You also see a very small p-value. What does it test? It asks if the mean albumin is <strong>zero</strong>, and nobody would expect that. So the p-value is right, but the question is silly. Here we only want the interval. This happens more often than you think, so always ask what a p-value is testing.</p>
 </section>
-<section id="confidence-interval-for-a-proportion" class="level3" data-number="3.4.3">
-<h3 data-number="3.4.3" class="anchored" data-anchor-id="confidence-interval-for-a-proportion"><span class="header-section-number">3.4.3</span> Confidence interval for a proportion</h3>
-<p>What proportion of the patients are female? Use <code>prop.test()</code>, which gives a Wilson score interval (with a continuity correction by default) rather than the simple Wald formula. The Wilson interval is more reliable than the Wald interval when the proportion is near 0 or 1 or the sample is small. (<code>binom.test()</code> gives the exact Clopper-Pearson interval, which is more conservative.)</p>
+<section id="how-many-are-women" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="how-many-are-women"><span class="header-section-number">3.3.3</span> How Many Are Women?</h3>
+<p>Now we have a yes or no question, so we need a percentage. We use <code>prop.test()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>n_female <span class="ot">&lt;-</span> <span class="fu">sum</span>(pbc<span class="sc">$</span>sex <span class="sc">==</span> <span class="st">"Female"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n_total  <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(pbc<span class="sc">$</span>sex))</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x =</span> n_female, <span class="at">n =</span> n_total, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_female <span class="ot">&lt;-</span> <span class="fu">sum</span>(pbc<span class="sc">$</span>sex <span class="sc">==</span> <span class="st">"Female"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>n_total  <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(pbc<span class="sc">$</span>sex))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x =</span> n_female, <span class="at">n =</span> n_total, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     1-sample proportions test with continuity correction
@@ -867,35 +786,23 @@ sample estimates:
 0.8947368 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>p ≈ 0.895</code> (about 89.5% of trial participants are female), with a 95% CI of about (0.860, 0.922). This fits what is known about PBC: it disproportionately affects women. Notice how narrow this CI is. That is partly n = 418 and partly the proportion itself: the SE of a proportion, <span class="math inline">\(\sqrt{p(1-p)/n}\)</span>, is largest at p = 0.5 and shrinks as p moves towards 0 or 1.</p>
-</div>
-</div>
+<p>The estimate is on the last line. 374 of the 418 patients are women, and that is 89.5% (95% CI 86.0% to 92.2%). This disease is much more common in women, so it fits what we know.</p>
 </section>
-<section id="comparing-estimates-across-groups" class="level3" data-number="3.4.4">
-<h3 data-number="3.4.4" class="anchored" data-anchor-id="comparing-estimates-across-groups"><span class="header-section-number">3.4.4</span> Comparing estimates across groups</h3>
-<p>Now let’s compute separate estimates for each treatment group. This is the first step before any formal test: look at the estimates and their intervals side by side.</p>
+<section id="two-groups-next-to-each-other" class="level3" data-number="3.3.4">
+<h3 data-number="3.3.4" class="anchored" data-anchor-id="two-groups-next-to-each-other"><span class="header-section-number">3.3.4</span> Two Groups Next to Each Other</h3>
+<p>Is the mean albumin the same in the two treatment groups? We make one interval for each group and plot them.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>group_est <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(trt) <span class="sc">%&gt;%</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(albumin),</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> <span class="fu">sd</span>(albumin) <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>group_est</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>group_est <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(trt), <span class="sc">!</span><span class="fu">is.na</span>(albumin)) <span class="sc">%&gt;%</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(trt) <span class="sc">%&gt;%</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(albumin),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> <span class="fu">sd</span>(albumin) <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>group_est</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 6
   trt                 n  mean     se ci_lower ci_upper
@@ -905,80 +812,51 @@ sample estimates:
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>group_est <span class="sc">%&gt;%</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> mean, <span class="at">ymin =</span> ci_lower, <span class="at">ymax =</span> ci_upper)) <span class="sc">+</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Mean serum albumin by treatment group"</span>,</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Points = mean; error bars = 95% CI"</span>,</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>group_est <span class="sc">%&gt;%</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> trt, <span class="at">y =</span> mean, <span class="at">ymin =</span> ci_lower, <span class="at">ymax =</span> ci_upper)) <span class="sc">+</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Mean serum albumin by treatment group"</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Points = mean; error bars = 95% CI"</span>,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Albumin (g/dL)"</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="sampling-and-estimation_files/figure-html/ci-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="sampling-and-estimation_files/figure-html/ci-plot-1.png" class="img-fluid figure-img" alt="Mean albumin with 95% confidence intervals for D-penicillamine and placebo. The two points are at nearly the same height and the intervals overlap" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run both chunks above. You should get nearly identical group means (both <code>≈ 3.52</code>), with CIs of about (3.45, 3.59) for D-penicillamine and (3.46, 3.59) for Placebo. The plot should show two points at almost the same height, with heavily overlapping error bars. Before reading on: based on this plot alone, would you guess the treatment groups differ on baseline albumin?</p>
-</div>
-</div>
-<p>The two CIs overlap substantially, a visual hint that the groups probably do not differ on albumin. But overlapping CIs are not a formal test. For a definitive answer you need a two-sample t-test, which is the subject of the next session.</p>
+<p>The means are both 3.52, and the intervals overlap almost completely. It looks as if there is no difference.</p>
+<p>But be careful with this. Imagine two intervals that overlap only a little. Can you say that the groups are the same? No.&nbsp;There can still be a significant difference. If you want to compare two groups, make an interval for the <strong>difference</strong>. You will do that in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a> and <a href="../sessions/t-tests.html">T-tests</a>.</p>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-2-small-samples-and-bootstrap-cis" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="example-2-small-samples-and-bootstrap-cis"><span class="header-section-number">3.5</span> Example 2: Small Samples and Bootstrap CIs</h2>
-<p><em>Estimated time: ~15 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Live activity: write 8-10 numbers on the board (e.g., a quick show-of-hands measurement from the room). Have a few students “resample with replacement” by picking indices at random (dice, or slips of paper) and recompute the mean each time. After 5-6 resamples, plot the means on the board. This hands-on version of the <code>boot()</code> call below demystifies what “resampling” actually does before R does it 1,000 times in a fraction of a second.</p>
-</div>
-</div>
-</div>
-<p>The formula-based CI assumes the sampling distribution of the mean is normal. The CLT guarantees this for large samples, but with small samples from skewed distributions that assumption can break down. The <strong>bootstrap</strong> is an alternative that does not assume a particular distributional shape. It still assumes the observations are independent and that your sample is a fair stand-in for the population, and it needs a reasonable sample size to work well.</p>
-<p>The idea is simple: if you had infinite money you could repeat your study thousands of times and directly observe the sampling distribution of your estimate. You do not have infinite money, but you do have your data. The bootstrap resamples <em>your data</em> (with replacement) thousands of times, treating it as a stand-in for the population. The spread of the resulting estimates becomes your confidence interval.</p>
+<section id="example-2-a-small-study-with-mice" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="example-2-a-small-study-with-mice"><span class="header-section-number">3.4</span> Example 2: A Small Study with Mice</h2>
+<p>Now we have only 20 mice in each group. We make up the data, so you know the truth. In the control group the true mean is 28 g, and in the treatment group it is 25 g.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>mice <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">group  =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Treatment"</span>), <span class="at">each =</span> <span class="dv">20</span>),</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> <span class="dv">28</span>, <span class="at">sd =</span> <span class="dv">3</span>),</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>             <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> <span class="dv">25</span>, <span class="at">sd =</span> <span class="dv">3</span>))</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>mice <span class="sc">%&gt;%</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">%&gt;%</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(weight),</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd       =</span> <span class="fu">sd</span>(weight),</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> sd <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>mice <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">group  =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Treatment"</span>), <span class="at">each =</span> <span class="dv">20</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> <span class="dv">28</span>, <span class="at">sd =</span> <span class="dv">3</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>             <span class="fu">rnorm</span>(<span class="dv">20</span>, <span class="at">mean =</span> <span class="dv">25</span>, <span class="at">sd =</span> <span class="dv">3</span>))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>mice <span class="sc">%&gt;%</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">%&gt;%</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(weight),</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd       =</span> <span class="fu">sd</span>(weight),</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> sd <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 7
   group         n  mean    sd    se ci_lower ci_upper
@@ -987,16 +865,28 @@ sample estimates:
 2 Treatment    20  24.7  2.64 0.591     23.5     25.9</code></pre>
 </div>
 </div>
+<p>Is the true mean inside the interval in both groups? Yes, 28 is between 25.4 and 28.8, and 25 is between 23.5 and 25.9. In a real study you never get to check this.</p>
+<section id="the-bootstrap" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="the-bootstrap"><span class="header-section-number">3.4.1</span> The Bootstrap</h3>
+<p>Is there a way to make an interval without the formula? There is, and the idea is very simple.</p>
+<p>You would like to do the study 1,000 times, but you can’t. So you let your sample play the role of the population.</p>
+<ol type="1">
+<li>Write the 20 weights on 20 pieces of paper and put them in a bag.</li>
+<li>Take one, write down the weight, and <strong>put it back</strong>. Do this 20 times.</li>
+<li>Calculate the mean of the 20 weights.</li>
+<li>Do it all again, 1,000 times.</li>
+</ol>
+<p>Now you have 1,000 means. The middle 95% of them is your interval. This is called the <strong>bootstrap</strong>, and R does it in less than a second.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ctrl_weights <span class="ot">&lt;-</span> mice<span class="sc">$</span>weight[mice<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"Control"</span>]</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>boot_mean <span class="ot">&lt;-</span> <span class="fu">boot</span>(</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data      =</span> ctrl_weights,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">statistic =</span> <span class="cf">function</span>(x, i) <span class="fu">mean</span>(x[i]),</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">R         =</span> <span class="dv">1000</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="fu">boot.ci</span>(boot_mean, <span class="at">type =</span> <span class="st">"perc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ctrl_weights <span class="ot">&lt;-</span> mice<span class="sc">$</span>weight[mice<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"Control"</span>]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>boot_mean <span class="ot">&lt;-</span> <span class="fu">boot</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">data      =</span> ctrl_weights,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">statistic =</span> <span class="cf">function</span>(x, i) <span class="fu">mean</span>(x[i]),</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">R         =</span> <span class="dv">1000</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">boot.ci</span>(boot_mean, <span class="at">type =</span> <span class="st">"perc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS
 Based on 1000 bootstrap replicates
@@ -1010,57 +900,19 @@ Level     Percentile
 Calculations and Intervals on Original Scale</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run both chunks above. The <code>mice</code> summary table should show Control (n = 20, mean ≈ 27.1, CI ≈ 25.4 to 28.8) and Treatment (n = 20, mean ≈ 24.7, CI ≈ 23.5 to 25.9). The bootstrap percentile CI for the Control group’s mean should come out close to (25.5, 28.6), very near the formula-based CI above. For a sample this size from roughly normal data, the bootstrap and the t-interval agree closely; the next callout explains when they would not.</p>
-</div>
-</div>
+<p>The formula gave 25.4 to 28.8 for the control group, and the bootstrap gives 25.5 to 28.6. They nearly agree. So why do we need the bootstrap?</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>When to use the bootstrap
+Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The bootstrap is worth reaching for when:</p>
-<ul>
-<li>You are estimating something other than a mean (a median, a correlation, a ratio) where no simple standard-error formula exists</li>
-<li>You have a moderate sample with skewed data and want an interval that can be asymmetric</li>
-<li>You want a sanity check on a formula-based CI</li>
-</ul>
-<p><strong>The bootstrap is not a rescue for very small samples.</strong> It treats your sample as the population, so with n = 10 or 15 it cannot know about values more extreme than the ones you happened to observe. Simple percentile intervals then tend to be <em>too narrow</em> and to cover the true value less than 95% of the time, sometimes worse than the t-interval. If you must bootstrap a small sample, prefer the BCa interval (<code>boot.ci(..., type = "bca")</code>). For skewed positive data, analysing on the log scale is often better than either. Neither method can create information that a tiny sample does not contain.</p>
-<p>For means from reasonably sized samples, the t-interval and the bootstrap give nearly identical results. If they diverge substantially, that is a signal your data are unusual enough to think carefully about.</p>
-</div>
-</div>
-</section>
-<section id="what-can-go-wrong" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">3.6</span> What Can Go Wrong</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Each bolded item below works well as a quick scenario quiz: read a short scenario aloud (e.g.&nbsp;“a colleague reports their result as ‘mean ± SD’ to describe how precise their estimate is, is that correct?”), ask for a show of hands, then reveal the explanation. This surfaces misconceptions the group already holds rather than just presenting them.</p>
-</div>
+<p><strong>Use the bootstrap when there is no simple formula.</strong> This could be the interval for a median, or for the ratio between two numbers. It is also a nice way to check an interval from a formula.</p>
+<p><strong>Don’t use it to save a very small sample.</strong> With 10 mice you can only take out the 10 values that are in the bag. The bootstrap can’t know about the mice you never saw, so the interval is often too narrow. For small samples, <code>boot.ci(boot_mean, type = "bca")</code> is usually a little better.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -1069,91 +921,74 @@ Calculations and Intervals on Original Scale</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Confusing standard deviation with standard error</strong></p>
-<p>The SD describes the spread of individual measurements in your sample. The SE describes how much your <em>sample mean</em> would vary across repeated studies. They answer different questions. A large SD can coexist with a very small SE if your sample is large. Always be explicit: report SD when describing the sample, SE (or CI) when describing the precision of an estimate.</p>
-<p><strong>Using 1.96 instead of a t-quantile for small samples</strong></p>
-<p>The formula <span class="math inline">\(\bar{x} \pm 1.96 \times SE\)</span> uses the normal distribution quantile, which is only valid for large samples. For <span class="math inline">\(n &lt; 100\)</span> or so, use <code>qt(0.975, df = n - 1)</code>. The <code>t.test()</code> function does this automatically, which is one reason to prefer it over manual calculation.</p>
-<p><strong>Ignoring missing data</strong></p>
-<p><code>mean(x)</code> returns <code>NA</code> if any values are missing. Use <code>na.rm = TRUE</code> or filter explicitly. More importantly, ask <em>why</em> values are missing. If sicker patients are more likely to have missing lab values, your estimate of the mean will be biased even after removing the missing observations. The direction depends on how the variable relates to illness: for albumin, which falls with severity, the mean would be biased upward.</p>
-<p><strong>Treating overlapping CIs as evidence of no difference</strong></p>
-<p>Non-overlapping 95% CIs do imply a statistically significant difference, and a conservative one: for two independent means with similar SEs, CIs that just touch correspond to p ≈ 0.006, not 0.05. But overlapping CIs do not imply no difference. The CI for each group mean is not the same as the CI for their <em>difference</em>. A visual overlap of ~25% of the CI length is roughly consistent with p = 0.05. For a definitive test, use a two-sample procedure.</p>
+<ul>
+<li><strong>Mixing up the SD and the SE.</strong> The SE is always smaller, so the data look less spread out than they are. Use the SD to describe the patients. Use the SE or the confidence interval to show how precise the mean is. And always write which one you used.</li>
+<li><strong>Using 1.96 in a small sample.</strong> The interval gets too narrow. Use <code>t.test()</code>, and R finds the right number for you.</li>
+<li><strong>Just removing the missing values.</strong> <code>na.rm = TRUE</code> removes the error, but not the problem. Why are the values missing? If the most ill patients didn’t get a blood test, your mean albumin is too high.</li>
+<li><strong>Reading too much into two intervals that overlap.</strong> If they don’t overlap, the difference is significant. If they do overlap, you don’t know yet. Make an interval for the difference.</li>
+<li><strong>Believing that a large sample repairs a biased one.</strong> A wrong answer just becomes very precise.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>In a live session, have students attempt Exercise 1 in pairs (~15 minutes) before revealing the solution, then work Exercise 2 individually. Exercise 3 needs each student’s own data, so it works best as a take-home or end-of-day task rather than something to complete in the room.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-ci-for-bilirubin" class="level3" data-number="3.7.1">
-<h3 data-number="3.7.1" class="anchored" data-anchor-id="exercise-1-guided-ci-for-bilirubin"><span class="header-section-number">3.7.1</span> Exercise 1 (Guided): CI for Bilirubin</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Using <code>survival::pbc</code>:</p>
+</section>
+<section id="exercises" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.5</span> Exercises</h2>
+<section id="exercise-1-the-mean-of-bilirubin" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="exercise-1-the-mean-of-bilirubin"><span class="header-section-number">3.5.1</span> Exercise 1: The Mean of Bilirubin</h3>
+<p>Use the <code>pbc</code> data again.</p>
 <ol type="1">
-<li>Compute the sample mean, SD, SE, and 95% CI for serum bilirubin (<code>bili</code>).</li>
-<li>Bilirubin is right-skewed. Repeat using <code>log(bili)</code>. Report the geometric mean by back-transforming with <code>exp()</code>.</li>
-<li>Compare the raw mean and the geometric mean. Which better represents the “typical” patient, and why?</li>
+<li>Calculate the mean of <code>bili</code> with its 95% confidence interval.</li>
+<li>Do the same for <code>log(bili)</code>. Then go back with <code>exp()</code> to get the geometric mean.</li>
+<li>Which of the two describes a typical patient better?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw bilirubin</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(bili)) <span class="sc">%&gt;%</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(bili),</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> <span class="fu">sd</span>(bili) <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Raw bilirubin</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>pbc <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(bili)) <span class="sc">%&gt;%</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean     =</span> <span class="fu">mean</span>(bili),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> <span class="fu">sd</span>(bili) <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 5
       n  mean    se ci_lower ci_upper
   &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
 1   418  3.22 0.216     2.80     3.64</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Log-transformed</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>log_est <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(bili)) <span class="sc">%&gt;%</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_mean =</span> <span class="fu">mean</span>(<span class="fu">log</span>(bili)),</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> <span class="fu">sd</span>(<span class="fu">log</span>(bili)) <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> log_mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> log_mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Back-transform to original scale (geometric mean and CI)</span></span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>log_est <span class="sc">%&gt;%</span></span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(log_mean, ci_lower, ci_upper), exp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Log-transformed</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>log_est <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(bili)) <span class="sc">%&gt;%</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">n        =</span> <span class="fu">n</span>(),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_mean =</span> <span class="fu">mean</span>(<span class="fu">log</span>(bili)),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">se       =</span> <span class="fu">sd</span>(<span class="fu">log</span>(bili)) <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_lower =</span> log_mean <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se,</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_upper =</span> log_mean <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> se</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Back-transform to original scale (geometric mean and CI)</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>log_est <span class="sc">%&gt;%</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">c</span>(log_mean, ci_lower, ci_upper), exp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 5
       n log_mean     se ci_lower ci_upper
@@ -1161,109 +996,117 @@ Warning
 1   418     1.77 0.0501     1.60     1.95</code></pre>
 </div>
 </div>
-<p>The geometric mean is lower than the arithmetic mean because bilirubin is right-skewed: a small number of patients have very high values that pull the arithmetic mean upward. The geometric mean better represents the “typical” patient in a skewed distribution and is the correct summary to report alongside a log-transformed analysis.</p>
+<p><strong>1.</strong> The mean is 3.22 mg/dL (95% CI 2.80 to 3.64).</p>
+<p><strong>2.</strong> The geometric mean is 1.77 mg/dL (95% CI 1.60 to 1.95).</p>
+<p><strong>3.</strong> The geometric mean. A few very ill patients pull the ordinary mean up, as you saw in <a href="../sessions/describing-data.html">the last session</a>. Look at the two intervals. They don’t even overlap, because they answer two different questions.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-bootstrap-vs-t-interval" class="level3" data-number="3.7.2">
-<h3 data-number="3.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-bootstrap-vs-t-interval"><span class="header-section-number">3.7.2</span> Exercise 2 (Semi-guided): Bootstrap vs t-interval</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Simulate 15 observations from a skewed distribution:</p>
+<section id="exercise-2-the-formula-or-the-bootstrap" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="exercise-2-the-formula-or-the-bootstrap"><span class="header-section-number">3.5.2</span> Exercise 2: The Formula or the Bootstrap?</h3>
+<p>Here are 15 values from a skewed distribution.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>skewed_data <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">15</span>, <span class="at">rate =</span> <span class="fl">0.3</span>)  <span class="co"># right-skewed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>skewed_data <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">15</span>, <span class="at">rate =</span> <span class="fl">0.3</span>)  <span class="co"># right-skewed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="1">
-<li>Compute the t-interval for the mean using the formula, and verify it matches <code>t.test()</code>.</li>
-<li>Compute a bootstrap percentile CI using <code>boot()</code>.</li>
-<li>Are the two intervals similar? What would happen if the distribution were more skewed?</li>
+<li>Make a 95% confidence interval for the mean with the formula. Check it with <code>t.test()</code>.</li>
+<li>Make a new one with <code>boot()</code>, as in Example 2.</li>
+<li>Are they the same? Which one would you trust?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>skewed_data <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">15</span>, <span class="at">rate =</span> <span class="fl">0.3</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># t-interval</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(skewed_data)</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">mean</span>(skewed_data)</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">sd</span>(skewed_data)</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>ci_t <span class="ot">&lt;-</span> <span class="fu">c</span>(m <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>          m <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>ci_t</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>skewed_data <span class="ot">&lt;-</span> <span class="fu">rexp</span>(<span class="dv">15</span>, <span class="at">rate =</span> <span class="fl">0.3</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># t-interval</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(skewed_data)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">mean</span>(skewed_data)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">sd</span>(skewed_data)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>ci_t <span class="ot">&lt;-</span> <span class="fu">c</span>(m <span class="sc">-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s <span class="sc">/</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>          m <span class="sc">+</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>ci_t</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.264991 4.565771</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(skewed_data)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(skewed_data)<span class="sc">$</span>conf.int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.264991 4.565771
 attr(,"conf.level")
 [1] 0.95</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bootstrap</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">boot</span>(skewed_data, <span class="cf">function</span>(x, i) <span class="fu">mean</span>(x[i]), <span class="at">R =</span> <span class="dv">2000</span>)</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">boot.ci</span>(b, <span class="at">type =</span> <span class="st">"perc"</span>)<span class="sc">$</span>percent[<span class="dv">4</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bootstrap</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">boot</span>(skewed_data, <span class="cf">function</span>(x, i) <span class="fu">mean</span>(x[i]), <span class="at">R =</span> <span class="dv">2000</span>)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">boot.ci</span>(b, <span class="at">type =</span> <span class="st">"perc"</span>)<span class="sc">$</span>percent[<span class="dv">4</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.688700 4.458514</code></pre>
 </div>
 </div>
-<p>With n = 15 and moderate skew, the intervals are similar but not identical. The bootstrap CI will tend to be asymmetric when data are skewed, because the resampling captures the asymmetry it can see in the sample. With heavier skew or a smaller sample, the divergence grows, but that does <strong>not</strong> mean the bootstrap is right and the t-interval wrong. At n = 15, both are approximations, and the simple percentile bootstrap is known to undercover in small samples. Try <code>boot.ci(b, type = "bca")</code> as a better-calibrated alternative, and consider analysing <code>log(skewed_data)</code> instead.</p>
+<p><strong>1.</strong> The interval goes from 1.26 to 4.57, and <code>t.test()</code> gives the same.</p>
+<p><strong>2.</strong> The bootstrap interval goes from 1.69 to 4.46.</p>
+<p><strong>3.</strong> They aren’t the same. The bootstrap interval is narrower, but that doesn’t make it better. With only 15 skewed values, both can be wrong. The true mean here is 1 / 0.3 = 3.33, and this time both intervals caught it. For data like these it often helps to work on the log scale, as in Exercise 1.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="3.7.3">
-<h3 data-number="3.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">3.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes, depending on your data</em></p>
-<p>Using a dataset from your own research, compute 95% confidence intervals for the key outcome variable, separately by group. Produce an error-bar plot. Write a one-paragraph interpretation as you would for a Results section in a journal article, reporting the point estimate, CI, and sample size for each group.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">3.5.3</span> Exercise 3: Your Own Data</h3>
+<p>Choose the most important number in your own project. Calculate it with a 95% confidence interval, in each group if you have groups. Make a plot like the one in Example 1. Was the interval wider or narrower than you guessed at the start?</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">3.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes</em></p>
-<ol type="1">
-<li>What is the difference between a standard deviation and a standard error? If you double the sample size, what happens to the SE?</li>
-<li>A study reports: “mean albumin 3.5 g/dL (95% CI: 3.3 to 3.7).” What does this mean in plain language?</li>
-<li>Why does the Central Limit Theorem allow confidence intervals to work even when the raw data are not normally distributed?</li>
-<li>You have 10 mice with right-skewed weight measurements. Should you use a t-interval or a bootstrap CI? Why?</li>
-<li>Two groups have CIs of [10.0, 12.0] and [11.5, 13.5]. They overlap. Can you conclude there is no statistically significant difference?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">3.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>Your sample is one of many you could have had. A new one would give a slightly different result.</li>
+<li>The SD describes the patients. The SE describes how precise your mean is.</li>
+<li>A 95% confidence interval shows the values that fit well with your data.</li>
+<li>The means of large samples are close to normal, even when the data are skewed.</li>
+<li>A large sample gives a precise answer. It doesn’t repair a biased one.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>You want to show how different your patients are from each other. What do you report? <select class="webex-select"><option value="blank"></option><option value="answer">The SD</option><option value="">The SE</option><option value="">The confidence interval</option></select></p>
+<p>The SD is 10 and you have 25 patients. What is the SE? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;2&quot;]"></p>
+<p>A paper says “mean albumin 3.5 g/dL, 95% CI 3.3 to 3.7”. What does it mean? <select class="webex-select"><option value="blank"></option><option value="">95% of the patients are between 3.3 and 3.7</option><option value="">There is a 95% chance that the study is right</option><option value="answer">The method they used catches the true mean in about 95% of studies</option><option value="">The next patient will be between 3.3 and 3.7</option></select></p>
+<p>True or false? The confidence intervals of two groups overlap a little, so there is no difference. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>You want an interval that is half as wide. How many times as many patients do you need? <input class="webex-solveme nospaces" size="1" data-answer="[&quot;4&quot;]"></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><p>The SD measures the spread of individual observations in your sample. The SE measures how much your <em>sample mean</em> would vary if you repeated the study with a new sample of the same size. SE = SD / √n.&nbsp;Doubling the sample size reduces the SE by a factor of √2 ≈ 1.41 (not by 2).</p></li>
-<li><p>The best estimate of the population mean albumin is 3.5 g/dL. If this study were repeated many times with samples of the same size, 95% of the resulting confidence intervals would contain the true population mean. It does <em>not</em> mean there is a 95% probability the true mean is in this specific interval.</p></li>
-<li><p>The CLT states that the sampling distribution of the mean is approximately normal for large enough samples, regardless of the shape of the original data distribution. This means the normal-distribution-based formula for CIs gives valid results even for skewed or non-normal measurements, provided n is large enough (roughly ≥ 30 for mildly skewed data).</p></li>
-<li><p>Neither is fully reliable. With only 10 mice and skewed data, the sample is too small for the CLT to normalise the sampling distribution, so the t-interval may be off. But a percentile bootstrap from 10 values is also unreliable: it cannot see beyond the observed range and tends to be too narrow. Better options are to analyse on the log scale (weight-type data are often roughly log-normal), to use a BCa bootstrap interval, and above all to be honest that n = 10 gives limited precision whichever method you use.</p></li>
-<li><p>No.&nbsp;Overlapping CIs do not imply no statistically significant difference. The 95% CI for each group mean is not the same as the 95% CI for their <em>difference</em>. Two groups can have overlapping individual CIs and still differ significantly on a two-sample test. Always run the formal test rather than judging from a visual overlap.</p></li>
+<li>The SD is about the patients. The SE and the confidence interval are about the mean.</li>
+<li><span class="math inline">\(10 / \sqrt{25} = 10 / 5 = 2\)</span>.</li>
+<li>The 95% belongs to the method. The interval is also about the mean, and not about the single patients. They vary much more.</li>
+<li>Two groups can overlap and still be significantly different. Look at the interval for the difference.</li>
+<li>The SE has <span class="math inline">\(\sqrt{n}\)</span> in it, and <span class="math inline">\(\sqrt{4} = 2\)</span>. This is why precise studies are so expensive.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="3.9">
-<h2 data-number="3.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">3.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">3.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1274,50 +1117,245 @@ attr(,"conf.level")
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a Methods section:</strong></p>
+<p><strong>In the methods section</strong></p>
 <blockquote class="blockquote">
-<p>“Continuous variables are summarised as mean (95% confidence interval). Bias-corrected and accelerated (BCa) bootstrap confidence intervals (2,000 resamples) were used for [variable] because its distribution was markedly skewed.”</p>
+<p>“We report means and percentages with 95% confidence intervals. Confidence intervals for the median were made with the bootstrap (2,000 samples).”</p>
 </blockquote>
-<p><strong>In a Results section:</strong></p>
+<p><strong>In the results section</strong></p>
 <blockquote class="blockquote">
-<p>“The mean [outcome] was X.XX g/dL (95% CI: L.LL to U.UU; n = N).”</p>
-<p>“The proportion of [characteristic] was XX.X% (95% CI: L.L% to U.U%).”</p>
+<p>“Mean albumin was 3.50 g/dL (95% CI 3.46 to 3.54, n = 418), and 89.5% of the patients were women (95% CI 86.0% to 92.2%).”</p>
 </blockquote>
-<p><strong>Always include:</strong></p>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>The point estimate and its 95% CI, not just the estimate alone</li>
-<li>The sample size <span class="math inline">\(n\)</span>, so readers can judge precision</li>
-<li>Whether the CI is a t-based interval, Wilson interval (for proportions), or bootstrap interval</li>
-</ul>
-<p><strong>Common reporting errors:</strong></p>
-<ul>
-<li>Writing “mean ± SD” when you mean “mean (95% CI)”: they answer different questions. SD describes your sample; CI describes your estimate.</li>
-<li>Saying “the true value lies in this interval”: a 95% CI is a statement about the procedure, not about this specific interval.</li>
-<li>Reporting a CI without the point estimate, or vice versa.</li>
+<li>the estimate and its interval together</li>
+<li>the number of patients</li>
+<li>a clear label on each number. Is it an SD, an SE or a confidence interval? The same goes for the error bars in your plots.</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="3.10">
-<h2 data-number="3.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">3.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">3.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: <em>An Introduction to Medical Statistics</em>: the standard reference for clinical researchers, with chapters on estimation and CIs</li>
-<li><a href="https://r4ds.hadley.nz">R for Data Science</a>: Wickham &amp; Grolemund: excellent coverage of data wrangling and visualisation in R</li>
-<li><span class="citation" data-cites="Efron-1993">Efron and Tibshirani (<a href="#ref-Efron-1993" role="doc-biblioref">1993</a>)</span>: <em>An Introduction to the Bootstrap</em>: the original book on bootstrap methods, readable without heavy mathematics</li>
+<li><ol class="example" type="1">
+<li>The chapters on samples and estimates are written for people who work in medicine.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>A whole book about the bootstrap, by one of the people who invented it.</li>
+</ol></li>
 </ul>
+<p><strong>What’s next.</strong> You can say how sure you are about one number. But is the difference between two groups real, or is it only luck? You find out in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bland-2015" class="csl-entry" role="listitem">
-Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
-</div>
-<div id="ref-Efron-1993" class="csl-entry" role="listitem">
-Efron, Bradley, and Robert J. Tibshirani. 1993. <em>An Introduction to the Bootstrap</em>. Monographs on Statistics and Applied Probability. Chapman; Hall/CRC.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

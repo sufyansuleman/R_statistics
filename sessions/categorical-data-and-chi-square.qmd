@@ -15,124 +15,118 @@ if (!requireNamespace("gtsummary", quietly = TRUE)) {
   library(gtsummary)
 }
 library(broom)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 125 minutes (~2 hours).**
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 3.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| The Key Idea: Comparing Observed to Expected | 15 min | Reading |
-| Example 1: Clinical Data (PBC) | 30 min | Worked example |
-| Example 2: Melanoma Data | 25 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block. For
-self-paced study, split it into two sittings, e.g. the key idea and
-Example 1 first, Example 2 onward later. Exercise 3 is open-ended and
-works best as a follow-up using a dataset from your own field.
+-   Compare percentages in two or more groups.
+-   Explain what the chi-square test compares.
+-   Know when to use Fisher's test instead.
+-   Calculate a relative risk, an odds ratio and a risk difference, and say what each one means.
+-   Make a table for your paper.
+
+**Before you start.** Complete [Hypothesis Testing](hypothesis-testing.qmd). You need to know what a p-value and a
+confidence interval are.
+
+**Self-paced tip.** Keep a pen and paper ready. You will calculate one small table by hand, and after that the rest is easy
+to follow.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `table()` | Counts the patients in each combination |
+| `chisq.test()` | The chi-square test. Add `$expected` to see the expected counts. |
+| `fisher.test()` | Fisher's exact test, for small counts |
+| `prop.test()` | Compares two percentages, with a confidence interval |
+| `tbl_summary()` | Makes a table for a paper. It is in the `gtsummary` package. |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[35,65]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(janitor)
+library(survival)
+library(broom)
+library(gtsummary)
+```
 
 ## When Do You Use This? {#sec-categorical}
 
-::: {.callout-tip}
-You want to know whether adverse event rates differ between two treatment arms: both outcomes are binary (event: yes/no). Or you want to know whether disease stage at diagnosis differs between men and women. These are questions about **counts and proportions**, not means. Chi-square and Fisher's exact tests are the right tools.
-:::
+Did the patient get a side effect, yes or no? Is the tumour in stage 1, 2, 3 or 4? Did the treatment work?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+You can't take the mean of "yes" and "no". You can only **count**. So the question changes. Instead of "is the mean
+different?" you ask "is the percentage different?"
 
-Ask the room for a binary or categorical outcome from their own work:
-response/no response, complication/no complication, genotype categories.
-Keep one of those examples in mind through the session as an alternative
-to the PBC and melanoma examples below.
-:::
+Do you have an outcome like this in your own work? Think of one before you go on. What would the two groups be?
 
-## Learning Objectives
+## The Idea: What Would We Expect?
 
-After completing this session you will be able to:
+You give a drug to 100 patients and a placebo to 100 others. Then you count the side effects.
 
-- Identify when chi-square or Fisher's exact test is the right choice
-- Explain what "expected counts" are and why they matter
-- Construct a contingency table and run `chisq.test()` and `fisher.test()` in R
-- Use `prop.test()` to compare two proportions with a confidence interval
-- Calculate a relative risk, odds ratio and risk difference, each with a 95% CI
-- Build publication-quality frequency tables with `gtsummary`
-- Report an association correctly: test result *plus* the actual proportions
-
-## The Key Idea: Comparing Observed to Expected
-
-*Estimated time: ~15 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Board exercise: with the 2x2 table below on the board, ask the room to
-compute the four expected counts by hand using
-$E = \frac{\text{row total} \times \text{column total}}{n}$ before you
-reveal that they are all 25. Then ask: "given the observed counts of
-30, 70, 20, 80, does this table look close to that, or far from it?"
-This primes the chi-square statistic as a literal measure of distance
-between observed and expected.
-:::
-
-Before we touch any R code, let's build the intuition.
-
-Suppose you run a clinical trial. At the end, you count how many people in the treatment group had a side effect versus the placebo group:
-
-| | Side effect | No side effect | Total |
+|  | Side effect | No side effect | Total |
 |---|---|---|---|
-| Treatment | 30 | 70 | 100 |
+| Drug | 30 | 70 | 100 |
 | Placebo | 20 | 80 | 100 |
 
-Are these groups really different, or could this just be chance? The chi-square test answers that by asking: **if side effects had nothing to do with which group you were in, what counts would we expect?**
+So 30% got a side effect with the drug, and 20% with the placebo. That looks like a real difference, doesn't it? Write down
+what you think.
 
-If treatment and side effects were completely unrelated, side effects would be spread across groups in proportion to group size. With 50 side effects total out of 200 patients, each group of 100 would be expected to have exactly 25. The **expected count** for each cell is:
+Now imagine that the drug has nothing to do with the side effects. In total, 50 of the 200 patients got one. How many would
+you then expect in each group? Fill in the four numbers on paper.
 
-$$E = \frac{\text{row total} \times \text{column total}}{n}$$
-
-Chi-square then measures how far the actual table is from this "no relationship" version:
-
-$$\chi^2 = \sum \frac{(O - E)^2}{E}$$
-
-A large chi-square means the observed table looks nothing like what we'd expect under independence, evidence of a real association. A small chi-square means the table is consistent with chance alone.
-
-This is the same logic from the [hypothesis testing session](hypothesis-testing.qmd): we are asking "how surprising is this data if the null hypothesis (no association) were true?" The chi-square distribution with $(r-1)(c-1)$ degrees of freedom converts that statistic into a p-value.
-
-## Example 1: Clinical Data (PBC)
-
-*Estimated time: ~30 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The PBC dataset has appeared in several earlier sessions (always as
-continuous outcomes: albumin, bilirubin). Here every variable of
-interest is categorical (sex, stage) or binary (death). Ask the room:
-"if you wanted to test whether *albumin level* differed by sex, would
-you use chi-square?" The answer is no — chi-square is for the
-*sex/stage* question here, not for a continuous outcome like albumin.
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+The 50 side effects should be shared equally, because the groups have the same size. So we expect 25 in each group with a
+side effect, and 75 without.
 :::
 
-### Is Sex Associated with Disease Stage?
+These are the **expected counts**. The chi-square test looks at how far the real counts are from the expected ones. For each
+of the four cells, you take the distance, square it, and divide by the expected count. Then you add them all.
 
-The PBC dataset (`survival::pbc`) records 418 patients with primary biliary cirrhosis. Before running anything, take a moment to think:
+$$\chi^2 = \frac{(30-25)^2}{25} + \frac{(20-25)^2}{25} + \frac{(70-75)^2}{75} + \frac{(80-75)^2}{75} = 2.67$$
 
-> **Think before you run:** Do you expect sex and disease stage to be associated? Most of these patients were in a randomised trial, but randomisation only balances the *treatment arms*. It does not make sex and stage unrelated to each other. Is there a clinical reason men and women might present at different stages?
+If the real counts are close to the expected ones, the number is small. If they are far away, it is large, and the p-value is
+small. Now let R do it.
+
+```{r side-effects}
+side_effects <- matrix(
+  c(30, 70,
+    20, 80),
+  nrow = 2, byrow = TRUE,
+  dimnames = list(c("Drug", "Placebo"), c("Side effect", "No side effect"))
+)
+
+chisq.test(side_effects)
+prop.test(side_effects)$conf.int
+```
+
+The p-value is 0.14. So 30% against 20% isn't significant, even with 200 patients! Did you expect that? The interval shows
+why. The difference could be anything from 3 percentage points lower with the drug to 23 points higher.
+
+Yes and no answers carry much less information than measurements do. So you need many more patients than you think. You will
+calculate how many in [Power and Sample Size](power-and-sample-size.qmd).
+
+::: callout-note
+Why does R say 2.16 when we got 2.67? For a table with 2 rows and 2 columns, R makes the test a little more careful. This is
+called **Yates' correction**. If you write `correct = FALSE`, you get 2.67. Both are used, so say which one you chose.
+:::
+
+## Example 1: Are Men Diagnosed Later than Women?
+
+The liver disease in the `pbc` data is much more common in women. So could it be that doctors find it later in men? Then
+more men would be in stage 4.
+
+What do you think?
 
 ```{r pbc-setup}
 pbc <- survival::pbc %>%
@@ -150,35 +144,11 @@ pbc <- survival::pbc %>%
 table(pbc$sex, pbc$stage)
 ```
 
-```{r chisq-test}
-chisq.test(table(pbc$sex, pbc$stage))
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above (you'll see a warning about the chi-square
-approximation, because some expected counts are small: Stage 1 has few
-men. `fisher.test(table(pbc$sex, pbc$stage))` gives an exact p-value for
-the full table. The next section explains Fisher's test). You should get
-`X-squared ≈ 0.88`, `df = 3`, `p ≈ 0.83`. Far above 0.05: no evidence
-that the distribution of disease stage differs between men and women.
-Does this match what you predicted in "Think before you run"?
-:::
-
-**Reading the output:**
-
-| Output element | What it means |
-|---|---|
-| `X-squared = ...` | The chi-square statistic: how far observed counts are from expected |
-| `df = 3` | Degrees of freedom: (2 rows − 1) × (4 cols − 1) = 1 × 3 = 3 |
-| `p-value = ...` | If sex and stage were unrelated, the probability of a chi-square statistic at least this large |
-
-A significant p-value tells you the distribution of stages differs between men and women. It does **not** tell you which stages drive the difference: you need the table and the plot for that.
-
-**Visualise:**
+There are 127 women in stage 4 and only 17 men. Does this tell us that women are diagnosed later? No, because there are many
+more women in the study. Counts can fool you, so always look at the percentages too.
 
 ```{r sex-stage-plot}
+#| fig-alt: "Bars with the percentage of women and men in each disease stage. The share of men is about the same in all four stages"
 pbc %>%
   filter(!is.na(sex), !is.na(stage)) %>%
   ggplot(aes(x = stage, fill = sex)) +
@@ -190,9 +160,21 @@ pbc %>%
   theme_bw()
 ```
 
-### Fisher's Exact Test for a Sparse Table
+The share of men is close to the same in all four stages. Now guess the p-value, and run the test.
 
-Chi-square relies on a large-sample approximation. When expected cell counts are small, that approximation breaks down and the p-value becomes unreliable. A common rule of thumb (Cochran's) is that the approximation is fine if no expected count is below 1 and no more than 20% are below 5. The simpler "any expected count below 5" rule is stricter and widely used. Fisher's exact test computes the p-value exactly, conditional on the table's row and column totals. It is the right choice for sparse tables, at any sample size. (It is somewhat conservative, which is a small price for exactness.)
+```{r chisq-test}
+chisq.test(table(pbc$sex, pbc$stage))
+```
+
+The p-value is 0.83, so we see no sign that women and men are at different stages. The degrees of freedom are 3, because the
+table has 2 rows and 4 columns, and $(2 - 1) \times (4 - 1) = 3$.
+
+But what is that warning? "Chi-squared approximation may be incorrect". Don't ignore it.
+
+### When the Counts Are Small
+
+The chi-square test isn't exact. It works well when the expected counts are large enough. A common rule is that they should be
+at least 5. There are only 3 men in stage 1, so let's look at that part of the table.
 
 ```{r fisher-example}
 pbc_14 <- pbc %>%
@@ -209,22 +191,15 @@ chisq.test(tab_14)$expected
 fisher.test(tab_14)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Look at the expected count for men in stage 1. It is 2.5, and that is too low. So we use **Fisher's exact test**, which works
+for small counts too. Here p = 0.72, so the conclusion is the same.
 
-Run the chunk above. The expected count for Male/Stage 1 is only
-≈ 2.5, below the rule-of-thumb minimum of 5 — chi-square would not be
-reliable here. Fisher's exact test gives `p ≈ 0.72` and an odds ratio of 0.80 (95% CI
-0.20 to 4.70): no evidence of association between sex and stage in this
-restricted Stage 1 vs Stage 4 comparison. With only 3 men in Stage 1, the
-CI is very wide, so the data cannot rule out a strong association either.
-:::
+Look also at the confidence interval for the odds ratio. It goes from 0.20 to 4.70, so it could be almost anything. With 3 men
+in stage 1, we simply don't know.
 
-### Comparing Two Proportions with a CI
+## Example 2: Did the Drug Save Lives?
 
-`prop.test()` compares two proportions and gives a confidence interval for the **difference**, the quantity you actually want to report. If the 95% CI for the difference includes zero, the difference is usually not statistically significant at the 5% level.
-
-This is the [link between confidence intervals and hypothesis tests](hypothesis-testing.qmd) from the previous session. One caveat: `prop.test()` computes its p-value from a chi-square test but its CI from a separate (Wald-type) formula. The two usually agree, but they can disagree for results right at the 0.05 boundary.
+In the trial, 158 patients got D-penicillamine and 154 got a placebo. How many of them died?
 
 ```{r prop-test}
 pbc_rand <- pbc %>% filter(!is.na(trt), !is.na(died))
@@ -236,28 +211,24 @@ deaths_by_trt <- pbc_rand %>%
 prop.test(x = deaths_by_trt$deaths, n = deaths_by_trt$n)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Read the last line first. 41.1% died with the drug and 39.0% with the placebo. The 95% confidence interval for the difference
+goes from -0.093 to 0.137.
 
-Run the chunk above. You should get `X-squared ≈ 0.077`, `p ≈ 0.78`,
-and a 95% CI for the difference in death rates of about (-0.093,
-0.137) — straddling zero. There is no evidence of a difference in
-mortality between the randomised arms. But look at the CI: it runs from
-about 9 percentage points *lower* to 14 points *higher* on
-D-penicillamine. That is too wide to rule out a clinically important
-effect in either direction, so "no evidence of a difference" is not
-"no difference".
+So is the drug useless? Be careful with the words. The true difference could be 9 percentage points in favour of the drug, or 14
+points against it. A drug that saves 9 of 100 patients would be very important. So "we found no difference" is right, and "the
+drug doesn't work" is too much.
 
-Two further cautions. First, patients were followed for different
-lengths of time, and "died during follow-up" ignores that. The proper
-analysis of mortality here is a survival analysis (see [Survival
-Analysis](survival-and-time-to-event.qmd)). Second, a lack of difference
-in *outcome* is about the treatment's effect. It says nothing about
-whether the arms were balanced at baseline, which is a separate
-question.
+> In the drug group 41.1% died (65 of 158), and in the placebo group 39.0% (60 of 154). The difference was 2.2 percentage points
+> (95% CI -9.3 to 13.7, p = 0.78).
+
+::: callout-note
+There is one more problem. Some patients were followed for a few months and others for many years. If you only ask "did they
+die?", you lose this information. In [Survival Analysis](survival-and-time-to-event.qmd) you will do it in the right way.
 :::
 
-### Publication-Quality Table with gtsummary
+## Example 3: A Table for Your Paper
+
+You don't want to count everything by hand. The `gtsummary` package makes the whole table for you.
 
 ```{r tbl1}
 #| eval: !expr requireNamespace("gtsummary", quietly = TRUE)
@@ -272,28 +243,17 @@ pbc %>%
   bold_labels()
 ```
 
-`add_p()` automatically selects chi-square or Fisher's exact depending on expected cell counts: no manual checking required for this table format.
+`add_p()` chooses between the chi-square test and Fisher's test for you.
 
-This table mixes baseline characteristics (sex, stage) with an outcome
-(death). That is fine for a descriptive frequency table, but it is not
-a trial's "Table 1". As [Clinical Research
-Methods](clinical-research-methods.qmd) explains, a baseline table
-should contain only pre-randomisation variables and, in a randomised
-trial, no p-values.
+In a paper about a randomised trial, the first table shows the patients **before** the treatment. It shouldn't have p-values,
+and it shouldn't contain the deaths. You can read why in [Clinical Research Methods](clinical-research-methods.qmd).
 
-## Example 2: Melanoma Data
+This is a good place for a break.
 
-*Estimated time: ~15 minutes (worked example)*
+## Example 4: How Large Is the Difference?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Unlike the PBC sex/stage comparison above, this example produces a
-significant result. Use the contrast deliberately: a non-significant
-chi-square (PBC) and a significant one (melanoma) side by side help
-students see that "the test didn't find anything" and "the test found
-something" are both normal outcomes, not a sign of doing it wrong.
-:::
+The `melanoma` data have 205 patients with skin cancer. Some of the tumours had an open wound, which is called ulceration. Is it
+more common in men?
 
 ```{r melanoma-setup}
 mel <- boot::melanoma %>%
@@ -306,8 +266,6 @@ mel <- boot::melanoma %>%
   )
 ```
 
-### Is Ulceration Associated with Sex?
-
 ```{r mel-chi}
 tab_mel <- table(mel$sex, mel$ulceration)
 tab_mel
@@ -316,22 +274,15 @@ chisq.test(tab_mel)
 tidy(chisq.test(tab_mel))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The p-value is 0.024, so there is a sign of a difference. But how large is it? The p-value doesn't say. There are three ways to
+answer. Take a pen and calculate the percentage of men and of women with ulceration first.
 
-Run the chunk above. The table is 79/47 (Female: no/yes ulceration) vs
-36/43 (Male: no/yes). With Yates' correction, `X-squared ≈ 5.11`,
-`df = 1`, `p ≈ 0.024` — below 0.05. Unlike the PBC sex/stage example,
-this one is statistically significant: ulceration is more common among
-male patients in this sample.
-:::
+You should get 43 / 79 = 54% for men and 47 / 126 = 37% for women.
 
 ### Relative Risk and Odds Ratio
 
-For a 2×2 table, the p-value only tells you whether an association exists. You need an effect size measure to say how strong it is. Two measures are common:
-
-- **Relative risk (RR):** The proportion in group A divided by the proportion in group B. Directly interpretable: "Men are 1.46 times as likely as women to have ulceration."
-- **Odds ratio (OR):** More common in case-control studies (where the RR cannot be estimated directly) and logistic regression. It is close to the RR only when the outcome is rare. Otherwise it lies further from 1 than the RR.
+The **relative risk** (RR) is one percentage divided by the other. The **odds ratio** (OR) uses the odds instead. Odds are the
+number with ulceration divided by the number without it.
 
 ```{r rr-or}
 a <- tab_mel["Male", "Yes"]
@@ -346,23 +297,20 @@ cat("Relative Risk:", round(rr, 2), "\n")
 cat("Odds Ratio:   ", round(or, 2), "\n")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The relative risk is 1.46. So ulceration is 1.46 times as common in men, or 46% more common. The odds ratio is 2.01.
 
-Run the chunk above. You should get `RR ≈ 1.46` and `OR ≈ 2.01`. Men in
-this sample are 1.46× as likely to have ulceration as women. The OR
-(2.01) is noticeably larger than the RR (1.46) — a reminder that the OR
-exaggerates the association relative to the RR when the outcome is not
-rare (ulceration occurs in roughly a third to a half of patients here).
+Now a question. Can you write "men are twice as likely to have ulceration"?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+No. The **odds** are twice as high, but the risk is only 1.46 times as high. This is one of the most common mistakes in medical
+papers. When the outcome is rare, below about 10%, the two numbers are close. When it is common, the odds ratio is further from
+1 than the relative risk.
 :::
 
-#### Adding 95% confidence intervals
+Why use odds at all, then? You need them in case-control studies, and in [Logistic Regression](logistic-regression.qmd). There you
+can also adjust for other variables, such as age.
 
-An RR or OR without a CI is only half a result: it does not tell you how
-precise the estimate is. Ratios cannot go below 0 but have no upper
-limit, so their CIs are not symmetric. The standard method is to
-calculate the CI on the log scale, where it *is* roughly symmetric, and
-then transform back with `exp()`.
+Both numbers need a confidence interval. We calculate it on the log scale and go back with `exp()`.
 
 ```{r rr-or-ci}
 # Standard errors on the log scale
@@ -378,34 +326,14 @@ tibble(
   mutate(across(where(is.numeric), \(x) round(x, 2)))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+For a ratio, "no difference" is 1 and not 0. Is 1 inside the intervals? No, and that fits with the p-value of 0.024.
 
-Run the chunk above. You should get RR = 1.46 (95% CI 1.08 to 1.98) and
-OR = 2.01 (95% CI 1.13 to 3.55), in 79 men and 126 women. Both CIs
-exclude 1, the value that means "no association". This agrees with the
-chi-square test (p = 0.024).
+### Risk Difference
 
-Read the CI, not only the estimate. The data are compatible with men
-being only 8% more likely to have ulceration, or almost twice as likely.
-Notice also that the estimate is not in the middle of its CI: that is
-normal for ratios.
+A drug doubles your risk of a disease. Should you be worried? It depends. Going from 1 in a million to 2 in a million is nothing.
+Going from 20% to 40% is terrible. Both are "twice the risk".
 
-**When does this method fail?** If any cell in the table is 0, the
-formula divides by zero. If cells are very small, the CI is unreliable.
-Use `fisher.test()` for the OR in those cases: it reports an exact CI.
-:::
-
-To get an OR that is adjusted for other variables, use [Logistic Regression](logistic-regression.qmd).
-
-### Risk Difference and Number Needed to Treat
-
-RR and OR are *relative* measures -- they tell you how many times more likely the
-outcome is, but not how much the absolute risk changes. A doubling of risk sounds
-alarming whether the risk goes from 1% to 2% or from 30% to 60%, yet those are
-very different in practice. The **risk difference** (also called absolute risk
-reduction in trials) captures that, and its reciprocal is the **number needed to
-treat (NNT)** -- the most clinically intuitive effect measure of all.
+So you also need the **risk difference**. You simply subtract one percentage from the other.
 
 ```{r risk-diff}
 risk_male   <- a / (a + b)        # ulceration risk in men
@@ -422,89 +350,47 @@ rd_ci <- prop.test(x = c(a, c), n = c(a + b, c + d))$conf.int
 cat("95% CI for difference:", round(rd_ci, 3), "\n")
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The difference is 17 percentage points (95% CI 2 to 32). In a group of 100 men there are about 17 more with ulceration than in a group
+of 100 women. Most people understand this better than any ratio.
 
-Run the chunk above. Ulceration affects about 54% of men and 37% of women, a
-**risk difference of 0.171** (95% CI 0.022 to 0.320) -- 17 *percentage points*. Notice how differently
-the same association reads on the two scales: the relative risk (1.46) sounds
-modest, while "17 in every 100 men" is concrete and clinically vivid. Always
-report the absolute difference alongside the relative one; a large relative risk
-on top of a tiny baseline risk can be practically meaningless.
+> Ulceration was more common in men (54%, 43 of 79) than in women (37%, 47 of 126), with a difference of 17 percentage points (95% CI 2
+> to 32) and a relative risk of 1.46 (95% CI 1.08 to 1.98, chi-square test, p = 0.024).
 
-**A note on NNT.** Number needed to treat is `1 / risk difference`, but it only
-makes sense when the exposure is something you could actually *give* -- a
-treatment or intervention -- not a fixed characteristic like sex. So this 2×2
-does not have a real NNT. But the arithmetic is identical: if a treatment
-genuinely lowered an outcome's risk by this same 0.171, you would need to treat
-`1 / 0.171 ≈ 6` patients to prevent one event (NNT = 6). The smaller the NNT, the
-more effective the intervention.
-:::
+### How Many Patients Must You Treat?
 
-::: {.callout-note}
-## Where to Find Data Like This
+The code above also gives you 1 divided by the risk difference. For a treatment this is called the **number needed to treat**, NNT.
 
-**PBC dataset:** `survival::pbc`: stage, sex, treatment, status: all categorical.
+Say that 20% of patients get an infection, and with a new drug it is 15%. The difference is 0.05, and 1 / 0.05 = 20. So you treat 20
+patients to prevent one infection. Is that good? It depends on the price, the side effects and how serious the infection is.
 
-**boot::melanoma:** `boot::melanoma`: sex, ulceration, survival status: classic 2×2 scenarios.
+It makes no sense to calculate it for women and men, because sex isn't a treatment.
 
-**MASS::birthwt:** Binary outcome (low birth weight) with categorical predictors.
-
-**NHANES (`NHANES` or `nhanesA` package):** Large population survey with many categorical health variables.
-:::
-
-::: {.callout-warning}
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (reading)*
-
-**Using chi-square with small expected counts.**
-When any expected cell count is < 5, the chi-square approximation is unreliable. Use `fisher.test()`. R warns you when this occurs: do not ignore that warning.
-
-**Confusing counts with proportions.**
-`chisq.test()` requires a table of *counts*, not proportions. Dividing cells by totals before running the test gives wrong results.
-
-**Yates' continuity correction.**
-R applies Yates' correction by default for 2×2 tables (`correct = TRUE`), making the test more conservative. Use `correct = FALSE` to match Pearson's chi-square, but be consistent in your reporting.
-
-**Interpreting significance as strong association.**
-With large samples, chi-square detects tiny, clinically irrelevant differences. Supplement the p-value with an effect size: **Cramér's V** for larger tables, or relative risk/odds ratio for 2×2 tables.
-
-**Forgetting that chi-square is non-directional.**
-A significant chi-square tells you the variables are associated, not which group has a higher proportion. Always report the contingency table or a bar chart alongside the test.
-:::
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Quick true/false check, drawing on the points above:
-
-- "R prints 'Chi-squared approximation may be incorrect' but still gives a p-value, so it's fine to report it." (**False** -- switch to `fisher.test()`.)
-- "`chisq.test()` works the same whether you give it counts or proportions." (**False** -- it needs counts.)
-- "A chi-square p-value of 0.001 tells you which group has the higher proportion." (**False** -- chi-square is non-directional; check the table or proportions to see direction.)
+::: {.callout-warning title="Common Mistakes"}
+-   **Ignoring the warning about the approximation.** Look at `chisq.test(...)$expected`. If a count is below 5, use `fisher.test()`.
+-   **Giving R percentages.** `chisq.test()` needs the counts. If you give it percentages, the p-value is wrong.
+-   **Reading an odds ratio as a relative risk.** An OR of 2 doesn't mean "twice as likely", unless the outcome is rare.
+-   **Reporting only the relative number.** "50% lower risk" sounds great, but it could be from 2 to 1 in 10,000. Give the percentages
+    too.
+-   **Forgetting to say who had more.** The test only tells you that the groups are different. Look at the percentages to see the
+    direction.
+-   **Counting the same patient twice.** Each patient can only be in one cell. If you asked the same patients before and after, you need
+    another test, called McNemar's test.
 :::
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Deaths in Women and Men
 
-Pair students up for these exercises. Before running Exercise 1, ask each pair to predict: based on what they've seen of the PBC dataset in earlier sessions, do they expect sex to be associated with survival? Exercise 2 revisits the same `mel$sex` x `mel$ulceration` table used in Example 2, but asks students to compute the odds ratio by hand -- a useful check that they understand how the four cells of a 2x2 table map onto the OR formula.
-:::
+Use the `pbc` data.
 
-### Exercise 1 (Guided): Sex and Mortality in PBC
+1.  Make a table of `sex` and `died`.
+2.  Are the expected counts large enough for a chi-square test?
+3.  What percentage died in each group? Use `prop.test()` to get the difference with a confidence interval.
+4.  Make a plot, and write one sentence.
 
-*Estimated time: ~15 minutes*
-
-1. Create a 2×2 table of `sex` by `died` in `pbc`.
-2. Run a chi-square test. Check that all expected counts are ≥ 5.
-3. Run `prop.test()` and report the proportion who died in each sex group with the 95% CI for the difference.
-4. Plot the proportions.
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r}
+#| fig-alt: "Bars with the percentage who died among women and men. The share is higher in men"
 tab_sx <- table(pbc$sex, pbc$died)
 tab_sx
 
@@ -524,86 +410,123 @@ pbc %>%
   labs(x = NULL, y = "Proportion", fill = NULL) +
   theme_bw()
 ```
+
+**2.** Yes, the smallest is 16.9.
+
+**3.** 36.6% of the women died, and 54.5% of the men.
+
+**4.** "More men than women died (54.5%, 24 of 44, and 36.6%, 137 of 374), with a difference of 18 percentage points (95% CI 1 to 35,
+p = 0.032)."
+
+Does this mean that the disease is worse for men? We can't say yet. The men could be older, for example. You will learn to adjust for
+such things in [Logistic Regression](logistic-regression.qmd).
 :::
 
-### Exercise 2 (Semi-guided): Ulceration and Sex in Melanoma
+### Exercise 2: Is Ulceration a Bad Sign?
 
-*Estimated time: ~15 minutes*
+Do patients with ulceration die from melanoma more often? Use the `mel` data from Example 4.
 
-Using `boot::melanoma`, test whether ulceration status differs by sex.
+1.  Make a table of `ulceration` and death from melanoma. In the data, `status` is 1 for these patients.
+2.  Choose the right test and run it.
+3.  Calculate the relative risk and the odds ratio by hand. How different are they?
+4.  Write one sentence in plain words, for a patient.
 
-1. Build a 2×2 contingency table.
-2. Check expected counts and choose chi-square or Fisher's exact.
-3. Compute the odds ratio and its 95% CI manually, and interpret them in one plain-language sentence.
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-ulceration}
+mel <- mel %>%
+  mutate(died_mel = factor(status == 1, levels = c(TRUE, FALSE), labels = c("Died of melanoma", "Did not")))
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
+tab_death <- table(mel$ulceration, mel$died_mel)
+tab_death
 
-```{r}
-tab_m <- table(mel$sex, mel$ulceration)
-chisq.test(tab_m)$expected   # check for < 5
+chisq.test(tab_death)$expected
+chisq.test(tab_death)
 
-tidy(chisq.test(tab_m))
+risk_yes <- 41 / (41 + 49)
+risk_no  <- 16 / (16 + 99)
 
-a <- tab_m["Male", "Yes"];  b <- tab_m["Male", "No"]
-c <- tab_m["Female", "Yes"]; d <- tab_m["Female", "No"]
-or_ex <- (a * d) / (b * c)
-se_ex <- sqrt(1/a + 1/b + 1/c + 1/d)
-ci_ex <- exp(log(or_ex) + c(-1, 1) * 1.96 * se_ex)
-cat("OR:", round(or_ex, 2), " 95% CI:", round(ci_ex, 2), "\n")
+round(c(risk_yes = risk_yes, risk_no = risk_no), 3)
+round(c(RR = risk_yes / risk_no, OR = (41 / 49) / (16 / 99)), 2)
+
+prop.test(tab_death[c("Yes", "No"), ])$conf.int
 ```
 
-In plain language: "The odds of ulceration were about twice as high in
-men as in women (OR 2.01, 95% CI 1.13 to 3.55)." Do not write "men were
-twice as *likely*": that would describe the relative risk, which is 1.46.
+**2.** All the expected counts are above 5, so the chi-square test is fine. The p-value is far below 0.001.
+
+**3.** The relative risk is 3.27 and the odds ratio is 5.18. They are very different, because death isn't rare here.
+
+**4.** "Of 100 patients with ulceration, about 46 died from the melanoma. Without ulceration it was about 14 of 100." No ratio and no
+p-value, and everybody understands it.
+
+In a paper you would also give the difference, 32 percentage points (95% CI 19 to 45). And since the patients were followed for different
+lengths of time, a survival analysis would be even better.
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes*
+Find an outcome with "yes" and "no" in your own project, and two groups to compare. Make the table, choose the test and calculate the risk
+difference. Then write two sentences for your paper. Did you give the percentages and the counts?
 
-Find a binary or nominal outcome in your own data. Construct a contingency table with a grouping variable of interest. Run the appropriate test, check assumptions, and write a two-sentence result suitable for a paper, including the actual proportions, not just the p-value.
+## Summary & Self-Check
 
-## Comprehension Check
+**Main points**
 
-*Estimated time: ~10 minutes (self-test)*
+-   With categories you count, and then you compare percentages.
+-   The chi-square test compares the real counts with the counts you would expect if nothing was going on.
+-   Use Fisher's test when an expected count is below 5.
+-   An odds ratio isn't a relative risk, unless the outcome is rare.
+-   Always give the percentages. A ratio or a p-value alone can mislead.
 
-1. When should you use Fisher's exact test instead of chi-square?
-2. R prints: "Chi-squared approximation may be incorrect." What does this mean and what should you do?
-3. A chi-square test gives p = 0.001. Does this tell you which group has a higher proportion of events?
-4. What is the difference between a relative risk and an odds ratio? When are they approximately equal?
-5. You have a 3×4 contingency table (3 groups, 4 categories). What are the degrees of freedom?
+**Check your understanding**
 
-::: {.callout-note collapse="true"}
-### Answers
+In a table, 40 of 200 patients got better. If the treatment does nothing, how many do you expect to get better in a group of 50?
+`r fitb(10)`
 
-1. When any expected cell count is < 5. Fisher's exact test does not rely on the large-sample approximation and is valid for any sample size.
-2. At least one expected cell count is < 5, so the chi-square approximation is unreliable. Switch to `fisher.test()`.
-3. No. Chi-square is non-directional: it tells you whether an association exists, not its direction or magnitude. Examine the contingency table or proportions to see which group has higher rates.
-4. Relative risk = (proportion in group A) / (proportion in group B). Odds ratio = (odds in group A) / (odds in group B). They are approximately equal when events are rare (below 10--15% in both groups). For common outcomes, the OR exaggerates the association relative to the RR.
-5. Degrees of freedom = (rows − 1) × (columns − 1) = (3 − 1) × (4 − 1) = 2 × 3 = 6.
+R says "Chi-squared approximation may be incorrect". What do you do?
+`r mcq(c("Ignore it, there is still a p-value", answer = "Look at the expected counts and use Fisher's test", "Change the counts to percentages"))`
+
+The risk goes from 10% to 5% with a new drug. What is the number needed to treat? `r fitb(20)`
+
+An outcome is very common, and the odds ratio is 3. What do you know about the relative risk?
+`r mcq(c("It is also 3", "It is above 3", answer = "It is between 1 and 3"))`
+
+True or false? p = 0.001 in a chi-square test tells you which group has the higher percentage. `r torf(FALSE)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  In total 20% got better, and 20% of 50 is 10.
+2.  The expected counts are too small for the approximation. Fisher's test is exact.
+3.  The difference is 0.05, and 1 / 0.05 = 20.
+4.  The odds ratio is always further from 1 than the relative risk, and most of all when the outcome is common.
+5.  The test only says that the groups differ. Look at the percentages for the direction.
 :::
 
 ## How to Report
 
 ::: {.callout-note}
-**In a methods section:** "The association between [categorical variable 1] and [categorical variable 2] was assessed using the chi-square test of independence. Fisher's exact test was used where any expected cell count was below 5."
+### Reporting Counts and Percentages
 
-**In results:** "There was a significant association between [var 1] and [var 2] (χ²(*df*) = X, *p* = Y). [Group A] had a higher proportion of [outcome] than [group B] (X% vs Y%)."
+**In the methods section**
 
-**Always include:**
+> "We compared percentages with the chi-square test, or with Fisher's exact test when an expected count was below 5."
 
-- The chi-square statistic with degrees of freedom: χ²(2) = 8.4
-- The p-value
-- The actual proportions: the test result alone is not informative
-- Whether Fisher's exact was used (and why)
-- An effect size for 2×2 tables: odds ratio or relative risk with 95% CI
+**In the results section**
 
-For models that estimate odds ratios with confidence intervals directly, see the [Logistic Regression](logistic-regression.qmd) session.
+> "[Outcome] was more common in [group A] (XX%, n of N) than in [group B] (XX%, n of N), with a difference of XX percentage points (95% CI L
+> to U, p = 0.XXX)."
+
+**Before you send it, check that you have**
+
+-   the counts and the percentages in each group
+-   a risk difference, a relative risk or an odds ratio, with its 95% confidence interval
+-   the name of the test and the exact p-value
+-   the words "percentage points" for a difference between two percentages
 :::
 
 ## Further Reading
 
-- @Agresti-2019: *An Introduction to Categorical Data Analysis*, the standard reference
-- @Bland-2015: Chi-square and Fisher's test in *An Introduction to Medical Statistics*
-- `?chisq.test`, `?fisher.test`, `?prop.test` in R: built-in documentation with examples
+-   @Agresti-2019. The book that most people use when they want to know more about categories.
+-   @Bland-2015. The chapters about chi-square and Fisher's test are short and clear.
+-   `?chisq.test`, `?fisher.test` and `?prop.test` show you all the options in R.
+
+**What's next.** You saw that 200 patients weren't enough to be sure about 30% and 20%. So how many do you need? You find out in [Power and
+Sample Size](power-and-sample-size.qmd).

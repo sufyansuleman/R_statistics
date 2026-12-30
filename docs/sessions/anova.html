@@ -61,26 +61,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -166,6 +147,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../includes/webex.css">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -401,32 +383,32 @@ window.Quarto = {
    
   <ul>
   <li><a href="#sec-anova" id="toc-sec-anova" class="nav-link active" data-scroll-target="#sec-anova"><span class="header-section-number">7.1</span> When Do You Use This?</a></li>
-  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">7.2</span> Learning Objectives</a></li>
-  <li><a href="#background-how-anova-works" id="toc-background-how-anova-works" class="nav-link" data-scroll-target="#background-how-anova-works"><span class="header-section-number">7.3</span> Background: How ANOVA Works</a>
+  <li><a href="#the-idea-behind-anova" id="toc-the-idea-behind-anova" class="nav-link" data-scroll-target="#the-idea-behind-anova"><span class="header-section-number">7.2</span> The Idea behind ANOVA</a>
   <ul class="collapse">
-  <li><a href="#the-f-statistic-is-signal-noise" id="toc-the-f-statistic-is-signal-noise" class="nav-link" data-scroll-target="#the-f-statistic-is-signal-noise"><span class="header-section-number">7.3.1</span> The F-statistic is signal ÷ noise</a></li>
-  <li><a href="#the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" id="toc-the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" class="nav-link" data-scroll-target="#the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt"><span class="header-section-number">7.3.2</span> The one thing ANOVA tells you, and the one thing it doesn’t</a></li>
-  <li><a href="#anova-assumptions" id="toc-anova-assumptions" class="nav-link" data-scroll-target="#anova-assumptions"><span class="header-section-number">7.3.3</span> ANOVA assumptions</a></li>
+  <li><a href="#signal-and-noise-again" id="toc-signal-and-noise-again" class="nav-link" data-scroll-target="#signal-and-noise-again"><span class="header-section-number">7.2.1</span> Signal and Noise Again</a></li>
+  <li><a href="#what-it-tells-you-and-what-it-doesnt" id="toc-what-it-tells-you-and-what-it-doesnt" class="nav-link" data-scroll-target="#what-it-tells-you-and-what-it-doesnt"><span class="header-section-number">7.2.2</span> What It Tells You, and What It Doesn’t</a></li>
   </ul></li>
-  <li><a href="#example-1-one-way-anova-plantgrowth" id="toc-example-1-one-way-anova-plantgrowth" class="nav-link" data-scroll-target="#example-1-one-way-anova-plantgrowth"><span class="header-section-number">7.4</span> Example 1: One-Way ANOVA (PlantGrowth)</a>
+  <li><a href="#example-1-which-treatment-makes-plants-grow" id="toc-example-1-which-treatment-makes-plants-grow" class="nav-link" data-scroll-target="#example-1-which-treatment-makes-plants-grow"><span class="header-section-number">7.3</span> Example 1: Which Treatment Makes Plants Grow?</a>
   <ul class="collapse">
-  <li><a href="#post-hoc-comparisons-tukeys-hsd" id="toc-post-hoc-comparisons-tukeys-hsd" class="nav-link" data-scroll-target="#post-hoc-comparisons-tukeys-hsd"><span class="header-section-number">7.4.1</span> Post-hoc comparisons: Tukey’s HSD</a></li>
-  <li><a href="#checking-assumptions" id="toc-checking-assumptions" class="nav-link" data-scroll-target="#checking-assumptions"><span class="header-section-number">7.4.2</span> Checking assumptions</a></li>
+  <li><a href="#step-1-is-there-a-difference" id="toc-step-1-is-there-a-difference" class="nav-link" data-scroll-target="#step-1-is-there-a-difference"><span class="header-section-number">7.3.1</span> Step 1, Is There a Difference?</a></li>
+  <li><a href="#step-2-where-is-it" id="toc-step-2-where-is-it" class="nav-link" data-scroll-target="#step-2-where-is-it"><span class="header-section-number">7.3.2</span> Step 2, Where Is It?</a></li>
+  <li><a href="#how-large-is-the-effect" id="toc-how-large-is-the-effect" class="nav-link" data-scroll-target="#how-large-is-the-effect"><span class="header-section-number">7.3.3</span> How Large Is the Effect?</a></li>
+  <li><a href="#does-anova-fit-these-data" id="toc-does-anova-fit-these-data" class="nav-link" data-scroll-target="#does-anova-fit-these-data"><span class="header-section-number">7.3.4</span> Does ANOVA Fit These Data?</a></li>
   </ul></li>
-  <li><a href="#example-2-two-way-anova-toothgrowth" id="toc-example-2-two-way-anova-toothgrowth" class="nav-link" data-scroll-target="#example-2-two-way-anova-toothgrowth"><span class="header-section-number">7.5</span> Example 2: Two-Way ANOVA (ToothGrowth)</a>
+  <li><a href="#example-2-does-the-dose-change-the-answer" id="toc-example-2-does-the-dose-change-the-answer" class="nav-link" data-scroll-target="#example-2-does-the-dose-change-the-answer"><span class="header-section-number">7.4</span> Example 2: Does the Dose Change the Answer?</a>
   <ul class="collapse">
-  <li><a href="#visualise-before-testing-the-interaction-plot" id="toc-visualise-before-testing-the-interaction-plot" class="nav-link" data-scroll-target="#visualise-before-testing-the-interaction-plot"><span class="header-section-number">7.5.1</span> Visualise before testing: the interaction plot</a></li>
+  <li><a href="#look-at-the-plot-first" id="toc-look-at-the-plot-first" class="nav-link" data-scroll-target="#look-at-the-plot-first"><span class="header-section-number">7.4.1</span> Look at the Plot First</a></li>
+  <li><a href="#test-it" id="toc-test-it" class="nav-link" data-scroll-target="#test-it"><span class="header-section-number">7.4.2</span> Test It</a></li>
   </ul></li>
-  <li><a href="#what-can-go-wrong" id="toc-what-can-go-wrong" class="nav-link" data-scroll-target="#what-can-go-wrong"><span class="header-section-number">7.6</span> What Can Go Wrong</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">7.7</span> Exercises</a>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">7.5</span> Exercises</a>
   <ul class="collapse">
-  <li><a href="#exercise-1-guided-one-way-anova-for-bilirubin-by-stage" id="toc-exercise-1-guided-one-way-anova-for-bilirubin-by-stage" class="nav-link" data-scroll-target="#exercise-1-guided-one-way-anova-for-bilirubin-by-stage"><span class="header-section-number">7.7.1</span> Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage</a></li>
-  <li><a href="#exercise-2-semi-guided-anova-for-albumin-by-stage" id="toc-exercise-2-semi-guided-anova-for-albumin-by-stage" class="nav-link" data-scroll-target="#exercise-2-semi-guided-anova-for-albumin-by-stage"><span class="header-section-number">7.7.2</span> Exercise 2 (Semi-guided): ANOVA for Albumin by Stage</a></li>
-  <li><a href="#exercise-3-open-ended" id="toc-exercise-3-open-ended" class="nav-link" data-scroll-target="#exercise-3-open-ended"><span class="header-section-number">7.7.3</span> Exercise 3 (Open-ended)</a></li>
+  <li><a href="#exercise-1-bilirubin-in-four-stages" id="toc-exercise-1-bilirubin-in-four-stages" class="nav-link" data-scroll-target="#exercise-1-bilirubin-in-four-stages"><span class="header-section-number">7.5.1</span> Exercise 1: Bilirubin in Four Stages</a></li>
+  <li><a href="#exercise-2-albumin-in-four-stages" id="toc-exercise-2-albumin-in-four-stages" class="nav-link" data-scroll-target="#exercise-2-albumin-in-four-stages"><span class="header-section-number">7.5.2</span> Exercise 2: Albumin in Four Stages</a></li>
+  <li><a href="#exercise-3-your-own-data" id="toc-exercise-3-your-own-data" class="nav-link" data-scroll-target="#exercise-3-your-own-data"><span class="header-section-number">7.5.3</span> Exercise 3: Your Own Data</a></li>
   </ul></li>
-  <li><a href="#comprehension-check" id="toc-comprehension-check" class="nav-link" data-scroll-target="#comprehension-check"><span class="header-section-number">7.8</span> Comprehension Check</a></li>
-  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">7.9</span> How to Report</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">7.10</span> Further Reading</a></li>
+  <li><a href="#summary-self-check" id="toc-summary-self-check" class="nav-link" data-scroll-target="#summary-self-check"><span class="header-section-number">7.6</span> Summary &amp; Self-Check</a></li>
+  <li><a href="#how-to-report" id="toc-how-to-report" class="nav-link" data-scroll-target="#how-to-report"><span class="header-section-number">7.7</span> How to Report</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">7.8</span> Further Reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/sufyansuleman/R_statistics/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -452,248 +434,170 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
-<i class="callout-icon"></i>
+<i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Session at a Glance
+<span class="screen-reader-only">Note</span>Session Overview
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>Total core time: about 120 minutes (~2 hours).</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Section</th>
-<th>Time</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>When Do You Use This? + Learning Objectives</td>
-<td>5 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Background: How ANOVA Works</td>
-<td>20 min</td>
-<td>Reading</td>
-</tr>
-<tr class="odd">
-<td>Example 1: One-Way ANOVA (PlantGrowth)</td>
-<td>25 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="even">
-<td>Example 2: Two-Way ANOVA (ToothGrowth)</td>
-<td>20 min</td>
-<td>Worked example</td>
-</tr>
-<tr class="odd">
-<td>What Can Go Wrong</td>
-<td>10 min</td>
-<td>Reading</td>
-</tr>
-<tr class="even">
-<td>Exercises 1 &amp; 2</td>
-<td>30 min</td>
-<td>Practice</td>
-</tr>
-<tr class="odd">
-<td>Comprehension Check</td>
-<td>10 min</td>
-<td>Self-test</td>
-</tr>
-</tbody>
-</table>
-<p>In a taught course, this session fits one teaching block. For self-paced study, split it into two sittings, e.g.&nbsp;Background and Example 1 first, Example 2 onward later. Exercise 3 is open-ended and works best as a follow-up using a dataset from your own field.</p>
+<p><strong>Estimated time.</strong> About 2 hours. A good place to stop for the day is after Example 1.</p>
+<p><strong>By the end of this session you’ll be able to</strong></p>
+<ul>
+<li>Explain why you shouldn’t do many t-tests when you have many groups.</li>
+<li>Run an ANOVA and read the table.</li>
+<li>Find out which groups are different with Tukey’s test.</li>
+<li>Study two things at once, and see if one depends on the other.</li>
+<li>Check if an ANOVA fits your data.</li>
+</ul>
+<p><strong>Before you start.</strong> Complete <a href="../sessions/t-tests.html">T-tests and Group Comparisons</a>. You need the idea of signal and noise from there.</p>
+<p><strong>Self-paced tip.</strong> Most of the new words here have a simple idea behind them. When you meet one, look at the plot and find the idea there.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>How to Use the Code in This Session
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Every code chunk below is written so you can copy it into your R console (or an R script) and run it yourself, in the order shown. Where you see a “Run It Yourself” box, stop and run the code above it before reading the explanation that follows.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Before You Start
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>ANOVA extends the t-test to three or more groups. Make sure you have completed <a href="../sessions/t-tests.html">T-tests and Group Comparisons</a> first: the logic here builds directly on the signal ÷ noise framework introduced there.</p>
-</div>
-</div>
-<section id="sec-anova" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">7.1</span> When Do You Use This?</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>You have a continuous outcome in three or more groups and you want to know whether the group means differ. Maybe you are comparing a biomarker across four disease stages, or a drug response across a control and three dose levels. The temptation is to run all possible pairs of t-tests. The problem: with four groups there are six pairs, and at α = 0.05 the probability of at least one false positive from six tests is about 1 − 0.95⁶ = 26%. (This assumes the six tests are independent. They are not, because they share groups, so the true figure is a bit lower, but still far above 5%.) ANOVA tests all groups simultaneously in a single F-test at 5%, and a post-hoc method such as Tukey’s HSD keeps the pairwise comparisons at 5% overall.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>New functions in this session, click to open
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Have the room verify 1 − 0.95⁶ = 26% on a calculator before moving on — it is easy to nod along to “26%” without registering how large that is. This is the same multiple-testing logic as Example 2 in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>; if you taught that session, ask the room to connect the two before you explain ANOVA’s solution.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="learning-objectives" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">7.2</span> Learning Objectives</h2>
-<p>After completing this session you will be able to:</p>
-<ul>
-<li>Explain what the F-statistic is and how it relates to the t-statistic</li>
-<li>Run a one-way ANOVA in R and interpret the output table</li>
-<li>Run Tukey’s HSD post-hoc test to identify which pairs differ</li>
-<li>Fit a two-way ANOVA and interpret a significant interaction term</li>
-<li>Check ANOVA assumptions using residual plots</li>
-</ul>
-</section>
-<section id="background-how-anova-works" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="background-how-anova-works"><span class="header-section-number">7.3</span> Background: How ANOVA Works</h2>
-<p><em>Estimated time: ~20 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Connect this back to the t-statistic from <a href="../sessions/t-tests.html">T-tests</a>: for exactly two groups, ANOVA’s F-statistic equals the square of the two-sample t-statistic (<span class="math inline">\(F = t^2\)</span>), and the ANOVA p-value equals the two-sided t-test p-value. ANOVA is the generalisation of the t-test to more than two groups, not a different idea.</p>
-</div>
-</div>
-</div>
-<section id="the-f-statistic-is-signal-noise" class="level3" data-number="7.3.1">
-<h3 data-number="7.3.1" class="anchored" data-anchor-id="the-f-statistic-is-signal-noise"><span class="header-section-number">7.3.1</span> The F-statistic is signal ÷ noise</h3>
-<p>In the t-tests session, the t-statistic was signal ÷ noise: the difference between group means divided by the standard error of that difference. The F-statistic follows the same logic but for multiple groups simultaneously:</p>
-<p><span class="math display">\[F = \frac{\text{variance between group means (signal)}}{\text{variance within groups (noise)}}\]</span></p>
-<p>A large F means the group means spread out more than would be expected from the natural variation within groups. Under the null hypothesis that all group means are equal, F follows a known F-distribution. A small p-value means “an F this large would be rare if the groups truly had the same mean.”</p>
-<p>ANOVA works by <strong>partitioning total variation</strong> into two parts:</p>
-<ul>
-<li><strong>Between-group variation</strong> (signal): how much the group means deviate from the overall mean</li>
-<li><strong>Within-group variation</strong> (noise): how much individuals deviate from their own group mean</li>
-</ul>
-<p>The ratio of these, after accounting for degrees of freedom, is the F-statistic.</p>
-</section>
-<section id="the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt" class="level3" data-number="7.3.2">
-<h3 data-number="7.3.2" class="anchored" data-anchor-id="the-one-thing-anova-tells-you-and-the-one-thing-it-doesnt"><span class="header-section-number">7.3.2</span> The one thing ANOVA tells you, and the one thing it doesn’t</h3>
-<p>A significant ANOVA tells you <strong>at least one group mean differs from at least one other</strong>. It does not tell you which groups differ. That requires a post-hoc test (Tukey’s HSD is standard for ANOVA).</p>
-</section>
-<section id="anova-assumptions" class="level3" data-number="7.3.3">
-<h3 data-number="7.3.3" class="anchored" data-anchor-id="anova-assumptions"><span class="header-section-number">7.3.3</span> ANOVA assumptions</h3>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 40%">
+<col style="width: 60%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Assumption</th>
-<th>How to check</th>
+<th>Function</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Independence</strong></td>
-<td>Study design: each observation from a different subject</td>
+<td><code>aov(y ~ group, data = df)</code></td>
+<td>Runs an ANOVA. Use <code>summary()</code> to see the table.</td>
 </tr>
 <tr class="even">
-<td><strong>Normality of residuals</strong></td>
-<td>QQ-plot of model residuals (not raw data)</td>
+<td><code>TukeyHSD()</code></td>
+<td>Compares all the groups two by two</td>
 </tr>
 <tr class="odd">
-<td><strong>Equal variances</strong></td>
-<td>Check group SDs; use Welch’s ANOVA if unequal</td>
+<td><code>oneway.test()</code></td>
+<td>Runs an ANOVA when the spread is very different in the groups</td>
+</tr>
+<tr class="even">
+<td><code>augment()</code></td>
+<td>Adds the residuals to your data, so you can plot them</td>
+</tr>
+<tr class="odd">
+<td><code>emmeans()</code></td>
+<td>Compares groups in a larger model</td>
 </tr>
 </tbody>
 </table>
-<p>ANOVA is reasonably robust to mild variance inequality, especially with balanced group sizes. With small, clearly non-normal groups, use Kruskal-Wallis instead (see <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>).</p>
+</div>
+</div>
+</div>
+<p>Open RStudio and load the packages first. Then you can copy the code from this page and run it while you read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="sec-anova" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-anova"><span class="header-section-number">7.1</span> When Do You Use This?</h2>
+<p>You test three doses of a drug and a placebo, so you have four groups. You already know how to compare two groups. So why not just do a t-test for each pair?</p>
+<p>How many pairs are there with four groups? Count them before you read on.</p>
+<p>There are six. Say that the drug does nothing at all. Each test still has a 5% risk of a false alarm, so what is the risk when you do all six? It is about 20%. In one of five such studies you would find a “difference” that is only luck. This is the same problem as with the 20 sugar pills in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>.</p>
+<p><strong>ANOVA</strong> solves it. It asks one question about all the groups at once, so there is only one test. If the answer is interesting, you go on and look at the pairs in a safe way.</p>
+<p>Do you have a project with three or more groups? Keep it in mind.</p>
 </section>
-</section>
-<section id="example-1-one-way-anova-plantgrowth" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="example-1-one-way-anova-plantgrowth"><span class="header-section-number">7.4</span> Example 1: One-Way ANOVA (PlantGrowth)</h2>
-<p><em>Estimated time: ~25 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<section id="the-idea-behind-anova" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="the-idea-behind-anova"><span class="header-section-number">7.2</span> The Idea behind ANOVA</h2>
+<section id="signal-and-noise-again" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="signal-and-noise-again"><span class="header-section-number">7.2.1</span> Signal and Noise Again</h3>
+<p>A t-test compares the difference between two means with the noise. With four groups there isn’t just one difference. So we ask how much <strong>all</strong> the means vary, and compare that with the noise.</p>
+<p><span class="math display">\[F = \frac{\text{how much the group means vary}}{\text{how much the values vary inside the groups}}\]</span></p>
+<p>This number is called <strong>F</strong>. If all the groups are alike, F is close to 1. If the means are far apart compared with the noise, F gets large and the p-value gets small.</p>
+<p>Think of three classes in a school. The mean height is 150, 151 and 152 cm, and inside each class the height goes from 135 to 170. Is F large or small? And what if everybody in a class had almost the same height?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
+<span class="screen-reader-only">Tip</span>Click to see the answer
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>After the boxplot (<code>pg-setup</code>), ask the room to predict, by eye, which of the three pairwise comparisons (ctrl vs trt1, ctrl vs trt2, trt1 vs trt2) will turn out significant in the Tukey output later. Most people correctly guess trt1 vs trt2 because that gap looks largest relative to the spread — a good opportunity to reinforce “signal relative to noise,” not just “signal.”</p>
+<p>In the first case F is small, because the means are close and the noise is large. In the second case the means are the same as before, but there is almost no noise. So F is large. It isn’t enough to look at the means.</p>
 </div>
 </div>
 </div>
-<p>The <code>PlantGrowth</code> dataset records dried plant weight under three conditions: a control and two experimental treatments, with 10 plants per group.</p>
+<p>ANOVA means “analysis of variance”, and that name is confusing. The test isn’t about the variances. It uses the variation to say something about the <strong>means</strong>.</p>
+</section>
+<section id="what-it-tells-you-and-what-it-doesnt" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="what-it-tells-you-and-what-it-doesnt"><span class="header-section-number">7.2.2</span> What It Tells You, and What It Doesn’t</h3>
+<p>A small p-value says that <strong>at least one</strong> group mean is different from another one. It doesn’t say which one. So an ANOVA always comes in two steps.</p>
+<ol type="1">
+<li>Is there a difference at all? This is the F-test.</li>
+<li>Where is it? For this you use <strong>Tukey’s test</strong>. It compares all the pairs, and it keeps the total risk of a false alarm at 5%.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What if you only have two groups? Then an ANOVA gives the same answer as Student’s t-test, and F is <span class="math inline">\(t^2\)</span>. So ANOVA isn’t a new idea. It is the t-test for more groups.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="example-1-which-treatment-makes-plants-grow" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="example-1-which-treatment-makes-plants-grow"><span class="header-section-number">7.3</span> Example 1: Which Treatment Makes Plants Grow?</h2>
+<p>The <code>PlantGrowth</code> data have 30 plants. Ten are controls, ten got treatment 1 and ten got treatment 2. After some time the plants were dried and weighed.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> PlantGrowth <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pg <span class="sc">%&gt;%</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> weight, <span class="at">fill =</span> group)) <span class="sc">+</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"grey70"</span>, <span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Dried plant weight by treatment group"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Dry weight (g)"</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> PlantGrowth <span class="sc">%&gt;%</span> <span class="fu">as_tibble</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pg <span class="sc">%&gt;%</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> weight, <span class="at">fill =</span> group)) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"grey70"</span>, <span class="st">"steelblue"</span>, <span class="st">"tomato"</span>)) <span class="sc">+</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Dried plant weight by treatment group"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y     =</span> <span class="st">"Dry weight (g)"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/pg-setup-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/pg-setup-1.png" class="img-fluid figure-img" alt="Boxplots with points of dried plant weight for the control and two treatments. Treatment 1 is lowest and treatment 2 is highest" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Treatment 2 (trt2) looks higher and treatment 1 (trt1) looks lower than the control. Before running the test, notice this is the visual signal ANOVA will try to detect relative to the within-group scatter.</p>
+<p>There are three pairs here. Which pair do you think is really different? Write it down.</p>
+<section id="step-1-is-there-a-difference" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="step-1-is-there-a-difference"><span class="header-section-number">7.3.1</span> Step 1, Is There a Difference?</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>fit_pg <span class="ot">&lt;-</span> <span class="fu">aov</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> pg)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_pg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fit_pg <span class="ot">&lt;-</span> <span class="fu">aov</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> pg)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit_pg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)  
 group        2  3.766  1.8832   4.846 0.0159 *
@@ -702,76 +606,60 @@ Residuals   27 10.492  0.3886
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
+<p>There are only two numbers you need at first. Find F and the p-value.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+<span class="screen-reader-only">Tip</span>How to read the output, click to open
 </div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. You should get <code>F ≈ 4.85</code> on (2, 27) degrees of freedom, with <code>Pr(&gt;F) ≈ 0.016</code>. Below 0.05, so at least one group mean differs. Which one(s)? The table alone cannot say — that is what Tukey’s HSD is for, next.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the ANOVA Table
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<pre><code>          Df  Sum Sq  Mean Sq  F value  Pr(&gt;F)
-group      2   3.77    1.88    4.85     0.016 *
-Residuals 27  10.49    0.39</code></pre>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 25%">
+<col style="width: 75%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Column</th>
+<th>Output</th>
 <th>What it means</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Df (group = 2)</strong></td>
-<td>Degrees of freedom for groups = number of groups − 1 = 3 − 1 = 2</td>
+<td><code>Df</code></td>
+<td>The degrees of freedom. There are 3 groups, so the first is 3 - 1 = 2. There are 30 plants, so the second is 30 - 3 = 27.</td>
 </tr>
 <tr class="even">
-<td><strong>Df (Residuals = 27)</strong></td>
-<td>Degrees of freedom for error = total n − groups = 30 − 3 = 27</td>
+<td><code>Sum Sq</code></td>
+<td>How much of the variation is between the groups (3.77), and how much is inside them (10.49).</td>
 </tr>
 <tr class="odd">
-<td><strong>Sum Sq (group = 3.77)</strong></td>
-<td>Total variation explained by group membership</td>
+<td><code>Mean Sq</code></td>
+<td><code>Sum Sq</code> divided by <code>Df</code>.</td>
 </tr>
 <tr class="even">
-<td><strong>Sum Sq (Residuals = 10.49)</strong></td>
-<td>Remaining variation within groups (noise)</td>
+<td><code>F value</code></td>
+<td>1.88 / 0.39 = 4.85. The signal is almost five times the noise.</td>
 </tr>
 <tr class="odd">
-<td><strong>F = 4.85</strong></td>
-<td>The between-group variance is 4.85× the within-group variance</td>
-</tr>
-<tr class="even">
-<td><strong>Pr(&gt;F) = 0.016</strong></td>
-<td>If all groups had the same true mean, an F this large would occur 1.6% of the time</td>
+<td><code>Pr(&gt;F)</code></td>
+<td>The p-value, 0.016.</td>
 </tr>
 </tbody>
 </table>
-<p>Conclusion: at least one group mean differs (p = 0.016). We do not yet know which pairs. That requires a post-hoc test.</p>
 </div>
 </div>
-<section id="post-hoc-comparisons-tukeys-hsd" class="level3" data-number="7.4.1">
-<h3 data-number="7.4.1" class="anchored" data-anchor-id="post-hoc-comparisons-tukeys-hsd"><span class="header-section-number">7.4.1</span> Post-hoc comparisons: Tukey’s HSD</h3>
-<p>Tukey’s Honestly Significant Difference test performs all pairwise comparisons while controlling the family-wise error rate.</p>
+</div>
+<p>The p-value is 0.016, so at least one group is different. But which one?</p>
+</section>
+<section id="step-2-where-is-it" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="step-2-where-is-it"><span class="header-section-number">7.3.2</span> Step 2, Where Is It?</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(fit_pg) <span class="sc">%&gt;%</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">%&gt;%</span></span>
@@ -786,24 +674,20 @@ Residuals 27  10.49    0.39</code></pre>
 3 trt1-ctrl   -0.371   -1.06      0.320      0.391 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Only <code>trt2-trt1</code> has <code>adj.p.value ≈ 0.012</code>, below 0.05. The mean difference is about 0.865 g (95% CI: 0.17 to 1.56). <code>trt2-ctrl</code> (adj.p ≈ 0.198) and <code>trt1-ctrl</code> (adj.p ≈ 0.391) are not significant. Did this match your prediction?</p>
-</div>
-</div>
-<p>Read each row as a pairwise comparison: <code>estimate</code> is the mean difference, <code>conf.low</code>/<code>conf.high</code> is the 95% CI for that difference, and <code>adj.p.value</code> is the p-value adjusted for multiple comparisons. The trt1 vs trt2 contrast drives the overall significance.</p>
+<p>Each row is one pair. <code>estimate</code> is the difference between the two means, and then you see its confidence interval. The p-values are already corrected for the three comparisons.</p>
+<p>Was your guess right? Only one pair is clearly different. The plants with treatment 2 weighed 0.87 g more than the plants with treatment 1 (95% CI 0.17 to 1.56, p = 0.012).</p>
+<p>Now look at the other two rows. Did any of the treatments differ from the <strong>control</strong>? No.&nbsp;So we can’t say that treatment 2 makes plants grow, or that treatment 1 stops them. We only know that the two treatments differ from each other.</p>
 </section>
-<section id="checking-assumptions" class="level3" data-number="7.4.2">
-<h3 data-number="7.4.2" class="anchored" data-anchor-id="checking-assumptions"><span class="header-section-number">7.4.2</span> Checking assumptions</h3>
-<p>Check two things: (1) are residuals approximately normal? (2) are group variances similar?</p>
+<section id="how-large-is-the-effect" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="how-large-is-the-effect"><span class="header-section-number">7.3.3</span> How Large Is the Effect?</h3>
+<p>F and p don’t tell you. A common number is <strong>eta squared</strong>, <span class="math inline">\(\eta^2\)</span>. It tells you how much of the variation the groups explain, and you can take it from the table. It is <span class="math inline">\(3.77 / (3.77 + 10.49) = 0.26\)</span>. So the treatment explains about 26% of the variation in weight.</p>
+<blockquote class="blockquote">
+<p>Plant weight was different between the groups (F(2, 27) = 4.85, p = 0.016, η² = 0.26). Plants with treatment 2 weighed more than plants with treatment 1 (difference 0.87 g, 95% CI 0.17 to 1.56, Tukey’s test, p = 0.012, n = 10 in each group).</p>
+</blockquote>
+</section>
+<section id="does-anova-fit-these-data" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="does-anova-fit-these-data"><span class="header-section-number">7.3.4</span> Does ANOVA Fit These Data?</h3>
+<p>We check two things. The spread should be about the same in all groups, and the <strong>residuals</strong> should be close to normal. A residual is the distance from a plant to the mean of its group.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>aug_pg <span class="ot">&lt;-</span> <span class="fu">augment</span>(fit_pg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
@@ -824,7 +708,7 @@ This warning is displayed once per session.</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/pg-diagnostics-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/pg-diagnostics-1.png" class="img-fluid figure-img" alt="Residuals plotted against the fitted values. Treatment 1 is a little more spread out than the others" width="672"></p>
 </figure>
 </div>
 </div>
@@ -839,7 +723,7 @@ This warning is displayed once per session.</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/pg-diagnostics-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/pg-diagnostics-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line and the highest ones are a little above it" width="672"></p>
 </figure>
 </div>
 </div>
@@ -857,63 +741,24 @@ This warning is displayed once per session.</code></pre>
 3 trt2     10  5.53 0.443</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. Means are ctrl ≈ 5.03, trt1 ≈ 4.66, trt2 ≈ 5.53; SDs are ctrl ≈ 0.58, trt1 ≈ 0.79, trt2 ≈ 0.44. The largest SD (0.79) is less than twice the smallest (0.44), so the equal-variance assumption is reasonable.</p>
-</div>
-</div>
-<p>The residual plot shows no clear pattern, the QQ-plot shows approximate normality, and the group SDs are within a factor of 2 of each other. There is no evidence of a serious violation. With 10 plants per group, these checks can only detect gross problems, which is all we need from them.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>What if variances are unequal?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If group SDs differ markedly (roughly, if the largest SD is more than twice the smallest), use Welch’s ANOVA:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> pg, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Follow this with Games-Howell post-hoc tests rather than Tukey’s HSD.</p>
-</div>
-</div>
+<p>R may warn you about <code>augment()</code> and <code>aov</code>. You can ignore that here.</p>
+<p>In the first plot, each column of points is one group. Are the columns about equally tall? Treatment 1, on the left, is a little taller. In the table its SD is 0.79, and the smallest SD is 0.44. Many people worry only when the largest is more than twice the smallest, so this is fine. In the second plot the points follow the line, and only the highest ones are a little above it.</p>
+<p>What if the spread is very different? Then use Welch’s ANOVA. It is the same idea as Welch’s t-test.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> pg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>And if the groups are small and very skewed, try the logarithm first, or the Kruskal-Wallis test from <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>.</p>
+<p>This is a good place for a break.</p>
 </section>
 </section>
-<section id="example-2-two-way-anova-toothgrowth" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="example-2-two-way-anova-toothgrowth"><span class="header-section-number">7.5</span> Example 2: Two-Way ANOVA (ToothGrowth)</h2>
-<p><em>Estimated time: ~20 minutes (worked example)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This dataset also appears in <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a> (comparing the two supplements at dose 0.5 only). Here the design is extended to all three doses, which lets the interaction term emerge. Before showing the interaction plot, ask the room what a “no interaction” plot would look like (two parallel lines), so the converging lines below stand out as a meaningful pattern rather than just “two lines that happen to be close.”</p>
-</div>
-</div>
-</div>
-<p>The <code>ToothGrowth</code> dataset is a 2 × 3 factorial experiment: two Vitamin C delivery methods × three dose levels, 10 guinea pigs per cell. This design lets us ask three questions simultaneously:</p>
+<section id="example-2-does-the-dose-change-the-answer" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="example-2-does-the-dose-change-the-answer"><span class="header-section-number">7.4</span> Example 2: Does the Dose Change the Answer?</h2>
+<p>Remember the guinea pigs? At 2 mg a day, orange juice and ascorbic acid gave the same tooth length. At 0.5 mg, orange juice was better. In <a href="../sessions/t-tests.html">T-tests</a> you saw that two separate tests can’t show that the effect is different at the two doses. Now we do it properly.</p>
+<p>We have two things that may matter, the supplement and the dose. So we use a <strong>two-way ANOVA</strong>. It can answer three questions at once.</p>
 <ol type="1">
-<li>Does the supplement type affect tooth length? (main effect of <code>supp</code>)</li>
-<li>Does the dose level affect tooth length? (main effect of <code>dose</code>)</li>
-<li>Does the effect of dose <em>depend on</em> which supplement was used? (interaction between <code>supp</code> and <code>dose</code>)</li>
+<li>Is there a difference between the two supplements?</li>
+<li>Is there a difference between the three doses?</li>
+<li>Does the difference between the supplements <strong>depend on</strong> the dose?</li>
 </ol>
-<p>The interaction question is the most interesting, and the most commonly misunderstood.</p>
+<p>The third one is called an <strong>interaction</strong>. It is the most interesting one, and also the one that people forget.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> ToothGrowth <span class="sc">%&gt;%</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
@@ -923,9 +768,8 @@ This warning is displayed once per session.</code></pre>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">dose =</span> <span class="fu">factor</span>(dose)</span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="visualise-before-testing-the-interaction-plot" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="visualise-before-testing-the-interaction-plot"><span class="header-section-number">7.5.1</span> Visualise before testing: the interaction plot</h3>
-<p>An <strong>interaction plot</strong> shows the mean response at each dose level for each supplement. If the two lines are roughly parallel, the dose effect is similar for both supplements (no interaction). If the lines cross or converge, the dose effect differs by supplement, an interaction.</p>
+<section id="look-at-the-plot-first" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="look-at-the-plot-first"><span class="header-section-number">7.4.1</span> Look at the Plot First</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>tg <span class="sc">%&gt;%</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(supp, dose) <span class="sc">%&gt;%</span></span>
@@ -953,12 +797,16 @@ This warning is displayed once per session.</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/tg-interaction-plot-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/tg-interaction-plot-1.png" class="img-fluid figure-img" alt="Mean tooth length by dose, with one line for each supplement. Orange juice is higher at 0.5 and 1 mg and the lines meet at 2 mg" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The lines are not parallel and converge at the highest dose. This suggests the benefit of orange juice over ascorbic acid is larger at lower doses, but the two supplements become similar at 2 mg/day. ANOVA will test whether this interaction is statistically meaningful.</p>
+<p>If the supplements had the same difference at each dose, what would the two lines look like?</p>
+<p>They would be <strong>parallel</strong>. Are they? No.&nbsp;Orange juice is higher at 0.5 and 1 mg, but at 2 mg the lines meet. That is what an interaction looks like.</p>
+</section>
+<section id="test-it" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="test-it"><span class="header-section-number">7.4.2</span> Test It</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fit2 <span class="ot">&lt;-</span> <span class="fu">aov</span>(len <span class="sc">~</span> supp <span class="sc">*</span> dose, <span class="at">data =</span> tg)</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fit2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -972,179 +820,93 @@ Residuals   54  712.1    13.2
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Run the chunk above. All three rows are significant: <code>supp</code> (F ≈ 15.6, p ≈ 0.0002), <code>dose</code> (F ≈ 92.0, p &lt; 2e-16), and <code>supp:dose</code> (F ≈ 4.11, p ≈ 0.022). Because the interaction term is significant, the two main effects cannot be interpreted on their own — see below.</p>
-<p>(This design is <em>balanced</em>, with 10 animals in every cell. <code>summary(aov())</code> uses sequential (Type I) sums of squares, so with <em>unbalanced</em> data the main-effect rows depend on the order of terms in the formula. For unbalanced designs, use <code>car::Anova(fit, type = 2)</code> or <code>type = 3</code> instead.)</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Reading the Two-Way ANOVA Table
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Row</th>
-<th>What it tests</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>supp</strong></td>
-<td>Main effect: does supplement type affect length, averaged across doses?</td>
-</tr>
-<tr class="even">
-<td><strong>dose</strong></td>
-<td>Main effect: does dose affect length, averaged across supplement types?</td>
-</tr>
-<tr class="odd">
-<td><strong>supp:dose</strong></td>
-<td>Interaction: does the <em>effect of dose</em> differ between supplements?</td>
-</tr>
-</tbody>
-</table>
-<p>When the <strong>interaction is significant</strong>, the main effects alone are misleading. The story is more subtle: the effect of dose depends on which supplement you use. Report the interaction and show the plot: do not summarise by “supplement A is better” if it is only better at certain doses.</p>
-<p>When the interaction is <strong>not</strong> significant, the main effects can be interpreted directly.</p>
-</div>
-</div>
+<p>Start at the bottom, with the row <code>supp:dose</code>. This is the interaction, and p = 0.022. So the difference between the supplements depends on the dose.</p>
+<p>What about the first two rows? Both are significant, so you may want to write “orange juice is better than ascorbic acid”. Is that true? It is true at two of the doses, but not at 2 mg. When there is an interaction, one sentence for all doses is misleading. So we compare the supplements at each dose instead.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(fit2) <span class="sc">%&gt;%</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">%&gt;%</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(adj.p.value) <span class="sc">%&gt;%</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>emmeans<span class="sc">::</span><span class="fu">emmeans</span>(fit2, pairwise <span class="sc">~</span> supp <span class="sc">|</span> dose, <span class="at">infer =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>contrasts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 10 × 7
-   term      contrast         null.value estimate conf.low conf.high adj.p.value
-   &lt;chr&gt;     &lt;chr&gt;                 &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt;
- 1 dose      2-0.5                     0    15.5     12.7      18.3     4.38e-13
- 2 supp:dose Ascorbic acid:2…          0    18.2     13.4      23.0     4.82e-13
- 3 supp:dose Orange juice:2-…          0    18.1     13.3      22.9     4.86e-13
- 4 supp:dose Orange juice:1-…          0    14.7      9.92     19.5     2.99e-11
- 5 dose      1-0.5                     0     9.13     6.36     11.9     3.55e-10
- 6 supp:dose Ascorbic acid:2…          0    12.9      8.11     17.7     1.77e- 9
- 7 supp:dose Orange juice:2-…          0    12.8      8.03     17.6     2.13e- 9
- 8 dose      2-1                       0     6.37     3.60      9.13    2.71e- 6
- 9 supp:dose Orange juice:1-…          0     9.47     4.67     14.3     4.61e- 6
-10 supp:dose Ascorbic acid:2…          0     9.37     4.57     14.2     5.77e- 6</code></pre>
+<pre><code>dose = 0.5:
+ contrast                     estimate   SE df lower.CL upper.CL t.ratio
+ Ascorbic acid - Orange juice    -5.25 1.62 54    -8.51    -1.99  -3.233
+ p.value
+  0.0021
+
+dose = 1:
+ contrast                     estimate   SE df lower.CL upper.CL t.ratio
+ Ascorbic acid - Orange juice    -5.93 1.62 54    -9.19    -2.67  -3.651
+ p.value
+  0.0006
+
+dose = 2:
+ contrast                     estimate   SE df lower.CL upper.CL t.ratio
+ Ascorbic acid - Orange juice     0.08 1.62 54    -3.18     3.34   0.049
+ p.value
+  0.9609
+
+Confidence level used: 0.95 </code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
+<p>R takes ascorbic acid minus orange juice, so a minus means that orange juice is better.</p>
+<blockquote class="blockquote">
+<p>The effect of the supplement depended on the dose (interaction F(2, 54) = 4.11, p = 0.022, n = 10 in each group). Teeth were longer with orange juice at 0.5 mg (difference 5.25, 95% CI 1.99 to 8.51) and at 1 mg (5.93, 95% CI 2.67 to 9.19), but we found no difference at 2 mg (-0.08, 95% CI -3.34 to 3.18).</p>
+</blockquote>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Run It Yourself
+Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Run the chunk above. <code>TukeyHSD()</code> on a two-way model returns 19 rows of three kinds: 1 contrast for <code>supp</code>, 3 for <code>dose</code>, and 15 for the six <code>supp:dose</code> cells. The ten shown are the most significant. The largest effect is <code>dose 2-0.5</code> (estimate ≈ 15.5, adj.p ≈ 4e-13): the dose effect dwarfs the supplement effect, consistent with <code>dose</code> having by far the largest F-statistic above.</p>
-<p>Be careful, though. The <code>supp</code> and <code>dose</code> rows are <em>main-effect</em> contrasts, averaged over the other factor. We have just said those cannot be interpreted on their own when the interaction is significant. For the question this design is really asking, use the <code>supp:dose</code> rows instead, or compute <em>simple effects</em> (e.g., the supplement difference within each dose) with the <code>emmeans</code> package: <code>emmeans::emmeans(fit2, pairwise ~ supp | dose)</code>.</p>
+<p>Here we have 10 animals in each group. If your groups have different sizes, the rows in <code>summary(aov())</code> depend on which variable you write first. Then use <code>car::Anova(fit, type = 2)</code> instead.</p>
 </div>
 </div>
-</section>
-</section>
-<section id="what-can-go-wrong" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="what-can-go-wrong"><span class="header-section-number">7.6</span> What Can Go Wrong</h2>
-<p><em>Estimated time: ~10 minutes (reading)</em></p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Quick true/false round on the “Common misinterpretations” callout below — read each bold statement aloud and ask for a thumbs up/down before revealing the explanation. The “F = 12.4 means a large effect” item connects directly back to the η² discussion in “How to Report” later, so it’s worth flagging that effect size is still to come.</p>
-</div>
-</div>
-</div>
-<p><strong>Running multiple t-tests instead of ANOVA</strong></p>
-<p>With four groups and six pairwise t-tests at α = 0.05, the chance of at least one false positive, when no group truly differs, is roughly 20–26%. (26% is the figure if the tests were independent. Pairwise tests that share groups are correlated, so the exact value is somewhat lower.) This is not a minor concern. Tukey’s HSD keeps the family-wise error rate for all pairwise comparisons at 5%.</p>
-<p><strong>Ignoring a significant interaction in two-way ANOVA</strong></p>
-<p>If <code>supp:dose</code> is significant, reporting only the main effects is wrong. “Orange juice increases tooth length by 3.7 on average” is misleading if orange juice is only better at low doses. Always check the interaction term and plot the group means before summarising the results.</p>
-<p><strong>Claiming “all groups differ” after a significant ANOVA</strong></p>
-<p>A significant F-test means <em>at least one</em> pair differs. The post-hoc test identifies which ones. Stage 1 vs Stage 4 may differ significantly while Stage 1 vs Stage 2 may not.</p>
-<p><strong>Using ANOVA with very small, non-normal groups</strong></p>
-<p>With fewer than 10 observations per group and visibly non-normal residuals, use Kruskal-Wallis. ANOVA is robust to mild non-normality with larger samples but not with small, skewed groups.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Common misinterpretations
+<span class="screen-reader-only">Warning</span>Common Mistakes
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>“F = 12.4 means a large effect”</strong> The F-statistic is not an effect size and depends on sample size. A large F in a study of 500 subjects may reflect a trivially small difference. Report η² (eta-squared = SS_between / SS_total) as the effect size: η² &lt; 0.06 is small, 0.06–0.14 is medium, &gt; 0.14 is large.</p>
-<p><strong>“ANOVA tests variances (it says so in the name)”</strong> ANOVA tests whether group <em>means</em> are equal by partitioning variance. It assumes equal within-group variances but does not test them. The name refers to the technique, not the hypothesis.</p>
-<p><strong>“A non-significant interaction means effects are purely additive”</strong> A non-significant interaction p-value may reflect low power rather than true additivity. Always plot the group means to see whether the pattern is consistent with your scientific interpretation.</p>
+<ul>
+<li><strong>Doing a t-test for each pair.</strong> With four groups, the risk of a false alarm is about 20%. Use ANOVA and Tukey’s test.</li>
+<li><strong>Writing “all the groups were different”.</strong> A small p-value only says that at least one is. Look at the pairs.</li>
+<li><strong>Forgetting the interaction.</strong> If the lines aren’t parallel, the effect of one thing depends on the other. Show the plot, and give the result for each group.</li>
+<li><strong>Thinking that a large F is a large effect.</strong> F also grows when you have more samples. Report the differences, or <span class="math inline">\(\eta^2\)</span>.</li>
+<li><strong>Checking the raw data and not the residuals.</strong> If the groups have different means, all the data together won’t look normal, and that is fine.</li>
+<li><strong>Thinking that there is no interaction because p is above 0.05.</strong> You need many samples to find an interaction. Look at the plot too.</li>
+</ul>
 </div>
 </div>
 </section>
-<section id="exercises" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.7</span> Exercises</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Teacher Note
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Pair students for Exercises 1 and 2: one runs the code while the other predicts each result (ANOVA significance, then which Tukey pairs will be significant) before it appears. Both exercises use the same <code>pbc</code> stage variable as <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>, so if you taught that session, ask the room to predict whether the ANOVA post-hoc pattern will look like the Kruskal-Wallis post-hoc pattern they already saw.</p>
-</div>
-</div>
-</div>
-<section id="exercise-1-guided-one-way-anova-for-bilirubin-by-stage" class="level3" data-number="7.7.1">
-<h3 data-number="7.7.1" class="anchored" data-anchor-id="exercise-1-guided-one-way-anova-for-bilirubin-by-stage"><span class="header-section-number">7.7.1</span> Exercise 1 (Guided): One-Way ANOVA for Bilirubin by Stage</h3>
-<p><em>Estimated time: ~20 minutes</em></p>
-<p>Using <code>survival::pbc</code>, test whether log(bilirubin) differs across the four disease stages.</p>
+</section>
+<section id="exercises" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.5</span> Exercises</h2>
+<section id="exercise-1-bilirubin-in-four-stages" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="exercise-1-bilirubin-in-four-stages"><span class="header-section-number">7.5.1</span> Exercise 1: Bilirubin in Four Stages</h3>
+<p>In <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a> you compared bilirubin in the four stages with ranks. Now you use ANOVA on the log scale.</p>
 <ol type="1">
-<li>Plot log(bilirubin) by stage (boxplot + jitter, using <code>scale_fill_brewer()</code>).</li>
-<li>Run <code>aov(log(bili) ~ stage, ...)</code>. Report F, degrees of freedom, and p-value.</li>
-<li>Run Tukey’s HSD. Which stage pairs differ significantly?</li>
-<li>Extract residuals with <code>augment()</code> and plot a QQ-plot. Is the normality assumption met?</li>
+<li>Plot <code>log(bili)</code> for the four stages.</li>
+<li>Run the ANOVA. What are F and p?</li>
+<li>Which stages are different? Use Tukey’s test.</li>
+<li>Make a Q-Q plot of the residuals. Is it fine?</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 1: Solution
+<span class="screen-reader-only">Tip</span>Exercise 1, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>pbc <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">%&gt;%</span></span>
@@ -1164,7 +926,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/ex1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/ex1-1.png" class="img-fluid figure-img" alt="Boxplots of log bilirubin for the four disease stages, rising from stage 1 to stage 4" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1198,38 +960,40 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/ex1-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/ex1-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line in the middle and bend up from it at both ends" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Run the chunk above. The ANOVA is highly significant (<code>F(3, 408) ≈ 15.1, p ≈ 2.6e-09</code>). Tukey’s HSD shows a pattern broadly similar to the Kruskal-Wallis post-hoc tests in <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>. Stage 4 differs significantly from every other stage (all adj.p &lt; 0.0001). Stages 1, 2 and 3 are not significantly different from each other here (adj.p from 0.08 for Stage 3 vs 1 to 0.53 for Stage 2 vs 1). Note one difference: the Bonferroni-corrected Wilcoxon found Stage 1 vs Stage 3 significant (p ≈ 0.03), while Tukey on the log scale does not (adj.p ≈ 0.08). Two reasonable methods land on opposite sides of 0.05 for a borderline comparison. Stage 1 has only 21 patients, so this contrast is imprecise either way. The residuals look approximately normal on the log scale, so the log transformation has done its job.</p>
+<p><strong>2.</strong> F(3, 408) = 15.1 and p &lt; 0.001.</p>
+<p><strong>3.</strong> Stage 4 is higher than each of the others. For the other pairs we can’t see a clear difference.</p>
+<p>You can turn a difference on the log scale into a ratio with <code>exp()</code>. For Stage 4 and Stage 1 it is <code>exp(1.04)</code>, which is 2.8. So bilirubin was almost three times as high in Stage 4.</p>
+<p><strong>4.</strong> Not completely. The points follow the line in the middle, but they bend away at both ends. The logarithm removed most of the skew, but not all of it. Is that a problem here? Not much, because we have 412 patients, and the means behave well in large groups. The rank test in the last session also found that Stage 4 is higher than the others, so we can trust that part.</p>
+<p>Did you see that Stage 1 and Stage 3 were just significant with ranks (p = 0.029), but not here (p = 0.084)? The two methods say nearly the same thing. There are only 21 patients in Stage 1, so we aren’t sure either way.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-2-semi-guided-anova-for-albumin-by-stage" class="level3" data-number="7.7.2">
-<h3 data-number="7.7.2" class="anchored" data-anchor-id="exercise-2-semi-guided-anova-for-albumin-by-stage"><span class="header-section-number">7.7.2</span> Exercise 2 (Semi-guided): ANOVA for Albumin by Stage</h3>
-<p><em>Estimated time: ~15 minutes</em></p>
-<p>Using <code>survival::pbc</code>, test whether serum albumin differs across the four disease stages.</p>
+<section id="exercise-2-albumin-in-four-stages" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="exercise-2-albumin-in-four-stages"><span class="header-section-number">7.5.2</span> Exercise 2: Albumin in Four Stages</h3>
+<p>In <a href="../sessions/t-tests.html">T-tests</a> the mean albumin of all the patients was right at the normal limit. You suspected that the stages were hiding something.</p>
 <ol type="1">
-<li>Plot albumin by stage.</li>
-<li>Run <code>aov(albumin ~ stage, ...)</code> and report the key output numbers.</li>
-<li>Run Tukey’s HSD. Which pairs are significantly different?</li>
-<li>Check the residual QQ-plot.</li>
-<li>Does the direction of the albumin effect make biological sense for a disease where liver function progressively declines?</li>
+<li>Plot <code>albumin</code> for the four stages. What do you expect?</li>
+<li>Run the ANOVA and Tukey’s test.</li>
+<li>Check the residuals.</li>
+<li>Write the result for a paper.</li>
 </ol>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Exercise 2: Solution
+<span class="screen-reader-only">Tip</span>Exercise 2, click to see solution
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pbc_s <span class="ot">&lt;-</span> pbc <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(stage), <span class="sc">!</span><span class="fu">is.na</span>(albumin))</span>
@@ -1246,7 +1010,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/ex2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/ex2-1.png" class="img-fluid figure-img" alt="Boxplots with points of albumin for the four disease stages. Stage 4 is lowest" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1280,57 +1044,64 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="anova_files/figure-html/ex2-2.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="anova_files/figure-html/ex2-2.png" class="img-fluid figure-img" alt="Q-Q plot of the residuals. The points follow the line, with a small bend at the lower end" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Albumin falls with disease stage, consistent with declining liver synthetic function. The ANOVA is significant and post-hoc tests show early vs.&nbsp;late stage differences drive the result.</p>
+<p><strong>3.</strong> The points follow the line nearly all the way, with a small bend at the lower end. That is fine.</p>
+<p><strong>4.</strong> “Albumin was different between the stages (F(3, 408) = 18.6, p &lt; 0.001, η² = 0.12, n = 412). It was lower in Stage 4 than in Stage 1 (difference 0.40 g/dL, 95% CI 0.16 to 0.64), Stage 2 (0.30, 95% CI 0.17 to 0.44) and Stage 3 (0.29, 95% CI 0.17 to 0.41).”</p>
+<p>So the disease does lower albumin, but we only see it clearly in the last stage. One mean for all the patients had hidden it. The liver makes albumin, so it fits with what we know.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercise-3-open-ended" class="level3" data-number="7.7.3">
-<h3 data-number="7.7.3" class="anchored" data-anchor-id="exercise-3-open-ended"><span class="header-section-number">7.7.3</span> Exercise 3 (Open-ended)</h3>
-<p><em>Estimated time: 15–30 minutes</em></p>
-<p>From your own data, identify a continuous outcome and a categorical grouping variable with three or more groups. Run a one-way ANOVA, check assumptions with residual plots, and run Tukey’s HSD. Write a complete Methods and Results paragraph as you would for a journal paper, including the F-statistic, degrees of freedom, p-value, and the specific group pairs that differ.</p>
+<section id="exercise-3-your-own-data" class="level3" data-number="7.5.3">
+<h3 data-number="7.5.3" class="anchored" data-anchor-id="exercise-3-your-own-data"><span class="header-section-number">7.5.3</span> Exercise 3: Your Own Data</h3>
+<p>Find a comparison with three or more groups in your own project. Make a plot, run the ANOVA, check the residuals and use Tukey’s test. Then write the methods and the results, as you would in your paper.</p>
 </section>
 </section>
-<section id="comprehension-check" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="comprehension-check"><span class="header-section-number">7.8</span> Comprehension Check</h2>
-<p><em>Estimated time: ~10 minutes (self-test)</em></p>
-<ol type="1">
-<li>What is the null hypothesis in a one-way ANOVA? What does a significant result tell you, and what does it not tell you?</li>
-<li>Why is running multiple pairwise t-tests not a valid substitute for ANOVA?</li>
-<li>In a two-way ANOVA, the interaction term <code>supp:dose</code> is significant. What does this mean, and how should you proceed?</li>
-<li>Your residual QQ-plot shows clear non-normality and you have n = 8 per group. What should you do?</li>
-<li>“ANOVA tests variances”: true or false, and why?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<section id="summary-self-check" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="summary-self-check"><span class="header-section-number">7.6</span> Summary &amp; Self-Check</h2>
+<p><strong>Main points</strong></p>
+<ul>
+<li>With three or more groups, start with one test for all of them.</li>
+<li>F compares how much the means vary with the noise inside the groups.</li>
+<li>A small p-value says that something is different. Tukey’s test tells you what.</li>
+<li>With two factors, look at the interaction first.</li>
+<li>Check the residuals, and not the raw data.</li>
+</ul>
+<p><strong>Check your understanding</strong></p>
+<p>How many pairs can you make with 5 groups? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;10&quot;]"></p>
+<p>An ANOVA with four groups gives p = 0.003. What do you know? <select class="webex-select"><option value="blank"></option><option value="">All four groups are different</option><option value="answer">At least one group is different from another one</option><option value="">The first group is different from the rest</option></select></p>
+<p>The two lines in an interaction plot are parallel. What does it mean? <select class="webex-select"><option value="blank"></option><option value="answer">The effect is about the same at all doses</option><option value="">There is no effect at all</option><option value="">There is a strong interaction</option></select></p>
+<p>True or false? F = 12, so the effect is large. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p>
+<p>You have 8 values in each group and they are very skewed. What do you try first? <select class="webex-select"><option value="blank"></option><option value="">Remove the highest values</option><option value="answer">The logarithm, or the Kruskal-Wallis test</option><option value="">A t-test for each pair</option></select></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Answers
+<span class="screen-reader-only">Tip</span>Why? Open this when you have answered
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><p>The null hypothesis is <span class="math inline">\(H_0: \mu_1 = \mu_2 = \ldots = \mu_k\)</span>: all group population means are equal. A significant result means <em>at least one</em> group mean differs from at least one other. It does not identify which pairs differ: that requires a post-hoc test.</p></li>
-<li><p>Running all <span class="math inline">\(\binom{k}{2}\)</span> pairwise t-tests inflates the family-wise error rate. With k = 4 groups there are 6 comparisons. At α = 0.05, the probability of at least one false positive is up to about 1 − 0.95⁶ = 26% (the independence approximation; the correlated tests give somewhat less). ANOVA tests all groups simultaneously at 5%, and Tukey’s HSD controls the pairwise comparisons at 5% overall.</p></li>
-<li><p>A significant interaction means the effect of one factor depends on the level of the other. Reporting only main effects is misleading: you must show the interaction plot and describe how the effect of dose changes across supplement types (or vice versa).</p></li>
-<li><p>First ask whether a transformation fixes it. For positive, right-skewed outcomes, ANOVA on the log scale often works well (as in Exercise 1). Otherwise use Kruskal-Wallis, a rank-based alternative that does not require normality. Remember that it tests whether some groups tend to have larger values, not whether the means differ.</p></li>
-<li><p>False. ANOVA tests whether group <em>means</em> are equal, using a technique that partitions total variance into between-group and within-group components. It assumes equal within-group variances, but the hypothesis being tested is about means, not variances.</p></li>
+<li>The first group can be paired with 4 others, the next with 3 new ones, then 2 and 1. That makes 10.</li>
+<li>The F-test only says that there is a difference somewhere. Use Tukey’s test to find it.</li>
+<li>Parallel lines have the same distance everywhere, so the effect doesn’t depend on the dose.</li>
+<li>With many samples, even a small effect gives a large F. Look at the differences.</li>
+<li>Skewed data often look normal on the log scale. If not, use ranks.</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
-<section id="how-to-report" class="level2" data-number="7.9">
-<h2 data-number="7.9" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">7.9</span> How to Report</h2>
+<section id="how-to-report" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="how-to-report"><span class="header-section-number">7.7</span> How to Report</h2>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1341,49 +1112,251 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><strong>In a Methods section:</strong></p>
+<p><strong>In the methods section</strong></p>
 <blockquote class="blockquote">
-<p>“Differences in [outcome] across [k] groups were tested using a one-way ANOVA. Post-hoc pairwise comparisons were performed using Tukey’s honestly significant difference (HSD) test to control the family-wise error rate at 5%.”</p>
+<p>“We compared [outcome] between the [k] groups with a one-way ANOVA, followed by Tukey’s test for all pairs. We checked the residuals with a Q-Q plot.”</p>
 </blockquote>
-<p><strong>In a Results section:</strong></p>
+<p><strong>In the results section</strong></p>
 <blockquote class="blockquote">
-<p>“[Outcome] differed significantly across groups (F(2, 27) = 4.85, p = 0.016, η² = 0.26). Post-hoc comparisons showed that [group A] had significantly lower [outcome] than [group B] (mean difference: X.XX, 95% CI: L.L to U.U, adjusted p = 0.012).”</p>
+<p>“[Outcome] was different between the groups (F(df1, df2) = X.XX, p = 0.XXX, η² = 0.XX). It was higher in [group A] than in [group B] (difference X.XX, 95% CI L.LL to U.UU, p = 0.XXX).”</p>
 </blockquote>
-<p><strong>For two-way ANOVA with a significant interaction:</strong></p>
+<p><strong>If there is an interaction</strong></p>
 <blockquote class="blockquote">
-<p>“There was a significant interaction between [factor 1] and [factor 2] (F(df, df) = X, p = Y). The effect of [factor 1] on [outcome] differed by level of [factor 2] (see Figure X).”</p>
+<p>“The effect of [A] on [outcome] depended on [B] (interaction F(df1, df2) = X.XX, p = 0.XXX).” Then give the result for each level of [B].</p>
 </blockquote>
-<p><strong>Always include:</strong></p>
+<p><strong>Before you send it, check that you have</strong></p>
 <ul>
-<li>F-statistic with numerator and denominator df, e.g., F(2, 27)</li>
-<li>Overall p-value</li>
-<li>Effect size η² (SS_between / SS_total)</li>
-<li>Post-hoc test used, adjusted p-values for significant pairs</li>
-<li>Group means and SDs in a table or figure</li>
+<li>the number, the mean and the SD for each group</li>
+<li>F with both degrees of freedom, and the exact p-value</li>
+<li>the differences with their 95% confidence intervals</li>
+<li>the name of the test you used for the pairs</li>
 </ul>
 </div>
 </div>
 </section>
-<section id="further-reading" class="level2" data-number="7.10">
-<h2 data-number="7.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">7.10</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">7.8</span> Further Reading</h2>
 <ul>
-<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: <em>An Introduction to Medical Statistics</em>: clear treatment of one-way and two-way ANOVA for clinical researchers</li>
-<li><span class="citation" data-cites="Dalgaard-2008">Dalgaard (<a href="#ref-Dalgaard-2008" role="doc-biblioref">2008</a>)</span>: <em>Introductory Statistics with R</em>: practical ANOVA chapter with worked examples</li>
-<li><code>?aov</code>, <code>?TukeyHSD</code>, <code>?oneway.test</code> in R</li>
+<li><ol class="example" type="1">
+<li>Clear chapters on ANOVA for people who work in medicine.</li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li>Shows ANOVA in R step by step.</li>
+</ol></li>
+<li><code>?aov</code> and <code>?TukeyHSD</code> show you all the options in R.</li>
 </ul>
+<p><strong>What’s next.</strong> Until now the outcome was a number. But what if it is “yes” or “no”? Then you count patients, and you need <a href="../sessions/categorical-data-and-chi-square.html">Categorical Data and Chi-Square Tests</a>.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-Bland-2015" class="csl-entry" role="listitem">
-Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
-</div>
-<div id="ref-Dalgaard-2008" class="csl-entry" role="listitem">
-Dalgaard, Peter. 2008. <em>Introductory Statistics with r</em>. 2nd ed. Springer.
-</div>
-</div>
 </section>
 
 </main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -8,202 +8,139 @@ title: "T-tests and Group Comparisons"
 library(tidyverse)
 library(survival)
 library(broom)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: about 115 minutes (~2 hours).**
+**Estimated time.** About 1.5 hours. A good place to stop for the day is after Example 2.
 
-| Section | Time | Type |
-|---|---|---|
-| When Do You Use This? + Learning Objectives | 5 min | Reading |
-| Background | 15 min | Reading |
-| Example 1: Animal and Lab Data | 20 min | Worked example |
-| Example 2: Clinical Data (PBC) | 15 min | Worked example |
-| Checking Assumptions: QQ-plots | 10 min | Worked example |
-| What Can Go Wrong | 10 min | Reading |
-| Exercises 1 & 2 | 30 min | Practice |
-| Comprehension Check | 10 min | Self-test |
+**By the end of this session you'll be able to**
 
-In a taught course, this session fits one teaching block. For
-self-paced study, it splits naturally into two sittings, e.g.
-Background and Example 1 first, the rest later. Exercise 3 is
-open-ended and works best as a follow-up using your own data.
+-   Choose between the three kinds of t-test.
+-   Explain what the t-value tells you.
+-   Run each test in R and read the output.
+-   Check if a t-test fits your data.
+-   Write the result in a sentence for your paper.
+
+**Before you start.** Complete [Hypothesis Testing](hypothesis-testing.qmd). You need to know what a
+p-value and a confidence interval are.
+
+**Self-paced tip.** Look at the plot before each test and guess the result. You learn most when your
+guess is wrong.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+::: {.callout-tip collapse="true" title="New functions in this session, click to open"}
+| Function | What it does |
+|---|---|
+| `t.test(x, mu = 3.5)` | Compares one mean with a fixed value |
+| `t.test(y ~ group, data = df)` | Compares the means of two groups |
+| `t.test(x, y, paired = TRUE)` | Compares two measurements on the same patients |
+| `tidy()` | Turns the output into a table. It is in the `broom` package. |
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
+: {tbl-colwidths="[45,55]"}
 :::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(survival)
+library(broom)
+```
 
 ## When Do You Use This? {#sec-t-tests}
 
-::: {.callout-tip}
-You measured haemoglobin before and after treatment in 30 patients. Or
-you measured body weight in 20 control mice and 20 treated mice. Or you
-want to know whether the mean platelet count in your patient group is
-below the clinical reference value. In each case, a t-test answers the
-same question: **is this difference bigger than what I would expect from
-sampling variation alone?**
+Here are three questions from three different projects.
 
-This session is the first place you will apply the framework from
-[Hypothesis Testing](hypothesis-testing.qmd). If hypothesis testing is
-the logic, t-tests are one of its most common tools.
+1.  Is the mean albumin in my patients lower than the normal limit of 3.5 g/dL?
+2.  Do treated mice weigh less than control mice?
+3.  Did the blood pressure of my patients fall from the first visit to the second?
+
+All three are about a mean, and all three need a t-test. But they don't need the same one. Can you
+see what is different between question 2 and question 3?
+
+Which of the three looks most like your own project? Remember it, because soon you will choose the
+test for it.
+
+## One Idea, Three Tests
+
+### Is the Difference Larger than the Noise?
+
+Your friend says something to you in a quiet library, and you hear every word. Then they say the same
+thing at a concert. The voice is just as loud, but now you can't hear it.
+
+A t-test works in the same way. The difference between the groups is the voice, and the variation
+between the patients is the noise.
+
+$$t = \frac{\text{the difference between the means}}{\text{the standard error of the difference}} = \frac{\text{signal}}{\text{noise}}$$
+
+If t is far from 0, the difference stands out from the noise. If t is close to 0, it could easily be
+luck.
+
+What happens to t in these three cases? Does it move away from 0, or closer to it?
+
+1.  You measure more patients.
+2.  Your instrument is less precise.
+3.  The drug has a larger effect.
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+1.  Away from 0. With more patients the standard error is smaller, so there is less noise.
+2.  Closer to 0. There is more noise.
+3.  Away from 0. The signal is stronger.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Which Test Do You Need?
 
-Open by asking the room for a "before vs after" or "treated vs control"
-comparison from their own work. Use one of those examples, rather than
-the textbook ones, to motivate the one-sample / two-sample / paired
-distinction in the Background section before any formula appears.
-:::
+Ask two questions.
 
-## Learning Objectives
+**Do you compare with a fixed number?** Then you need a **one-sample** t-test. The number could be a
+normal limit from a textbook.
 
-After completing this session you will be able to:
+**If you have two sets of measurements, are they from the same patients?** If they are, use a
+**paired** t-test. If they are from different patients, use a **two-sample** t-test.
 
-- Choose the correct t-test variant for your study design (one-sample,
-  two-sample, paired)
-- Understand why Welch's t-test should be your default
-- Check the normality assumption and know when it matters
-- Run all three variants in R and read the output line by line
-- Report t-test results correctly in a manuscript
-
-
-## Background: The One Idea Behind All Three Tests
-
-*Estimated time: ~15 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The signal-to-noise framing below is the single most important idea in
-this session, arguably in the whole course. A useful board exercise:
-write $t = \text{signal} / \text{noise}$ and ask what happens to $t$ if
-(a) the sample size doubles, (b) the measurement becomes noisier, (c)
-the true effect gets bigger. Work through all three before moving on to
-which test variant to use; the variant choice is comparatively
-mechanical once this idea is solid.
-:::
-
-Before the three variants, here is the single idea that ties them all
-together. A t-test answers one question: **is the difference I measured
-bigger than the noise?** It takes the difference between means (the
-*signal*) and divides by the standard error (the *noise*: how much
-that difference would vary if you ran the study again on a new sample).
-That ratio is the **t-statistic**:
-
-$$t = \frac{\text{difference between means}}{\text{standard error of that difference}} = \frac{\text{signal}}{\text{noise}}$$
-
-A large $|t|$ means the difference stands out against background
-variability: chance is an unlikely explanation. A small $|t|$ means
-the difference could easily be noise. Everything below (which variant
-to pick, Welch versus Student, checking normality) is just this one
-idea adapted to your specific study design.
-
-### Choosing the right variant
-
-Ask yourself two questions before running anything:
-
-1. **Am I comparing to a fixed value, or to another group?**
-   If comparing to a fixed value (a clinical threshold, a known
-   reference), use a **one-sample** t-test. If comparing two groups,
-   continue to question 2.
-
-2. **Are the two measurements on the same subjects, or on different
-   subjects?**
-   If the same subjects appear in both groups (before/after, matched
-   pairs, crossover trial), use a **paired** t-test. If different
-   subjects are in each group, use a **two-sample** t-test.
-
-| Situation | Test | R syntax |
+| Your data | The test | In R |
 |---|---|---|
-| Compare sample mean to a known value | One-sample | `t.test(x, mu = value)` |
-| Compare means of two independent groups | Two-sample (Welch's) | `t.test(y ~ group, data = df)` |
-| Compare two measurements on the same subjects | Paired | `t.test(x, y, paired = TRUE)` |
+| One group and a fixed number | One-sample | `t.test(x, mu = 3.5)` |
+| Two groups with different patients | Two-sample | `t.test(y ~ group, data = df)` |
+| The same patients, measured twice | Paired | `t.test(x, y, paired = TRUE)` |
 
-### Welch's vs Student's: always use Welch's
+: {tbl-colwidths="[40,20,40]"}
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+Go back to the three questions at the top. Which test does each one need? Number 1 is one-sample,
+number 2 is two-sample, and number 3 is paired.
 
-A common question here is "then why does Student's t-test still get
-taught at all?" The short, honest answer is history, plus a handful of
-specialised designs that assume equal variances by construction. For
-everything in this course, Welch's is the right default; treat this as
-a one-minute aside, not a detour.
-:::
+### Welch or Student?
 
-Welch's t-test (R default: `var.equal = FALSE`) does not assume the two
-groups have equal variances. Student's t-test does. Since you usually
-cannot know in advance whether variances are equal, Welch's is safer.
-The cost in power is negligible when variances *are* equal, but the
-cost of using Student's when they are not is inflated Type I error.
-There is no good reason to use `var.equal = TRUE`.
+You may have heard of Student's t-test. It assumes that the spread is the same in both groups. But how
+would you know that? **Welch's t-test** doesn't need it, and you lose almost nothing by using it. R
+uses Welch's test unless you ask for something else. So leave the setting as it is.
 
-### Normality: what the assumption actually means
+### Do the Data Have to Be Normal?
 
-The t-test does not require your raw data to be normally distributed.
-It requires the *sampling distribution of the mean* to be normal. By
-the Central Limit Theorem, this usually holds well enough for
-$n \geq 30$ per group with moderately skewed data. Heavier skew or
-outliers need larger samples. For small samples ($n < 30$) with
-obviously non-normal distributions, check a QQ-plot. If the data are
-heavily skewed or have extreme outliers, use a nonparametric test
-(see [Nonparametric Tests](nonparametric-tests.qmd)). For how to *assess*
-normality with Q-Q plots and the Shapiro--Wilk test -- and why the test alone can
-mislead you at large sample sizes -- see @sec-describing-data.
+Not quite. The **mean** should behave normally, and in the last sessions you saw that it does when the
+sample is large enough. So ask yourself how many patients you have.
 
-::: {.callout-important}
-### The one thing to remember
+-   **With large groups** you can use a t-test, unless the data are very skewed.
+-   **With small groups** you should look at a Q-Q plot first. If the points are far from the line, try the
+    logarithm, or use a test from [Nonparametric Tests](nonparametric-tests.qmd).
 
-A t-test is **signal ÷ noise**. A small p-value means your signal is
-loud relative to the noise: it does not tell you the difference is
-large or clinically important. Always read the p-value alongside the
-effect size (the mean difference) and its 95% CI.
-:::
+## Example 1: Does Orange Juice Make Teeth Grow More?
 
+The `ToothGrowth` data come from an experiment with 60 guinea pigs. They got vitamin C, either as orange
+juice or as pure ascorbic acid, in three different doses. Then somebody measured the cells that make the
+teeth grow.
 
-## Example 1: Animal and Lab Data
+We look at the highest dose, 2 mg a day. There are 10 animals in each group. Are they the same animals in
+both groups? No, so we need a two-sample test.
 
-*Estimated time: ~20 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Live-session idea: before showing the boxplot below, ask students to
-predict which delivery method will show higher tooth growth, and by
-roughly how much. Many will expect orange juice to win. At this dose the
-two means are almost identical (p = 0.96). Then ask: "so have we shown
-that the delivery method makes no difference?" The 95% CI (−3.64 to
-3.80) says no: it still allows a difference of almost 4 in either
-direction. That gap between "not significant" and "no difference" is the
-core lesson of this example and is worth dwelling on.
-:::
-
-### Two-sample: does supplement type affect tooth growth?
-
-The `ToothGrowth` dataset records the length of odontoblast cells in
-60 guinea pigs given Vitamin C either as ascorbic acid (VC) or orange
-juice (OJ) at three doses. At the highest dose, 2 mg/day, does the
-delivery method change tooth-cell growth? (R's help page does not state
-the unit of length, so we report the numbers without one.)
-
-Before running any test, look at the data. As you study the plot below,
-compare two things: how far apart the centres of the two groups are, and
-how widely the points spread within each group. The t-test weighs the
-first against the second.
+What do you think? Will orange juice be better, worse or the same?
 
 ```{r toothgrowth-setup}
-#| eval: true
-
+#| fig-alt: "Boxplots with points of tooth length for ascorbic acid and orange juice at 2 mg a day. The centres are at the same height and ascorbic acid is more spread out"
 tg <- ToothGrowth %>%
   as_tibble() %>%
   mutate(
@@ -228,57 +165,44 @@ tg_2mg %>%
   theme(legend.position = "none")
 ```
 
-The two groups are centred at about the same length, but the ascorbic
-acid values are much more spread out. Welch's test does not assume equal
-spread, so it is the right choice here:
+Look for two things. How far apart are the centres? And how spread out are the points?
 
 ```{r toothgrowth-test}
-#| eval: true
-
 res_tg <- t.test(len ~ supp, data = tg_2mg, var.equal = FALSE)
 tidy(res_tg)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Find the p-value and the interval in the output before you open the box.
 
-Execute the two chunks above. Your plot should show orange juice (OJ)
-and ascorbic acid (VC) at a similar level, with a wider spread for
-ascorbic acid. Your table should match: `t ≈ 0.05`, `p.value ≈ 0.96`,
-`conf.low ≈ -3.64`, `conf.high ≈ 3.80`. Before reading the table below,
-decide for yourself: do these numbers show that the delivery method
-makes no difference at this dose?
-:::
-
-::: {.callout-note}
-### Reading the Output Line by Line
-
-| Column | What it means |
+::: {.callout-tip collapse="true" title="How to read the output, click to open"}
+| Output | What it means |
 |---|---|
-| **statistic (t = 0.05)** | The means differ by only 0.05 standard errors: the signal is tiny compared with the noise. The sign is positive because the VC mean is (very slightly) above the OJ mean. |
-| **parameter (df = 14.04)** | Welch's degrees of freedom. Not a whole number: this is expected and correct. It is below the 18 that Student's test would use because the two groups have unequal spread. |
-| **p.value (0.96)** | If there were truly no difference, we would see a gap at least this large about 96% of the time. Not significant. |
-| **conf.low / conf.high (−3.64 to 3.80)** | The data are compatible with OJ being up to 3.64 longer or VC being up to 3.80 longer. The CI contains zero, but it also contains differences that could matter. |
-| **estimate1 / estimate2** | VC mean = 26.14; OJ mean = 26.06. The raw difference is 0.08: always report this and its CI, not just p. |
+| `estimate` | The difference between the two means, 0.08. |
+| `estimate1`, `estimate2` | The mean of each group. Both are 26.1. |
+| `statistic` | The t-value, 0.05. The difference is tiny compared with the noise. |
+| `p.value` | 0.96. If there was no real difference, we would nearly always see one at least this large. |
+| `parameter` | The degrees of freedom. |
+| `conf.low`, `conf.high` | The 95% confidence interval, from -3.64 to 3.80. |
 
-The difference is not significant at 2 mg/day. This is **not** proof that
-the delivery method has no effect at this dose. With 10 animals per
-group, the CI is too wide to rule out a difference of 3 or more. At the
-lowest dose the picture is different: try it in Exercise 1.
+: {tbl-colwidths="[30,70]"}
 :::
 
-### Paired: do two sleep drugs differ?
+So have we shown that orange juice and ascorbic acid work equally well?
 
-The `sleep` dataset records *additional hours of sleep* for 10 patients
-under each of two drugs. Each patient received **both** drugs, making
-this a paired design. The key insight: some people simply sleep longer
-than others regardless of the drug. A two-sample test would treat that
-between-person variation as noise. The paired test removes it by
-focusing on each patient's *within-person* difference.
+No, and the interval tells us why. Orange juice could be better by almost 4, or worse by almost 4. With 10
+animals in each group we can't say more than that. "We found no difference" and "there is no difference"
+are two very different sentences.
+
+> At 2 mg a day, tooth length was similar with ascorbic acid and orange juice (mean 26.14 and 26.06,
+> difference 0.08, 95% CI -3.64 to 3.80, Welch's t-test, *t*(14.0) = 0.05, p = 0.96, n = 10 in each group).
+
+## Example 2: Which Sleeping Drug Works Better?
+
+In the `sleep` data, 10 patients tried two drugs. For each drug we know how many **extra** hours they slept.
+All 10 patients got both drugs, so these are paired data.
 
 ```{r sleep-plot}
-#| eval: true
-
+#| fig-alt: "Extra hours of sleep for 10 patients under two drugs, with a line for each patient. Nearly all the lines go up from Drug 1 to Drug 2"
 sleepdat <- sleep %>%
   as_tibble() %>%
   rename(drug = group, extra_hours = extra) %>%
@@ -298,13 +222,14 @@ sleepdat %>%
   theme(legend.position = "none")
 ```
 
-The connecting lines show each patient's trajectory between drugs. Most
-lines slope upward from Drug 1 to Drug 2. The paired test uses exactly
-this information, the consistent direction of change across patients.
+Each line is one patient. How many of the lines go up?
+
+Nine of them do, and one is flat. Now look at the points without the lines. The two clouds overlap a lot,
+because some people simply sleep more than others. The lines help us to see past that.
+
+A paired t-test does the same thing. It takes the difference for each patient and forgets the rest.
 
 ```{r sleep-test}
-#| eval: true
-
 sleep_wide <- sleepdat %>%
   tidyr::pivot_wider(
     names_from  = drug,
@@ -317,21 +242,12 @@ res_sleep <- t.test(sleep_wide[["Drug 2"]], sleep_wide[["Drug 1"]],
 tidy(res_sleep)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+With Drug 2 the patients slept 1.58 hours longer (95% CI 0.70 to 2.46, *t*(9) = 4.06, p = 0.003, n = 10).
 
-Run the chunk above. You should get `estimate ≈ 1.58`, `statistic ≈
-4.06`, `p.value ≈ 0.0028`. Before reading on, predict: if you analysed
-these *same* sleep data with a two-sample test, ignoring the pairing,
-would the p-value be larger or smaller? The next chunk checks.
-:::
-
-To see exactly why using the paired test matters, run both on the same
-data and compare:
+Now we make a mistake on purpose. What if we forget that these are the same patients, and use a two-sample
+test? Will the p-value be larger or smaller?
 
 ```{r sleep-compare}
-#| eval: true
-
 bind_rows(
   tidy(t.test(extra_hours ~ drug, data = sleepdat, var.equal = FALSE)) %>%
     mutate(test = "Two-sample (wrong for this design)"),
@@ -341,36 +257,20 @@ bind_rows(
   select(test, estimate, conf.low, conf.high, p.value)
 ```
 
-The paired test gives a much smaller p-value because it strips out the
-between-patient variability that inflates the noise estimate in the
-two-sample test. The same data, the same effect size, but the right
-design choice makes the difference detectable.
+Look at the column `estimate`. The difference is 1.58 hours in both tests. The minus is only there because
+the first test takes Drug 1 minus Drug 2. But the p-value goes from 0.003 to 0.08, and the interval gets
+much wider. The wrong test puts all the variation between people into the noise.
 
+This is a good place for a break.
 
-## Example 2: Clinical Data (PBC)
+## Example 3: Is Albumin Too Low?
 
-*Estimated time: ~15 minutes (worked example)*
+Back to the liver patients in the `pbc` data. In healthy adults, albumin is at least about 3.5 g/dL. This
+disease can lower it. Is the mean in our patients different from 3.5?
 
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This example connects back to the Hypothesis Testing session's
-discussion of baseline comparability in randomised trials. If the group
-has covered that session, ask them before the two-sample test below:
-in a randomised trial, what does a baseline p-value tell us, and why
-is the confidence interval more informative?
-:::
-
-### One-sample: is mean albumin different from the clinical threshold?
-
-The lower limit of normal serum albumin is 3.5 g/dL. PBC is a
-progressive liver disease that can impair the liver's ability to
-synthesise albumin, so it is natural to ask: in this cohort, does the
-average patient sit below the normal range?
+We compare one group with a fixed number, so this is a one-sample test.
 
 ```{r pbc-setup}
-#| eval: true
-
 pbc <- survival::pbc %>%
   as_tibble() %>%
   janitor::clean_names() %>%
@@ -382,129 +282,34 @@ pbc <- survival::pbc %>%
 tidy(t.test(pbc$albumin, mu = 3.5))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The mean is 3.50, the interval goes from 3.46 to 3.54, and p = 0.90. So the mean fits very well with 3.5.
 
-Run the chunk above. You should get `estimate ≈ 3.50`, `statistic ≈
--0.12`, `p.value ≈ 0.90`, with the 95% CI (3.46 to 3.54) sitting almost
-exactly on 3.5. Notice how close `estimate` is to `mu`: this is what a
-genuinely null result looks like.
+Does this show that the disease has no effect on albumin? Think about who the patients are before you
+answer.
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+No. Some of the patients are at an early stage and others are very ill. The mean is 3.71 in stage 1 and 3.30
+in stage 4. When we mix them, the high and the low values hide each other. In [ANOVA](anova.qmd) you will
+compare the four stages.
 :::
 
-Read across the row: `estimate` is the sample mean (3.50 g/dL);
-`statistic` is the t-value (−0.12); `p.value` (0.90) is how often a
-sample this far from 3.5 would arise by chance if the true population
-mean really were 3.5. The 95% CI (3.46 to 3.54) sits almost exactly on
-3.5: this is a precise null result. Across the whole cohort, mean
-albumin is indistinguishable from the lower limit of normal.
+Compare this interval with the one from Example 1. Neither of the two tests is significant. But here the
+interval is very narrow, so we know quite well where the mean is. In Example 1 the interval was wide, and we
+knew very little. The p-value doesn't show you this difference. The interval does.
 
-That does **not** mean PBC has no effect on albumin. PBC ranges from
-early, asymptomatic disease to advanced cirrhosis, and this cohort spans
-that whole spectrum. A cohort-wide average mixes patients whose albumin
-is still normal with patients whose albumin is severely depleted, and
-the two can cancel out. The next section asks a more useful question:
-does albumin differ between groups defined by something other than
-disease status, namely treatment arm at baseline.
-
-(`broom::tidy()` packs the output into a data frame rather than the
-default printed block. Both show the same numbers; `tidy()` is easier
-to work with in reports and pipelines.)
-
-### Two-sample: does albumin differ between treatment groups?
-
-As discussed in [Hypothesis Testing](hypothesis-testing.qmd), treatment
-in this trial was randomised, so any baseline difference in albumin
-between arms is a chance difference. Here we use the two-sample test to
-estimate the size of that difference and how precisely we can measure it:
-
-```{r pbc-two}
-#| eval: true
-
-pbc_rand <- pbc %>% filter(!is.na(trt), !is.na(albumin))
-
-pbc_rand %>%
-  ggplot(aes(x = trt, y = albumin, fill = trt)) +
-  geom_boxplot(alpha = 0.7, outlier.shape = NA) +
-  geom_jitter(width = 0.15, alpha = 0.3, size = 1.5) +
-  scale_fill_manual(values = c("steelblue", "tomato")) +
-  labs(
-    title = "Serum albumin by treatment group (baseline)",
-    x     = NULL,
-    y     = "Albumin (g/dL)"
-  ) +
-  theme_bw() +
-  theme(legend.position = "none")
-```
-
-```{r pbc-two-test}
-#| eval: true
-
-tidy(t.test(albumin ~ trt, data = pbc_rand, var.equal = FALSE))
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Run the chunk above. You should get `p.value ≈ 0.87` and a confidence
-interval for the difference that comfortably contains zero (about −0.10
-to 0.09 g/dL). The p-value only tells you there is no evidence of a
-difference. The confidence interval tells you more: any true difference
-is at most about 0.1 g/dL, which is clinically negligible.
+::: callout-note
+You could also compare albumin in the two treatment groups. We did that in [Hypothesis
+Testing](hypothesis-testing.qmd), where you can also read why a paper about a randomised trial shouldn't
+test it.
 :::
 
-::: {.callout-tip}
-### Putting the Two Results Together
+## Does the Test Fit Your Data?
 
-> "Mean serum albumin across the cohort was 3.50 g/dL (95% CI:
-> 3.46--3.54), not significantly different from the lower limit of
-> normal (3.5 g/dL; one-sample t-test: *t*(417) = −0.12, p = 0.90).
-> Mean baseline albumin was 3.52 g/dL in both the D-penicillamine and
-> placebo groups (difference −0.01 g/dL, 95% CI −0.10 to 0.09)."
-
-Two tests, two null results, but they answer different questions. The
-first tells you the cohort average sits right at the clinical threshold,
-which, given the spread of disease severity in PBC, is unsurprising and
-not very informative on its own. The second tells you that the arms
-happen to be closely matched on albumin: the CI rules out any
-difference larger than about 0.1 g/dL. Notice that the reporting
-sentence gives the means and the CI but no p-value. In a randomised
-trial, baseline differences are due to chance by design, so a
-significance test cannot "confirm" that randomisation worked (see the
-box at the end of the PBC example in [Hypothesis
-Testing](hypothesis-testing.qmd)). What matters is whether a difference
-is large enough to matter, and the CI answers that.
-:::
-
-
-## Checking Assumptions: QQ-plots
-
-*Estimated time: ~10 minutes (worked example)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Students often expect QQ-plot points to fall in a perfectly straight
-line and worry when $n = 10$ produces visible wiggle. After showing the
-plot below, ask: "if I simulated 10 points from a true normal
-distribution and made this plot 20 times, would they all look
-identical?" Running `qqnorm(rnorm(10))` a few times live is a quick,
-memorable way to calibrate expectations for small-sample QQ-plots.
-:::
-
-For small samples ($n < 30$), use a QQ-plot to check approximate
-normality. `ToothGrowth` has only 10 animals per group at each dose,
-exactly the situation where checking matters.
-
-A QQ-plot compares the quantiles of your data against the quantiles of a
-theoretical normal distribution. If the points fall roughly along the
-diagonal line, normality is a reasonable assumption. What to watch for:
-
-- **Heavy tails**: points curve away from the line at both ends,
-  suggesting a distribution with more extreme values than normal
-- **Right skew**: points curve upward at the top right
-- **Outliers**: one or two points far off the line
+With only 10 animals in each group in Example 1, we should have looked at a Q-Q plot. If the points follow
+the line, the data are close to normal.
 
 ```{r qq-plot}
+#| fig-alt: "Q-Q plots of tooth length at 2 mg a day, one for each supplement. The points are close to the line with small bends"
 tg_2mg %>%
   ggplot(aes(sample = len)) +
   stat_qq() +
@@ -514,109 +319,42 @@ tg_2mg %>%
   theme_bw()
 ```
 
-With $n = 10$, points roughly following the line are sufficient:
-you cannot expect perfection from ten observations. If you see a
-systematic curve or extreme departures, consider a Wilcoxon test
-([Nonparametric Tests](nonparametric-tests.qmd)).
+The points aren't exactly on the line. Is that a problem? Try this a few times.
 
+```r
+qqnorm(rnorm(10))
+```
 
-## What Can Go Wrong
+These 10 numbers really come from a normal distribution, and the plot still looks a bit crooked each time. So
+don't expect a perfect line with 10 values. Look for a clear curve, or for one point far away from the rest.
+We see nothing like that here, so the t-test is fine.
 
-*Estimated time: ~10 minutes (reading)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The "Common misinterpretations" callout below works well as a quick
-true/false round: read each statement aloud, ask for a show of hands
-before revealing why it is wrong. This surfaces misconceptions the group
-already holds rather than just presenting them.
+::: {.callout-warning title="Common Mistakes"}
+-   **Using the wrong test for the design.** If you measured the same patients twice, use the paired test. If
+    the patients are different, you can't pair them, even if the groups have the same size.
+-   **Letting the Shapiro-Wilk test decide.** In a small study it misses real problems, and in a large study it
+    finds problems that don't matter. Use a Q-Q plot.
+-   **Reporting only the p-value.** "p = 0.03" doesn't say how large the difference is, or who had the higher
+    value.
+-   **Saying that the groups are the same because p is above 0.05.** Look at the interval first. How large could
+    the difference still be?
+-   **Setting `var.equal = TRUE`.** This gives you Student's test. You almost never have a good reason for it.
 :::
-
-**Using paired when data are independent, or vice versa**
-
-The paired t-test requires a genuine one-to-one link between
-observations. If you apply it to two independent groups, the degrees of
-freedom will be wrong and the p-value meaningless. If you apply a
-two-sample test to paired data, you throw away the within-subject
-information and lose statistical power. The design, not the software,
-determines which test is correct.
-
-**Relying on Shapiro-Wilk to decide whether to use a t-test**
-
-`shapiro.test()` is the wrong tool for this decision. With small
-samples (where normality matters most), it has low power and will miss
-real non-normality. With large samples (where normality matters least,
-because the CLT takes over), it will flag trivially small departures as
-"significant." Use a QQ-plot and think about whether your outcome could
-plausibly come from a normal distribution.
-
-**Reporting only the p-value**
-
-"p = 0.03" tells the reader almost nothing. How big is the difference?
-In what direction? How precise is the estimate? Always report the mean
-difference, SD or SE for each group, and the 95% CI.
-
-**Forgetting that the default is Welch's, not Student's**
-
-`t.test()` in R uses `var.equal = FALSE` by default, which gives
-Welch's test. This is the right choice. Do not override it with
-`var.equal = TRUE` unless you have a genuine scientific reason to assume
-equal variances, and there is rarely such a reason in biomedical
-research.
-
-::: {.callout-warning}
-### Common misinterpretations
-
-**"p = 0.04 means the difference is large"**
-With 400 patients, even a 0.05 g/dL difference (clinically trivial) can
-produce p = 0.04. Always report the mean difference and CI.
-
-**"p = 0.07 means the groups are the same"**
-It means the data are consistent with no difference at $\alpha = 0.05$.
-With 20 patients, it may simply mean the study was underpowered. Never
-conclude "no difference" from a non-significant p-value alone.
-
-**"I used a one-sided test to get a smaller p-value"**
-A one-sided test is only valid if you pre-specified the direction before
-collecting data. Using it because the data happened to go the right way
-is p-hacking.
-
-**"The paired t-test always gives a smaller p-value"**
-Only when the within-subject measurements are positively correlated
-(which they usually are). If your data
-are genuinely independent, the paired test is simply wrong.
-:::
-
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: The Lowest Dose
 
-In a live session, have students attempt Exercise 1 in pairs (~10
-minutes) before revealing the solution, then work Exercise 2
-individually. Exercise 3 needs each student's own data, so it works best
-as a take-home or end-of-day task rather than something to complete in
-the room.
-:::
+In Example 1 there was no clear difference at 2 mg a day. What about 0.5 mg?
 
-### Exercise 1 (Guided): Two-Sample Test at a Different Dose
+1.  Keep only the animals with the dose 0.5, and make a plot. What do you expect?
+2.  Run Welch's t-test.
+3.  Write the result in one sentence.
+4.  Can you now say that orange juice works better at a low dose than at a high dose?
 
-*Estimated time: ~15 minutes*
-
-Using `ToothGrowth`, test whether tooth length differs by supplement
-type at the **0.5 mg/day** dose (the lowest dose in the experiment).
-
-1. Filter to dose = 0.5, plot, then run a Welch's two-sample t-test.
-2. Report the result: t-statistic, df, p-value, 95% CI, and group
-   means.
-3. How does the conclusion change compared to the 2 mg/day result?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 1, click to see solution"}
 ```{r ex1}
+#| fig-alt: "Boxplots with points of tooth length for ascorbic acid and orange juice at 0.5 mg a day. Orange juice is clearly higher"
 tg_0.5mg <- tg %>% filter(dose == "0.5")
 
 tg_0.5mg %>%
@@ -631,38 +369,30 @@ tg_0.5mg %>%
 tidy(t.test(len ~ supp, data = tg_0.5mg, var.equal = FALSE))
 ```
 
-At 0.5 mg/day the mean is 7.98 for ascorbic acid and 13.23 for orange
-juice: a difference of −5.25 (95% CI −8.78 to −1.72; t = −3.17,
-df = 14.97, p = 0.006; n = 10 per group). The difference is
-statistically significant and the CI excludes zero.
+**1 and 2.** In the plot, orange juice is clearly higher, and the test agrees.
 
-Be careful with the next step. It is tempting to conclude "delivery
-method matters at 0.5 mg/day but not at 2 mg/day". But *the difference
-between "significant" and "not significant" is not itself statistically
-significant*. Two separate tests never test whether the supplement
-effect *differs* between doses, and comparing the two CIs by eye
-(−8.78 to −1.72 and −3.64 to 3.80) is not a test either. To answer that question you need a formal test of the
-supplement × dose **interaction** (two-way ANOVA; see
-[ANOVA](anova.qmd)).
+**3.** "At 0.5 mg a day, teeth were longer with orange juice than with ascorbic acid (mean 13.23 and 7.98,
+difference 5.25, 95% CI 1.72 to 8.78, Welch's t-test, *t*(15.0) = 3.17, p = 0.006, n = 10 in each group)."
+
+R shows -5.25, because it takes ascorbic acid minus orange juice. You can turn it around, as long as you turn
+the interval around too.
+
+**4.** Not yet. It is tempting, because one test is significant and the other isn't. But we never tested if the
+**effect** is different at the two doses. For that you need one test with both doses in it. You will do it in
+[ANOVA](anova.qmd).
 :::
 
-### Exercise 2 (Semi-guided): One-Sample Test for Bilirubin
+### Exercise 2: Is Bilirubin Too High?
 
-*Estimated time: ~15 minutes*
+In healthy adults, bilirubin is at most about 1.2 mg/dL. Use the `pbc` data.
 
-The upper limit of normal for bilirubin is approximately 1.2 mg/dL.
+1.  Plot the bilirubin. Is it symmetric?
+2.  Test if the mean of `log(bili)` is different from `log(1.2)`.
+3.  Go back to mg/dL with `exp()`, and write one sentence.
 
-1. Plot the bilirubin distribution in `survival::pbc`. Is it symmetric?
-2. Log-transform bilirubin. Test whether mean `log(bili)` equals
-   `log(1.2)`.
-3. Report the geometric mean (back-transform with `exp()`), the 95%
-   CI, t-statistic, df, and p-value. Write one sentence of
-   interpretation.
-
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
-
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
 ```{r ex2}
+#| fig-alt: "Histogram of bilirubin. Most patients have low values and a long tail goes to the right"
 ggplot(pbc, aes(x = bili)) +
   geom_histogram(bins = 30, fill = "steelblue", colour = "white") +
   labs(x = "Bilirubin (mg/dL)", y = "Count") +
@@ -674,113 +404,86 @@ tidy(res)
 exp(res$conf.int)  # geometric mean CI on original scale
 ```
 
-Bilirubin is strongly right-skewed, so the log scale is appropriate.
-The geometric mean bilirubin in PBC patients is well above 1.2 mg/dL
-and the difference is highly significant (p < 0.001), consistent with
-cholestatic liver disease.
+**1.** No, there is a long tail to the right. That is why we use the logarithm.
+
+**2.** The p-value is far below 0.001.
+
+**3.** The estimate on the log scale is 0.571, and `exp(0.571)` is 1.77. So we write "The geometric mean of
+bilirubin was 1.77 mg/dL (95% CI 1.60 to 1.95, n = 418), which is higher than the upper normal limit of 1.2
+(one-sample t-test on the log scale, *t*(417) = 7.77, p < 0.001)."
 :::
 
-### Exercise 3 (Open-ended)
+### Exercise 3: Your Own Data
 
-*Estimated time: 15--30 minutes, depending on your data*
+Find a comparison in your own project that needs a t-test. Which of the three do you need, and why? Make a
+plot, run the test, and write the sentence for your paper.
 
-Using a dataset from your own research, identify a comparison where a
-t-test is appropriate. Decide which variant (one-sample, two-sample, or
-paired) fits your design. Run the test, check assumptions with a
-QQ-plot, and write a complete Methods and Results paragraph as you
-would for a journal submission.
+## Summary & Self-Check
 
+**Main points**
 
-## Comprehension Check
+-   A t-test compares the difference with the noise.
+-   Use the one-sample test for a fixed number, the two-sample test for different patients, and the paired
+    test for the same patients.
+-   Leave R's setting alone, and you get Welch's test.
+-   In small groups, look at a Q-Q plot first.
+-   Report the difference and its confidence interval, and not only the p-value.
 
-*Estimated time: ~10 minutes*
+**Check your understanding**
 
-1. What is the difference between a one-sample, two-sample, and paired
-   t-test? Give a concrete biomedical example for each.
-2. Why is Welch's t-test preferred over Student's t-test in practice?
-3. A QQ-plot shows points deviating from the diagonal at the upper tail.
-   The sample size is n = 12. What should you do?
-4. You run a two-sample t-test and get p = 0.04, 95% CI for the
-   difference: (0.01 to 2.1 g/dL). Is this a convincing, informative
-   result? What would you report?
-5. A colleague says: "I ran Shapiro-Wilk and got p = 0.06, so the data
-   are normal enough for a t-test." What is wrong with this reasoning?
+You measure the weight of 25 patients before and after a diet. Which test do you use?
+`r mcq(c("One-sample", "Two-sample", answer = "Paired"))`
 
-::: {.callout-note collapse="true"}
-### Answers
+You compare the weight of 20 treated mice with the weight of 20 other mice. Which test do you use?
+`r mcq(c("One-sample", answer = "Two-sample", "Paired"))`
 
-1. **One-sample:** compare a sample mean to a fixed reference value
-   (e.g., "Is mean haemoglobin in my patients below 12 g/dL?").
-   **Two-sample:** compare means of two independent groups (e.g., "Does
-   albumin differ between treated and untreated mice?").
-   **Paired:** compare two measurements on the same subjects (e.g.,
-   "Did blood pressure change from baseline to 6 weeks in the same
-   patients?").
+You have 12 patients and the Q-Q plot shows a strong curve. What is a good next step?
+`r mcq(c("Use the t-test anyway", answer = "Try the logarithm or a nonparametric test", "Remove the highest values"))`
 
-2. Welch's test does not assume equal group variances, making it more
-   robust. The cost in statistical power when variances are equal is
-   negligible. Using Student's test when variances differ inflates the
-   Type I error rate. Welch's is the R default and should stay that way.
+The difference is 1.0 g/dL, with p = 0.04 and a 95% CI from 0.01 to 2.1. What do you know?
+`r mcq(c("The effect is large", "There is no effect", answer = "There may be an effect, but it could be tiny or large"))`
 
-3. With n = 12 and visible non-normality, the sample is too small for
-   the CLT to rescue you reliably. Options: if the outcome is positive
-   and right-skewed, analyse it on the log scale (you then compare
-   geometric means), or use a Wilcoxon rank-sum test. Note that the
-   Wilcoxon test answers a different question. It does not compare
-   means (see [Nonparametric Tests](nonparametric-tests.qmd)).
+True or false? The Shapiro-Wilk test gives p = 0.06 with 12 patients, so the data are normal.
+`r torf(FALSE)`
 
-4. The result is statistically significant (p = 0.04) and the CI
-   excludes zero, but the CI is very wide: the true difference could
-   be as small as 0.01 g/dL (negligible) or as large as 2.1 g/dL
-   (potentially important). A barely significant result with a wide CI
-   tells you almost nothing about the size of the effect. Report both
-   the p-value and the CI, and note that the estimate is imprecise.
-
-5. Shapiro-Wilk with p = 0.06 does not mean the data are normal: it
-   means non-normality was not detected at $\alpha = 0.05$. With
-   n = 12 the test has very low power; it would miss moderate non-
-   normality routinely. Use a QQ-plot and domain knowledge to assess
-   whether the normal distribution is a plausible model for your data.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  The same patients are measured twice, so each patient is their own control.
+2.  They are different mice, so there is nothing to pair.
+3.  With 12 patients the mean may not behave normally yet. For values that are always positive, the
+    logarithm often helps. Never remove values only because they are high.
+4.  The interval goes from almost nothing to a very large difference. The study is too small to say more.
+5.  The test didn't find a problem, but with 12 patients it often misses one. Use the Q-Q plot, and what you
+    know about the variable.
 :::
-
 
 ## How to Report
 
 ::: {.callout-note}
 ### Reporting t-test Results
 
-**In a Methods section:**
+**In the methods section**
 
-> "Differences in [outcome] between [group A] and [group B] were
-> compared using an independent-samples Welch's t-test. A paired
-> t-test was used for [paired outcome] because measurements were taken
-> on the same subjects at two time points."
+> "We compared [outcome] between [group A] and [group B] with Welch's t-test. Measurements from the same
+> patients at two time points were compared with a paired t-test. All tests were two-sided."
 
-**In a Results section:**
+**In the results section**
 
-> "[Outcome] was higher in [group A] (mean X.XX, SD Y.YY) than in
-> [group B] (mean X.XX, SD Y.YY; *t*(df) = X.XX, p = .YYY, 95% CI
-> for difference: L.LL to U.UU)."
+> "[Outcome] was higher in [group A] (mean X.XX, SD Y.YY, n = N) than in [group B] (mean X.XX, SD Y.YY, n =
+> N), with a difference of X.XX (95% CI L.LL to U.UU, *t*(df) = X.XX, p = 0.XXX)."
 
-**Always include:**
+**Before you send it, check that you have**
 
-- Means and SDs for both groups
-- Test statistic (*t*) and degrees of freedom (df)
-- Exact p-value (write p < 0.001 when very small; never p = 0.000)
-- 95% CI for the mean difference
-- Whether the test was one- or two-sided (two-sided is standard)
-
-**Common reporting errors:**
-
-- Reporting only "p < 0.05" without the actual value or the effect size
-- Omitting the 95% CI for the difference
-- Writing "mean ± SEM" in the text but calling it "mean ± SD"
+-   the number, the mean and the SD for each group
+-   the difference with its 95% confidence interval
+-   the exact p-value. Write "p < 0.001" when it is very small.
+-   the kind of t-test you used
 :::
-
 
 ## Further Reading
 
-- @Welch-1947: the original Welch t-test paper
-- @Bland-2015: *An Introduction to Medical Statistics*, chapter on
-  t-tests; written for clinicians
-- `?t.test` in R: the built-in help page covers all options clearly
+-   @Bland-2015. The chapter about comparing means is written for people who work in medicine.
+-   @Welch-1947. The first paper about Welch's test. It is only for you if you like mathematics.
+-   `?t.test` shows you all the options in R.
+
+**What's next.** What do you do when the groups are small and one mouse has a value ten times higher than the
+others? You will see in [Nonparametric Tests](nonparametric-tests.qmd).
