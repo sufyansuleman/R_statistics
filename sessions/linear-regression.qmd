@@ -481,8 +481,8 @@ Which interval is wider for the same bilirubin?
 
 ## Further Reading
 
--   @Dalgaard-2008. Shows linear regression in R step by step.
--   @Bland-2015. The chapter about regression has many examples from medicine.
+-   @Dalgaard-2008: Shows linear regression in R step by step.
+-   @Bland-2015: The chapter about regression has many examples from medicine.
 -   `?lm` and `?predict.lm` show you all the options in R.
 
 **What's next.** One line wasn't enough for three species of penguins. In [Multiple Regression](multiple-regression.qmd) you put more than one variable

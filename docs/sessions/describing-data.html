@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1052,16 +1071,20 @@ W = 0.84943, p-value &lt; 2.2e-16</code></pre>
 <section id="further-reading" class="level2" data-number="2.9">
 <h2 data-number="2.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">2.9</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>A very readable book about data and what the numbers hide. There are hardly any formulas in it.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The chapter on <a href="https://r4ds.hadley.nz/EDA.html">exploratory data analysis</a> shows many ways to look at your data in R.</li>
-</ol></li>
+<li><span class="citation" data-cites="Spiegelhalter-2019">Spiegelhalter (<a href="#ref-Spiegelhalter-2019" role="doc-biblioref">2019</a>)</span>: A very readable book about data and what the numbers hide. There are hardly any formulas in it.</li>
+<li><span class="citation" data-cites="Wickham-2023">Wickham et al. (<a href="#ref-Wickham-2023" role="doc-biblioref">2023</a>)</span>: The chapter on <a href="https://r4ds.hadley.nz/EDA.html">exploratory data analysis</a> shows many ways to look at your data in R.</li>
 </ul>
 <p><strong>What’s next.</strong> You can describe the patients you have. But what can you say about all the patients you didn’t measure? That is the question in <a href="../sessions/sampling-and-estimation.html">Sampling, Estimation, and Confidence Intervals</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Spiegelhalter-2019" class="csl-entry" role="listitem">
+Spiegelhalter, David. 2019. <em>The Art of Statistics: How to Learn from Data</em>. Basic Books. <a href="https://dspiegel29.github.io/ArtofStatistics/">https://dspiegel29.github.io/ArtofStatistics/</a>.
+</div>
+<div id="ref-Wickham-2023" class="csl-entry" role="listitem">
+Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023. <em>R for Data Science: Import, Tidy, Transform, Visualize, and Model Data</em>. 2nd ed. O’Reilly Media, Inc. <a href="https://r4ds.hadley.nz/">https://r4ds.hadley.nz/</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

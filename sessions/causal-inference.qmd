@@ -422,8 +422,8 @@ Your effect gets larger when you adjust. What does it mean?
 
 ## Further Reading
 
--   @Hernan-2023. The best book on this subject, and it is [free online](https://miguelhernan.org/whatifbook).
--   @Pearl-2009. The book behind the pictures with arrows. It is difficult, so read it later.
--   @VanderWeele-2015. For when you really want to know how much goes through a mediator.
+-   @Hernan-2023: The best book on this subject, and it is [free online](https://miguelhernan.org/whatifbook).
+-   @Pearl-2009: The book behind the pictures with arrows. It is difficult, so read it later.
+-   @VanderWeele-2015: For when you really want to know how much goes through a mediator.
 
 **What's next.** A coin solves so many problems. What if nature had tossed one for you? It has, on the day you were conceived. In [Mendelian Randomisation](mendelian-randomization.qmd) you will use it.

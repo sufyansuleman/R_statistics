@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1061,17 +1080,21 @@ attr(,"conf.level")
 <section id="further-reading" class="level2" data-number="5.10">
 <h2 data-number="5.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">5.10</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The chapter about comparing means is written for people who work in medicine.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The first paper about Welch’s test. It is only for you if you like mathematics.</li>
-</ol></li>
+<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: The chapter about comparing means is written for people who work in medicine.</li>
+<li><span class="citation" data-cites="Welch-1947">Welch (<a href="#ref-Welch-1947" role="doc-biblioref">1947</a>)</span>: The first paper about Welch’s test. It is only for you if you like mathematics.</li>
 <li><code>?t.test</code> shows you all the options in R.</li>
 </ul>
 <p><strong>What’s next.</strong> What do you do when the groups are small and one mouse has a value ten times higher than the others? You will see in <a href="../sessions/nonparametric-tests.html">Nonparametric Tests</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bland-2015" class="csl-entry" role="listitem">
+Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
+</div>
+<div id="ref-Welch-1947" class="csl-entry" role="listitem">
+Welch, B. L. 1947. <span>“The Generalization of ’Student’s’ Problem When Several Different Population Variances Are Involved.”</span> <em>Biometrika</em> 34 (1–2): 28–35.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

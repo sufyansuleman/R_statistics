@@ -566,11 +566,11 @@ You screen 10,000 genes to find candidates for your next experiment. Which corre
 
 ## Further Reading
 
--   @Bland-Altman-1994. Short articles from the BMJ about p-values and tests. They are easy to
+-   @Bland-Altman-1994: Short articles from the BMJ about p-values and tests. They are easy to
     read.
 -   [Points of Significance](https://www.nature.com/collections/qghhqm) from Nature Methods. Short
     articles about p-values, power and replication.
--   @Benjamini-Hochberg-1995. The first paper about the false discovery rate.
+-   @Benjamini-Hochberg-1995: The first paper about the false discovery rate.
 
 **What's next.** You know how a test works. In [T-tests](t-tests.qmd) you learn which t-test to
 use, and what to do when you measure the same patients twice.

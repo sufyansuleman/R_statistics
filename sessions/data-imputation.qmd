@@ -396,8 +396,8 @@ Why do we fill in the values several times and not once?
 
 ## Further Reading
 
--   @vanBuuren-2018. The book by the person who made `mice`. It is [free online](https://stefvanbuuren.name/fimd/).
--   @Sterne-2009. A short article about how to use multiple imputation, and how to use it wrongly.
+-   @vanBuuren-2018: The book by the person who made `mice`. It is [free online](https://stefvanbuuren.name/fimd/).
+-   @Sterne-2009: A short article about how to use multiple imputation, and how to use it wrongly.
 -   `?mice` shows you all the options in R.
 
 **What's next.** So far each patient was in the data only once. But what if you measure the same patient five times? Then the rows aren't independent anymore, and you need [Mixed Models](mixed-models.qmd).

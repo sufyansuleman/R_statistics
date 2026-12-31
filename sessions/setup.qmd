@@ -200,8 +200,8 @@ if (length(missing) == 0) {
 | `glmnet` | Model Building and Diagnostics |
 | `mice`, `naniar` | Data Imputation |
 | `lme4`, `lmerTest`, `broom.mixed`, `performance` | Mixed Models |
-| `ggsurvfit` | Survival Analysis |
+| `ggsurvfit` | Survival Analysis; Clinical Research Methods |
 | `dagitty`, `ggdag` | Causal Inference |
 | `AER`, `TwoSampleMR` | Mendelian Randomization |
 | `knitr`, `rmarkdown`, `xfun` | All sessions (Quarto rendering) |
-| `reprex` | Getting Help |
+| `reprex` | Help and Documentation |

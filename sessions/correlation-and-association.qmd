@@ -466,7 +466,7 @@ In all your patients together r is negative, but in women and in men it is posit
 
 ## Further Reading
 
--   @Bland-2015. The chapter about correlation is written for people who work in medicine.
+-   @Bland-2015: The chapter about correlation is written for people who work in medicine.
 -   [Guess the Correlation](https://www.guessthecorrelation.com/). A small game that trains your eyes.
 -   `?cor.test` shows you all the options in R.
 

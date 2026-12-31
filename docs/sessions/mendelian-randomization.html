@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1033,19 +1052,24 @@ window.Quarto = {
 <section id="further-reading" class="level2" data-number="19.8">
 <h2 data-number="19.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">19.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The article that started it all. It is easy to read.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The article about MR-Egger.</li>
-</ol></li>
-<li><ol start="3" class="example" type="1">
-<li>Describes the large collection of data behind <code>TwoSampleMR</code>.</li>
-</ol></li>
+<li><span class="citation" data-cites="Davey-Smith-2003">Smith and Ebrahim (<a href="#ref-Davey-Smith-2003" role="doc-biblioref">2003</a>)</span>: The article that started it all. It is easy to read.</li>
+<li><span class="citation" data-cites="Bowden-2015">Bowden et al. (<a href="#ref-Bowden-2015" role="doc-biblioref">2015</a>)</span>: The article about MR-Egger.</li>
+<li><span class="citation" data-cites="Hemani-2018"><span class="nocase">Hemani et al.</span> (<a href="#ref-Hemani-2018" role="doc-biblioref">2018</a>)</span>: Describes the large collection of data behind <code>TwoSampleMR</code>.</li>
 </ul>
 <p><strong>What’s next.</strong> You have finished Part 3, and that was the last method in this course! In Part 4 you find help for your daily work. Start with the <a href="../sessions/statistical-decision-guide.html">Statistical Decision Guide</a>, which helps you to choose the right method for your own question.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bowden-2015" class="csl-entry" role="listitem">
+Bowden, Jack, George Davey Smith, and Stephen Burgess. 2015. <span>“Mendelian Randomization with Invalid Instruments: Effect Estimation and Bias Detection Through Egger Regression.”</span> <em>International Journal of Epidemiology</em> 44 (2): 512–25.
+</div>
+<div id="ref-Hemani-2018" class="csl-entry" role="listitem">
+<span class="nocase">Hemani, Gibran, Jie Zheng, Benjamin Elsworth, et al.</span> 2018. <span>“The MR-Base Platform Supports Systematic Causal Inference Across the Human Phenome.”</span> <em>eLife</em> 7: e34408.
+</div>
+<div id="ref-Davey-Smith-2003" class="csl-entry" role="listitem">
+Smith, George Davey, and Shah Ebrahim. 2003. <span>“’Mendelian Randomization’: Can Genetic Epidemiology Contribute to Understanding Environmental Determinants of Disease?”</span> <em>International Journal of Epidemiology</em> 32 (1): 1–22.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

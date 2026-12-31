@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -929,19 +948,24 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="further-reading" class="level2" data-number="12.8">
 <h2 data-number="12.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">12.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>Shows multiple regression in R step by step.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The chapter about regression has many examples from medicine.</li>
-</ol></li>
-<li><ol start="3" class="example" type="1">
-<li>A large and detailed book. Use it when you build models often.</li>
-</ol></li>
+<li><span class="citation" data-cites="Dalgaard-2008">Dalgaard (<a href="#ref-Dalgaard-2008" role="doc-biblioref">2008</a>)</span>: Shows multiple regression in R step by step.</li>
+<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: The chapter about regression has many examples from medicine.</li>
+<li><span class="citation" data-cites="Harrell-2015">Harrell (<a href="#ref-Harrell-2015" role="doc-biblioref">2015</a>)</span>: A large and detailed book. Use it when you build models often.</li>
 </ul>
 <p><strong>What’s next.</strong> Here the outcome was a number. But what if it is “died” or “survived”? Then a straight line doesn’t work, and you need <a href="../sessions/logistic-regression.html">Logistic Regression</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bland-2015" class="csl-entry" role="listitem">
+Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
+</div>
+<div id="ref-Dalgaard-2008" class="csl-entry" role="listitem">
+Dalgaard, Peter. 2008. <em>Introductory Statistics with r</em>. 2nd ed. Springer.
+</div>
+<div id="ref-Harrell-2015" class="csl-entry" role="listitem">
+Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springer.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

@@ -524,8 +524,8 @@ True or false? p = 0.001 in a chi-square test tells you which group has the high
 
 ## Further Reading
 
--   @Agresti-2019. The book that most people use when they want to know more about categories.
--   @Bland-2015. The chapters about chi-square and Fisher's test are short and clear.
+-   @Agresti-2019: The book that most people use when they want to know more about categories.
+-   @Bland-2015: The chapters about chi-square and Fisher's test are short and clear.
 -   `?chisq.test`, `?fisher.test` and `?prop.test` show you all the options in R.
 
 **What's next.** You saw that 200 patients weren't enough to be sure about 30% and 20%. So how many do you need? You find out in [Power and

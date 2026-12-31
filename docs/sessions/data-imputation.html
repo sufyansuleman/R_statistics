@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -985,17 +1004,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="further-reading" class="level2" data-number="15.8">
 <h2 data-number="15.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">15.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The book by the person who made <code>mice</code>. It is <a href="https://stefvanbuuren.name/fimd/">free online</a>.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>A short article about how to use multiple imputation, and how to use it wrongly.</li>
-</ol></li>
+<li><span class="citation" data-cites="vanBuuren-2018">Buuren (<a href="#ref-vanBuuren-2018" role="doc-biblioref">2018</a>)</span>: The book by the person who made <code>mice</code>. It is <a href="https://stefvanbuuren.name/fimd/">free online</a>.</li>
+<li><span class="citation" data-cites="Sterne-2009">Sterne et al. (<a href="#ref-Sterne-2009" role="doc-biblioref">2009</a>)</span>: A short article about how to use multiple imputation, and how to use it wrongly.</li>
 <li><code>?mice</code> shows you all the options in R.</li>
 </ul>
 <p><strong>What’s next.</strong> So far each patient was in the data only once. But what if you measure the same patient five times? Then the rows aren’t independent anymore, and you need <a href="../sessions/mixed-models.html">Mixed Models</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-vanBuuren-2018" class="csl-entry" role="listitem">
+Buuren, Stef van. 2018. <em>Flexible Imputation of Missing Data</em>. 2nd ed. CRC Press. <a href="https://stefvanbuuren.name/fimd/">https://stefvanbuuren.name/fimd/</a>.
+</div>
+<div id="ref-Sterne-2009" class="csl-entry" role="listitem">
+Sterne, Jonathan A. C., Ian R. White, John B. Carlin, et al. 2009. <span>“Multiple Imputation for Missing Data in Epidemiological and Clinical Research: Potential and Pitfalls.”</span> <em>BMJ</em> 338: b2393.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

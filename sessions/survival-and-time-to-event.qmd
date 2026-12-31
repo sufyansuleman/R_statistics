@@ -454,8 +454,8 @@ Patients who came to all ten visits lived longer than the others. Why should you
 
 ## Further Reading
 
--   @Therneau-2000. The book by the person who made the `survival` package.
--   @Royston-2011. Explains the mean survival time as another way to compare groups.
+-   @Therneau-2000: The book by the person who made the `survival` package.
+-   @Royston-2011: Explains the mean survival time as another way to compare groups.
 -   [The ggsurvfit website](https://www.danieldsjoberg.com/ggsurvfit/). Shows many ways to make your curves look good.
 
 **What's next.** The drug didn't work, and we could trust this answer because chance decided who got it. But what if nobody drew lots? When can you still say that one thing **causes** another? That is the question in [Causal Inference](causal-inference.qmd).

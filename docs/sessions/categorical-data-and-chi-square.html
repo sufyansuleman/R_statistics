@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -767,23 +786,23 @@ Note
 <span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_p</span>() <span class="sc">%&gt;%</span></span>
 <span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bold_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="ynmueuuczi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ynmueuuczi table {
+<div id="cvmasuxdqy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#cvmasuxdqy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ynmueuuczi thead, #ynmueuuczi tbody, #ynmueuuczi tfoot, #ynmueuuczi tr, #ynmueuuczi td, #ynmueuuczi th {
+#cvmasuxdqy thead, #cvmasuxdqy tbody, #cvmasuxdqy tfoot, #cvmasuxdqy tr, #cvmasuxdqy td, #cvmasuxdqy th {
   border-style: none;
 }
 
-#ynmueuuczi p {
+#cvmasuxdqy p {
   margin: 0;
   padding: 0;
 }
 
-#ynmueuuczi .gt_table {
+#cvmasuxdqy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -809,12 +828,12 @@ Note
   border-left-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_caption {
+#cvmasuxdqy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ynmueuuczi .gt_title {
+#cvmasuxdqy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -826,7 +845,7 @@ Note
   border-bottom-width: 0;
 }
 
-#ynmueuuczi .gt_subtitle {
+#cvmasuxdqy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -838,7 +857,7 @@ Note
   border-top-width: 0;
 }
 
-#ynmueuuczi .gt_heading {
+#cvmasuxdqy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -850,13 +869,13 @@ Note
   border-right-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_bottom_border {
+#cvmasuxdqy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_col_headings {
+#cvmasuxdqy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -871,7 +890,7 @@ Note
   border-right-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_col_heading {
+#cvmasuxdqy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -891,7 +910,7 @@ Note
   overflow-x: hidden;
 }
 
-#ynmueuuczi .gt_column_spanner_outer {
+#cvmasuxdqy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -903,15 +922,15 @@ Note
   padding-right: 4px;
 }
 
-#ynmueuuczi .gt_column_spanner_outer:first-child {
+#cvmasuxdqy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ynmueuuczi .gt_column_spanner_outer:last-child {
+#cvmasuxdqy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ynmueuuczi .gt_column_spanner {
+#cvmasuxdqy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -923,11 +942,11 @@ Note
   width: 100%;
 }
 
-#ynmueuuczi .gt_spanner_row {
+#cvmasuxdqy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ynmueuuczi .gt_group_heading {
+#cvmasuxdqy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -953,7 +972,7 @@ Note
   text-align: left;
 }
 
-#ynmueuuczi .gt_empty_group_heading {
+#cvmasuxdqy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -968,15 +987,15 @@ Note
   vertical-align: middle;
 }
 
-#ynmueuuczi .gt_from_md > :first-child {
+#cvmasuxdqy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ynmueuuczi .gt_from_md > :last-child {
+#cvmasuxdqy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ynmueuuczi .gt_row {
+#cvmasuxdqy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -995,7 +1014,7 @@ Note
   overflow-x: hidden;
 }
 
-#ynmueuuczi .gt_stub {
+#cvmasuxdqy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1008,7 +1027,7 @@ Note
   padding-right: 5px;
 }
 
-#ynmueuuczi .gt_stub_row_group {
+#cvmasuxdqy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1022,15 +1041,15 @@ Note
   vertical-align: top;
 }
 
-#ynmueuuczi .gt_row_group_first td {
+#cvmasuxdqy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ynmueuuczi .gt_row_group_first th {
+#cvmasuxdqy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ynmueuuczi .gt_summary_row {
+#cvmasuxdqy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1040,16 +1059,16 @@ Note
   padding-right: 5px;
 }
 
-#ynmueuuczi .gt_first_summary_row {
+#cvmasuxdqy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_first_summary_row.thick {
+#cvmasuxdqy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ynmueuuczi .gt_last_summary_row {
+#cvmasuxdqy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1059,7 +1078,7 @@ Note
   border-bottom-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_grand_summary_row {
+#cvmasuxdqy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1069,7 +1088,7 @@ Note
   padding-right: 5px;
 }
 
-#ynmueuuczi .gt_first_grand_summary_row {
+#cvmasuxdqy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1079,7 +1098,7 @@ Note
   border-top-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_last_grand_summary_row_top {
+#cvmasuxdqy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1089,11 +1108,11 @@ Note
   border-bottom-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_striped {
+#cvmasuxdqy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ynmueuuczi .gt_table_body {
+#cvmasuxdqy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1102,7 +1121,7 @@ Note
   border-bottom-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_footnotes {
+#cvmasuxdqy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1116,7 +1135,7 @@ Note
   border-right-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_footnote {
+#cvmasuxdqy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1125,7 +1144,7 @@ Note
   padding-right: 5px;
 }
 
-#ynmueuuczi .gt_sourcenotes {
+#cvmasuxdqy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1139,7 +1158,7 @@ Note
   border-right-color: #D3D3D3;
 }
 
-#ynmueuuczi .gt_sourcenote {
+#cvmasuxdqy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1147,72 +1166,72 @@ Note
   padding-right: 5px;
 }
 
-#ynmueuuczi .gt_left {
+#cvmasuxdqy .gt_left {
   text-align: left;
 }
 
-#ynmueuuczi .gt_center {
+#cvmasuxdqy .gt_center {
   text-align: center;
 }
 
-#ynmueuuczi .gt_right {
+#cvmasuxdqy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ynmueuuczi .gt_font_normal {
+#cvmasuxdqy .gt_font_normal {
   font-weight: normal;
 }
 
-#ynmueuuczi .gt_font_bold {
+#cvmasuxdqy .gt_font_bold {
   font-weight: bold;
 }
 
-#ynmueuuczi .gt_font_italic {
+#cvmasuxdqy .gt_font_italic {
   font-style: italic;
 }
 
-#ynmueuuczi .gt_super {
+#cvmasuxdqy .gt_super {
   font-size: 65%;
 }
 
-#ynmueuuczi .gt_footnote_marks {
+#cvmasuxdqy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ynmueuuczi .gt_asterisk {
+#cvmasuxdqy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ynmueuuczi .gt_indent_1 {
+#cvmasuxdqy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ynmueuuczi .gt_indent_2 {
+#cvmasuxdqy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ynmueuuczi .gt_indent_3 {
+#cvmasuxdqy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ynmueuuczi .gt_indent_4 {
+#cvmasuxdqy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ynmueuuczi .gt_indent_5 {
+#cvmasuxdqy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ynmueuuczi .katex-display {
+#cvmasuxdqy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ynmueuuczi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#cvmasuxdqy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1723,17 +1742,21 @@ attr(,"conf.level")
 <section id="further-reading" class="level2" data-number="8.10">
 <h2 data-number="8.10" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">8.10</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The book that most people use when they want to know more about categories.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The chapters about chi-square and Fisher’s test are short and clear.</li>
-</ol></li>
+<li><span class="citation" data-cites="Agresti-2019">Agresti (<a href="#ref-Agresti-2019" role="doc-biblioref">2019</a>)</span>: The book that most people use when they want to know more about categories.</li>
+<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: The chapters about chi-square and Fisher’s test are short and clear.</li>
 <li><code>?chisq.test</code>, <code>?fisher.test</code> and <code>?prop.test</code> show you all the options in R.</li>
 </ul>
 <p><strong>What’s next.</strong> You saw that 200 patients weren’t enough to be sure about 30% and 20%. So how many do you need? You find out in <a href="../sessions/power-and-sample-size.html">Power and Sample Size</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Agresti-2019" class="csl-entry" role="listitem">
+Agresti, Alan. 2019. <em>An Introduction to Categorical Data Analysis</em>. 3rd ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-Bland-2015" class="csl-entry" role="listitem">
+Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

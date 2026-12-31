@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1058,17 +1077,21 @@ NOTE: n is number in *each* group</code></pre>
 <section id="further-reading" class="level2" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">9.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The book behind Cohen’s d and h.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The chapter about sample size has many examples from medicine.</li>
-</ol></li>
+<li><span class="citation" data-cites="Cohen-1988">Cohen (<a href="#ref-Cohen-1988" role="doc-biblioref">1988</a>)</span>: The book behind Cohen’s d and h.</li>
+<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: The chapter about sample size has many examples from medicine.</li>
 <li><code>vignette("pwr-vignette", package = "pwr")</code> shows how to do this for other tests, such as ANOVA.</li>
 </ul>
 <p><strong>What’s next.</strong> You have finished Part 1, well done! So far you have compared groups. In Part 2 you look at how one number changes with another, such as blood pressure and age. It begins with <a href="../sessions/correlation-and-association.html">Correlation and Association</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bland-2015" class="csl-entry" role="listitem">
+Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
+</div>
+<div id="ref-Cohen-1988" class="csl-entry" role="listitem">
+Cohen, Jacob. 1988. <em>Statistical Power Analysis for the Behavioral Sciences</em>. 2nd ed. Lawrence Erlbaum Associates.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

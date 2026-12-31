@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1156,17 +1175,21 @@ mean in group D-penicillamine         mean in group Placebo
 <section id="further-reading" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">4.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>Short articles from the BMJ about p-values and tests. They are easy to read.</li>
-</ol></li>
+<li><span class="citation" data-cites="Bland-Altman-1994">Bland and Altman (<a href="#ref-Bland-Altman-1994" role="doc-biblioref">1994</a>)</span>: Short articles from the BMJ about p-values and tests. They are easy to read.</li>
 <li><a href="https://www.nature.com/collections/qghhqm">Points of Significance</a> from Nature Methods. Short articles about p-values, power and replication.</li>
-<li><ol start="2" class="example" type="1">
-<li>The first paper about the false discovery rate.</li>
-</ol></li>
+<li><span class="citation" data-cites="Benjamini-Hochberg-1995">Benjamini and Hochberg (<a href="#ref-Benjamini-Hochberg-1995" role="doc-biblioref">1995</a>)</span>: The first paper about the false discovery rate.</li>
 </ul>
 <p><strong>What’s next.</strong> You know how a test works. In <a href="../sessions/t-tests.html">T-tests</a> you learn which t-test to use, and what to do when you measure the same patients twice.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Benjamini-Hochberg-1995" class="csl-entry" role="listitem">
+Benjamini, Yoav, and Yosef Hochberg. 1995. <span>“Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing.”</span> <em>Journal of the Royal Statistical Society: Series B</em> 57 (1): 289–300.
+</div>
+<div id="ref-Bland-Altman-1994" class="csl-entry" role="listitem">
+Bland, J. M., and D. G. Altman. 1994. <span>“Statistics Notes: One and Two Sided Tests of Significance.”</span> <em>BMJ</em> 309: 248.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

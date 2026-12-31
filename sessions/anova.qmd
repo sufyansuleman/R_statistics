@@ -517,8 +517,8 @@ You have 8 values in each group and they are very skewed. What do you try first?
 
 ## Further Reading
 
--   @Bland-2015. Clear chapters on ANOVA for people who work in medicine.
--   @Dalgaard-2008. Shows ANOVA in R step by step.
+-   @Bland-2015: Clear chapters on ANOVA for people who work in medicine.
+-   @Dalgaard-2008: Shows ANOVA in R step by step.
 -   `?aov` and `?TukeyHSD` show you all the options in R.
 
 **What's next.** Until now the outcome was a number. But what if it is "yes" or "no"? Then you count patients, and you need

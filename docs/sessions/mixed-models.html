@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1033,17 +1052,21 @@ Days          8.023855  12.91072</code></pre>
 <section id="further-reading" class="level2" data-number="16.9">
 <h2 data-number="16.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">16.9</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The article about <code>lme4</code>, by the people who made it. It is free online.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>A friendly book with many examples from animals and nature.</li>
-</ol></li>
+<li><span class="citation" data-cites="Bates-2015">Bates et al. (<a href="#ref-Bates-2015" role="doc-biblioref">2015</a>)</span>: The article about <code>lme4</code>, by the people who made it. It is free online.</li>
+<li><span class="citation" data-cites="Zuur-2009">Zuur et al. (<a href="#ref-Zuur-2009" role="doc-biblioref">2009</a>)</span>: A friendly book with many examples from animals and nature.</li>
 <li><code>?lmer</code> and <code>?glmer</code> show you all the options in R.</li>
 </ul>
 <p><strong>What’s next.</strong> You have finished Part 2! You can now build a model, check it, and use it when the data have holes or belong together. In Part 3 you meet a new kind of question. Not only “did it happen?” but “<strong>when</strong> did it happen?” Go on with <a href="../sessions/survival-and-time-to-event.html">Survival Analysis</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bates-2015" class="csl-entry" role="listitem">
+Bates, Douglas, Martin Maechler, Ben Bolker, and Steve Walker. 2015. <span>“Fitting Linear Mixed-Effects Models Using Lme4.”</span> <em>Journal of Statistical Software</em> 67 (1): 1–48.
+</div>
+<div id="ref-Zuur-2009" class="csl-entry" role="listitem">
+Zuur, Alain F., Elena N. Ieno, Neil J. Walker, Anatoly A. Saveliev, and Graham M. Smith. 2009. <em>Mixed Effects Models and Extensions in Ecology with r</em>. Springer.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

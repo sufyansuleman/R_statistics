@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1169,19 +1188,24 @@ mel_3  4 214.3350</code></pre>
 <section id="further-reading" class="level2" data-number="13.9">
 <h2 data-number="13.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">13.9</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The book that most people use for logistic regression.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>A short and free article about why calibration matters so much.</li>
-</ol></li>
-<li><ol start="3" class="example" type="1">
-<li>A friendly start, with examples from medicine.</li>
-</ol></li>
+<li><span class="citation" data-cites="Hosmer-2013">Hosmer et al. (<a href="#ref-Hosmer-2013" role="doc-biblioref">2013</a>)</span>: The book that most people use for logistic regression.</li>
+<li><span class="citation" data-cites="VanCalster-2019"><span class="nocase">Van Calster et al.</span> (<a href="#ref-VanCalster-2019" role="doc-biblioref">2019</a>)</span>: A short and free article about why calibration matters so much.</li>
+<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: A friendly start, with examples from medicine.</li>
 </ul>
 <p><strong>What’s next.</strong> You can build a model now. But which variables should be in it, and will it work for new patients? That is the subject of <a href="../sessions/model-building-and-diagnostics.html">Model Building and Diagnostics</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bland-2015" class="csl-entry" role="listitem">
+Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
+</div>
+<div id="ref-Hosmer-2013" class="csl-entry" role="listitem">
+Hosmer, David W., Stanley Lemeshow, and Rodney X. Sturdivant. 2013. <em>Applied Logistic Regression</em>. 3rd ed. John Wiley &amp; Sons.
+</div>
+<div id="ref-VanCalster-2019" class="csl-entry" role="listitem">
+<span class="nocase">Van Calster, Ben, David J. McLernon, Maarten van Smeden, Laure Wynants, and Ewout W. Steyerberg</span>. 2019. <span>“Calibration: The <span>Achilles</span> Heel of Predictive Analytics.”</span> <em>BMC Medicine</em> 17 (1): 230. <a href="https://doi.org/10.1186/s12916-019-1466-7">https://doi.org/10.1186/s12916-019-1466-7</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

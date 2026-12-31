@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Clinical Research Methods"
 ---
 
@@ -8,516 +8,439 @@ title: "Clinical Research Methods"
 library(tidyverse)
 library(survival)
 library(broom)
+library(ggsurvfit)
+library(gtsummary)
+library(webexercises)
+```
+
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
+
+**Estimated time.** About 2 hours. A good place to stop for the day is after Example 1.
+
+**By the end of this session you'll be able to**
+
+-   Turn a loose idea into a clear question.
+-   Recognise the most common kinds of studies, and say what each one can tell you.
+-   Find the three most common ways a study can go wrong.
+-   Explain how a treatment can look great only because of the way we counted.
+-   Find the right checklist for your paper.
+
+**Before you start.** Complete [Causal Inference](causal-inference.qmd) and [Survival Analysis](survival-and-time-to-event.qmd). For the first half you don't need them.
+
+**Self-paced tip.** Have one study in mind while you read, your own or one from a paper. Ask at each step how it was done there.
+:::
+
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
+
+```r
+library(tidyverse)
+library(survival)
+library(broom)
+library(ggsurvfit)
 library(gtsummary)
 ```
 
-::: {.callout-note}
-### Session at a Glance
-
-**Total core time: ~150 minutes** (about 2.5 hours). A natural break point is after Example 1 (Table 1 and adjusted analysis in PBC)---cover Example 2 (confounding simulation) and the exercises in a second sitting. Exercise 3 is open-ended and its time will vary.
-
-| Section | Time | Type |
-|---------|------|------|
-| The Key Idea: No Analysis Can Fix a Broken Design | ~10 min | Concept |
-| Background: Study Design | ~15 min | Concept |
-| Background: Bias in Clinical Research | ~15 min | Concept |
-| Example 1: Table 1 and Adjusted Analysis in PBC | ~30 min | Walkthrough |
-| Example 2: Observational Study (Confounding) | ~15 min | Walkthrough |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~20 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
-
-If you are short on time, focus on the `pbc-table1` chunk in Example 1: even in this genuinely randomised trial, one of five baseline comparisons (age) comes out "significant" at p = 0.020 by chance. This is the session's central lesson in one table - randomisation does not guarantee every p-value will be reassuring, and a single low p-value among several baseline comparisons is not evidence that randomisation failed.
-:::
-
-::: {.callout-tip}
-### How to Use the Code in This Session
-
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
-
 ## When Do You Use This? {#sec-clinical-methods}
 
-::: {.callout-tip}
-You are designing a clinical or translational study and need to make foundational decisions before collecting any data: What study design is appropriate? What biases might invalidate your conclusions? How do you translate a research question into a clearly defined estimand? These choices determine what statistical analysis is appropriate and what your results can legitimately claim. For example: whether a study of a novel intervention should be an RCT or an observational cohort, and how that choice affects analysis and interpretation.
+In all other sessions the data were already there. But who are these patients? Who isn't in the table? And who decided which treatment they got?
+
+You need these questions twice. First when you plan a study, because later it is too late to change it. And then each time you read a paper and want to know if you can believe it.
+
+## Two Studies, Two Answers
+
+In the 1990s, many women took hormones after the menopause. It was also thought to be good for the heart, and there were data to support it. In [a study of 48,470 American nurses](https://doi.org/10.1056/NEJM199109123251102), women who took hormones had only about half the risk of serious heart disease. The relative risk was 0.56 (95% CI 0.40 to 0.80).
+
+Then came [a large trial](https://doi.org/10.1001/jama.288.3.321) with 16,608 women. This time chance decided who got the hormones and who got a placebo. What do you think it found?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+The opposite. The women with hormones had **more** heart disease. The hazard ratio was 1.29 (95% CI 1.02 to 1.63). The trial was stopped early, because the hormones did more harm than good.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+The first study was large, and the analysis was careful. The researchers adjusted for age and many other things. So what was different?
 
-Ask learners to briefly describe a study they are involved in or planning - and to classify it using the design table in "Types of Study Design" below before they reach that table. Many learners are surprised to find their "obviously observational" project actually has elements of more than one design (e.g., a cross-sectional survey nested within a prospective cohort).
-:::
+In the first study, nobody drew lots. The women and their doctors had chosen the hormones. And the study compared women who were **already taking** them with women who had never done it. If a woman started, felt ill and stopped again, she wasn't in the hormone group any more.
 
-## Learning Objectives
+Years later, [other researchers](https://doi.org/10.1097/EDE.0b013e3181875e61) used the data from the nurses again. This time they treated them like a trial, and the clock started when a woman began with the hormones. Now the results were similar to the real trial.
 
-After completing this session you will be able to:
+These were the same nurses! Nothing was wrong with the statistics. It was the **comparison** that had to change. So before you ask "which test?", ask "who do I compare with whom, and when does the clock start?"
 
-- Distinguish study designs (RCT, cohort, case-control, cross-sectional) and identify their strengths and limitations
-- Define and identify selection bias, information bias, and confounding in clinical research
-- Describe the Bradford Hill criteria for causal inference from observational data
-- Translate a PICO clinical question into an analysis plan
-- Produce a Table 1 and interpret the results of an adjusted analysis
+## Start with a Clear Question
 
+"Is exercise healthy?" Everybody would like to know. But you can't do a study about it. For whom? How much exercise? Compared with what? And how do we measure "healthy"?
 
-## The Key Idea: No Analysis Can Fix a Broken Design
+Four letters help you, **PICO**.
 
-*Estimated time: ~10 minutes (Concept)*
-
-Every other session in this course starts from the assumption that you already have a dataset, and asks: which test, which model, which diagnostic? This session asks the question that comes *before* all of that: was the study designed in a way that your data can actually answer your question?
-
-Here is the uncomfortable truth: a sophisticated multivariable model applied to a poorly designed study does not rescue it. If your controls were recruited from a population that systematically differs from your cases (selection bias), if your exposure was measured differently in cases and controls (information bias), or if you failed to measure the one variable that explains both your exposure and your outcome (confounding), no regression coefficient, however precisely estimated, will give you the right answer. Get the design right first; the analysis comes second.
-
-
-## Background: Study Design
-
-*Estimated time: ~15 minutes (Concept)*
-
-### From Question to Design
-
-Every clinical study starts with a **PICO** question:
-
-| Element | Description | Example |
-|---------|-------------|---------|
-| **P** | Population | Adults with primary biliary cholangitis (PBC) |
-| **I** | Intervention / Exposure | D-penicillamine treatment |
-| **C** | Comparator | Placebo |
-| **O** | Outcome | Death or liver transplantation at 10 years |
-
-### Types of Study Design
-
-| Design | Key feature | Strengths | Limitations |
-|--------|------------|-----------|-------------|
-| **RCT** | Randomised allocation | Eliminates confounding; gold standard for causality | Expensive; ethical limits; short follow-up |
-| **Prospective cohort** | Follow exposed/unexposed forward in time | Natural exposure; long follow-up | Confounding; dropout; expensive |
-| **Retrospective cohort** | Use existing records | Fast; cheap | Data quality; selection bias |
-| **Case-control** | Start from outcome; look back at exposure | Efficient for rare outcomes | Recall bias; selection of controls |
-| **Cross-sectional** | One-time snapshot | Fast; cheap | Cannot determine temporality |
-| **Systematic review / meta-analysis** | Synthesise multiple studies | Highest level of evidence | Publication bias; heterogeneity |
-
-### Hierarchy of Evidence
-
-Randomised evidence sits above observational evidence because randomisation balances confounders, measured and unmeasured, across groups in expectation. However, observational designs are essential for:
-- Rare diseases (small RCT is underpowered)
-- Long-term outcomes
-- Questions where randomisation is unethical (e.g., smoking causes cancer)
-
-
-## Background: Bias in Clinical Research
-
-*Estimated time: ~15 minutes (Concept)*
-
-### Three Core Biases
-
-**Selection bias** occurs when study participants are not representative of the target population, or when selection into the study depends on both exposure and outcome.
-
-*Example:* A hospital-based case-control study of smoking and MI. Hospital controls are often admitted with other smoking-related diseases, so they include more smokers than the general population. That makes cases and controls look more alike on smoking and *attenuates* the apparent association (biases the OR toward 1).
-
-**Information bias** arises from systematic errors in measuring exposure or outcome.
-
-*Types:*
-- **Recall bias:** Cases remember exposures more vividly than controls (common in case-control studies)
-- **Misclassification:** Non-differential (random, attenuates association) vs differential (one group mismeasured, can bias any direction)
-
-**Confounding** occurs when a variable is associated with both the exposure and outcome, and is not on the causal pathway.
-
-*Classic confound:* Alcohol is associated with lung cancer, but the real confounders are smoking (associated with both heavy drinking and cancer). Adjusting for smoking removes the confounded association.
-
-### The Bradford Hill Criteria
-
-Nine criteria for judging whether an observed association is causal:
-
-1. **Strength** - strong associations are less likely to be entirely explained by bias
-2. **Consistency** - replicated across settings and populations
-3. **Specificity** - one exposure, one disease
-4. **Temporality** - exposure precedes outcome (essential)
-5. **Biological gradient** - dose-response relationship
-6. **Plausibility** - biologically sensible mechanism
-7. **Coherence** - fits existing knowledge
-8. **Experiment** - removal of exposure reduces disease
-9. **Analogy** - similar associations exist for similar factors
-
-
-## Example 1: Table 1 and Adjusted Analysis in PBC
-
-*Estimated time: ~30 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Before running `pbc-table1`, remind learners that `survival::pbc` is from a genuinely *randomised* trial - so on average, baseline characteristics should be balanced across treatment arms by design. Ask: if you compute five p-values comparing baseline characteristics between two randomly assigned groups, each truly equal in the population, what is the chance that at least one of those five p-values is below 0.05, just by chance? (Answer: if the five tests were independent, 1 - 0.95^5 ≈ 23%, roughly 1 in 4 or 5.) Point out that this is an illustrative approximation: the tests here are not independent (bilirubin, albumin and histologic stage all reflect disease severity), so the true figure differs, and with positively correlated tests it is usually somewhat lower. The teaching point does not depend on the exact number: test enough baseline variables and some will look "significant" by chance. Keep this in mind when the table appears.
-:::
-
-We use the `survival::pbc` dataset (primary biliary cholangitis: 312 patients randomised in a trial, plus 106 who were eligible but not randomised).
-
-```{r pbc-table1}
-data(pbc, package = "survival")
-
-# Clean and prepare
-pbc_clean <- pbc %>%
-  mutate(
-    status_bin = if_else(status == 2, 1L, 0L),   # 1 = died
-    trt_label  = factor(trt, labels = c("D-penicillamine", "Placebo")),
-    stage      = factor(stage)
-  ) %>%
-  filter(!is.na(trt))                              # randomised patients only
-
-# Table 1: baseline characteristics by treatment group
-pbc_clean %>%
-  # Baseline variables only. Death is an outcome measured after
-  # randomisation, so it does not belong in a baseline table.
-  select(trt_label, age, sex, bili, albumin, stage) %>%
-  tbl_summary(
-    by       = trt_label,
-    label    = list(
-      age        ~ "Age (years)",
-      sex        ~ "Sex",
-      bili       ~ "Serum bilirubin (mg/dL)",
-      albumin    ~ "Albumin (g/dL)",
-      stage      ~ "Histologic stage"
-    ),
-    statistic = list(
-      all_continuous()  ~ "{mean} ({sd})",
-      all_categorical() ~ "{n} ({p}%)"
-    )
-  ) %>%
-  add_p() %>%
-  bold_labels()
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-You should see a table with five rows comparing D-penicillamine (n = 158) and Placebo (n = 154):
-
-| Characteristic | D-penicillamine | Placebo | p-value |
+| Letter | Ask yourself | Loose | Clear |
 |---|---|---|---|
-| Age (years) | 51 (11) | 49 (10) | 0.020 |
-| Sex (f) | 137 (87%) | 139 (90%) | 0.3 |
-| Serum bilirubin (mg/dL) | 2.9 (3.6) | 3.6 (5.3) | 0.8 |
-| Albumin (g/dL) | 3.52 (0.44) | 3.52 (0.40) | >0.9 |
-| Histologic stage | (distribution) | (distribution) | 0.2 |
+| **P**atients | Who is it about? | Older people | People over 65 with high blood pressure |
+| **I**ntervention | What do they get or do? | Exercise | 30 minutes of walking, five days a week |
+| **C**omparison | Compared with what? | - | The usual advice from the doctor |
+| **O**utcome | What do you measure, and when? | Health | The blood pressure after six months |
 
-Four of the five comparisons are comfortably non-significant (p ≥ 0.2). The exception is **age** (p = 0.020): the D-penicillamine group is on average about 2.8 years older. As discussed in the Teacher Note, with five comparisons the chance that at least one falls below p = 0.05 purely by chance is substantial, roughly 1 in 4 or 5 if the tests were independent. (They are not, so treat that figure as an illustration rather than an exact probability.) A difference of 2.8 years is also modest compared with the spread of ages within each group.
+: {tbl-colwidths="[16,26,18,40]"}
 
-This is **not** evidence that randomisation failed. It is exactly the kind of baseline imbalance that a well-randomised trial can still produce by chance. Equally, the other non-significant p-values do not *prove* that the arms are balanced. Because every baseline difference in a randomised trial is due to chance by design, the CONSORT guideline advises against significance tests in a trial's Table 1. We show p-values here only to make this point. In a trial report you would present the descriptive columns alone.
+The comparison is the one that people forget. Do you have all four for your own study? Write them down.
 
-The right question is whether an imbalance is large and on a variable that strongly predicts the outcome, not whether its p-value is below 0.05. Age is strongly prognostic in PBC, so it belongs in the adjusted model below. It would belong there even if the arms had been perfectly balanced on age. Covariates for adjustment should be chosen in advance for their prognostic value, not because a baseline test happened to flag them.
+## Which Kind of Study Is It?
+
+You don't have to learn a long list. Ask two questions.
+
+**Did chance decide who got the treatment?** If yes, it is a **randomised trial**.
+
+If no, you only watch what happens. Then ask, **where do you start?**
+
+| You start with | It is called | Good for | Be careful, because |
+|---|---|---|---|
+| The treatment or the habit. Then you wait and see who gets ill | **Cohort study** | Seeing what came first | The groups may be different from the start |
+| The illness. Then you look back at what people did before | **Case-control study** | Rare diseases | People don't remember well, and it is hard to find the right healthy group |
+| Everything on the same day | **Cross-sectional study** | Counting how common something is | You don't know what came first |
+
+: {tbl-colwidths="[30,20,20,30]"}
+
+A trial is the strongest, because chance makes the groups alike. So why don't we always do one? You can't ask people to smoke for twenty years. And for a very rare disease you would need far too many patients.
+
+In animal experiments it is the same. Let chance decide which mouse gets the drug. If you take the ones that are easy to catch first, the groups are already different.
+
+## Three Ways a Study Goes Wrong
+
+### The Wrong People
+
+You ask on the website of a gym how often people exercise. The answer is probably "a lot". The people who answer aren't the people you want to know about. This is called **selection bias**.
+
+It is harder to see in a hospital. You want to know if smoking causes heart attacks. So you compare patients with a heart attack with other patients from the same hospital. What is the problem?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+Many of the other patients are also ill because they smoke. So there are too many smokers in the group that should be "normal". Smoking then looks less dangerous than it is.
 :::
 
-### Unadjusted Analysis
+### The Wrong Measurements
 
-*Estimated time: ~5 minutes (Walkthrough)*
+Think of a mother with a sick baby. You ask her what she ate, drank and did during the pregnancy. She has thought about it for weeks, and she remembers every pill. The mother of a healthy baby has forgotten most of it. This is **recall bias**. The two groups give different answers, even if they did exactly the same.
 
-To keep the focus on *adjustment*, we use logistic regression on "died during follow-up". As explained in [Logistic Regression](logistic-regression.qmd), this is a simplification. Follow-up time varies widely in PBC and transplanted patients count as survivors, so the proper analysis of these data is a Cox model (see [Survival Analysis](survival-and-time-to-event.qmd), where the adjusted treatment HR is 0.99). The lessons about adjustment below apply equally to both.
+What if everybody remembers equally badly? Then the groups usually look more alike than they are, and you find a smaller effect.
 
-```{r unadjusted}
-fit_unadj <- glm(status_bin ~ trt_label, data = pbc_clean, family = binomial)
-tidy(fit_unadj, exponentiate = TRUE, conf.int = TRUE) %>%
-  filter(term != "(Intercept)")
-```
+### A Third Variable
 
-::: {.callout-tip}
-### Run It Yourself
+People who drink a lot of coffee also smoke more often. So coffee can look dangerous for the lungs, even if the cigarettes do all the harm. This is **confounding**, and you know it from [Causal Inference](causal-inference.qmd).
 
-You should see (rounded):
+Now think about it. Your study is finished, and all data are collected. Which of the three can you still repair?
 
-| term | estimate (OR) | std.error | statistic | p.value | conf.low | conf.high |
-|------|----------------|-----------|-----------|---------|----------|-----------|
-| trt_labelPlacebo | 0.913 | 0.231 | -0.393 | 0.695 | 0.580 | 1.44 |
-
-The unadjusted odds of death are slightly lower for Placebo (OR = 0.913), but the confidence interval (0.580 to 1.44) is wide and includes 1, and p = 0.695 is far from significant. This matches the [Survival and Time-to-Event](survival-and-time-to-event.qmd) session's log-rank result for the same trial (p = 0.7): there is no detectable difference in outcomes between treatment arms.
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+Mostly only the third one, and only if you **measured** the third variable. The wrong people and the wrong answers stay in your data. So plan well!
 :::
 
-### Adjusted Analysis
+## Example 1: Who Decided?
 
-*Estimated time: ~10 minutes (Walkthrough)*
+Here are two tables. The first thing in most papers is a table like this, called **Table 1**. It shows who the patients were before the treatment.
 
-```{r adjusted}
-fit_adj <- glm(status_bin ~ trt_label + age + bili + albumin + factor(stage),
-               data = pbc_clean, family = binomial)
-tidy(fit_adj, exponentiate = TRUE, conf.int = TRUE) %>%
-  filter(term != "(Intercept)") %>%
-  select(term, estimate, conf.low, conf.high, p.value)
-```
+You know both groups. The liver patients got a drug or a placebo. The mothers smoked during the pregnancy or didn't.
 
-::: {.callout-tip}
-### Run It Yourself
-
-You should see (rounded):
-
-| term | estimate (OR) | conf.low | conf.high | p.value |
-|------|----------------|----------|-----------|---------|
-| trt_labelPlacebo | 0.819 | 0.469 | 1.43 | 0.482 |
-| age | 1.05 | 1.03 | 1.08 | 0.000240 |
-| bili | 1.40 | 1.25 | 1.61 | <0.001 |
-| albumin | 0.556 | 0.259 | 1.16 | 0.124 |
-| factor(stage)2 | 3.26 | 0.528 | 64.2 | 0.289 |
-| factor(stage)3 | 5.30 | 0.918 | 102 | 0.127 |
-| factor(stage)4 | 7.62 | 1.28 | 148 | 0.0652 |
-
-The treatment odds ratio moves modestly (0.913 → 0.819) and remains non-significant (p = 0.482). The conclusion does not change, which is what we expect in a randomised trial, even with the chance age imbalance flagged above. (Why an odds ratio shifts at all under adjustment is explained below the box.) Meanwhile, `age` itself is a highly significant predictor of death (OR = 1.05 per year, p < 0.001), as is `bili` (OR = 1.40 per unit, p < 0.001). Notice the familiar near-miss pattern for `factor(stage)4` (OR = 7.62, p = 0.0652) - this echoes the borderline Stage 4 hazard ratio seen in the survival session's Cox model, and for the same reason: the *reference group* is tiny. Stage 1 has only 16 patients and 1 death, while Stage 4 has 109 patients and 65 deaths. Every stage is compared with Stage 1, so every stage estimate is imprecise (for Stage 4, a CI from 1.28 to 148) even though the point estimate suggests a large effect.
-:::
-
-Compare the treatment odds ratio before and after adjustment. In a randomised trial, adjustment is not needed to remove confounding, because randomisation already handles that. Its value is statistical efficiency: adjusting for strongly prognostic covariates increases power. How that shows up depends on the effect measure. For a mean difference in a linear model, adjustment shrinks the standard error. For an **odds ratio** it works differently. The odds ratio is *non-collapsible*, so adding prognostic covariates moves the estimate away from 1 even when there is no confounding at all. The adjusted (conditional) OR is a different quantity from the unadjusted (marginal) OR, and its confidence interval is often a little *wider*, even though the test of treatment gains power. Part of the shift from 0.913 to 0.819 is this non-collapsibility, not a correction for imbalance.
-
-
-## Example 2: Observational Study (Confounding)
-
-*Estimated time: ~15 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-This simulation is constructed so that `exercise` has *no* true effect on `HbA1c` - the only reason they are related is that both depend on `SES`. Before running `confounding-sim`, ask learners to predict the sign and significance of the unadjusted `exercise` coefficient, and then predict what will happen to it once `SES` is added to the model in `confounding-adjusted`.
-:::
-
-In this example we simulate an observational study where the exposure-outcome association is entirely confounded.
-
-```{r confounding-sim}
-set.seed(2024)
-n <- 1000
-
-# Confounder: socioeconomic status (SES; high = 1)
-SES <- rbinom(n, 1, 0.4)
-
-# Exposure: physical exercise - SES causes exercise
-exercise <- rbinom(n, 1, 0.3 + 0.4 * SES)
-
-# Outcome: HbA1c - SES causes HbA1c (not exercise)
-HbA1c <- 7.5 - 0.5 * SES + rnorm(n, 0, 0.8)
-# Exercise has NO direct effect on HbA1c in this simulation
-
-obs <- tibble(SES, exercise, HbA1c)
-
-# Unadjusted: exercise appears protective
-fit_unconf <- lm(HbA1c ~ exercise, data = obs)
-tidy(fit_unconf, conf.int = TRUE) %>% filter(term == "exercise")
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-You should see (rounded):
-
-| term | estimate | std.error | statistic | p.value | conf.low | conf.high |
-|------|----------|-----------|-----------|---------|----------|-----------|
-| exercise | -0.199 | 0.0522 | -3.82 | <0.001 | -0.302 | -0.0969 |
-
-This looks like a clear, highly significant result: people who exercise have HbA1c about 0.2 percentage points lower (p < 0.001), and the confidence interval doesn't come close to including zero. If you stopped here, you would conclude that exercise reduces HbA1c.
-:::
-
-```{r confounding-adjusted}
-# Adjusted: true effect (null) restored
-fit_conf <- lm(HbA1c ~ exercise + SES, data = obs)
-tidy(fit_conf, conf.int = TRUE) %>% filter(term == "exercise")
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-You should see (rounded):
-
-| term | estimate | std.error | statistic | p.value | conf.low | conf.high |
-|------|----------|-----------|-----------|---------|----------|-----------|
-| exercise | 0.0216 | 0.0542 | 0.400 | 0.689 | -0.0846 | 0.128 |
-
-Adding `SES` to the model collapses the exercise effect to essentially zero (0.0216, p = 0.689, CI spanning both positive and negative values). This is exactly what the simulation built in: `exercise` has *no* direct effect on `HbA1c` (see the comment in `confounding-sim`). The unadjusted "effect" of -0.199 was entirely an artefact of `SES` driving both `exercise` (richer people exercise more) and `HbA1c` (richer people have lower HbA1c). Without a DAG or prior knowledge of the data-generating process, you cannot tell from the unadjusted result alone that this is what's happening - see the [Causal Inference](causal-inference.qmd) session for the general framework.
-:::
-
-In the unadjusted model, exercise appears to lower HbA1c, but this is entirely explained by SES (richer people exercise more **and** have lower HbA1c). Adjusting for SES removes the confounded association.
-
-
-## Where to Find Data Like This
-
-::: {.callout-note}
-**`survival::pbc`:** An RCT in primary biliary cholangitis: 312 randomised patients plus 106 who were not randomised, 20 columns, continuous follow-up. Ideal for survival analysis and clinical regression.
-
-**`MASS::birthwt`:** Birth weight data with maternal risk factors (smoking, hypertension, race). Good for logistic regression teaching.
-
-**NHANES:** US population health survey, accessible via the `nhanesA` package. A rich observational dataset for confounding and epidemiology examples.
-
-**Epidemiological methods textbooks:** Often provide study datasets. @Rothman-2012 includes examples from case-control and cohort designs.
-:::
-
-
-## What Can Go Wrong
-
-*Estimated time: ~10 minutes (Reading)*
-
-::: {.callout-warning}
-**Immortal time bias**
-In retrospective cohort studies, if patients must survive long enough to receive a treatment, the treatment group has immortal follow-up time before exposure begins. Ignoring this biases results in favour of the treated group.
-
-**Collider bias**
-Adjusting for (or selecting on) a variable that is a common *effect* of the exposure and the outcome, or of their causes (a collider), can open a spurious association between exposure and outcome. (A variable *on* the causal pathway is a mediator, a different problem; see below.) See [Causal Inference](causal-inference.qmd) for a worked example.
-
-**Ecological fallacy**
-Associations observed at the group level (e.g., country-level sodium intake and stroke mortality) do not necessarily hold at the individual level.
-
-**Over-adjusting for intermediates**
-Adjusting for a mediator (a variable on the causal pathway from exposure to outcome) removes the effect you are trying to estimate. For example, adjusting for BMI when studying the effect of a dietary intervention on diabetes.
-:::
-
-
-## Exercises
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-Exercise 1 is a worked example of identifying bias from a study description alone - the kind of critical appraisal skill that Exercise 3 asks learners to apply to a real published paper. Exercise 2 returns to Table 1 and adjustment, but this time with *observational* (non-randomised) data, where you should expect - and find - genuine baseline imbalances, unlike the chance imbalance in Example 1.
-:::
-
-### Exercise 1 (Guided): Identify Bias
-
-*Estimated time: ~15 minutes (Practice)*
-
-Read the following study description and identify the likely bias:
-
-*"A case-control study of dietary fat intake and breast cancer. Cases were women diagnosed with breast cancer in the past 2 years. Controls were recruited from the same hospital with other conditions. Diet was assessed by interview."*
-
-1. What type of study is this?
-2. What biases are most likely? (Hint: think about control selection and exposure measurement.)
-3. If cases over-report fat intake because they are searching for an explanation for their illness, what type of bias is this? Would it bias the OR upward or downward?
-
-::: {.callout-tip collapse="true"}
-### Exercise 1: Answers
-1. Case-control study.
-2. (a) **Selection bias (Berkson's bias):** Hospital controls may not represent the general population; they may have conditions related to diet that are common in the hospital (e.g., cardiovascular disease), which could distort the apparent fat-cancer association. Population-based controls would be better. (b) **Recall bias:** Cases who know they have cancer may search their memory more carefully for dietary risk factors - they may over-report fat intake compared with controls who are not "searching for a cause."
-3. **Differential recall bias** (or differential misclassification). Because misclassification differs between cases and controls, the OR will be biased; if cases over-report fat intake, the association between fat and cancer will be inflated (biased upward).
-:::
-
-### Exercise 2 (Semi-guided): Table 1 and Confounding
-
-*Estimated time: ~20 minutes (Practice)*
-
-Using `MASS::birthwt`:
-
-```{r birthwt-ex}
-data(birthwt, package = "MASS")
-birthwt <- as_tibble(birthwt) %>%
-  mutate(
-    low    = factor(low, labels = c("Normal weight", "Low birth weight")),
-    smoke  = factor(smoke, labels = c("Non-smoker", "Smoker")),
-    race   = factor(race, labels = c("White", "Black", "Other"))
+```{r table-liver}
+survival::pbc %>%
+  filter(!is.na(trt)) %>%            # only the patients in the trial
+  mutate(trt = factor(trt, levels = c(2, 1),
+                      labels = c("Placebo", "Drug"))) %>%
+  select(trt, age, sex, albumin, stage) %>%
+  tbl_summary(
+    by = trt,
+    label = list(age ~ "Age (years)", sex ~ "Sex",
+                 albumin ~ "Albumin (g/dL)", stage ~ "Stage"),
+    statistic = list(all_continuous() ~ "{mean} ({sd})")
   )
 ```
 
-1. Create a Table 1 comparing maternal characteristics between low and normal birth weight groups.
-2. Fit an unadjusted logistic regression: `low ~ smoke`.
-3. Fit an adjusted model: `low ~ smoke + age + race + lwt` (lwt = mother's weight at last menstrual period).
-4. How does the smoking odds ratio change after adjustment? What does this tell you about confounding?
+```{r table-mothers}
+mothers <- as_tibble(MASS::birthwt) %>%
+  mutate(
+    smoke = factor(smoke, levels = c(0, 1),
+                   labels = c("Didn't smoke", "Smoked")),
+    race  = factor(race, levels = 1:3,
+                   labels = c("White", "Black", "Other")),
+    early = as.integer(ptl > 0)
+  )
 
-::: {.callout-tip collapse="true"}
-### Exercise 2: Solution
+mothers %>%
+  select(smoke, age, lwt, race, early) %>%
+  tbl_summary(
+    by = smoke,
+    label = list(age ~ "Age (years)", lwt ~ "Weight (pounds)",
+                 race ~ "Race", early ~ "Had an early birth before"),
+    statistic = list(all_continuous() ~ "{mean} ({sd})")
+  )
+```
 
-```{r}
-birthwt %>%
-  select(low, smoke, age, race, lwt) %>%
-  tbl_summary(by = low) %>%
-  add_p() %>%
-  bold_labels()
+In which table did chance decide? How can you see it?
 
-fit_unadj <- glm(low ~ smoke, data = birthwt, family = binomial)
-tidy(fit_unadj, exponentiate = TRUE, conf.int = TRUE) %>%
-  filter(term != "(Intercept)")
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+In the first one. The two columns are nearly the same in every row. In the second table they aren't. Of the mothers who smoked, 70% are white, and 38% of the others. And 24% had an early birth before, compared with 10%.
+:::
 
-fit_adj <- glm(low ~ smoke + age + race + lwt, data = birthwt, family = binomial)
-tidy(fit_adj, exponentiate = TRUE, conf.int = TRUE) %>%
-  filter(term != "(Intercept)") %>%
+Look at the age in the first table. With the drug the patients are 51 years old, and with the placebo they are 49. Did something go wrong?
+
+No. Chance makes the groups **similar**, but not identical. If you toss a coin ten times, you don't always get five heads.
+
+There are no p-values in these tables. In a trial we already know that chance made the groups, so there is nothing to test. You can read more about it in [Hypothesis Testing](hypothesis-testing.qmd).
+
+Now the most important thing. In a trial the groups are also alike in everything that is **not** in the table. Chance doesn't need to know about the diet, the genes or the income. In the study with the mothers you can only adjust for what somebody wrote down.
+
+This is a good place for a break.
+
+## Example 2: Did the New Heart Save Lives?
+
+Between 1967 and 1974, 103 very ill patients at Stanford waited for a new heart. For 69 of them, a heart came in time. The other 34 never got one. Did the patients live longer with a new heart?
+
+```{r heart-naive}
+#| fig-alt: "Two survival curves in days. The curve for patients without a new heart falls to about 20 percent after 100 days, and the curve for patients with a new heart falls much more slowly"
+stanford <- as_tibble(survival::jasa) %>%
+  mutate(group = factor(transplant, levels = c(0, 1),
+                        labels = c("No new heart", "New heart")))
+
+survfit2(Surv(futime, fustat) ~ group, data = stanford) %>%
+  ggsurvfit(linewidth = 1) +
+  add_confidence_interval() +
+  scale_ggsurvfit() +
+  scale_colour_manual(values = c("tomato", "steelblue")) +
+  scale_fill_manual(values = c("tomato", "steelblue")) +
+  labs(x = "Days since the patient joined the waiting list", y = "Alive")
+
+survfit(Surv(futime, fustat) ~ group, data = stanford)
+
+coxph(Surv(futime, fustat) ~ group, data = stanford) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
   select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-**Real output.** The Table 1 for `birthwt` shows genuine differences between birth-weight groups - unlike the chance Age imbalance in Example 1, these reflect real associations in observational data: `smoke` (p = 0.026), `race` (p = 0.082), `lwt` (p = 0.013), and `age` (p = 0.2, not significant). Note what this table can and cannot show. Because it is split by the *outcome*, it shows which variables are associated with low birth weight. A confounder of the smoking effect must also be associated with the *exposure*, smoking. To see that, tabulate the covariates by smoking status (`tbl_summary(by = smoke)`).
+Look at `median` in the table. Half of the patients with a new heart lived longer than 284 days. Without one it was only 20 days. The hazard ratio is 0.27 (95% CI 0.17 to 0.43, p < 0.001).
 
-The unadjusted model gives `smokeSmoker` OR = 2.02 (95% CI 1.08-3.80, p = 0.0276) - smokers appear roughly twice as likely to have a low-birth-weight baby. After adjusting for age, race, and maternal weight, the picture is:
+That looks fantastic. Do you believe it? Think about how a patient got into the blue group.
 
-| term | estimate (OR) | conf.low | conf.high | p.value |
-|------|----------------|----------|-----------|---------|
-| smokeSmoker | 2.87 | 1.38 | 6.19 | 0.00552 |
-| age | 0.978 | 0.913 | 1.04 | 0.511 |
-| raceBlack | 3.43 | 1.25 | 9.63 | 0.0172 |
-| raceOther | 2.57 | 1.15 | 5.94 | 0.0234 |
-| lwt | 0.988 | 0.974 | 0.999 | 0.0498 |
+### Look at One Patient
 
-The smoking odds ratio *increases* after adjustment (2.02 -> 2.87), the opposite of the typical "confounding toward the null" pattern in Example 2's `confounding-sim`/`confounding-adjusted` pair. This is **negative confounding** (or "confounding masking"). In this sample, smokers are much more often White (70% vs 38% of non-smokers), and White mothers have a lower risk of low birth weight (see the race ORs). Race was therefore partly hiding smoking's association in the unadjusted model. Maternal weight (`lwt`) and age differ very little between smokers and non-smokers, so they contribute little. Once race (and the others) are held constant, the smoking association is stronger, and *more* significant (p = 0.00552) than unadjusted (p = 0.0276). Part of the change from 2.02 to 2.87 also reflects the non-collapsibility of odds ratios (see Example 1), not only confounding. The lesson generalises: adjustment can move an estimate in either direction, and "the odds ratio changed after adjustment" does not by itself tell you whether confounding was inflating or masking the true effect - you have to think about the direction of each confounder's association with both exposure and outcome.
+```{r one-patient}
+stanford %>%
+  slice(4) %>%
+  select(group, days_waited = wait.time,
+         days_in_study = futime, died = fustat)
+```
+
+This patient waited 35 days, got a new heart, and died 3 days later. In our plot, all 38 days count for the new heart. But for 35 of them, the patient lived with the **old** one!
+
+And what if this patient had died on day 20? Then they would be in the red group. So nobody in the blue group could die while they were waiting. They had to stay alive until the heart came. The early deaths all went to the other group.
+
+You have met this before. It is **immortal time bias**, and it was [first noticed in the 1970s](https://doi.org/10.1093/aje/kwm324), in studies of heart transplants like this one.
+
+### Count the Days Right
+
+The solution is simple. A patient belongs to the group "no new heart" while they wait. From the day of the operation, they belong to the other group. So this patient needs two rows. The data set `heart` has them ready for us.
+
+```{r two-rows}
+survival::heart %>%
+  filter(id == 4) %>%
+  select(id, start, stop, event, transplant)
+```
+
+The first row is the time with the old heart, and nobody died in it. The second row is the time with the new heart, and it ends with the death. The days are one higher here, because the first day counts as day 1.
+
+Now `Surv()` gets a start and a stop. What do you expect for the hazard ratio?
+
+```{r heart-right}
+coxph(Surv(start, stop, event) ~ transplant, data = survival::heart) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+
+It is 1.14 (95% CI 0.63 to 2.05). The fantastic effect is gone! We only counted the waiting days right, and we used the same patients.
+
+Does this prove that a new heart was useless? No. The confidence interval is wide, so it could be better or worse. We just can't see a benefit in these data. And that was fifty years ago. Today patients live much longer with a new heart.
+
+Where can this happen to you? Every time the group depends on something that happens **later**. "Patients who finished the treatment" had to live long enough to finish it. "Patients who took the drug for a year" had to be alive for a year.
+
+::: {.callout-tip collapse="true" title="When can you believe that it is a cause? Click to open"}
+For smoking and lung cancer, nobody could do a trial. Still we are sure that smoking is the cause. How? In 1965, Austin Bradford Hill wrote down what he would look at. Here are his nine points as questions.
+
+| Point | Ask yourself |
+|---|---|
+| Strength | Is the effect large? |
+| Consistency | Do other studies in other places find the same? |
+| Specificity | Does it lead to one disease, and not to everything? |
+| Time | Did the cause come **before** the disease? |
+| Dose | Does more of it give more disease? |
+| Plausibility | Can biology explain it? |
+| Coherence | Does it fit with what we already know? |
+| Experiment | Does the disease go down when people stop? |
+| Analogy | Do we know something similar that does the same? |
+
+: {tbl-colwidths="[25,75]"}
+
+Only the time is a must. The others help you to think, but they aren't a list where you count points.
 :::
 
-### Exercise 3 (Open-ended)
+::: {.callout-warning title="Common Mistakes"}
+-   **Making groups from something that happened later.** The group must be clear on the day the clock starts. If it changes later, let the patient change group, as we did with the hearts.
+-   **Leaving out patients who stopped the drug.** Maybe they stopped because it made them ill. In a trial, keep everybody in the group that chance gave them. This is called **intention to treat**.
+-   **Writing "causes" when you only watched.** Say that coffee "goes together with" the disease, unless you can defend more.
+-   **Adjusting for everything.** Don't adjust for something that the treatment changes. In [Causal Inference](causal-inference.qmd) you saw why.
+-   **Measuring twenty outcomes and choosing the best.** Decide on one main outcome before you start, and write it down.
+-   **Using countries to talk about people.** In countries where people eat more chocolate there may be more Nobel Prizes. This doesn't tell you what the winners ate.
+:::
 
-*Estimated time: 15--30 minutes (Practice)*
+## Exercises
 
-Identify a published observational study in your research area. Write a one-page critical appraisal covering:
+### Exercise 1: What Kind of Study Is It?
 
-1. Study design and PICO question
-2. The main exposure and outcome
-3. Three specific biases that could affect the results
-4. Whether the statistical analysis adequately adjusted for confounders
-5. Whether the Bradford Hill criteria support a causal interpretation
+Read each study. What kind is it, and what worries you most?
 
+**1.** Parents of 200 children with asthma and 200 children without it are asked if they smoked ten years ago.
 
-## Comprehension Check
+`r mcq(c("Randomised trial", "Cohort study", answer = "Case-control study", "Cross-sectional study"))`
+`r mcq(c(answer = "Parents of ill children remember differently", "Chance made the groups different", "The clock starts too late"))`
 
-*Estimated time: ~10 minutes (Self-test)*
+**2.** 5,000 healthy adults tell you how much they cycle. For 15 years you count who gets heart disease.
 
-1. What is the key advantage of an RCT over a prospective cohort study?
-2. A study finds that coffee drinking is associated with reduced risk of Parkinson's disease. A confounder is proposed: smokers drink more coffee and are less likely to develop Parkinson's (due to nicotine's neuroprotective effects). Is this a confounder? Explain why or why not.
-3. In a case-control study, cases and controls are recruited from different hospitals. What bias might this introduce?
-4. What does "non-differential misclassification" mean, and which direction does it typically bias the association?
-5. A cohort study uses data from 2010--2020. Patients are classified as "treated" if they received a statin at any point. However, many patients only started statins after having a cardiovascular event. What bias does this introduce?
+`r mcq(c("Randomised trial", answer = "Cohort study", "Case-control study", "Cross-sectional study"))`
+`r mcq(c("They don't remember if they had heart disease", answer = "People who cycle may also live healthier in other ways", "Heart disease came before the cycling"))`
 
-::: {.callout-note collapse="true"}
-### Answers
-1. Randomisation distributes measured and unmeasured confounders equally across treatment groups; something observational studies cannot achieve. In an RCT, any observed difference in outcome can be attributed to the treatment with much greater confidence. Cohort studies, even with careful adjustment, can only control for *measured* confounders; unknown or unmeasured confounders may still distort the estimate.
-2. Yes, this is a confounder. Smoking satisfies all three criteria: (1) it is associated with the exposure (coffee drinking; smokers drink more coffee); (2) it is independently associated with the outcome (smoking is associated with reduced Parkinson's risk via nicotine); (3) it is not on the causal pathway from coffee to Parkinson's. Failure to adjust for smoking would make coffee drinking appear protective, when some of the apparent protection actually comes from smoking. Note: this is a real phenomenon and a genuine methodological challenge in coffee/Parkinson's research.
-3. Berkson's (hospital admission) bias. Patients admitted to different hospitals may differ systematically by severity, comorbidities, or healthcare-seeking behaviour. Using controls from a different hospital means they may not be representative of the same source population as the cases, potentially creating a spurious association (or masking a true one).
-4. Non-differential misclassification means the measurement error does not differ between exposure groups or between cases and controls - it is equally likely to misclassify anyone. This typically biases the association toward the null (i.e., it attenuates the observed effect size). A true association is made to look smaller. Differential misclassification (which differs between cases and controls) can bias in any direction.
-5. Immortal time bias. Patients who start statins after a cardiovascular event were at risk of that event *before* starting treatment, but they are classified as "treated" throughout the follow-up period. This means the treated group has a period of follow-up before exposure starts (an immortal period when they could not have had the event). This artefactually makes the treated group appear healthier. The correct design is time-varying exposure analysis (Cox model with time-varying statin use) or an intention-to-treat design from a clear index date.
+**3.** On one day, everybody in a nursing home is asked about sadness and about exercise.
+
+`r mcq(c("Randomised trial", "Cohort study", "Case-control study", answer = "Cross-sectional study"))`
+`r mcq(c("Some people left the study", answer = "You don't know what came first", "The groups have a different size"))`
+
+**4.** Chance decides if 300 patients get a new drug or the old one. In the new group, 60 patients stop. The authors leave them out.
+
+`r mcq(c(answer = "Randomised trial", "Cohort study", "Case-control study", "Cross-sectional study"))`
+`r mcq(c("300 patients are never enough", "The old drug isn't a placebo", answer = "The groups are no longer made by chance alone"))`
+
+::: {.callout-tip collapse="true" title="Exercise 1, click to see why"}
+1.  You start with the illness and look back. The parents of ill children have thought about it much more.
+2.  You start with the habit and wait. People who cycle may also smoke less and eat better.
+3.  Everything on the same day. Maybe sad people exercise less, or maybe exercise helps against sadness.
+4.  It is a trial. But the patients who stopped are probably not like the others. Maybe the drug made them ill. Keep them in their group.
+:::
+
+### Exercise 2: Alcohol and Cancer
+
+In a study from France, researchers found 200 men with cancer of the oesophagus. Then they chose 775 men without it. How much did they all drink? Run this first. It makes one row for each man.
+
+```{r esoph-setup}
+men <- bind_rows(
+  as_tibble(esoph) %>% uncount(ncases)    %>% mutate(cancer = 1),
+  as_tibble(esoph) %>% uncount(ncontrols) %>% mutate(cancer = 0)
+) %>%
+  mutate(
+    heavy = if_else(alcgp %in% c("80-119", "120+"),
+                    "80 g or more", "Less than 80 g"),
+    heavy = factor(heavy, levels = c("Less than 80 g", "80 g or more"))
+  )
+```
+
+1.  What kind of study is this?
+2.  Make a table of `heavy` and `cancer`. How many percent of the heavy drinkers have cancer? Is this their **risk**?
+3.  What is the odds ratio for heavy drinking, with a confidence interval?
+4.  Heavy drinkers often smoke more. Adjust for tobacco (`tobgp`) and age (`agegp`). Does the odds ratio change much?
+
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-esoph}
+men %>%
+  group_by(heavy) %>%
+  summarise(men = n(),
+            with_cancer = sum(cancer),
+            percent     = round(100 * mean(cancer)))
+
+glm(cancer ~ heavy, data = men, family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(term == "heavy80 g or more") %>%
+  select(term, estimate, conf.low, conf.high)
+
+glm(cancer ~ heavy + tobgp + agegp, data = men, family = binomial) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  filter(term == "heavy80 g or more") %>%
+  select(term, estimate, conf.low, conf.high)
+```
+
+**1.** A case-control study. They started with the illness and looked back.
+
+**2.** It is 47%, but this is **not** the risk. The researchers decided to take 200 men with cancer and 775 without. With twice as many healthy men, it would have been 31%. The number depends on their choice, and not only on the alcohol.
+
+**3.** The odds ratio is 5.64 (95% CI 4.00 to 7.96). This one doesn't depend on how many healthy men they took. So in a case-control study you report the odds ratio.
+
+**4.** It is 5.08 (95% CI 3.47 to 7.47). So tobacco and age explain only a small part of it.
+:::
+
+### Exercise 3: A Paper from Your Field
+
+Take a paper that you like. Write down the four letters of PICO. Did chance decide? If not, where did the study start? Then look for the wrong people, the wrong measurements and a third variable. Finish with one sentence. Do you believe the result, and why?
+
+## Summary & Self-Check
+
+**Main points**
+
+-   Good statistics can't save a bad comparison.
+-   Write down patients, intervention, comparison and outcome before you start.
+-   Chance makes groups alike, also in the things you didn't measure.
+-   Most problems can only be solved in the plan, and not in the analysis.
+-   The group must be clear when the clock starts.
+
+**Check your understanding**
+
+What can a randomised trial do that no other study can?
+`r mcq(c("Give a smaller p-value", answer = "Make the groups alike, also in things nobody measured", "Study rare diseases"))`
+
+True or false? In a case-control study you can calculate how many percent of the smokers get the disease. `r torf(FALSE)`
+
+You want to study a disease that 1 in 100,000 people get. What do you choose?
+`r mcq(c("Randomised trial", "Cross-sectional study", answer = "Case-control study"))`
+
+A paper says that patients who came to all twelve treatments lived longer. What do you think first?
+`r mcq(c("The treatment works", answer = "They had to live long enough to come twelve times", "Twelve treatments are too many"))`
+
+In a trial, the patients with the drug are 2 years older on average. What does it mean?
+`r mcq(c(answer = "Chance gives small differences like this", "The trial is useless", "You need a p-value to decide"))`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  In all other studies you can only adjust for what you measured.
+2.  The researchers chose how many ill and how many healthy people to take. So the percentage is their own choice. Use the odds ratio.
+3.  You start with the few people who are ill. Otherwise you would need millions of people.
+4.  This is immortal time bias again.
+5.  Chance makes the groups similar, and never identical.
 :::
 
 ## How to Report
 
 ::: {.callout-note}
-### Reporting Study Design and Methods
+### Use the Checklist for Your Study
 
-Use the appropriate reporting checklist for your study design; reviewers and journals now require these:
+Most medical journals ask you for one of these. Read it **before** you start, because then it is also a good plan. You find them all on the [EQUATOR website](https://www.equator-network.org/).
 
-| Study design | Checklist | Where to find it |
-|---|---|---|
-| Randomised controlled trial | CONSORT | consort-statement.org |
-| Observational (cohort, case-control) | STROBE | strobe-statement.org |
-| Diagnostic accuracy study | STARD | stard.equator-network.org |
-| Systematic review / meta-analysis | PRISMA | prisma-statement.org |
+| Your study | Checklist |
+|---|---|
+| Randomised trial | [CONSORT](https://www.equator-network.org/reporting-guidelines/consort/) |
+| Cohort, case-control or cross-sectional study | [STROBE](https://www.strobe-statement.org/) |
+| Study of a diagnostic test | [STARD](https://www.equator-network.org/reporting-guidelines/stard/) |
+| Systematic review | [PRISMA](https://www.prisma-statement.org/) |
+| Animal experiment | [ARRIVE](https://arriveguidelines.org/) |
 
-**In a Methods section (observational study):**
+: {tbl-colwidths="[55,45]"}
 
-> "This was a [prospective/retrospective] [cohort/case-control/cross-sectional] study. [Exposure] was defined as [definition]. [Outcome] was defined as [definition and ascertainment method]. The analysis adjusted for [list confounders], which were identified a priori as potential confounders based on [clinical rationale/DAG]. We followed the STROBE guidelines for reporting."
+**In the methods section**
 
-**Common reporting errors:**
-- Describing an observational study as showing that an exposure "causes" an outcome
-- Not reporting the time period of data collection
-- Failing to describe how missing data were handled
-- Not specifying whether the analysis was pre-specified or exploratory
-:::
+> "This was a [cohort / case-control / cross-sectional] study. We included [patients] from [place] between [year] and [year]. The main outcome was [outcome], measured [how and when]. We adjusted for [variables]. We chose them before the analysis, because [reason]."
 
-::: {.callout-tip}
-### Choosing and reporting an effect measure
+**Before you send it, check that you have**
 
-Which effect measure you report matters as much as the p-value. For a binary
-outcome, give a **relative** measure (relative risk or odds ratio) *and* an
-**absolute** one (risk difference, or number needed to treat for trials) -- see
-@sec-categorical. If your study evaluates a diagnostic test or a risk model,
-also report its **diagnostic accuracy** (sensitivity, specificity, and
-prevalence-dependent predictive values) -- see @sec-logistic-regression.
+-   how the patients were found, and how many said no
+-   when the clock starts, and which group each patient was in on that day
+-   how many patients were lost, and why
+-   the difference in percentage points too, and not only an odds ratio or a relative risk
+-   careful words, if you only watched and chance didn't decide
 :::
 
 ## Further Reading
 
-- @Rothman-2012: *Epidemiology: An Introduction* - authoritative text on study design and confounding
-- @Hernan-Robins-2020: *Causal Inference: What If* - free online textbook on observational causal inference
-- @Szklo-Nieto-2014: *Epidemiology: Beyond the Basics* - bias, confounding, effect modification
-- @Grimes-Schulz-2002: *Cohort studies: marching towards outcomes* (Lancet series on study design)
+-   @Rothman-2012: A good first book about how to plan a study.
+-   @Hernan-Robins-2020: How to think about a study as if it were a trial. You can [read it for free](https://miguelhernan.org/whatifbook).
+-   @Szklo-Nieto-2014: The next step, with much more about bias.
+-   @Grimes-Schulz-2002: A few pages about cohort studies. It is part of a series that is easy to read.
+
+**What's next.** You can plan a study, choose a method and read the result. Only one thing is left. What do you do when R shows you a red message? Then you open [Help and Documentation](help-docs.qmd).

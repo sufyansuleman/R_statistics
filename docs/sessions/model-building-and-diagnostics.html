@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1124,17 +1143,21 @@ Note
 <section id="further-reading" class="level2" data-number="14.9">
 <h2 data-number="14.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">14.9</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The large book about building models and testing them in an honest way.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>Shows how to check a model in R, with the <code>car</code> package that you used here.</li>
-</ol></li>
+<li><span class="citation" data-cites="Harrell-2015">Harrell (<a href="#ref-Harrell-2015" role="doc-biblioref">2015</a>)</span>: The large book about building models and testing them in an honest way.</li>
+<li><span class="citation" data-cites="Fox-2019">Fox and Weisberg (<a href="#ref-Fox-2019" role="doc-biblioref">2019</a>)</span>: Shows how to check a model in R, with the <code>car</code> package that you used here.</li>
 <li><code>?cv.glmnet</code> and <code>?augment</code> show you all the options in R.</li>
 </ul>
 <p><strong>What’s next.</strong> In all these models, R quietly removed the patients who had a missing value. Is that a problem? You will find out in <a href="../sessions/data-imputation.html">Missing Data</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Fox-2019" class="csl-entry" role="listitem">
+Fox, John, and Sanford Weisberg. 2019. <em>An r Companion to Applied Regression</em>. 3rd ed. SAGE Publications.
+</div>
+<div id="ref-Harrell-2015" class="csl-entry" role="listitem">
+Harrell, Frank E. 2015. <em>Regression Modeling Strategies</em>. 2nd ed. Springer.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

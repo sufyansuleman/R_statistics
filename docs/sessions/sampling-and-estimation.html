@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1137,16 +1156,20 @@ attr(,"conf.level")
 <section id="further-reading" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">3.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The chapters on samples and estimates are written for people who work in medicine.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>A whole book about the bootstrap, by one of the people who invented it.</li>
-</ol></li>
+<li><span class="citation" data-cites="Bland-2015">Bland (<a href="#ref-Bland-2015" role="doc-biblioref">2015</a>)</span>: The chapters on samples and estimates are written for people who work in medicine.</li>
+<li><span class="citation" data-cites="Efron-1993">Efron and Tibshirani (<a href="#ref-Efron-1993" role="doc-biblioref">1993</a>)</span>: A whole book about the bootstrap, by one of the people who invented it.</li>
 </ul>
 <p><strong>What’s next.</strong> You can say how sure you are about one number. But is the difference between two groups real, or is it only luck? You find out in <a href="../sessions/hypothesis-testing.html">Hypothesis Testing</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Bland-2015" class="csl-entry" role="listitem">
+Bland, Martin. 2015. <em>An Introduction to Medical Statistics</em>. 4th ed. Oxford University Press.
+</div>
+<div id="ref-Efron-1993" class="csl-entry" role="listitem">
+Efron, Bradley, and Robert J. Tibshirani. 1993. <em>An Introduction to the Bootstrap</em>. Monographs on Statistics and Applied Probability. Chapman; Hall/CRC.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

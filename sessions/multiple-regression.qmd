@@ -375,9 +375,9 @@ True or false? If you adjust for enough variables, you always get the true effec
 
 ## Further Reading
 
--   @Dalgaard-2008. Shows multiple regression in R step by step.
--   @Bland-2015. The chapter about regression has many examples from medicine.
--   @Harrell-2015. A large and detailed book. Use it when you build models often.
+-   @Dalgaard-2008: Shows multiple regression in R step by step.
+-   @Bland-2015: The chapter about regression has many examples from medicine.
+-   @Harrell-2015: A large and detailed book. Use it when you build models often.
 
 **What's next.** Here the outcome was a number. But what if it is "died" or "survived"? Then a straight line doesn't work, and you need [Logistic
 Regression](logistic-regression.qmd).

@@ -551,8 +551,8 @@ You want an interval that is half as wide. How many times as many patients do yo
 
 ## Further Reading
 
--   @Bland-2015. The chapters on samples and estimates are written for people who work in medicine.
--   @Efron-1993. A whole book about the bootstrap, by one of the people who invented it.
+-   @Bland-2015: The chapters on samples and estimates are written for people who work in medicine.
+-   @Efron-1993: A whole book about the bootstrap, by one of the people who invented it.
 
 **What's next.** You can say how sure you are about one number. But is the difference between two
 groups real, or is it only luck? You find out in [Hypothesis Testing](hypothesis-testing.qmd).

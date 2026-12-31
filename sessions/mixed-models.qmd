@@ -445,8 +445,8 @@ True or false? If the mixed model gives a wider interval than `lm()`, the mixed 
 
 ## Further Reading
 
--   @Bates-2015. The article about `lme4`, by the people who made it. It is free online.
--   @Zuur-2009. A friendly book with many examples from animals and nature.
+-   @Bates-2015: The article about `lme4`, by the people who made it. It is free online.
+-   @Zuur-2009: A friendly book with many examples from animals and nature.
 -   `?lmer` and `?glmer` show you all the options in R.
 
 **What's next.** You have finished Part 2! You can now build a model, check it, and use it when the data have holes or belong together. In Part 3 you meet a new kind of question. Not only "did it happen?" but "**when** did it happen?" Go on with [Survival Analysis](survival-and-time-to-event.qmd).

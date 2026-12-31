@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -968,19 +987,24 @@ smokeYes    -375.7862 -633.8863 -117.6861</code></pre>
 <section id="further-reading" class="level2" data-number="18.9">
 <h2 data-number="18.9" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">18.9</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The best book on this subject, and it is <a href="https://miguelhernan.org/whatifbook">free online</a>.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>The book behind the pictures with arrows. It is difficult, so read it later.</li>
-</ol></li>
-<li><ol start="3" class="example" type="1">
-<li>For when you really want to know how much goes through a mediator.</li>
-</ol></li>
+<li><span class="citation" data-cites="Hernan-2023">Hernan and Robins (<a href="#ref-Hernan-2023" role="doc-biblioref">2023</a>)</span>: The best book on this subject, and it is <a href="https://miguelhernan.org/whatifbook">free online</a>.</li>
+<li><span class="citation" data-cites="Pearl-2009">Pearl (<a href="#ref-Pearl-2009" role="doc-biblioref">2009</a>)</span>: The book behind the pictures with arrows. It is difficult, so read it later.</li>
+<li><span class="citation" data-cites="VanderWeele-2015">VanderWeele (<a href="#ref-VanderWeele-2015" role="doc-biblioref">2015</a>)</span>: For when you really want to know how much goes through a mediator.</li>
 </ul>
 <p><strong>What’s next.</strong> A coin solves so many problems. What if nature had tossed one for you? It has, on the day you were conceived. In <a href="../sessions/mendelian-randomization.html">Mendelian Randomisation</a> you will use it.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Hernan-2023" class="csl-entry" role="listitem">
+Hernan, Miguel A., and James M. Robins. 2023. <em>Causal Inference: What If</em>. Chapman &amp; Hall/CRC. <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/</a>.
+</div>
+<div id="ref-Pearl-2009" class="csl-entry" role="listitem">
+Pearl, Judea. 2009. <em>Causality: Models, Reasoning and Inference</em>. 2nd ed. Cambridge University Press.
+</div>
+<div id="ref-VanderWeele-2015" class="csl-entry" role="listitem">
+VanderWeele, Tyler J. 2015. <em>Explanation in Causal Inference: Methods for Mediation and Interaction</em>. Oxford University Press.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

@@ -524,8 +524,8 @@ This is a good plan. `r torf(FALSE)`
 
 ## Further Reading
 
--   @Bland-2015. The chapter about methods based on rank order is easy to follow.
--   @Hollander-1999. A large book with all the details. Use it to look things up.
+-   @Bland-2015: The chapter about methods based on rank order is easy to follow.
+-   @Hollander-1999: A large book with all the details. Use it to look things up.
 -   `?wilcox.test` and `?kruskal.test` show you all the options in R.
 
 **What's next.** You compared four stages with ranks. When the data are close to normal, you can compare many means

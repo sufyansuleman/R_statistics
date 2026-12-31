@@ -518,9 +518,9 @@ A model has a C-statistic of 0.90. What do you know?
 
 ## Further Reading
 
--   @Hosmer-2013. The book that most people use for logistic regression.
--   @VanCalster-2019. A short and free article about why calibration matters so much.
--   @Bland-2015. A friendly start, with examples from medicine.
+-   @Hosmer-2013: The book that most people use for logistic regression.
+-   @VanCalster-2019: A short and free article about why calibration matters so much.
+-   @Bland-2015: A friendly start, with examples from medicine.
 
 **What's next.** You can build a model now. But which variables should be in it, and will it work for new patients? That is the subject of [Model Building and
 Diagnostics](model-building-and-diagnostics.qmd).

@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Help and Documentation"
 ---
 
@@ -6,354 +6,387 @@ title: "Help and Documentation"
 #| include: false
 #| eval: true
 library(tidyverse)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: ~80 minutes** (about 1.3 hours). Unlike the other sessions in this course, this one is a **reference guide**, not a linear walkthrough. Skim it once now so you know what is here, then come back to specific sections whenever you hit an error or get stuck during another session.
+**Estimated time.** About 1 hour to read it once. After that, come back when you are stuck.
 
-| Section | Time | Type |
-|---------|------|------|
-| Getting Help Inside R | ~10 min | Reference |
-| Common Error Messages | ~20 min | Reference |
-| Warnings vs Errors | ~5 min | Reference |
-| Useful Functions for Debugging | ~10 min | Reference |
-| Online Resources | ~10 min | Reference |
-| Course Method Map | ~5 min | Reference |
-| Comprehension Check | ~10 min | Self-test |
-| Common Pitfalls When Getting Help | ~10 min | Reading |
+**By the end of this session you'll be able to**
 
-If you are short on time, focus on **Common Error Messages**: those five error and warning patterns (especially the "fitted probabilities numerically 0 or 1" warning and the `na-debug` chunk) are the ones you are most likely to meet elsewhere in this course.
+-   Read an error message without panic.
+-   Repair the errors that you will meet most often.
+-   Find help inside R.
+-   Ask a question in a way that people can answer.
+-   Find the session where you learned a function.
+
+**Before you start.** You only need [Before You Begin](setup.qmd).
+
+**Self-paced tip.** Do you have an error right now? Search this page for one or two words from your message.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+Open RStudio and load the package first. Then you can copy the code from this page and run it while
+you read.
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
+```r
+library(tidyverse)
+```
 
 ## When Do You Use This? {#sec-help-docs}
 
-::: {.callout-tip}
-You are halfway through an analysis and get an error message you don't understand. Or you can't remember the exact arguments for a function. This session is your reference guide: how to get help inside R, how to read error messages, how to find the right function for a task, and where to turn when you're stuck.
-:::
+You run your code, and something red appears. Your first thought may be, "I can't do this."
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+But everybody who works with R sees red messages, also after many years. It isn't an exam, and you can't break anything. R only tells you that it didn't understand. On this page you will learn to understand R.
 
-Before working through this session, ask learners to find (or recall) an error message they have personally encountered in this course - in their console history, a script, or their memory. Keep it visible. As you go through "Common Error Messages" below, check whether it matches one of the five patterns covered, and if not, diagnose it together using the `?`, `help.search()`, and debugging-function workflow from the first two sections.
-:::
+## Error, Warning or Message?
 
-## Learning Objectives
+Not everything red is a problem. Look at the first word.
 
-After completing this session you will be able to:
+| It says | What it means | What do you do? |
+|---|---|---|
+| `Error` | R stopped. There is no result | You have to repair it |
+| `Warning` | There is a result, but something looks strange | Read it. Sometimes it is important |
+| Something else | R only tells you what it did | Nothing |
 
-- Use R's built-in help system to look up any function
-- Interpret common R error and warning messages
-- Search for packages and functions you don't know the name of
-- Find the right online resources for R and statistics questions
-- Locate the relevant session in this course for any statistical method
+: {tbl-colwidths="[20,45,35]"}
 
+After an error in a long script, all the lines below it may fail too. So always start with the **first** error, and forget the others for now.
 
-## Getting Help Inside R
+## The Messages You Will Meet Most Often
 
-*Estimated time: ~10 minutes (Reference)*
+In this part the code is wrong on purpose. Run it, read the message, and try to find the mistake **before** you read on. In your console the message can look a little different, but the words are the same.
 
-### The `?` Operator and `help()`
+### R Can't Find Something
+
+```{r err-object}
+#| error: true
+weights <- c(61, 74, 68)
+mean(weigths)
+```
+
+Did you see it? It is a typing mistake, `weigths` and `weights`. For R, `Weights` with a capital letter is also something else. And sometimes you just forgot to run the line that makes the object. Look at the **Environment** in the top right of RStudio. Is it there?
+
+```{r err-function}
+#| error: true
+ggplott(mtcars, aes(x = wt, y = mpg))
+```
+
+R doesn't know this function. It can be a typing mistake, as here. But most often you forgot the `library()` line. You need it again each time you open R.
+
+```{r err-package}
+#| error: true
+library(survivall)
+```
+
+This package isn't on your computer. Check the name first. If it is right, run `install.packages("survival")` **once**. After that, `library()` is enough.
+
+```{r err-file}
+#| error: true
+read.csv("patients.csv")
+```
+
+R looked for the file in one folder, and it wasn't there. Which folder? Run `getwd()` to see it. It is easiest when you always open your **project** in RStudio, and keep the file inside it.
+
+```{r err-column}
+#| error: true
+mtcars %>% select(weight)
+```
+
+The data set is there, but the column isn't. Run `names(mtcars)` to see what the columns are called. Here it is `wt`.
+
+### You Typed Something Wrong
+
+```r
+mean(c(61, 74, 68)))
+```
+
+```
+Error: unexpected ')' in "mean(c(61, 74, 68)))"
+```
+
+Count the brackets. There is one too many at the end. "Unexpected" means that R was reading and then something came that didn't fit. The mistake is right there, or just before it. Often it is a missing comma.
+
+What if a bracket is **missing**? Then there is no error at all. You see a `+` in the console, and nothing happens. R is waiting for the rest. Press **Esc**, and try again.
+
+```{r err-equal}
+#| error: true
+mtcars %>% filter(cyl = 4)
+```
+
+Here R even tells you the solution. One `=` gives a value, and two `==` ask a question.
+
+```{r err-pipe}
+#| error: true
+ggplot(mtcars, aes(x = wt, y = mpg)) %>%
+  geom_point()
+```
+
+And here too. In a plot you add the layers with `+`, and not with `%>%`. Everybody makes this mistake.
+
+### A Function Does Something Strange
+
+You have used `select()` a hundred times. Today it says this.
+
+```
+Error in select(., mpg) : unused argument (mpg)
+```
+
+Your code is right. But you loaded another package, for example `MASS`, and it has its own `select()`. R now takes that one. Write `dplyr::select()`, and R knows which one you mean.
+
+### The Data Aren't What You Think
+
+```{r err-coercion}
+age <- c("54", "61", "n/a", "47")
+as.numeric(age)
+```
+
+This is a warning and not an error, so you get a result. But one patient has lost their age! R can't make a number from "n/a". Always look at which values were lost.
+
+```{r find-coercion}
+#| warning: false
+age[is.na(as.numeric(age))]
+```
+
+If it only says "n/a", everything is fine. But if it says "5o" with the letter o, you have found a typing mistake.
+
+```{r err-levels}
+#| error: true
+t.test(mpg ~ cyl, data = mtcars)
+```
+
+A t-test compares two groups. How many are there? Run `count(mtcars, cyl)` and you see three. Maybe you need [ANOVA](anova.qmd). It also happens when only one group is left, because you filtered the other one away.
+
+```{r err-newlevel}
+#| error: true
+fit <- lm(mpg ~ factor(cyl), data = mtcars)
+predict(fit, newdata = tibble(cyl = 5))
+```
+
+The model has only seen cars with 4, 6 and 8 cylinders. It knows nothing about 5. In your data it is often a typing mistake, such as "femal". If the group is really new, the model can't tell you anything about it.
+
+### Warnings You Should Take Seriously
+
+R gives you a result here, and that makes these more dangerous than an error.
+
+| The warning | What it means | Read more |
+|---|---|---|
+| `NAs introduced by coercion` | Some values became missing | On this page |
+| `Removed 12 rows containing missing values` | These patients aren't in your plot. Who are they? | [Data Imputation](data-imputation.qmd) |
+| `Chi-squared approximation may be incorrect` | The counts are too small for this test | [Categorical Data](categorical-data-and-chi-square.qmd) |
+| `fitted probabilities numerically 0 or 1 occurred` | One variable separates "yes" and "no" perfectly, or nearly | [Logistic Regression](logistic-regression.qmd) |
+| `boundary (singular) fit` | The mixed model is too complicated for your data | [Mixed Models](mixed-models.qmd) |
+
+: {tbl-colwidths="[42,33,25]"}
+
+And one that you can forget. `package 'dplyr' was built under R version 4.4.3` only means that your R is a little older than the package.
+
+## When You Still Don't Know
+
+Do these four things, in this order. They solve most problems.
+
+1.  **Look at your data.** Run `glimpse()` on the data set. Is the number really a number? Are all the rows there?
+2.  **Run it in small pieces.** In a long pipe, mark only the first line and run it. Then the first two. Where does it go wrong?
+3.  **Start fresh.** In RStudio choose **Session** and then **Restart R**. Run your script from the top. Old objects can confuse you.
+4.  **Take a break.** Go for a walk, or explain the code to somebody. You often see the mistake while you are talking.
+
+This is a good place for a break.
+
+## Ask R
+
+Do you know the name of the function? Put a question mark in front of it.
 
 ```{r help-basics}
 #| eval: false
-# Access help for a function you know the name of
-?mean
-help(mean)
-
-# Access help for an operator
-?`+`
-
-# Access help for a whole package
-help(package = "survival")
+?t.test
 ```
 
-### Help When You Don't Know the Name
+The help page opens in RStudio, and it looks difficult. Don't read it from the top. **Scroll down to the end**, where you find **Examples**. Copy one, run it, and change one thing. After that, go back to the top if you need more.
+
+| Part of the page | What you find there |
+|---|---|
+| **Usage** | How you write it. A value after `=` is what R takes if you say nothing |
+| **Arguments** | What you can change |
+| **Value** | What you get back |
+| **Examples** | Code that works. Start here |
+
+: {tbl-colwidths="[25,75]"}
+
+Look at **Usage** for `t.test()`. What does R do if you don't say anything about the variances?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+It says `var.equal = FALSE`. So R doesn't think that the variances are equal, and it runs the Welch t-test.
+:::
+
+And if you don't know the name? Then search for a word.
 
 ```{r help-search}
 #| eval: false
-# Fuzzy search: returns all help pages matching the keyword
-??regression
-help.search("regression")
-
-# Find a function by name fragment
-apropos("glm")
+??"survival curve"        # search all help pages
+apropos("test")           # all functions with "test" in the name
 ```
 
-### Reading a Help Page
+## Ask Other People
 
-Every R help page has the same structure:
+Somebody has had your problem before. Copy the message into a search engine, together with the letter R and the name of the package. Leave out your own file names and column names, because nobody else has them.
 
-| Section | What it tells you |
-|---------|------------------|
-| **Description** | What the function does in one sentence |
-| **Usage** | Function signature: all arguments with defaults |
-| **Arguments** | What each argument expects |
-| **Value** | What the function returns |
-| **Examples** | Copy-paste these first to understand the function |
-| **See Also** | Related functions: often more useful than the main function |
+These places are good.
 
-**Tip:** Jump straight to **Examples** when learning a new function. Run them interactively to see what the function does before applying it to your own data.
+| Where | Good for |
+|---|---|
+| [Stack Overflow](https://stackoverflow.com/questions/tagged/r) | Error messages and code |
+| [Cross Validated](https://stats.stackexchange.com/) | Questions about statistics |
+| [Posit Community](https://forum.posit.co/) | RStudio and the tidyverse |
+| [CRAN Task Views](https://cran.r-project.org/web/views/) | Finding a package for your topic |
 
+: {tbl-colwidths="[35,65]"}
 
-## Common Error Messages
+### How to Ask
 
-*Estimated time: ~20 minutes (Reference)*
+"My t-test doesn't work, can you help?" Nobody can answer this. What would **you** need to know?
 
-### Object Not Found
-
-```r
-Error in plot(my_data) : object 'my_data' not found
-```
-
-**Cause:** The object does not exist in your environment. You may have forgotten to run the line that creates it, or you misspelled the name. R is case-sensitive: `mydata` and `MyData` are two different names.
-
-**Fix:** Check `ls()` to list all objects in your environment. Re-run the code that creates the object.
-
-
-### Unexpected Symbol / Unexpected Input
-
-```r
-Error: unexpected ')' in "mean(x, na.rm = TRUE))"
-```
-
-**Cause:** A syntax error: mismatched brackets, a missing comma, or an unclosed string.
-
-**Fix:** Count your opening and closing brackets. In RStudio, click inside the bracket to see its matching partner highlighted.
-
-
-### Package Not Found
-
-```r
-Error in library(ggplot2) : there is no package called 'ggplot2'
-```
-
-**Cause:** The package is not installed.
-
-**Fix:**
-
-```{r install-fix}
-#| eval: false
-install.packages("ggplot2")   # install once
-library(ggplot2)               # load every session
-```
-
-
-### NA / NaN Warnings
-
-```r
-Warning message: NAs produced by coercion
-```
-
-**Cause:** R cannot convert a non-numeric value (e.g., `"N/A"`, `"."`, or `""`) to a number. These become `NA`.
-
-**Fix:** Check what non-numeric strings are in your column before coercing:
-
-```{r na-debug}
-x <- c("1", "2", "N/A", "4")
-which(is.na(as.numeric(x)))   # which elements became NA?
-x[is.na(as.numeric(x))]       # what are they?
-```
-
-::: {.callout-tip}
-### Run It Yourself
-
-Both lines trigger `Warning: NAs introduced by coercion` - that warning is the clue, not a separate problem to chase down. The first line returns `[1] 3`: element 3 of `x` became `NA` when coerced to numeric. The second line shows you why: `[1] "N/A"` - the string `"N/A"` is not a number R recognises, so `as.numeric()` silently turns it into `NA` and raises this warning. This two-line pattern - "which positions became NA?" then "what were they originally?" - is the fastest way to track down a coercion warning in your own data.
-:::
-
-
-### Subscript Out of Bounds
-
-```r
-Error in x[[5]] : subscript out of bounds
-```
-
-**Cause:** You are trying to access an element that does not exist (e.g., the 5th column of a data frame that only has 4 columns).
-
-**Fix:** Check dimensions: `dim(df)`, `length(x)`, `nrow(df)`, `ncol(df)`.
-
-
-### Factor Level Mismatch
-
-```r
-Error in model.frame.default : factor has new levels: XYZ
-```
-
-**Cause:** You are predicting with new data that contains a factor level not seen during model fitting.
-
-**Fix:** Ensure new data factor levels match training data. Use `droplevels()` or re-encode factor levels consistently.
-
-
-## Warnings vs Errors
-
-*Estimated time: ~5 minutes (Reference)*
-
-| Message type | Meaning | Action needed? |
-|-------------|---------|---------------|
-| `Error` | R stopped: no result produced | Yes: must fix |
-| `Warning` | R produced a result, but something may be wrong | Check: often important |
-| `Message` | Informational only (e.g., from packages loading) | No: usually safe to ignore |
-
-**Key warning to never ignore:**
-
-```r
-Warning message: In glm.fit() : fitted probabilities numerically 0 or 1 occurred
-```
-
-This means your logistic regression has complete separation: a predictor perfectly separates outcomes. The model is unreliable; see @sec-logistic-regression.
-
-
-## Useful Functions for Debugging
-
-*Estimated time: ~10 minutes (Reference)*
-
-```{r debug-functions}
-#| eval: false
-# What is in my environment?
-ls()
-
-# What class is this object?
-class(my_object)
-typeof(my_object)
-
-# What is the structure?
-str(my_data)
-glimpse(my_data)
-
-# Check for missing values
-sum(is.na(my_data))
-colSums(is.na(my_data))
-
-# View first/last rows
-head(my_data)
-tail(my_data)
-
-# Check column names and types
-names(my_data)
-sapply(my_data, class)
-```
-
-
-## Online Resources
-
-*Estimated time: ~10 minutes (Reference)*
-
-### Finding Answers
-
-| Resource | Best for | URL |
-|----------|---------|-----|
-| **Stack Overflow** | Specific error messages and code questions | [stackoverflow.com/questions/tagged/r](https://stackoverflow.com/questions/tagged/r) |
-| **RDocumentation** | Searchable R function and package documentation | [rdocumentation.org](https://www.rdocumentation.org) |
-| **CRAN Task Views** | Finding the right package for a statistical task | [cran.r-project.org/web/views/](https://cran.r-project.org/web/views/) |
-| **Posit Community** | Tidyverse and RStudio questions | [community.rstudio.com](https://community.rstudio.com) |
-| **R-bloggers** | Tutorials and use cases | [r-bloggers.com](https://www.r-bloggers.com) |
-
-### Asking Good Questions
-
-When posting to Stack Overflow or asking a colleague, always provide a **minimal reproducible example (reprex)**:
+You would need to see the code, the message and some data. And you would like to run it yourself. This is called a **reproducible example**, and the `reprex` package makes one for you.
 
 ```{r reprex}
 #| eval: false
 library(reprex)
+
 reprex({
-  x <- c(1, 2, NA, 4)
-  mean(x)               # what did you get?
-  mean(x, na.rm = TRUE) # what do you expect?
+  library(tidyverse)
+  patients <- tibble(group = c("A", "A", "B", "B", "C"),
+                     value = c(3, 4, 6, 7, 9))
+  t.test(value ~ group, data = patients)
 })
 ```
 
-A reprex is a small, self-contained snippet of code that demonstrates the problem. Remove anything not essential to reproducing the error.
+It runs the code in a fresh R and copies everything, together with the message. You only have to paste it.
 
+While you make the example smaller and smaller, you will often find the mistake yourself. Can you see it here?
 
-## Course Method Map
-
-*Estimated time: ~5 minutes (Reference)*
-
-The table below maps every statistical method covered in this course to its session. Use this to quickly navigate when you need to recall a method.
-
-| Method | Session |
-|--------|---------|
-| Setting up R and packages | @sec-setup |
-| Describing data, distributions, normality | @sec-describing-data |
-| Sampling and estimation | @sec-sampling |
-| Hypothesis testing framework | @sec-hypothesis-testing |
-| t-tests | @sec-t-tests |
-| Non-parametric tests | @sec-nonparametric |
-| ANOVA | @sec-anova |
-| Categorical data and chi-square | @sec-categorical |
-| Power and sample size | @sec-power |
-| Correlation and association | @sec-correlation |
-| Linear regression | @sec-linear-regression |
-| Multiple regression | @sec-multiple-regression |
-| Logistic regression | @sec-logistic-regression |
-| Model building and diagnostics | @sec-model-building |
-| Missing data imputation | @sec-imputation |
-| Mixed models | @sec-mixed-models |
-| Survival analysis | @sec-survival |
-| Causal inference and DAGs | @sec-causal-inference |
-| Mendelian randomisation | @sec-mr |
-| Statistical decision guide | @sec-statistical-decision-guide |
-| Clinical research methods | @sec-clinical-methods |
-
-
-## Comprehension Check
-
-*Estimated time: ~10 minutes (Self-test)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-These questions revisit the error and warning patterns from earlier in the session, but ask learners to *explain* them rather than just recognise them. Encourage learners to answer from memory first, then check the relevant section above before reading the model answer - the goal is to practise diagnosing an error from the message alone, the same skill that matters when a real error appears in their own analysis.
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+There are three groups, A, B and C. A t-test only takes two.
 :::
 
-1. You run `lm(y ~ x, data = mydata)` and get `Error: object 'y' not found`. What are two likely causes?
-2. What is the difference between an R error and a warning? Give an example of a warning you should not ignore.
-3. You want to do a survival analysis but don't know which function to use. How would you search for relevant functions in R?
-4. A colleague's code throws `Error in model.frame : factor has new levels`. What does this mean, and how would you fix it?
-5. You get a message `Warning: 152 rows removed due to missing values`. Should you be concerned? What would you check?
-
-::: {.callout-note collapse="true"}
-### Answers
-1. (a) The column `y` does not exist in `mydata`: check column names with `names(mydata)`. A common cause is a typo or capitalisation mismatch (R is case-sensitive: `Y` ≠ `y`). (b) `mydata` is not the version you think it is: for example, the step that creates or renames `y` was not run, or a later step dropped the column. Re-run the script from the top. (If `mydata` itself were missing, the message would name it instead: `object 'mydata' not found`.)
-2. An **error** stops execution and produces no output; you must fix it before R will continue. A **warning** means R completed the computation but flagged something potentially problematic. Warnings you should not ignore include: fitted probabilities of 0 or 1 in logistic regression (complete separation); NAs introduced by coercion (unexpected missing data); rank-deficient fits (collinearity in regression). A warning you can usually ignore: `package 'X' was built under R version Y.Z`: just means the package was built with a slightly different R version.
-3. Two approaches: (1) `help.search("survival")` or `??survival` searches all help pages for the keyword; (2) Look at the **CRAN Task View for Survival Analysis** at [https://cran.r-project.org/web/views/Survival.html](https://cran.r-project.org/web/views/Survival.html): this lists all packages and key functions for survival analysis. The `survival` package and its `Surv()`, `survfit()`, `coxph()` functions are the standard starting point.
-4. The model was trained on data where a factor had certain levels (e.g., `race`: "White", "Black"), but the new data contains a level not seen during training (e.g., "Other"). R cannot encode this new level. The model has no coefficient for that level, so it cannot predict for those rows. Fix: first check for typos and spelling differences. If the level is genuinely new, either refit the model on data that include it, or group rare levels together *before* fitting. To get predictions for the remaining rows, use `new_data$race <- factor(new_data$race, levels = levels(training_data$race))`, which turns unseen levels into `NA`. Never use `levels(new_data$race) <- levels(training_data$race)`: it renames the levels by position and can silently turn "Other" into "Black".
-5. Yes, be concerned. 152 missing values could mean: (a) a column has systematic missingness: check `colSums(is.na(df))` to identify which variable; (b) the data are not missing completely at random (MCAR): if missingness is related to the outcome or exposure, a complete-case analysis can be biased. Steps: identify which variables have missing data, check whether missingness is associated with the outcome, and consider whether imputation is needed (see @sec-imputation).
+::: {.callout-important title="Never share patient data"}
+Don't paste real patient data into a website, a forum or a chatbot. Also not "only five rows", and also not without the names. Invent a few values instead, as in the example above. The mistake will be the same.
 :::
 
-## Common Pitfalls When Getting Help
+## Which Session Was It?
 
-*Estimated time: ~10 minutes (Reading)*
+You remember the function, but not where you learned it. Search this table.
 
-::: {.callout-warning}
-**Posting an incomplete question.** The most common reason a Stack Overflow question goes unanswered is that it lacks a reproducible example. Always include: the exact error message, the R version and key package versions, and a minimal dataset that demonstrates the problem (use `dput()` or a built-in dataset).
+| Function | Session |
+|---|---|
+| `mean()`, `sd()`, `median()`, `geom_histogram()`, `stat_qq()` | [Describing Data](describing-data.qmd) |
+| `prop.test()`, `boot()` | [Sampling and Estimation](sampling-and-estimation.qmd) |
+| `p.adjust()` | [Hypothesis Testing](hypothesis-testing.qmd) |
+| `t.test()` | [t-Tests](t-tests.qmd) |
+| `wilcox.test()`, `kruskal.test()` | [Nonparametric Tests](nonparametric-tests.qmd) |
+| `aov()`, `TukeyHSD()`, `oneway.test()`, `emmeans()` | [ANOVA](anova.qmd) |
+| `chisq.test()`, `fisher.test()`, `tbl_summary()` | [Categorical Data](categorical-data-and-chi-square.qmd) |
+| `power.t.test()`, `pwr.2p.test()` | [Power and Sample Size](power-and-sample-size.qmd) |
+| `cor.test()`, `ggpairs()` | [Correlation](correlation-and-association.qmd) |
+| `lm()`, `predict()`, `augment()` | [Linear Regression](linear-regression.qmd) |
+| `anova()`, `vif()` | [Multiple Regression](multiple-regression.qmd) |
+| `glm()`, `roc()`, `auc()` | [Logistic Regression](logistic-regression.qmd) |
+| `AIC()`, `cv.glmnet()`, `ncvTest()` | [Model Building](model-building-and-diagnostics.qmd) |
+| `vis_miss()`, `mice()`, `pool()` | [Data Imputation](data-imputation.qmd) |
+| `lmer()`, `glmer()`, `icc()` | [Mixed Models](mixed-models.qmd) |
+| `Surv()`, `survfit2()`, `survdiff()`, `coxph()`, `cox.zph()` | [Survival Analysis](survival-and-time-to-event.qmd) |
+| `dagitty()`, `ggdag()`, `adjustmentSets()` | [Causal Inference](causal-inference.qmd) |
+| `ivreg()` | [Mendelian Randomisation](mendelian-randomization.qmd) |
 
-**Searching for the wrong thing.** Error messages in R are often generic. Search for the *function name* and *package name* alongside the error text, not the error alone. For example: "lme4 singular fit random effects" is a better search than "model failed to converge."
+: {tbl-colwidths="[60,40]"}
 
-**Copying code without understanding it.** If you paste a solution and it works, spend 60 seconds asking why. Change one thing to confirm your mental model. Copy-paste dependency is the main reason R skills don't compound.
+You know the question, but not the method? Then go to the [Statistical Decision Guide](statistical-decision-guide.qmd).
 
-**Not checking the package version.** Many Stack Overflow answers are outdated. Always confirm that the answer applies to your version (`packageVersion("pkg")`). Behaviour changes across versions, especially for `dplyr`, `ggplot2`, and `tidymodels`.
+## Exercise: Repair the Code
 
-**Skipping `?function_name` before asking.** The help page often contains a working example that answers the question. Always check the Examples section at the bottom of the help page first.
+There is one mistake in each piece of code. Find it, first by reading and then by running it.
+
+```r
+# 1
+mtcars %>% filter(cyl == 4) %>% summarise(mean = mean(MPG))
+
+# 2
+ggplot(mtcars, aes(x = wt, y = mpg)) %>% geom_point()
+
+# 3
+mtcars %>% group_by(cyl) %>% summarise(n = n() mean = mean(mpg))
+
+# 4
+values <- c("12", "15", "19")
+mean(values)
+
+# 5
+t.test(mpg ~ am, data = filter(mtcars, am == 1))
+```
+
+::: {.callout-tip collapse="true" title="Click to see solution"}
+```{r ex-repair}
+#| fig-alt: "Scatter plot of weight and miles per gallon for 32 cars. Heavier cars drive fewer miles per gallon"
+#| fig-height: 3
+# 1. The column is called mpg, with small letters
+mtcars %>% filter(cyl == 4) %>% summarise(mean = mean(mpg))
+
+# 2. Use + in a plot
+ggplot(mtcars, aes(x = wt, y = mpg)) + geom_point()
+
+# 3. A comma was missing after n()
+mtcars %>% group_by(cyl) %>% summarise(n = n(), mean = mean(mpg))
+
+# 4. These are texts and not numbers
+values <- c("12", "15", "19")
+mean(as.numeric(values))
+
+# 5. The filter left only one group
+t.test(mpg ~ am, data = mtcars)
+```
+
+Number 4 is the dangerous one. There is no error. You only get `NA` and a warning.
+:::
+
+## Summary & Self-Check
+
+**Main points**
+
+-   Read the message. It often tells you what is wrong.
+-   Start with the first error.
+-   Take warnings seriously, because you still get a result.
+-   In a help page, start with the examples.
+-   When you ask for help, give people something that they can run.
+
+**Check your understanding**
+
+R says `could not find function "tbl_summary"`. What do you try first?
+`r mcq(c("Install R again", answer = "Run library(gtsummary)", "Write the function yourself"))`
+
+True or false? If there is only a warning, you can use the result without reading it. `r torf(FALSE)`
+
+There is a `+` in the console, and nothing happens. What is wrong?
+`r mcq(c(answer = "A bracket or a quotation mark is missing", "R has crashed", "The data are too large"))`
+
+You turn a column into numbers, and R says `NAs introduced by coercion`. What do you do?
+`r mcq(c("Ignore it, because it is only a warning", "Delete these patients", answer = "Look at which values became NA"))`
+
+A script of 100 lines gives six errors. Which one do you repair first? Number `r fitb(1)`
+
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  R knows only the functions from packages that you have loaded in this session.
+2.  After a warning there is a result, but it can be wrong.
+3.  R is waiting for the rest of your line. Press Esc.
+4.  It may be "n/a", and then it is fine. It may also be a typing mistake that you can repair.
+5.  The others may come from the first one.
 :::
 
 ## Further Reading
 
-- @Grolemund-2015: *Hands-On Programming with R*  -  getting started, debugging, and help
-- @Wickham-2019: *Advanced R*  -  chapter on debugging and performance: [adv-r.hadley.nz](https://adv-r.hadley.nz/)
-- [Happy Git and GitHub for the useR](https://happygitwithr.com/)  -  version control with R
-- [R for Data Science (2nd ed.)](https://r4ds.hadley.nz/)  -  canonical reference for the tidyverse workflow
+-   @Grolemund-2015: A friendly first book about programming in R. It has a chapter about finding mistakes.
+-   @Wickham-2019: For later, when you want to know how R works inside.
+-   [R for Data Science](https://r4ds.hadley.nz/). The best book about the tidyverse, and it is free.
 
+**What's next.** That was the last page of the course. Well done! Now take your own data and your own question. Start small, plot first, and come back whenever you need help.
 
 ## How to Cite This Course
 

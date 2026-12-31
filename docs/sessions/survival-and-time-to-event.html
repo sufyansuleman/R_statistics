@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -1201,17 +1220,21 @@ GLOBAL      7.70  2 0.0213</code></pre>
 <section id="further-reading" class="level2" data-number="17.8">
 <h2 data-number="17.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">17.8</span> Further Reading</h2>
 <ul>
-<li><ol class="example" type="1">
-<li>The book by the person who made the <code>survival</code> package.</li>
-</ol></li>
-<li><ol start="2" class="example" type="1">
-<li>Explains the mean survival time as another way to compare groups.</li>
-</ol></li>
+<li><span class="citation" data-cites="Therneau-2000">Therneau and Grambsch (<a href="#ref-Therneau-2000" role="doc-biblioref">2000</a>)</span>: The book by the person who made the <code>survival</code> package.</li>
+<li><span class="citation" data-cites="Royston-2011">Royston and Lambert (<a href="#ref-Royston-2011" role="doc-biblioref">2011</a>)</span>: Explains the mean survival time as another way to compare groups.</li>
 <li><a href="https://www.danieldsjoberg.com/ggsurvfit/">The ggsurvfit website</a>. Shows many ways to make your curves look good.</li>
 </ul>
 <p><strong>What’s next.</strong> The drug didn’t work, and we could trust this answer because chance decided who got it. But what if nobody drew lots? When can you still say that one thing <strong>causes</strong> another? That is the question in <a href="../sessions/causal-inference.html">Causal Inference</a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Royston-2011" class="csl-entry" role="listitem">
+Royston, Patrick, and Paul C. Lambert. 2011. <em>Flexible Parametric Survival Analysis Using Stata: Beyond the Cox Model</em>. Stata Press.
+</div>
+<div id="ref-Therneau-2000" class="csl-entry" role="listitem">
+Therneau, Terry M., and Patricia M. Grambsch. 2000. <em>Modeling Survival Data: Extending the Cox Model</em>. Springer.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

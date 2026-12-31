@@ -426,8 +426,8 @@ The [STROBE-MR checklist](https://www.strobe-mr.org/) has a full list of what jo
 
 ## Further Reading
 
--   @Davey-Smith-2003. The article that started it all. It is easy to read.
--   @Bowden-2015. The article about MR-Egger.
--   @Hemani-2018. Describes the large collection of data behind `TwoSampleMR`.
+-   @Davey-Smith-2003: The article that started it all. It is easy to read.
+-   @Bowden-2015: The article about MR-Egger.
+-   @Hemani-2018: Describes the large collection of data behind `TwoSampleMR`.
 
 **What's next.** You have finished Part 3, and that was the last method in this course! In Part 4 you find help for your daily work. Start with the [Statistical Decision Guide](statistical-decision-guide.qmd), which helps you to choose the right method for your own question.

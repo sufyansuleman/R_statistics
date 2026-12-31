@@ -502,9 +502,9 @@ days and some stay for months?
 
 ## Further Reading
 
--   @Spiegelhalter-2019. A very readable book about data and what the numbers hide. There are
+-   @Spiegelhalter-2019: A very readable book about data and what the numbers hide. There are
     hardly any formulas in it.
--   @Wickham-2023. The chapter on [exploratory data analysis](https://r4ds.hadley.nz/EDA.html)
+-   @Wickham-2023: The chapter on [exploratory data analysis](https://r4ds.hadley.nz/EDA.html)
     shows many ways to look at your data in R.
 
 **What's next.** You can describe the patients you have. But what can you say about all the

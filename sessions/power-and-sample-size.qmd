@@ -454,8 +454,8 @@ True or false? The result wasn't significant, so you should calculate the power 
 
 ## Further Reading
 
--   @Cohen-1988. The book behind Cohen's d and h.
--   @Bland-2015. The chapter about sample size has many examples from medicine.
+-   @Cohen-1988: The book behind Cohen's d and h.
+-   @Bland-2015: The chapter about sample size has many examples from medicine.
 -   `vignette("pwr-vignette", package = "pwr")` shows how to do this for other tests, such as ANOVA.
 
 **What's next.** You have finished Part 1, well done! So far you have compared groups. In Part 2 you look at how one number changes with another,

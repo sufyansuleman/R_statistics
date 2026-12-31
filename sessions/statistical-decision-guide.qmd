@@ -6,419 +6,533 @@ title: "Statistical Decision Guide"
 #| include: false
 #| eval: true
 library(tidyverse)
+library(survival)
+library(broom)
+library(webexercises)
 ```
 
-::: {.callout-note}
-### Session at a Glance
+::: {.callout-note appearance="default" icon="false"}
+## Session Overview
 
-**Total core time: ~145 minutes** (about 2.5 hours). This session is structured as a reference guide as much as a tutorial - the decision tables in particular are designed for you to come back to whenever you face a new analysis. A natural break point is after Example 2.
+**Estimated time.** About 1.5 hours the first time. After that, a few minutes each time you need a test.
 
-| Section | Time | Type |
-|---------|------|------|
-| The Key Idea: Match Method to Question | ~10 min | Concept |
-| The Decision Framework | ~5 min | Concept |
-| Decision Tables by Question Type | ~15 min | Reference |
-| Example 1: Navigating to the Right Test | ~15 min | Walkthrough |
-| Example 2: Binary Outcome | ~15 min | Walkthrough |
-| Assumption Checking & Method Summary | ~10 min | Reference |
-| What Can Go Wrong | ~10 min | Reading |
-| Exercise 1 (Guided) | ~15 min | Practice |
-| Exercise 2 (Semi-guided) | ~20 min | Practice |
-| Exercise 3 (Open-ended) | 15--30 min | Practice |
-| Comprehension Check | ~10 min | Self-test |
+**By the end of this session you'll be able to**
 
-If you are short on time, work through Example 2 (`binary-example`): it shows a chi-square test returning p = 0.18 even though the simulation builds in a real 15-percentage-point difference (35% vs 20%) between groups. This is the session's central warning in miniature - a non-significant result does not mean "no test was needed" or "pick a different test until something is significant"; it may simply mean the sample size was too small to detect a real effect.
+-   Ask three questions about your study before you open R.
+-   Find the right method for your outcome, and the session where you learned it.
+-   Know what to do when the data don't fit the method.
+-   Find out if a treatment works when you have measured before and after.
+
+**Before you start.** You get the most out of this page when you have finished Parts 1 to 3. But you can use the tables at any time.
+
+**Self-paced tip.** Are you in the middle of an analysis? Go straight to [Find Your Method](#find-your-method). Come back for the examples on another day.
 :::
 
-::: {.callout-tip}
-### How to Use the Code in This Session
+Open RStudio and load the packages first. Then you can copy the code from this page and run it while
+you read.
 
-Every code chunk below is written so you can copy it into your R
-console (or an R script) and run it yourself, in the order shown.
-Where you see a "Run It Yourself" box, stop and run the code above it
-before reading the explanation that follows.
-:::
+```r
+library(tidyverse)
+library(survival)
+library(broom)
+```
 
 ## When Do You Use This? {#sec-statistical-decision-guide}
 
-::: {.callout-tip}
-You have data from a clinical study and need to choose the right test. Should you use a t-test or Mann-Whitney? Logistic regression or a chi-square test? This guide helps you navigate from your research question and data type to the appropriate method, and links you to the session where you can learn it properly.
+You know many methods now. That is good, but it also makes life harder. When you only knew the t-test, you didn't have to choose!
+
+In the other sessions, the title told you which method to use. Your own data don't come with a title. Is it a t-test or a chi-square test? Do you need a mixed model? This page is for that moment.
+
+Think of one analysis from your own work, and write it down in one sentence. You will need it at the end.
+
+## Three Questions
+
+A good doctor doesn't start with the medicine. First come the questions. Where does it hurt? Since when? The medicine comes last.
+
+It is the same here. Ask three questions about your study, and the test comes last.
+
+1.  **What is your outcome?** This is the thing you want to explain. Is it a number, a yes or no, a category, or the time until something happens?
+2.  **What do you want to know about it?** Do you compare groups? Do two things go together? Do you want to adjust for other variables?
+3.  **Is every row a different patient?** Maybe you measured the same patient twice. Or you have ten mice from the same litter. Then the rows belong together.
+
+People often forget the third question. In [Mixed Models](mixed-models.qmd) you saw what happens then.
+
+Did you notice what is **not** on the list? The p-value. You choose the method before you see it.
+
+Now try it. You measure the blood pressure of 40 patients, before and after they get a new drug. What are your three answers?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+1.  The outcome is a number.
+2.  You want to know if it changed.
+3.  No. Every patient is there twice.
+
+So you need the paired t-test.
 :::
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+## Find Your Method {#find-your-method}
 
-Before starting, ask learners to write down one analysis they are currently planning or have recently completed (their own research question, outcome type, and comparison). Keep this written down - at the end of the session, in Exercise 3, they will use the decision tables to check whether the test they chose (or are planning to choose) is the appropriate one.
-:::
+Start with your outcome. Then look for your question in the table.
 
-## Learning Objectives
+### My Outcome Is a Number
 
-After completing this session you will be able to:
+For example blood pressure, weight, or the level of a hormone.
 
-- Map any standard research question to an appropriate statistical method
-- Identify the scale and distribution assumptions that determine test choice
-- Recognise when assumptions are violated and choose a non-parametric alternative
-- Find the relevant course session for every method covered
+| Your question | Method | In R | Session |
+|---|---|---|---|
+| Is the mean different from a known value? | One-sample t-test | `t.test(x, mu = 3.5)` | [t-Tests](t-tests.qmd) |
+| Are two groups different? | Welch t-test | `t.test(y ~ group, data = df)` | [t-Tests](t-tests.qmd) |
+| Did the same patients change? | Paired t-test | `t.test(after, before, paired = TRUE)` | [t-Tests](t-tests.qmd) |
+| Are three or more groups different? | ANOVA, then Tukey | `aov(y ~ group, data = df)` | [ANOVA](anova.qmd) |
+| Do two numbers go together? | Correlation | `cor.test(x, y)` | [Correlation](correlation-and-association.qmd) |
+| How much does the outcome change when x changes? | Linear regression | `lm(y ~ x, data = df)` | [Linear Regression](linear-regression.qmd) |
+| The same, but adjusted for other variables? | Multiple regression | `lm(y ~ x1 + x2, data = df)` | [Multiple Regression](multiple-regression.qmd) |
+| I measured two groups before and after. Did the treatment work? | Regression, adjusted for the start value | `lm(after ~ before + group, data = df)` | [Example 2](#example-2-before-and-after) on this page |
+| I measured many times, or the animals share a cage | Mixed model | `lmer(y ~ x + (1 | id), data = df)` | [Mixed Models](mixed-models.qmd) |
 
+: {tbl-colwidths="[30,20,30,20]"}
 
-## The Key Idea: Match Method to Question
+**Is your number very skewed?** Many blood values are, such as CRP. If all values are above zero, take the log and use the same table. Do you have few patients and some extreme values? Then use the ranks.
 
-*Estimated time: ~10 minutes (Concept)*
+| Instead of | Use | In R |
+|---|---|---|
+| Welch t-test | Wilcoxon rank-sum test, also called Mann-Whitney | `wilcox.test(y ~ group, data = df)` |
+| Paired t-test | Wilcoxon signed-rank test | `wilcox.test(after, before, paired = TRUE)` |
+| ANOVA | Kruskal-Wallis test | `kruskal.test(y ~ group, data = df)` |
+| Pearson correlation | Spearman correlation | `cor.test(x, y, method = "spearman")` |
 
-Every statistical method in this course was designed to answer a specific type of question. Use the wrong method and your answer is biased or meaningless, even if R runs without errors.
+: {tbl-colwidths="[25,35,40]"}
 
-The two most common mistakes are: picking a test based on which gives the smallest p-value (outcome-dependent test selection, which inflates false positives), and defaulting to a t-test when the design calls for something else (paired measurements, a binary outcome, or clustered observations). Before you open R, answer three questions: *What type is your outcome? What are you comparing or estimating? Are the assumptions for your first-choice method met?* The tables below take you from those three answers to the right method, every time.
+You find the first three in [Nonparametric Tests](nonparametric-tests.qmd), and Spearman in [Correlation](correlation-and-association.qmd).
 
+### My Outcome Is Yes or No
 
-## The Decision Framework
+For example dead or alive, infection or no infection.
 
-*Estimated time: ~5 minutes (Concept)*
+| Your question | Method | In R | Session |
+|---|---|---|---|
+| How common is it? | A percentage with a confidence interval | `prop.test(x, n)` | [Sampling and Estimation](sampling-and-estimation.qmd) |
+| Is it more common in one group? | Chi-square test, or Fisher's test for small counts | `chisq.test()`, `fisher.test()` | [Categorical Data](categorical-data-and-chi-square.qmd) |
+| How large is the difference? | Risk difference, relative risk, number needed to treat | `prop.test()` | [Categorical Data](categorical-data-and-chi-square.qmd) |
+| The same, but adjusted for other variables? | Logistic regression | `glm(y ~ x1 + x2, data = df, family = binomial)` | [Logistic Regression](logistic-regression.qmd) |
+| Who will get it? | Logistic regression, then check the risks | `predict()`, `roc()` | [Logistic Regression](logistic-regression.qmd) |
+| I asked the same patients twice | McNemar's test | `mcnemar.test()` | Not in this course |
+| I asked the same patients many times | Mixed model | `glmer(..., family = binomial)` | [Mixed Models](mixed-models.qmd) |
 
-Every statistical test choice starts with three questions:
+: {tbl-colwidths="[30,25,25,20]"}
 
-1. **What is your outcome variable?** (continuous, binary, ordered, count, time-to-event)
-2. **What are you comparing?** (one group vs reference, two groups, ≥3 groups, association/correlation, prediction)
-3. **Are assumptions met?** (normality, equal variance, independence, sample size)
+### My Outcome Is a Category or a Grade
 
+First ask if the categories have an order.
 
-## Decision Tables by Question Type
+| Your question | Method | In R | Session |
+|---|---|---|---|
+| **No order**, such as blood groups. Are the groups different? | Chi-square test | `chisq.test()` | [Categorical Data](categorical-data-and-chi-square.qmd) |
+| **With an order**, such as no, mild and strong pain. Are two groups different? | Wilcoxon rank-sum test | `wilcox.test()` | [Nonparametric Tests](nonparametric-tests.qmd) |
+| **With an order**, and three or more groups? | Kruskal-Wallis test | `kruskal.test()` | [Nonparametric Tests](nonparametric-tests.qmd) |
+| **With an order**, and adjusted for other variables? | Ordinal regression | `MASS::polr()` | Not in this course |
 
-*Estimated time: ~15 minutes (Reference)*
+: {tbl-colwidths="[36,24,20,20]"}
 
-### Question 1: Comparing Two Groups
+`wilcox.test()` needs numbers. So give the grades the values 1, 2, 3 first.
 
-| Outcome | Assumptions met? | Method | Session |
-|---------|-----------------|--------|---------|
-| Continuous | Roughly normal, or n large enough for the CLT | Welch t-test (the default; no need to check equal variances) | @sec-t-tests |
-| Continuous, positive and right-skewed | - | t-test on the log scale (ratio of geometric means) | @sec-describing-data |
-| Continuous | Small n *and* clearly non-normal, or outliers | Mann-Whitney U (Wilcoxon rank-sum) | @sec-nonparametric |
-| Continuous, paired | Differences roughly normal (or n large) | Paired t-test | @sec-t-tests |
-| Continuous, paired | Small n, differences non-normal but symmetric | Wilcoxon signed-rank | @sec-nonparametric |
-| Binary | Expected counts ≥ 5 | Chi-square (Fisher's exact if expected counts are small) | @sec-categorical |
-| Ordinal | - | Mann-Whitney U | @sec-nonparametric |
+### My Outcome Is the Time until Something Happens
 
-### Question 2: Comparing Three or More Groups
+For example the time until death, or until the cancer comes back.
 
-| Outcome | Assumptions met? | Method | Session |
-|---------|-----------------|--------|---------|
-| Continuous | Roughly normal residuals, similar variances | One-way ANOVA | @sec-anova |
-| Continuous | Unequal variances | Welch's ANOVA (`oneway.test()`) | @sec-anova |
-| Continuous | Small groups, clearly non-normal | Kruskal-Wallis (consider a log transform first) | @sec-nonparametric |
-| Continuous, two factors | Normal | Two-way ANOVA | @sec-anova |
-| Continuous, repeated | Normal | Linear mixed model (or repeated-measures ANOVA) | @sec-mixed-models |
-| Binary | Expected counts ≥ 5 | Chi-square (k × 2 table) | @sec-categorical |
+| Your question | Method | In R | Session |
+|---|---|---|---|
+| How many are still alive after 5 years? | Kaplan-Meier curve | `survfit2()` | [Survival Analysis](survival-and-time-to-event.qmd) |
+| Are the curves different? | Log-rank test | `survdiff()` | [Survival Analysis](survival-and-time-to-event.qmd) |
+| How much faster does it happen, adjusted for other variables? | Cox model | `coxph()` | [Survival Analysis](survival-and-time-to-event.qmd) |
 
-### Question 3: Association / Correlation
+: {tbl-colwidths="[36,20,20,24]"}
 
-| Outcome | Method | Session |
-|---------|--------|---------|
-| Continuous–Continuous, linear | Pearson r | @sec-correlation |
-| Continuous–Continuous, non-linear / ordinal | Spearman ρ | @sec-correlation |
-| Binary–Binary | Phi coefficient / chi-square | @sec-categorical |
-| Repeated / autocorrelated measurements | Mixed models (correlation from repeated measures); dedicated time-series methods are beyond this course | @sec-mixed-models |
+### My Outcome Is a Count
 
-### Question 4: Prediction
+For example the number of asthma attacks in a year. When most counts are small, you need Poisson or negative binomial regression. They aren't in this course, but @Agresti-2019 explains them well. When the counts are large, such as cells in the blood, you can treat them as a number. It often helps to take the log.
 
-| Outcome | Model | Session |
-|---------|-------|---------|
-| Continuous | Linear regression | @sec-linear-regression |
-| Continuous, multiple predictors | Multiple regression | @sec-multiple-regression |
-| Binary | Logistic regression | @sec-logistic-regression |
-| Ordered categorical | Ordinal (proportional-odds) logistic regression, `MASS::polr()` -- not covered in this course; builds on @sec-logistic-regression | -- |
-| Count | Poisson / negative binomial regression -- not covered in this course; see @Agresti-2019 | -- |
-| Time-to-event | Cox proportional hazards | @sec-survival |
-| Correlated / hierarchical | Mixed models (LMM / GLMM) | @sec-mixed-models |
+### I Don't Need a Test
 
-*After fitting a binary model, evaluate it as a diagnostic test -- sensitivity, specificity, PPV/NPV, and likelihood ratios -- in @sec-logistic-regression.*
+Sometimes the question is another one.
 
-### Question 5: Comparing Proportions (One Group vs Reference)
+| Your question | Session |
+|---|---|
+| How many patients do I need? | [Power and Sample Size](power-and-sample-size.qmd) |
+| I tested 50 proteins. Which results can I believe? | [Hypothesis Testing](hypothesis-testing.qmd) |
+| Many values are missing. What now? | [Data Imputation](data-imputation.qmd) |
+| Which variables belong in my model? | [Model Building](model-building-and-diagnostics.qmd) and [Causal Inference](causal-inference.qmd) |
+| Can I say that it **causes** the disease? | [Causal Inference](causal-inference.qmd) |
+| Can genes help me to find the cause? | [Mendelian Randomisation](mendelian-randomization.qmd) |
 
-| What you want | Method | Session |
-|---------------|--------|---------|
-| One proportion vs known value | `prop.test()` / exact `binom.test()` | @sec-sampling |
-| Two proportions | Chi-square / Fisher's exact | @sec-categorical |
-| Odds ratio (adjusted) | Logistic regression | @sec-logistic-regression |
-| Relative risk | From the 2×2 table (unadjusted); log-binomial or Poisson regression with robust SEs (adjusted) | @sec-categorical |
-| Risk difference / NNT (effect size) | Compute from the 2×2 table | @sec-categorical |
+: {tbl-colwidths="[50,50]"}
 
+This is a good place for a break.
 
-## Example: Navigating to the Right Test
+## Do the Data Fit the Method?
 
-*Estimated time: ~15 minutes (Walkthrough)*
+You have found your method. Now look at the data. Most checks are a plot, and not a test.
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+| What can be wrong? | Where do you see it? | What can you do? |
+|---|---|---|
+| The numbers are very skewed | Histogram and Q-Q plot | Take the log, or use the ranks. With many patients the t-test is fine anyway |
+| One group varies much more than the other | Compare the SDs | Use Welch. `t.test()` does it for you, and for more groups there is `oneway.test()` |
+| The counts are small | Expected counts below 5 | Use Fisher's test |
+| The line isn't straight | Plot of the residuals | Take the log, or let the line bend |
+| One patient pulls the line | Cook's distance | Look for a typing mistake. Then run the model with and without this patient |
+| The hazard ratio changes over time | `cox.zph()` | Split the time, as you did in [Survival Analysis](survival-and-time-to-event.qmd) |
+| The rows belong together | You can't see it in a plot. You must **know** how the data were collected | Use a paired test or a mixed model |
 
-Before running `decision-example`, ask learners to walk through the three decision-framework questions out loud for this scenario: What is the outcome (continuous, binary, etc.)? What is being compared (paired, unpaired, three groups, etc.)? What assumption needs checking before picking the final test? Then run the code and confirm the answer matches.
-:::
+: {tbl-colwidths="[28,30,42]"}
 
-**Scenario:** In a single-arm pilot study, 20 patients receive a new drug. You measure systolic blood pressure (continuous) before and after treatment. Which test?
+You don't see the Shapiro-Wilk test here. With few patients it finds almost nothing, and with many patients it finds every small thing. Look at the plot. There is more about this in [Describing Data](describing-data.qmd).
 
-(Why single-arm? If this were a randomised trial of drug vs placebo, a before/after test *within* the drug arm would be the wrong analysis. It cannot separate the drug effect from placebo effects or regression to the mean. The correct analysis compares the arms: follow-up BP between groups, adjusted for baseline BP (ANCOVA, `lm(after ~ group + before)`). Even in this single-arm study, the paired test shows only that BP changed, not that the drug caused the change.)
+## Example 1: One Data Set, Four Questions
 
-```{r decision-example}
-# Step 1: Outcome = continuous (systolic BP)
-# Step 2: Two paired groups (same patients before/after)
-# Step 3: Check normality of differences
+Here are the patients with the liver disease again. All 312 were in the trial.
 
-set.seed(42)
-before <- rnorm(20, 140, 15)
-after  <- before + rnorm(20, -8, 10)   # drug lowers BP ~8 mmHg
-diff   <- after - before
+```{r pbc-setup}
+pbc <- survival::pbc %>%
+  as_tibble() %>%
+  filter(!is.na(trt)) %>%            # only the patients in the trial
+  mutate(
+    fluid = factor(ascites, levels = c(0, 1),
+                   labels = c("No fluid", "Fluid")),
+    stage = factor(stage, levels = 1:4, labels = paste("Stage", 1:4)),
+    years = time / 365.25,
+    died  = as.integer(status == 2)  # 1 = died, 0 = censored
+  )
 
-# QQ-plot of the differences (the main check)
-qqnorm(diff); qqline(diff)
-
-# Shapiro-Wilk, for reference only
-shapiro.test(diff)
+pbc %>% count(fluid)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+Some patients have fluid in the belly. This happens when the liver is very ill. Choose a method for each question **before** you scroll down.
 
-The QQ-plot points should lie close to the line, and Shapiro-Wilk gives:
+**Question 1.** Do patients with fluid have less albumin in the blood?
+`r mcq(c(answer = "Welch t-test", "Paired t-test", "Chi-square test", "Log-rank test"))`
 
-```
-W = 0.97966, p-value = 0.9297
-```
+**Question 2.** Is the liver enlarged more often in the later stages?
+`r mcq(c("ANOVA", answer = "Chi-square test", "Correlation", "Cox model"))`
 
-The QQ-plot shows no clear departure from normality. Do not lean on the Shapiro-Wilk p-value here. With n = 20 it has little power, so p = 0.93 is weak reassurance (see @sec-describing-data). Step 3 of the framework is satisfied: with a continuous outcome, paired measurements, and roughly normal differences, the decision tables (Question 1) point to the **paired t-test**.
-:::
+**Question 3.** Do patients with fluid still have less albumin when age and stage are the same?
+`r mcq(c("Welch t-test", "Logistic regression", answer = "Multiple regression", "Mixed model"))`
 
-```{r decision-test}
-# Normal? - paired t-test
-t.test(after, before, paired = TRUE)
-```
+**Question 4.** Do patients with fluid die earlier?
+`r mcq(c("Paired t-test", "Chi-square test", "Linear regression", answer = "Log-rank test and Cox model"))`
 
-::: {.callout-tip}
-### Run It Yourself
+Did you get all four? Let's look at them one by one.
 
-You should see:
+### Question 1, a Number in Two Groups
 
-```
-t = -4.3163, df = 19, p-value = 0.0003723
-95 percent confidence interval:
- -15.903258  -5.516578
-mean difference
-      -10.70992
+Albumin is a number. There are two groups, and each patient is there once. So it is the Welch t-test.
+
+```{r q1}
+t.test(albumin ~ fluid, data = pbc)
 ```
 
-The mean within-patient drop in systolic BP is about 10.7 mmHg (95% CI 5.5 to 15.9), and this is highly significant (p < 0.001) - consistent with the -8 mmHg effect built into the simulation. Notice that the *test statistic* (t = -4.3163) is large because the paired design removes the large between-patient variability in baseline BP from the standard error; an unpaired t-test on the same data would have a much wider confidence interval.
-:::
+The mean is 2.95 g/dL with fluid and 3.57 g/dL without it. So they have about 0.6 g/dL less (95% CI 0.42 to 0.81).
 
-**Decision path:** Continuous outcome → Paired groups → Normal differences → **Paired t-test** → @sec-t-tests
+### Question 2, Yes or No in Four Groups
 
+The liver is enlarged or it isn't. So we count the patients in each stage.
 
-## Example 2: Binary Outcome - Choosing Between Chi-Square and Logistic Regression
+```{r q2}
+pbc %>%
+  group_by(stage) %>%
+  summarise(patients = n(),
+            enlarged = sum(hepato),
+            percent  = round(100 * mean(hepato)))
 
-*Estimated time: ~15 minutes (Walkthrough)*
-
-::: {.callout-note collapse="true"}
-### Teacher Note
-
-The simulation below builds in a real difference: males have a 35% chance of NAFLD vs 20% for females, a 15-percentage-point gap. Before running `binary-example`, ask learners to predict whether `chisq.test()` will find this difference statistically significant with n = 200 split roughly evenly between sexes. Most learners expect "yes, obviously" because the built-in difference is large. The actual result is a useful surprise.
-:::
-
-**Scenario:** You want to know if NAFLD diagnosis (yes/no) differs between males and females in a cohort of 200 patients.
-
-```{r binary-example}
-set.seed(2024)
-n <- 200
-sex   <- sample(c("Male", "Female"), n, replace = TRUE)
-# Males have ~35% NAFLD, females ~20%
-nafld <- rbinom(n, 1, ifelse(sex == "Male", 0.35, 0.20))
-dat   <- tibble(sex, nafld = factor(nafld, labels = c("No", "Yes")))
-
-# Chi-square for unadjusted association
-chisq.test(table(dat$sex, dat$nafld))
+chisq.test(table(pbc$stage, pbc$hepato))
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+It goes from 0% in Stage 1 up to 81% in Stage 4 (p < 0.001).
 
-You should see:
+### Question 3, the Same with Adjustment
 
-```
-X-squared = 1.7904, df = 1, p-value = 0.1809
-```
+The outcome is the same as in Question 1. But now we want to compare patients of the same age and in the same stage.
 
-Despite the 15-percentage-point true difference built into the simulation (35% vs 20%), the chi-square test gives p = 0.18 - not significant at the conventional 0.05 threshold. With only 200 patients split between two sexes, the observed counts in this particular random sample are not extreme enough to rule out chance. This is **not** a reason to try a different test until you find a significant one (see "What Can Go Wrong" below); it may simply reflect limited power. The [Power and Sample Size](power-and-sample-size.qmd) session covers how to plan a study large enough to detect an effect of this size.
-:::
-
-If you need to **adjust for age and BMI**, switch to logistic regression:
-
-```{r binary-logistic}
-age <- rnorm(n, 50, 10)
-bmi <- rnorm(n, 27, 4)
-dat2 <- dat %>% mutate(nafld_num = as.integer(nafld) - 1, age, bmi, sex = factor(sex))
-glm(nafld_num ~ sex + age + bmi, data = dat2, family = binomial) %>%
-  broom::tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+```{r q3}
+lm(albumin ~ fluid + age + stage, data = pbc) %>%
+  tidy(conf.int = TRUE) %>%
+  filter(term == "fluidFluid") %>%
   select(term, estimate, conf.low, conf.high, p.value)
 ```
 
-::: {.callout-tip}
-### Run It Yourself
+The difference is smaller now, 0.44 g/dL (95% CI 0.28 to 0.61). A part of the 0.6 came from age and stage.
 
-You should see (rounded):
+### Question 4, Time until Death
 
-| term | estimate (OR) | conf.low | conf.high | p.value |
-|------|----------------|----------|-----------|---------|
-| (Intercept) | 0.608 | 0.0486 | 7.44 | 0.697 |
-| sexMale | 1.60 | 0.885 | 2.92 | 0.122 |
-| age | 1.01 | 0.976 | 1.04 | 0.665 |
-| bmi | 0.972 | 0.899 | 1.05 | 0.467 |
+Many patients are still alive, so we need the time and the event together.
 
-The adjusted odds ratio for `sexMale` (1.60, 95% CI 0.885 to 2.92, p = 0.122) tells the same story as the chi-square test, just on a different scale: males appear to have higher odds of NAFLD, but the confidence interval is wide and includes 1, and the p-value does not reach significance. Logistic regression adds the ability to adjust for `age` and `bmi` (neither of which shows an association here) - this is the key reason to move beyond chi-square, not because chi-square "failed" to find significance.
-:::
+```{r q4}
+summary(survfit(Surv(years, died) ~ fluid, data = pbc), times = c(1, 5))
 
-**Decision path:** Binary outcome → Association with one predictor → **Chi-square** (unadjusted). Add covariates → **Logistic regression** → @sec-logistic-regression
-
-
-## Assumption Checking Quick Reference
-
-*Estimated time: ~10 minutes (Reference)*
-
-| Assumption | Test / Plot | What to do if violated |
-|------------|-------------|------------------------|
-| Normality | QQ plot (not Shapiro-Wilk alone) | Rely on the CLT if n is large; otherwise transform, or use a non-parametric alternative |
-| Equal variance | Group SDs, residual plot | Use Welch t-test / Welch ANOVA by default, without pre-testing |
-| Independence | Study design | Mixed model for clustering |
-| Proportional hazards (Cox) | `cox.zph()` | Stratified Cox or time-varying HR |
-| Linearity (regression) | Residual vs fitted | Polynomial or log transform |
-| No influential outliers | Cook's distance | Robust regression |
-
-
-## Method - Assumption Summary
-
-```{r method-table}
-tribble(
-  ~Method, ~Outcome, ~Key_Assumption, ~Non_parametric_Alternative,
-  "Welch t-test",        "Continuous", "Normal (or large n)", "Mann-Whitney U",
-  "Paired t-test",       "Continuous", "Normal differences", "Wilcoxon signed-rank",
-  "One-way ANOVA",       "Continuous", "Normal, equal variance", "Kruskal-Wallis",
-  "Pearson r",           "Continuous", "Bivariate normal, linear", "Spearman rho",
-  "Chi-square",          "Categorical", "Expected count >= 5", "Fisher's exact",
-  "Linear regression",   "Continuous", "Linearity, constant variance (normal residuals matter mainly in small n)", "Robust regression",
-  "Logistic regression", "Binary",  "Sufficient events/predictor", "None standard",
-  "Cox regression",      "Time-to-event", "Proportional hazards", "Stratified Cox"
-) %>%
-  knitr::kable()
+coxph(Surv(years, died) ~ fluid, data = pbc) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
 ```
 
+After one year, 97% are alive without fluid, but only 50% with it. The hazard ratio is 7.8 (95% CI 4.9 to 12.4).
 
-## What Can Go Wrong
+Now look back. In Questions 1, 3 and 4 we compared the **same two groups** of patients. Still we needed three different methods. The outcome and the question decide, and not the data set.
 
-*Estimated time: ~10 minutes (Reading)*
+## Example 2: Before and After {#example-2-before-and-after}
 
-::: {.callout-warning}
-**Choosing based on p-value alone**
-Never choose the test that gives the most significant result. Test choice must be determined by the research question and data type, not by the outcome.
+The drug in this trial, D-penicillamine, has a known side effect. The number of platelets in the blood can fall. Did it happen here?
 
-**Ignoring paired structure**
-Using a two-sample t-test when data are paired wastes statistical power (you ignore the within-subject correlation). Always account for the study design.
+The patients came back to the hospital many times, and their blood values are in `pbcseq`. We take the first day and the visit about one year later.
 
-**Multiple testing without correction**
-Running 20 tests and reporting the significant ones inflates the type I error. Apply FDR or Bonferroni correction when testing multiple outcomes. See resources on multiple-testing corrections for high-dimensional data.
+```{r platelets-setup}
+first_day <- survival::pbcseq %>%
+  filter(day == 0) %>%
+  select(id, trt, before = platelet)
 
-**Treating ordinal as continuous**
-Likert scales (1--5) are ordinal. Means are interpretable but formal inference should use ordinal tests or models unless scales are well-validated and items are summed.
+one_year <- survival::pbcseq %>%
+  filter(day >= 270, day <= 460) %>%   # about one year later
+  distinct(id, .keep_all = TRUE) %>%
+  select(id, after = platelet)
+
+platelets <- first_day %>%
+  inner_join(one_year, by = "id") %>%
+  drop_na() %>%
+  mutate(group = factor(trt, levels = c(0, 1),
+                        labels = c("Placebo", "Drug")))
+
+platelets %>% count(group)
+```
+
+A colleague is only interested in the drug. So they take these patients and compare before with after. The same patients, measured twice. That is a paired t-test.
+
+```{r drug-only}
+drug <- platelets %>% filter(group == "Drug")
+
+t.test(drug$after, drug$before, paired = TRUE)
+```
+
+The platelets fell by 33 thousand per microlitre (95% CI 19 to 48, p < 0.001). "The drug does it!" says your colleague.
+
+Do you agree? What would you like to see first?
+
+::: {.callout-tip collapse="true" title="Click to see the answer"}
+You want to see the patients who got the placebo. Without them, you don't know what happens in a year without the drug.
 :::
 
+```{r both-groups}
+#| fig-alt: "Two box plots of the change in platelets after one year, one for placebo and one for the drug. In both groups most points lie below zero, and the two boxes overlap a lot"
+#| fig-height: 3.5
+ggplot(platelets, aes(x = group, y = after - before)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_boxplot(outlier.shape = NA, fill = "grey92") +
+  geom_jitter(width = 0.15, alpha = 0.4, colour = "steelblue") +
+  labs(x = NULL, y = "Change in platelets after one year") +
+  theme_bw()
+
+platelets %>%
+  group_by(group) %>%
+  summarise(patients = n(),
+            before = mean(before),
+            after  = mean(after),
+            change = after - before)
+```
+
+In the placebo group they fell too! The disease itself lowers the platelets. The paired test told you **that** they fell. It couldn't tell you **why**.
+
+To see what the drug does, you have to compare the two groups with each other.
+
+```{r ancova}
+lm(after ~ before + group, data = platelets) %>%
+  tidy(conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+```
+
+Look at the row `groupDrug`. After one year, patients with the drug have 11 thousand fewer platelets than patients with placebo, when both started at the same number. But the confidence interval goes from -28 to 6. So the drug may lower them a little more, but these data can't show it.
+
+Why is `before` in the model? Somebody who starts high will mostly end high. When the model knows the start, it can see the treatment more clearly. This method is also called **ANCOVA**.
+
+::: {.callout-warning title="Common Mistakes"}
+-   **Trying many tests and keeping the best one.** If you try enough of them, one will be significant by luck. Write the test in your plan before you see the data.
+-   **Comparing p-values instead of groups.** "It was significant with the drug (p = 0.03) and not with placebo (p = 0.08), so the drug works." No! These two groups can be almost the same. Test the difference between them.
+-   **One t-test for each visit.** The same patients come back each time, and you do many tests. Use one mixed model.
+-   **Cutting a number into two groups.** Is the blood pressure 139 "normal" and 141 "high"? These patients are nearly the same. Keep the number as it is.
+-   **Counting rows instead of patients.** Three samples from each of ten patients are 30 rows, but still only ten patients.
+-   **Changing to a rank test because of a small Shapiro p-value.** With 500 patients it is nearly always small. Look at the plot.
+:::
 
 ## Exercises
 
-::: {.callout-note collapse="true"}
-### Teacher Note
+### Exercise 1: Choose the Method
 
-For each scenario in Exercise 1, ask learners to work through the three decision-framework questions explicitly (outcome type, comparison, assumptions) before consulting the answer - this is the habit the whole session is trying to build, and it transfers directly to Exercise 3, where they apply it to their own research.
+Which method would you use? Ask the three questions each time.
+
+**1.** 90 patients with diabetes follow one of three diets. You compare their HbA1c after six months.
+`r mcq(c("Welch t-test", answer = "ANOVA", "Chi-square test", "Mixed model"))`
+
+**2.** After an operation, 80 patients say if they have no, mild or strong pain. Half of them got a new drug.
+`r mcq(c("Paired t-test", "Log-rank test", answer = "Wilcoxon rank-sum test", "Correlation"))`
+
+**3.** 500 patients had one of two types of surgery. You know who got an infection within 30 days.
+`r mcq(c(answer = "Chi-square test", "Welch t-test", "ANOVA", "Paired t-test"))`
+
+**4.** The same 500 patients, but you want to adjust for age and diabetes.
+`r mcq(c("Multiple linear regression", "Chi-square test", "Cox model", answer = "Logistic regression"))`
+
+**5.** 20 people sleep one night after coffee and one night without it. You compare the hours.
+`r mcq(c("Welch t-test", answer = "Paired t-test", "Chi-square test", "ANOVA"))`
+
+**6.** You have 30 mice from 8 litters. They get one of two diets, and you measure the weight of the tumour.
+`r mcq(c("Welch t-test", "Logistic regression", answer = "Mixed model", "Log-rank test"))`
+
+**7.** How long does a new hip last? You compare two types. Some patients moved away, and some still have a good hip.
+`r mcq(c("Welch t-test", "Logistic regression", "Correlation", answer = "Log-rank test"))`
+
+**8.** You ask 200 people how many grams of salt they eat. How much higher is the blood pressure for each gram?
+`r mcq(c(answer = "Linear regression", "ANOVA", "Chi-square test", "Wilcoxon rank-sum test"))`
+
+::: {.callout-tip collapse="true" title="Exercise 1, click to see why"}
+1.  A number and three groups. Each patient follows one diet.
+2.  The answers have an order, but they aren't real numbers.
+3.  Yes or no in two groups.
+4.  Still yes or no, but now with other variables.
+5.  The same people twice.
+6.  Mice from the same litter are similar, so the rows belong together.
+7.  It is about time, and some patients are censored.
+8.  Two numbers, and you want to know how much one changes with the other.
 :::
 
-### Exercise 1 (Guided): Test Selection
+### Exercise 2: New Patients
 
-*Estimated time: ~15 minutes (Practice)*
+These data are new for you. They come from a German trial with 686 women who had breast cancer. Run this first.
 
-For each scenario below, name the appropriate statistical test and state why:
+```{r gbsg-setup}
+breast <- as_tibble(survival::gbsg) %>%
+  mutate(
+    menopause = factor(meno, levels = c(0, 1),
+                       labels = c("Before", "After")),
+    therapy   = factor(hormon, levels = c(0, 1),
+                       labels = c("No", "Yes")),
+    years     = rfstime / 365.25
+  )
+```
 
-1. Comparing mean HbA1c in three treatment groups (normal distribution, equal variance, n = 30 per group).
-2. Comparing median C-reactive protein between responders and non-responders (right-skewed, small n = 12 per group).
-3. Assessing whether smoking status (yes/no) is associated with COPD diagnosis (yes/no) in 500 patients.
-4. Predicting 5-year cardiovascular event (yes/no) from age, sex, and LDL in 1,000 patients.
-5. Estimating time to relapse from surgery, comparing two chemotherapy regimens.
+Choose a method for each question, and then run it.
 
-::: {.callout-tip collapse="true"}
-### Exercise 1: Answers
-1. One-way ANOVA (continuous outcome, ≥3 groups, normality met, equal variance).
-2. Mann-Whitney U (continuous outcome, 2 groups, skewed with small n → rank-based). Note that it does not strictly compare medians: it tests whether one group tends to have higher values. A t-test on log(CRP), comparing geometric means, is an equally good choice for a positive, right-skewed biomarker.
-3. Chi-square test (binary × binary, large n; use Fisher's exact if any expected count < 5).
-4. Logistic regression (binary outcome, multiple predictors, prediction goal).
-5. Log-rank test + Cox proportional hazards (time-to-event outcome, two groups; Cox for adjusted estimate).
+1.  Is the size of the tumour (`size`, in mm) different in women before and after the menopause?
+2.  Do women with a higher `grade` have cancer in more lymph nodes (`nodes`)?
+3.  Do the two hormone receptors in the tumour, `er` and `pgr`, go together? Plot them first.
+4.  Some women got a hormone therapy. Did the cancer come back later, or not at all? Use `years` and `status`. Here 1 means that the cancer came back or the woman died.
+5.  Can you say that the therapy did it? Compare the age of the two groups.
+
+::: {.callout-tip collapse="true" title="Exercise 2, click to see solution"}
+```{r ex2-breast}
+#| fig-alt: "Scatter plot of two hormone receptors in 686 tumours on a log scale. The points rise from the lower left to the upper right, with a lot of spread and a row of points at zero on both axes"
+#| fig-height: 3.5
+# 1. A number in two groups
+t.test(size ~ menopause, data = breast)
+
+# 2. A very skewed number in three groups
+breast %>%
+  group_by(grade) %>%
+  summarise(women = n(), median_nodes = median(nodes))
+kruskal.test(nodes ~ grade, data = breast)
+
+# 3. Two very skewed numbers (+ 1, because 0 has no log)
+ggplot(breast, aes(x = er + 1, y = pgr + 1)) +
+  geom_point(alpha = 0.4, colour = "steelblue") +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(x = "Oestrogen receptor + 1",
+       y = "Progesterone receptor + 1") +
+  theme_bw()
+
+cor.test(breast$er, breast$pgr, method = "spearman", exact = FALSE)
+
+# 4. Time until something happens
+summary(survfit(Surv(years, status) ~ therapy, data = breast), times = 5)
+coxph(Surv(years, status) ~ therapy, data = breast) %>%
+  tidy(exponentiate = TRUE, conf.int = TRUE) %>%
+  select(term, estimate, conf.low, conf.high, p.value)
+
+# 5. Who got the therapy?
+breast %>%
+  group_by(therapy) %>%
+  summarise(women = n(), mean_age = mean(age))
+```
+
+**1.** Welch t-test. The size is a bit skewed, but there are 290 and 396 women. The means are 30.0 and 28.8 mm, and the difference is 1.2 mm (95% CI -1.0 to 3.4). So we see no clear difference.
+
+**2.** Kruskal-Wallis test, because most women have few nodes and some have very many. The medians are 2, 3 and 4 (p = 0.003).
+
+**3.** Spearman correlation, because both are very skewed. It is 0.60, so they go together quite well.
+
+**4.** A Cox model or the log-rank test. After 5 years, 58% of the women with the therapy are alive and the cancer hasn't come back. Without the therapy it is 44%. The hazard ratio is 0.69 (95% CI 0.54 to 0.89).
+
+**5.** Not from this analysis alone. The women with the therapy are 5.6 years older on average. In a group this large, that can't be luck. So somebody chose who got the therapy, and the groups may also be different in other ways. You need to adjust, as in [Causal Inference](causal-inference.qmd).
 :::
 
-### Exercise 2 (Semi-guided): Assumption Check and Decision
+### Exercise 3: Your Own Data
 
-*Estimated time: ~20 minutes (Practice)*
+Take the sentence that you wrote at the start of this page. Answer the three questions, and find your method in the tables. Is it the method you had planned? Then write down how you will check if the data fit.
 
-You have expression levels of a biomarker in healthy (n = 15) vs disease (n = 18) patients. The data look right-skewed with a few large values.
+## Summary & Self-Check
 
-1. Plot the distribution (histogram and QQ plot).
-2. Run a Shapiro-Wilk test, and note why its result should not decide the question on its own at this sample size.
-3. Based mainly on the plots and what you know about biomarker data, choose between a Welch t-test on log-transformed values and a Mann-Whitney U test. Justify the choice.
-4. Report the result with an effect size and CI: the ratio of geometric means (log t-test), or the Hodges-Lehmann shift / rank-biserial r (Mann-Whitney).
+**Main points**
 
-### Exercise 3 (Open-ended)
+-   Ask first about the outcome, then about the question, and then if the rows belong together.
+-   The outcome and the question decide, and not the data set.
+-   Check the data with a plot.
+-   Before and after in one group shows a change. It doesn't show what caused it.
+-   Choose the method before you see the p-value.
 
-*Estimated time: 15--30 minutes (Practice)*
+**Check your understanding**
 
-Take a published paper from your field. For each analysis reported:
-1. Identify the outcome type and comparison being made.
-2. Assess whether the correct test was used based on the decision tables above.
-3. Note one assumption that the authors did or did not check, and state how it could affect the conclusions.
+You take 3 blood samples from each of 15 patients. How many different patients do you have for your test? `r fitb(15)`
 
+CRP is very skewed, and you have two groups with 12 patients each. What is a good choice?
+`r mcq(c("Paired t-test", answer = "Welch t-test on the log values", "Chi-square test"))`
 
-## Comprehension Check
+True or false? You have 800 patients, and Shapiro-Wilk gives p = 0.01. So you must use a rank test. `r torf(FALSE)`
 
-*Estimated time: ~10 minutes (Self-test)*
+With the drug the change is significant (p = 0.03), and with placebo it isn't (p = 0.08). What do you know now?
+`r mcq(c("The drug works", "The drug doesn't work", answer = "Not enough, because nobody compared the two groups"))`
 
-1. A researcher measures body weight (continuous) in mice at three time points (baseline, week 4, week 8). They analyse each time point separately with t-tests. What is wrong with this approach?
-2. You want to test whether a new drug reduces blood pressure. Patients are measured before and after treatment. Should you use a paired or unpaired test? Why?
-3. A chi-square test returns a p-value of 0.03 comparing smoking rates by sex. A colleague says "logistic regression would be better." When would they be correct?
-4. You run Shapiro-Wilk and get p = 0.04, but your sample size is n = 200. Should you automatically switch to a non-parametric test?
-5. What is the difference between a test of association (chi-square, correlation) and a test of prediction (regression)?
+You compare the blood pressure of 60 patients at four visits. What do you use?
+`r mcq(c("Four t-tests", "ANOVA with 240 patients", answer = "A mixed model"))`
 
-::: {.callout-note collapse="true"}
-### Answers
-1. Running separate t-tests at each time point ignores the repeated-measures structure (the same mice are measured three times). This inflates type I error (multiple comparisons) and ignores within-mouse correlation. The correct approach is repeated-measures ANOVA or a linear mixed model with time as a factor and mouse as a random effect.
-2. Paired test. The same patient is measured twice; the within-patient change in blood pressure is the quantity of interest. Using a paired test accounts for between-patient variability and is more powerful than an unpaired t-test. Use paired t-test (if differences are normal) or Wilcoxon signed-rank (if not).
-3. The colleague is correct when you need to adjust for confounders (e.g., age, deprivation, comorbidities). Chi-square tests a bivariate association; logistic regression allows you to estimate the sex--smoking association adjusted for other variables, gives odds ratios, and supports prediction. For a simple unadjusted two-by-two table, chi-square is perfectly valid.
-4. Not necessarily. With n = 200, the Shapiro-Wilk test is highly sensitive; it will detect trivial, practically irrelevant deviations from normality. With large samples, the t-test is robust to non-normality (central limit theorem). Check the QQ plot visually: if the tails are only mildly heavy, the t-test is fine. Only switch to a non-parametric test if the distribution is highly skewed or has extreme outliers.
-5. A test of *association* asks: are two variables related? (Chi-square, Pearson r). A test of *prediction* models the outcome as a function of predictors, estimates the size of effects, and can be used to predict new observations. Regression also allows adjustment for confounders, which association tests cannot. Use association tests for simple screening; use regression for explanatory modelling or confounding adjustment.
+::: {.callout-tip collapse="true" title="Why? Open this when you have answered"}
+1.  There are 45 samples, but samples from the same patient are similar. They don't count as new patients.
+2.  All CRP values are above zero, so you can take the log. The Wilcoxon rank-sum test would be fine too.
+3.  With 800 patients the t-test works well, even when the data are a bit skewed. Look at the plot.
+4.  The two changes can be nearly the same size. Test the difference between the groups.
+5.  Every patient is there four times, so the rows belong together.
 :::
 
 ## How to Report
 
-### Justifying Your Choice of Statistical Test
-
 ::: {.callout-note}
-**In a methods section:** "The choice of statistical test was pre-specified based on the outcome data type (continuous / binary / time-to-event), the study design, and the expected distribution of the outcome. Distributional assumptions were assessed visually with QQ-plots. Welch's t-test was used throughout, so equal variances were not assumed."
+### Reporting Why You Chose a Method
 
-**What to always state:**
+**In the methods section**
 
-- The name of the test used and the R function / package
-- The outcome variable type that motivated the choice
-- Whether parametric assumptions were checked and what was found
-- Any deviation from the pre-specified analysis plan (and the reason)
+> "We chose all methods before we saw the data. [Outcome] was compared between the groups with [method], because it is [a number / yes or no / the time until an event]. We checked the distribution with Q-Q plots. [Skewed variable] was log-transformed before the analysis."
 
-**Template sentences:**
+**For a trial with a measurement before and after**
 
-- "Groups were compared using Welch's t-test; [outcome] was approximately normally distributed on inspection of QQ-plots, and each group contained more than 30 participants."
-- "[Outcome] was markedly right-skewed (QQ-plot), so it was log-transformed and results are presented as ratios of geometric means [or: compared with the Wilcoxon rank-sum test and summarised as median (IQR)]."
-- "Logistic regression was used because the outcome was binary (event vs. no event). Continuous predictors were not categorised."
+> "We compared [outcome] after [time] between the groups with a linear regression, adjusted for the value at the start. The difference was X.X (95% CI L to U, p = 0.XXX)."
 
-**Avoid:** Choosing a test after seeing the results (outcome-dependent test selection inflates the false-positive rate). Pre-specify the primary test and document any post-hoc changes.
+**Before you send it, check that you have**
+
+-   the name of the test, and not only "p < 0.05"
+-   how many patients, and not only how many measurements
+-   an estimate with a confidence interval for your main question
+-   one sentence about how you checked the data
+-   everything that you changed after you saw the data, and why
 :::
 
 ## Further Reading
 
-- @Field-2013: *Discovering Statistics Using R* - practical test selection guidance
-- @Glantz-2002: *Primer of Biostatistics* - clear, clinically-oriented decision guide
-- [UCLA Statistical Consulting: Which Statistical Test?](https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/) - online decision aid
+-   @Field-2013: Funny, and it explains slowly how to choose a test.
+-   @Glantz-2002: A short book for people who work in medicine.
+-   [Vickers and Altman, 2001](https://doi.org/10.1136/bmj.323.7321.1123). Two pages about the right way to compare before and after in a trial.
+-   [Which statistical test?](https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/) A large table from the University of California, with R code.
+
+**What's next.** You can now find the right method for your data. But what if the study itself was wrong? Then no method can help you. In [Clinical Research Methods](clinical-research-methods.qmd) we go back to the time before the first patient.
